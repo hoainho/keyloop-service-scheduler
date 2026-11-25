@@ -24,7 +24,7 @@ The approving humans are Nho (architecture and policy decisions on #42) and the 
 
 R1 reported 30 IDs: 14 primary (4 blockers and 10 majors) and 16 minors. Per the T1 dispatch record, all 30 were independently closed at design level on `746e1e3`. These are **design findings**; there was no implementation to contain a code bug, so none counts as a bug caught or a test-backed fix. Examples that shaped this design: UUID-only technician choice wastes a scarce skill (now least-flexible-first, ADR 0005); a service's whole duration needs a database-level guarantee (duration snapshot, composite key and exact-interval check, ADR 0002); default isolation could change locking behavior (explicit `READ COMMITTED`, ADR 0004); readiness must not share the saturated pool (ADR 0007). The closing report is not part of this tree, and design-level closure does not cover hosted T0 CI or future behavior.
 
-## T1 findings made while authoring (verified from captures)
+## T1 findings made while authoring (observed output; captures where linked)
 
 | ID       | Category                         | What happened                                                                                                                                                                  | Detector                                  | Outcome |
 | -------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------- | ------- |
@@ -35,6 +35,7 @@ R1 reported 30 IDs: 14 primary (4 blockers and 10 majors) and 16 minors. Per the
 | T1-AI-05 | unverified design claim, now probed | The ADR 0002 claim that a generated stored range works under a GiST exclusion and rejects direct writes was an assumption.                                                | scratch probe on PostgreSQL 16.15, alternate image | Observed SQLSTATE 23P01 on overlap, 428C9 on direct write, adjacency allowed ([capture](generated-during-probe.txt)). Still design until T2. |
 | T1-AI-06 | caught by the link check         | The first full check run failed on a link to the probe capture that did not exist yet.                                                                                          | `docs:check` link rule                    | Capture created; link resolves. |
 | T1-AI-07 | confirmed defect (new checker code) | Adding HTTPS source citations made the relative-link rule misclassify them as a local `https` path. | Unchanged docs check [real failure](T1-04-red-external-link-classification.txt) | Parse the complete href, skip URL schemes and strip anchors before local resolution; the same docs then pass. |
+| T1-AI-08 | author design corrections (not code defects or independent review) | The first container view confused in-process layers with C4 containers, and the scope-tier row accidentally grouped required reschedule/security/quality work with Should events. | Author comparison with the approved plan | Draw only API and PostgreSQL as containers; keep roles in the component table; limit Should to the two lifecycle events. |
 
 T1-AI-01 and T1-AI-02 were found by running the real tool, not by reasoning. None of these counts is an independent-review count; T1 has not been independently reviewed yet.
 

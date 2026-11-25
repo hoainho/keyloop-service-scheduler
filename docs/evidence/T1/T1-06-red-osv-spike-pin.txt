@@ -1,11 +1,11 @@
-utc: 2026-11-25T15:17:24.647Z
+utc: 2026-11-25T15:21:09.060Z
 cwd: <repo>
 base: 0f844903146705dd1d5d5e51d82d64b3f41dbaed
-head: bff050022488b68a5b443bb65831fb42db2d834e (worktree dirty: 10 changed paths)
+head: 5166e70c5e872a9d5cee35d5723e082b7793bc0d (worktree dirty: 22 changed paths)
 node: v22.22.3
 npm: 10.9.8
 docker: Docker version 20.10.16, build aa7e414
-command: node scripts/security/osv.mjs --target <tmp>/tmp.TltoEVXdtW
+command: node scripts/security/osv.mjs --target <tmp>/tmp.fsCEN4ERbs
 ---
 FINDING advisory=GHSA-5pm8-86m8-9m6r aliases=CVE-2026-126345 package=basic-ftp@5.3.1
 FINDING advisory=GHSA-c475-qrg2-pj4r aliases=CVE-2026-102990 package=basic-ftp@5.3.1
