@@ -43,6 +43,8 @@ Use Node 22.22.3 (`.nvmrc`); the workstation default may differ. Use a process-l
 - Conventional commit subjects, 1-2 non-empty lines in total, no `Co-Authored-By` or AI attribution trailer (`commitlint.config.cjs`).
 - Scope, architecture changes, security exceptions and visibility decisions need coordinator and Nho approval; stop and ask rather than deciding silently.
 
+Test and smoke setup (container or Compose startup plus SQL readiness) shares one 60 s budget (`scripts/lib/setup-budget.mjs`); do not add independent startup timeouts.
+
 ## Local diagnostic image mode (host only)
 
 Where the local Docker daemon cannot pull the official PostgreSQL image, opt in explicitly with `KEYLOOP_LOCAL_IMAGE_MODE=alternate-pg16` **and** a process-local `TESTCONTAINERS_RYUK_DISABLED=true`. Every evidence header then reads "local alternate image, Ryuk off". This mode is refused in CI and never the default; hosted CI with the official digest image and default Ryuk is the authority.

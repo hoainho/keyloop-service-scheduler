@@ -7,7 +7,12 @@ import {
   createReadinessProbe,
 } from '../../src/adapters/postgres.js';
 import { buildApp } from '../../src/app.js';
-import { OwnedPostgres, urlFor, waitForSql } from '../helpers/pg-fixture.js';
+import {
+  OwnedPostgres,
+  startDatabaseWithProxy,
+  urlFor,
+  waitForSql,
+} from '../helpers/pg-fixture.js';
 import { TcpProxy } from '../helpers/tcp-proxy.js';
 
 const READINESS_APP = 'keyloop-readiness-test';
@@ -53,12 +58,12 @@ async function eventually<T>(fn: () => Promise<T>, ok: (v: T) => boolean, ms: nu
 
 beforeAll(async () => {
   process.on('unhandledRejection', onRejection);
-  db = await OwnedPostgres.start();
-  proxy = await TcpProxy.start({ host: '127.0.0.1', port: await db.hostPort() });
-  appUrl = urlFor('127.0.0.1', proxy.port);
-  const ready = await waitForSql(appUrl);
+  const started = await startDatabaseWithProxy();
+  db = started.db;
+  proxy = started.proxy;
+  appUrl = started.appUrl;
   process.stderr.write(
-    `setup: SQL ready through stable endpoint after ${ready.attempts} attempt(s), ${ready.elapsedMs} ms: ${JSON.stringify(ready.result)} image=${db.image} mode=${db.mode}\n`,
+    `setup: SQL ready through stable endpoint after ${started.ready.attempts} attempt(s), ${started.ready.elapsedMs} ms: ${JSON.stringify(started.ready.result)} image=${db.image} mode=${db.mode}\n`,
   );
   readinessPool = createReadinessPool(urlFor('127.0.0.1', proxy.port, READINESS_APP), {
     applicationName: READINESS_APP,

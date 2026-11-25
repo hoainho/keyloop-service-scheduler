@@ -7,12 +7,19 @@ import { randomBytes } from 'node:crypto';
 import { PostgreSqlContainer } from '@testcontainers/postgresql';
 import pg from 'pg';
 import { describeImageMode, resolveImage } from './lib/images.mjs';
+import {
+  boundedSetup,
+  budgetFromEnv,
+  commandTimeout,
+  createSetupBudget,
+} from './lib/setup-budget.mjs';
 import { waitForSql } from './lib/wait-sql.mjs';
 
 const USER = 'keyloop';
 const PASSWORD = 'keyloop-smoke-password';
 const DB = 'keyloop';
 const OWNER_LABEL = 'keyloop.smoke.owner';
+const SETUP_LABEL = 'keyloop.smoke.setup';
 
 const log = (message) => process.stdout.write(`${message}\n`);
 const docker = (...args) =>
@@ -30,12 +37,15 @@ async function sql(url, text) {
   }
 }
 
-async function waitReady(url, label) {
-  const ready = await waitForSql(url);
+async function waitReady(url, label, budget) {
+  const ready = await waitForSql(url, { totalMs: budget.remaining() });
   log(
     `${label}: SQL ready after ${ready.attempts} attempt(s), ${ready.elapsedMs} ms: ${JSON.stringify(ready.result)}`,
   );
 }
+
+const ownedIds = (setupId) =>
+  docker('ps', '-aq', '--filter', `label=${SETUP_LABEL}=${setupId}`).split('\n').filter(Boolean);
 
 function startServer(databaseUrl) {
   const child = spawn(process.execPath, ['dist/server.js'], {
@@ -81,17 +91,38 @@ function startServer(databaseUrl) {
 async function serverSmoke() {
   const resolved = resolveImage(process.env);
   log(describeImageMode(process.env));
-  const container = await new PostgreSqlContainer(resolved.image)
-    .withDatabase(DB)
-    .withUsername(USER)
-    .withPassword(PASSWORD)
-    .withLabels({ [OWNER_LABEL]: randomBytes(4).toString('hex') })
-    .start();
-  const id = container.getId();
+  const budget = createSetupBudget(budgetFromEnv(process.env));
+  const setupId = randomBytes(4).toString('hex');
   let server;
   try {
-    const url = urlFor(container.getMappedPort(5432));
-    await waitReady(url, 'database');
+    const { url } = await boundedSetup({
+      budget,
+      secrets: [PASSWORD],
+      start: async (b) => {
+        const container = await new PostgreSqlContainer(resolved.image)
+          .withDatabase(DB)
+          .withUsername(USER)
+          .withPassword(PASSWORD)
+          .withLabels({ [OWNER_LABEL]: setupId, [SETUP_LABEL]: setupId })
+          .withStartupTimeout(b.remaining())
+          .start();
+        return { url: urlFor(container.getMappedPort(5432)) };
+      },
+      waitReady: ({ url }) => waitReady(url, 'database', budget),
+      diagnostics: async () =>
+        ownedIds(setupId)
+          .map((id) =>
+            execFileSync('docker', ['logs', '--tail', '40', id], {
+              encoding: 'utf8',
+              timeout: 10_000,
+              stdio: ['ignore', 'pipe', 'pipe'],
+            }),
+          )
+          .join('\n'),
+      cleanup: async () => {
+        for (const id of ownedIds(setupId)) docker('rm', '-f', '-v', id);
+      },
+    });
     server = startServer(url);
     const port = await server.ready;
     log(`server listening on 127.0.0.1:${port} (PORT=0, learned from the ready message)`);
@@ -124,15 +155,18 @@ async function serverSmoke() {
         // already gone
       }
     }
-    await container.stop({ remove: false }).catch(() => undefined);
-    try {
-      docker('rm', '-f', '-v', id);
-    } catch {
-      // already removed
+    for (const id of ownedIds(setupId)) {
+      try {
+        docker('rm', '-f', '-v', id);
+      } catch {
+        // already removed
+      }
     }
   }
 }
 
+// Compose startup uses the same single 60 s budget (project creation, `up`, SQL readiness); the
+// restart that follows is a second startup and gets its own 60 s budget. Teardown is separate.
 async function composeSmoke() {
   const resolved = resolveImage(process.env);
   log(describeImageMode(process.env));
@@ -142,35 +176,63 @@ async function composeSmoke() {
     KEYLOOP_DB_IMAGE: resolved.image,
     KEYLOOP_DB_BIND: '127.0.0.1:',
   };
-  const compose = (...args) =>
-    execFileSync('docker', ['compose', '-p', project, '-f', 'compose.yaml', ...args], {
-      encoding: 'utf8',
-      env,
-      timeout: 180_000,
-    }).trim();
-  const hostPort = () => Number(compose('port', 'db', '5432').split(':').pop());
+  const compose = (args, timeout = 60_000) => {
+    try {
+      return execFileSync('docker', ['compose', '-p', project, '-f', 'compose.yaml', ...args], {
+        encoding: 'utf8',
+        env,
+        timeout,
+        stdio: ['ignore', 'pipe', 'pipe'],
+      }).trim();
+    } catch (error) {
+      if (error.code === 'ETIMEDOUT') {
+        throw new Error(
+          `setup budget exhausted: compose ${args[0]} exceeded its ${timeout} ms command timeout`,
+          { cause: error },
+        );
+      }
+      throw error;
+    }
+  };
+  const hostPort = (budget) =>
+    Number(compose(['port', 'db', '5432'], commandTimeout(budget, 10_000)).split(':').pop());
+  const composeUrl = (budget) =>
+    `postgres://keyloop:keyloop-local-dev@127.0.0.1:${hostPort(budget)}/keyloop`;
+  const startup = (budget, command) =>
+    boundedSetup({
+      budget,
+      secrets: ['keyloop-local-dev'],
+      start: async (b) => compose(command, commandTimeout(b)),
+      waitReady: async () => {
+        const url = composeUrl(budget);
+        await waitReady(url, 'compose db', budget);
+        return url;
+      },
+      diagnostics: async () => compose(['logs', '--no-color', '--tail', '40', 'db'], 10_000),
+      cleanup: async () => {
+        compose(['down', '-v'], 120_000);
+      },
+    });
+  log(`compose project ${project}`);
   try {
-    compose('up', '-d', 'db');
-    log(`compose project ${project} published db on 127.0.0.1:${hostPort()}`);
-    const composeUrl = () => `postgres://keyloop:keyloop-local-dev@127.0.0.1:${hostPort()}/keyloop`;
-    let url = composeUrl();
-    await waitReady(url, 'compose db');
+    const budget = createSetupBudget(budgetFromEnv(process.env));
+    await startup(budget, ['up', '-d', 'db']);
+    let url = composeUrl(createSetupBudget());
     const version = (await sql(url, 'SHOW server_version')).rows[0].server_version;
     log(`server_version ${version}`);
     if (!version.startsWith('16.')) throw new Error(`expected PostgreSQL 16, got ${version}`);
     await sql(url, 'CREATE TABLE smoke_marker (id int PRIMARY KEY, note text)');
     await sql(url, "INSERT INTO smoke_marker VALUES (1, 'survives stop/start')");
-    compose('stop', 'db');
-    compose('start', 'db');
-    url = composeUrl();
-    await waitReady(url, 'compose db after restart');
+    compose(['stop', 'db']);
+    await startup(createSetupBudget(budgetFromEnv(process.env)), ['start', 'db']);
+    url = composeUrl(createSetupBudget());
     const row = (await sql(url, 'SELECT id, note FROM smoke_marker')).rows[0];
     log(`row after stop/start: ${JSON.stringify(row)}`);
     if (row?.note !== 'survives stop/start') throw new Error('row did not survive stop/start');
     log('smoke:t0 --compose OK');
   } finally {
     try {
-      compose('down', '-v');
+      compose(['down', '-v'], 120_000);
     } catch (error) {
       log(`cleanup warning: ${error.message.split('\n')[0]}`);
     }
@@ -181,7 +243,7 @@ const args = process.argv.slice(2);
 try {
   if (args[0] === '--wait-db') {
     if (!args[1]) throw new Error('usage: --wait-db <url>');
-    await waitReady(args[1], 'database');
+    await waitReady(args[1], 'database', createSetupBudget());
   } else if (args.includes('--compose')) {
     await composeSmoke();
   } else {

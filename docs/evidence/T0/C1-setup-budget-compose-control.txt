@@ -1,0 +1,35 @@
+utc: 2026-11-25T15:09:14.167Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: 7ebe81b5a653c9ebecfd07671a5de9af79eba16c (worktree dirty: 15 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: bash -c KEYLOOP_SETUP_BUDGET_MS=700 node scripts/smoke-t0.mjs --compose; echo "smoke exit=$?"; docker ps -a --filter label=com.docker.compose.project --format "{{.Names}}" | grep keyloop-smoke || echo "no keyloop-smoke containers left"
+---
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+compose project keyloop-smoke-60102055
+startup diagnostics (sanitized, last 40 lines):
+keyloop-smoke-60102055-db-1  | The files belonging to this database system will be owned by user "postgres".
+keyloop-smoke-60102055-db-1  | This user must also own the server process.
+keyloop-smoke-60102055-db-1  | 
+keyloop-smoke-60102055-db-1  | The database cluster will be initialized with locale "en_US.utf8".
+keyloop-smoke-60102055-db-1  | The default database encoding has accordingly been set to "UTF8".
+keyloop-smoke-60102055-db-1  | The default text search configuration will be set to "english".
+keyloop-smoke-60102055-db-1  | 
+keyloop-smoke-60102055-db-1  | Data page checksums are disabled.
+keyloop-smoke-60102055-db-1  | 
+keyloop-smoke-60102055-db-1  | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+keyloop-smoke-60102055-db-1  | creating subdirectories ... ok
+keyloop-smoke-60102055-db-1  | selecting dynamic shared memory implementation ... posix
+keyloop-smoke-60102055-db-1  | selecting default max_connections ... 100
+keyloop-smoke-60102055-db-1  | selecting default shared_buffers ... 128MB
+keyloop-smoke-60102055-db-1  | selecting default time zone ... Etc/UTC
+keyloop-smoke-60102055-db-1  | creating configuration files ... ok
+keyloop-smoke-60102055-db-1  | running bootstrap script ... ok
+smoke:t0 FAILED: setup budget exhausted: database not SQL-ready within 76 ms after 1 attempts: Connection terminated unexpectedly
+smoke exit=1
+no keyloop-smoke containers left
+---
+exit status: 0

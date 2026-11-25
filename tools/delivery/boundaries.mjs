@@ -75,27 +75,36 @@ function importsOf(sourceFile) {
   return found;
 }
 
+const ENVIRONMENT_GLOBALS = new Set(['process', 'globalThis', 'global']);
+
+/** True when the identifier only names a property (`o.process`, `{ process: 1 }`), not a reference. */
+function isPropertyName(node) {
+  const parent = node.parent;
+  return (
+    (ts.isPropertyAccessExpression(parent) && parent.name === node) ||
+    (ts.isQualifiedName(parent) && parent.right === node) ||
+    ((ts.isPropertyAssignment(parent) ||
+      ts.isPropertyDeclaration(parent) ||
+      ts.isPropertySignature(parent) ||
+      ts.isMethodDeclaration(parent)) &&
+      parent.name === node)
+  );
+}
+
+/**
+ * Any reference to process, globalThis or global is forbidden in the domain, which also
+ * covers `globalThis.process.env`, `process['env']` and `const { env } = process`.
+ */
 function processUse(sourceFile) {
-  const hits = [];
+  const hits = new Set();
   const visit = (node) => {
-    if (
-      ts.isIdentifier(node) &&
-      (node.text === 'process' || node.text === 'globalThis') &&
-      !ts.isPropertyAccessExpression(node.parent?.parent ?? node) === false
-    ) {
-      // handled below
-    }
-    if (
-      ts.isPropertyAccessExpression(node) &&
-      ts.isIdentifier(node.expression) &&
-      node.expression.text === 'process'
-    ) {
-      hits.push(sourceFile.getLineAndCharacterOfPosition(node.getStart()).line + 1);
+    if (ts.isIdentifier(node) && ENVIRONMENT_GLOBALS.has(node.text) && !isPropertyName(node)) {
+      hits.add(sourceFile.getLineAndCharacterOfPosition(node.getStart()).line + 1);
     }
     ts.forEachChild(node, visit);
   };
   visit(sourceFile);
-  return hits;
+  return [...hits];
 }
 
 function allowedTargets(from) {
@@ -188,6 +197,10 @@ export const GOOD = {
     "import type { UtcInterval } from '../../domain/interval.js';\nexport interface CalendarPort { opening(date: string): UtcInterval[] }\n",
   'src/adapters/calendar/temporal.ts':
     "import { Temporal } from 'temporal-polyfill';\nimport type { CalendarPort } from '../../application/ports/calendar.js';\nexport const calendar: CalendarPort = { opening: () => [{ start: Temporal.Now.instant().epochMilliseconds, end: 0 }] };\n",
+  // Healthy lookalikes that must stay accepted: names that merely contain "process", a property
+  // called process, and the word in strings and comments.
+  'src/domain/queue.ts':
+    "export const processed = [1];\nexport const pick = (o: { process: number }): number => o.process;\nexport const note = 'process.env is forbidden here';\n",
   'src/app.ts':
     "import { calendar } from './adapters/calendar/temporal.js';\nimport { overlaps } from './domain/index.js';\nexport const wired = [calendar, overlaps];\n",
 };
@@ -244,6 +257,18 @@ export const VIOLATIONS = {
   },
   'process-access': {
     files: { 'src/domain/bad.ts': 'export const x = process.env.TZ;\n' },
+    expect: /domain must not touch process/,
+  },
+  'globalthis-process-env': {
+    files: { 'src/domain/bad.ts': 'export const x = globalThis.process.env.TZ;\n' },
+    expect: /domain must not touch process/,
+  },
+  'computed-process-env': {
+    files: { 'src/domain/bad.ts': "export const x = process['env'].TZ;\n" },
+    expect: /domain must not touch process/,
+  },
+  'destructured-process': {
+    files: { 'src/domain/bad.ts': 'const { env } = process;\nexport const x = env.TZ;\n' },
     expect: /domain must not touch process/,
   },
   'composition-laundering': {

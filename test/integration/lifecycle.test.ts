@@ -3,8 +3,8 @@ import { execFile } from 'node:child_process';
 import net from 'node:net';
 import { promisify } from 'node:util';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
-import { OwnedPostgres, urlFor, waitForSql } from '../helpers/pg-fixture.js';
-import { TcpProxy } from '../helpers/tcp-proxy.js';
+import { OwnedPostgres, startDatabaseWithProxy, urlFor } from '../helpers/pg-fixture.js';
+import type { TcpProxy } from '../helpers/tcp-proxy.js';
 
 const run = promisify(execFile);
 const SERVER_READINESS_APP = 'keyloop-readiness';
@@ -87,9 +87,9 @@ async function http(started: Started, path: string): Promise<{ status: number; b
 
 beforeAll(async () => {
   await run(process.execPath, ['node_modules/typescript/bin/tsc', '-p', 'tsconfig.build.json']);
-  db = await OwnedPostgres.start();
-  proxy = await TcpProxy.start({ host: '127.0.0.1', port: await db.hostPort() });
-  await waitForSql(urlFor('127.0.0.1', proxy.port));
+  const started = await startDatabaseWithProxy();
+  db = started.db;
+  proxy = started.proxy;
 });
 
 afterEach(() => {

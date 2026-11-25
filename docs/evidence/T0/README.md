@@ -39,6 +39,23 @@ Captures without that header line ran no container (static validators, unit test
 
 Final full gate: [final verify](final-verify.txt); scanner negative controls re-run through the relocated wrappers: [relocation controls](relocation-controls.txt). Normal entry points (`make run`, `make db-down` data preservation, `npm run dev`, `npm start` without configuration): [entry points](entry-points.txt) (`make run` there used the host-only image override `KEYLOOP_DB_IMAGE`, because the daemon cannot pull the official image).
 
+## Corrective round (spec findings from the independent check)
+
+Both findings were reproduced first against the unchanged code, then fixed. Red and green use the identical, unmodified spec files pinned here by SHA-256:
+
+- `test/unit/setup-budget.test.ts` `92e21905e17ebda75f7967afb2b67c6a2d20828fd29160b5a2a9fd63078ae465`
+- `test/integration/startup-budget.test.ts` `09629e441667f08fa97cea5e71472704f5269108ec4ccc2423bccc1293a20909`
+- `test/unit/boundaries.test.ts` `636dcc25166c1804d2402ff3a07f07686246361de818f63732d2ba4425c34fb7`
+
+| ID | Finding | Evidence |
+| --- | --- | --- |
+| C1 | One bounded 60 s startup-and-readiness setup budget (was independent 120 s startup + 60 s SQL + 180 s command budgets) for real PostgreSQL test setup, the server smoke and the Compose smoke; bounded sanitized startup-log diagnostics and owned-resource cleanup on failure | [unit red](C1-setup-budget-unit-red.txt) [unit green](C1-setup-budget-unit-green.txt) [integration red](C1-setup-budget-integration-red.txt) [integration green](C1-setup-budget-integration-green.txt) [Compose control](C1-setup-budget-compose-control.txt) |
+| C2 | Domain environment independence: `globalThis.process.env`, `process['env']` and destructured `process` were accepted by the boundary checker | [red](C2-boundary-red.txt) [green](C2-boundary-green.txt) |
+
+C1 notes: startup (container creation, image pull and Testcontainers' wait strategy, or `compose up`) and SQL readiness share one budget, so SQL readiness only gets what startup left; command timeouts are capped by the remainder. `KEYLOOP_SETUP_BUDGET_MS` can only lower the budget (used by the Compose negative control: 700 ms, startup used about 620 ms, SQL got 76 ms, safe diagnostics were logged and the project was removed). The Compose restart in the persistence proof is a second startup with its own 60 s budget. Teardown is separate and not counted. The official-image hosted run and the labelled local alternate-image mode both use the same code path.
+
+C2 notes: the checker now rejects any reference to `process`, `globalThis` or `global` in `src/domain/`, not only `process.env`; property names, strings and comments stay accepted (healthy lookalike control).
+
 ## Notes a reviewer should know
 
 - **Seed versus product red.** The empty seed has no `package.json`; its failing `npm test` is [seed evidence only](seed-probe.txt).
