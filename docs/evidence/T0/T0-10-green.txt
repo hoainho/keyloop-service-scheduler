@@ -1,11 +1,11 @@
-utc: 2026-11-25T14:38:26.132Z
+utc: 2026-11-25T14:55:21.624Z
 cwd: <repo>
 base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
-head: 565e6a1e20be56feb44566f08cf67ce0b7043fc9 (worktree dirty: 22 changed paths)
+head: fcbd08c68a8817efdecf3e73f6f3423fd9d3a6b6 (worktree dirty: 11 changed paths)
 node: v22.22.3
 npm: 10.9.8
 docker: Docker version 20.10.16, build aa7e414
-command: bash -c node scripts/check-bootstrap.mjs delivery && node scripts/check-bootstrap.mjs --self-test delivery && npm run test:unit -- test/unit/capture.test.ts -t T0-10
+command: bash -c node tools/delivery/check-bootstrap.mjs delivery && node tools/delivery/check-bootstrap.mjs --self-test delivery && npm run test:unit -- test/unit/capture.test.ts -t T0-10
 ---
 check-bootstrap delivery: OK
 self-test delivery good fixture: nested exit 0 PASS
@@ -22,26 +22,28 @@ self-test delivery --fixture hidden-failure: nested exit 1, expected rule matche
  RUN  v5.1.2 <repo>
 
 image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
- ✓ test/unit/capture.test.ts (5 tests) 1049ms
- ✓ test/unit/nonempty.test.ts (1 test) 392ms
+ ✓ test/unit/capture.test.ts (5 tests) 1213ms
+   ✓ capture wrapper (5)
+     ✓ T0-10 header has timestamp, cwd, SHAs, versions, full command and no secrets 334ms
+ ✓ test/unit/nonempty.test.ts (1 test) 440ms
    ✓ empty selections are failures (1)
-     ✓ T0-10 a -t filter that matches nothing exits nonzero 391ms
+     ✓ T0-10 a -t filter that matches nothing exits nonzero 439ms
  ↓ test/unit/health.test.ts (3 tests | 3 skipped)
  ↓ test/unit/readiness.test.ts (9 tests | 9 skipped)
- ↓ test/unit/shutdown.test.ts (3 tests | 3 skipped)
  ↓ test/unit/scanner-classification.test.ts (5 tests | 5 skipped)
- ↓ test/unit/config.test.ts (2 tests | 2 skipped)
- ↓ test/unit/images.test.ts (3 tests | 3 skipped)
- ↓ test/unit/gh-expr.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/shutdown.test.ts (3 tests | 3 skipped)
  ↓ test/unit/exceptions.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/config.test.ts (2 tests | 2 skipped)
+ ↓ test/unit/gh-expr.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/images.test.ts (3 tests | 3 skipped)
 
  Test Files  2 passed | 8 skipped (10)
       Tests  6 passed | 31 skipped (37)
-   Start at  21:38:27
-   Duration  2.32s (tests 92%, import 5%, transform 2%, worker 1%)
+   Start at  21:55:22
+   Duration  2.71s (tests 92%, import 5%, transform 2%, worker 1%)
 
-    Isolate  10 workers spawned · ~58ms startup each (spawn + environment, per file)
-             at least ~524ms faster with isolate: false — reuses workers across files instead of one per file
+    Isolate  10 workers spawned · ~65ms startup each (spawn + environment, per file)
+             at least ~589ms faster with isolate: false — reuses workers across files instead of one per file
 
 ---
 exit status: 0

@@ -1,15 +1,15 @@
-utc: 2026-11-25T14:36:21.883Z
+utc: 2026-11-25T14:54:24.324Z
 cwd: <repo>
 base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
-head: 565e6a1e20be56feb44566f08cf67ce0b7043fc9 (worktree dirty: 18 changed paths)
+head: fcbd08c68a8817efdecf3e73f6f3423fd9d3a6b6 (worktree dirty: 7 changed paths)
 node: v22.22.3
 npm: 10.9.8
 docker: Docker version 20.10.16, build aa7e414
-command: bash -c npm run security:semgrep && node scripts/check-bootstrap.mjs semgrep && node scripts/check-bootstrap.mjs --self-test semgrep
+command: bash -c npm run security:semgrep && node tools/delivery/check-bootstrap.mjs semgrep && node tools/delivery/check-bootstrap.mjs --self-test semgrep
 ---
 
 > keyloop-service-scheduler@0.0.0 security:semgrep
-> node scripts/security/semgrep.mjs
+> node tools/delivery/security/semgrep.mjs
 
 semgrep: clean with semgrep 1.187.0, packs p/typescript, p/nodejs, p/owasp-top-ten
 check-bootstrap semgrep: OK

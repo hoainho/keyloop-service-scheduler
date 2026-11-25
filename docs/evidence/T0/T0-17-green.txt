@@ -1,15 +1,15 @@
-utc: 2026-11-25T14:35:41.095Z
+utc: 2026-11-25T14:54:20.601Z
 cwd: <repo>
 base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
-head: 565e6a1e20be56feb44566f08cf67ce0b7043fc9 (worktree dirty: 9 changed paths)
+head: fcbd08c68a8817efdecf3e73f6f3423fd9d3a6b6 (worktree dirty: 4 changed paths)
 node: v22.22.3
 npm: 10.9.8
 docker: Docker version 20.10.16, build aa7e414
-command: bash -c npm run security:eslint && node scripts/check-bootstrap.mjs security-rules && node scripts/check-bootstrap.mjs --self-test security-rules
+command: bash -c npm run security:eslint && node tools/delivery/check-bootstrap.mjs security-rules && node tools/delivery/check-bootstrap.mjs --self-test security-rules
 ---
 
 > keyloop-service-scheduler@0.0.0 security:eslint
-> node scripts/security/eslint.mjs
+> node tools/delivery/security/eslint.mjs
 
 eslint-security: clean (all reviewed rules at error, --max-warnings=0)
 check-bootstrap security-rules: OK

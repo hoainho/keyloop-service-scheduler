@@ -1,11 +1,11 @@
-utc: 2026-11-25T14:35:36.424Z
+utc: 2026-11-25T14:54:16.090Z
 cwd: <repo>
 base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
-head: 565e6a1e20be56feb44566f08cf67ce0b7043fc9 (worktree dirty: 7 changed paths)
+head: fcbd08c68a8817efdecf3e73f6f3423fd9d3a6b6 (worktree dirty: 2 changed paths)
 node: v22.22.3
 npm: 10.9.8
 docker: Docker version 20.10.16, build aa7e414
-command: bash -c node scripts/check-bootstrap.mjs agents && node scripts/check-bootstrap.mjs --self-test agents
+command: bash -c node tools/delivery/check-bootstrap.mjs agents && node tools/delivery/check-bootstrap.mjs --self-test agents
 ---
 check-bootstrap agents: OK
 self-test agents good fixture: nested exit 0 PASS

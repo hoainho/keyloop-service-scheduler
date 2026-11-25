@@ -1,11 +1,11 @@
-utc: 2026-11-25T14:35:42.322Z
+utc: 2026-11-25T14:54:21.809Z
 cwd: <repo>
 base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
-head: 565e6a1e20be56feb44566f08cf67ce0b7043fc9 (worktree dirty: 10 changed paths)
+head: fcbd08c68a8817efdecf3e73f6f3423fd9d3a6b6 (worktree dirty: 5 changed paths)
 node: v22.22.3
 npm: 10.9.8
 docker: Docker version 20.10.16, build aa7e414
-command: bash -c node scripts/check-bootstrap.mjs codeql && node scripts/check-bootstrap.mjs --self-test codeql && node scripts/check-bootstrap.mjs security-adr && node scripts/check-bootstrap.mjs --self-test security-adr && npm run test:unit -- test/unit/gh-expr.test.ts -t T0-18
+command: bash -c node tools/delivery/check-bootstrap.mjs codeql && node tools/delivery/check-bootstrap.mjs --self-test codeql && node tools/delivery/check-bootstrap.mjs security-adr && node tools/delivery/check-bootstrap.mjs --self-test security-adr && npm run test:unit -- test/unit/gh-expr.test.ts -t T0-18
 ---
 check-bootstrap codeql: OK
 self-test codeql good fixture: nested exit 0 PASS
@@ -27,24 +27,24 @@ self-test security-adr --fixture missing-consequences: nested exit 1, expected r
  RUN  v5.1.2 <repo>
 
 image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
- ↓ test/unit/health.test.ts (3 tests | 3 skipped)
  ↓ test/unit/capture.test.ts (5 tests | 5 skipped)
- ↓ test/unit/config.test.ts (2 tests | 2 skipped)
+ ↓ test/unit/nonempty.test.ts (1 test | 1 skipped)
+ ↓ test/unit/health.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/readiness.test.ts (9 tests | 9 skipped)
+ ↓ test/unit/shutdown.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/scanner-classification.test.ts (5 tests | 5 skipped)
  ↓ test/unit/exceptions.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/config.test.ts (2 tests | 2 skipped)
  ✓ test/unit/gh-expr.test.ts (3 tests) 3ms
  ↓ test/unit/images.test.ts (3 tests | 3 skipped)
- ↓ test/unit/nonempty.test.ts (1 test | 1 skipped)
- ↓ test/unit/readiness.test.ts (9 tests | 9 skipped)
- ↓ test/unit/scanner-classification.test.ts (5 tests | 5 skipped)
- ↓ test/unit/shutdown.test.ts (3 tests | 3 skipped)
 
  Test Files  1 passed | 9 skipped (10)
       Tests  3 passed | 34 skipped (37)
-   Start at  21:35:43
-   Duration  927ms (import 59%, worker 20%, transform 18%, tests 2%, environment 1%)
+   Start at  21:54:22
+   Duration  918ms (import 61%, transform 19%, worker 18%, tests 2%, environment 1%)
 
-    Isolate  10 workers spawned · ~63ms startup each (spawn + environment, per file)
-             at least ~564ms faster with isolate: false — reuses workers across files instead of one per file
+    Isolate  10 workers spawned · ~61ms startup each (spawn + environment, per file)
+             at least ~553ms faster with isolate: false — reuses workers across files instead of one per file
 
 ---
 exit status: 0
