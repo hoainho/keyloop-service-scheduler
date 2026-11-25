@@ -1,0 +1,27 @@
+utc: 2026-11-25T14:26:23.139Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: 34be3edcf7c43738d84231f7f21223a6f288e0d2 (worktree dirty: 23 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: bash -c npm run check:boundaries && node scripts/check-boundaries.mjs --self-test
+---
+
+> keyloop-service-scheduler@0.0.0 check:boundaries
+> node scripts/check-boundaries.mjs
+
+check-boundaries src: OK
+self-test valid layout (real calendar port/adapter, pure UTC domain, composition wiring): PASS
+self-test direct: PASS (rejected with 1 error(s))
+self-test alias: PASS (rejected with 1 error(s))
+self-test barrel: PASS (rejected with 1 error(s))
+self-test import-type: PASS (rejected with 1 error(s))
+self-test dynamic: PASS (rejected with 1 error(s))
+self-test require: PASS (rejected with 1 error(s))
+self-test third-party: PASS (rejected with 2 error(s))
+self-test process-access: PASS (rejected with 1 error(s))
+self-test composition-laundering: PASS (rejected with 1 error(s))
+self-test application-imports-adapter: PASS (rejected with 1 error(s))
+---
+exit status: 0

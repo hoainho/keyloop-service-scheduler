@@ -1,0 +1,18 @@
+utc: 2026-11-25T14:19:59.009Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: 34be3edcf7c43738d84231f7f21223a6f288e0d2 (worktree dirty: 16 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm run security:semgrep -- --target <tmp>/tmp.sYf7Nwyz7V/semgrep
+---
+
+> keyloop-service-scheduler@0.0.0 security:semgrep
+> node scripts/security/semgrep.mjs --target <tmp>/tmp.sYf7Nwyz7V/semgrep
+
+FINDING rule=javascript.express.security.audit.xss.direct-response-write.direct-response-write at <tmp>/tmp.sYf7Nwyz7V/semgrep/app.js:5
+FINDING rule=javascript.jsonwebtoken.security.jwt-hardcode.hardcoded-jwt-secret at <tmp>/tmp.sYf7Nwyz7V/semgrep/app.js:5
+FINDINGS (semgrep): 2 finding(s); SARIF reports/security/semgrep.fixture.sarif (private artifact)
+---
+exit status: 1

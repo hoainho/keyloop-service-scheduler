@@ -1,0 +1,31 @@
+{
+  "osv-scanner": {
+    "version": "2.7.1",
+    "release": "https://github.com/google/osv-scanner/releases/download/v2.7.1",
+    "artifacts": {
+      "darwin-arm64": {
+        "file": "osv-scanner_darwin_arm64",
+        "sha256": "b22c02877a811c8f78956e8643efa554932b7378f590d13f8e97d4e9448a29f3"
+      },
+      "darwin-x64": {
+        "file": "osv-scanner_darwin_amd64",
+        "sha256": "b8420d5485ba792626315f1bf9a5a2046e971d38eea75bf9090c38852dbc3b1b"
+      },
+      "linux-x64": {
+        "file": "osv-scanner_linux_amd64",
+        "sha256": "fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8"
+      },
+      "linux-arm64": {
+        "file": "osv-scanner_linux_arm64",
+        "sha256": "983d22fbad9724514e3fcc6acc83b5fa64c5ffa6b0d9f510028f22c1b223ff81"
+      }
+    },
+    "note": "sha256 values match the upstream osv-scanner_SHA256SUMS of the v2.7.1 release at pin time."
+  },
+  "semgrep": {
+    "version": "1.187.0",
+    "requirements": "tools/security/semgrep-requirements.txt",
+    "note": "Installed into a project-local venv with pip --require-hashes; hashes cover semgrep wheels per platform and every dependency. Rule packs are live (approved), see provenance output."
+  },
+  "semgrepPacks": ["p/typescript", "p/nodejs", "p/owasp-top-ten"]
+}

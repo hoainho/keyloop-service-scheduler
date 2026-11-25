@@ -1,0 +1,17 @@
+utc: 2026-11-25T14:22:08.116Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: 34be3edcf7c43738d84231f7f21223a6f288e0d2 (worktree dirty: 20 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: bash -c node scripts/check-bootstrap.mjs commits && node scripts/check-bootstrap.mjs --self-test commits
+---
+check-bootstrap commits: OK
+self-test commits good fixture: nested exit 0 PASS
+self-test commits --fixture invalid-subject: nested exit 1, expected rule matched PASS
+self-test commits --fixture forbidden-trailer: nested exit 1, expected rule matched PASS
+self-test commits --fixture three-line-message: nested exit 1, expected rule matched PASS
+self-test commits --fixture config-accepts-anything: nested exit 1, expected rule matched PASS
+---
+exit status: 0

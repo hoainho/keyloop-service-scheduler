@@ -1,0 +1,18 @@
+utc: 2026-11-25T14:20:04.717Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: 34be3edcf7c43738d84231f7f21223a6f288e0d2 (worktree dirty: 16 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm run security:audit -- --target <tmp>/tmp.sYf7Nwyz7V/audit
+---
+
+> keyloop-service-scheduler@0.0.0 security:audit
+> node scripts/security/audit.mjs --target <tmp>/tmp.sYf7Nwyz7V/audit
+
+FINDING advisory=GHSA-35jh-r3h4-6jhm package=lodash@4.17.20 severity=high
+FINDING advisory=GHSA-r5fr-rjxr-66jc package=lodash@4.17.20 severity=high
+FINDINGS (npm-audit): 2 unexcepted high/critical advisory(ies); raw report reports/security/npm-audit.fixture.json
+---
+exit status: 1

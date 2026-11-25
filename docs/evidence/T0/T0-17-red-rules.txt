@@ -1,0 +1,16 @@
+utc: 2026-11-25T14:21:45.908Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: 34be3edcf7c43738d84231f7f21223a6f288e0d2 (worktree dirty: 18 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node scripts/check-bootstrap.mjs security-rules --fixture missing-security-rule
+---
+check-bootstrap security-rules --fixture missing-security-rule: FAILED
+  - reviewed list must contain security/detect-object-injection at "error" (missing or demoted)
+  - reviewed list must contain security/detect-eval-with-expression at "error" (missing or demoted)
+  - security/detect-eval-with-expression is "warn"; every reviewed rule must be "error"
+  - reviewed list must contain the full recommended set (15 rules)
+---
+exit status: 1

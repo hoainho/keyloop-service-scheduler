@@ -1,0 +1,16 @@
+utc: 2026-11-25T14:30:38.237Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: 34be3edcf7c43738d84231f7f21223a6f288e0d2 (worktree dirty: 24 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm run security:osv
+---
+
+> keyloop-service-scheduler@0.0.0 security:osv
+> node scripts/security/osv.mjs
+
+osv: clean (0 excepted); raw status 0
+---
+exit status: 0
