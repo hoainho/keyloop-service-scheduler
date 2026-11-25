@@ -4,11 +4,12 @@
 set -u
 IMG='pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a'
 NAME="keyloop-t1-probe-$$"
-docker run -d --rm --name "$NAME" -e POSTGRES_PASSWORD=probe "$IMG" >/dev/null || exit 3
-trap 'docker stop "$NAME" >/dev/null 2>&1' EXIT
-for _ in $(seq 1 30); do docker exec "$NAME" pg_isready -U postgres >/dev/null 2>&1 && break; sleep 1; done
+ID=$(docker run -d --rm --label keyloop.task=T1 --label "keyloop.run=$NAME" --name "$NAME" -e POSTGRES_PASSWORD=probe "$IMG") || exit 3
+printf 'Owned Docker ID: %s; keyloop.task=T1; keyloop.run=%s\n' "$ID" "$NAME"
+trap 'docker stop "$ID" >/dev/null 2>&1' EXIT
+for _ in $(seq 1 30); do docker exec "$ID" pg_isready -U postgres >/dev/null 2>&1 && break; sleep 1; done
 sleep 3
-docker exec -i "$NAME" psql -U postgres -v ON_ERROR_STOP=0 <<'SQL'
+docker exec -i "$ID" psql -U postgres -v ON_ERROR_STOP=0 <<'SQL'
 \set VERBOSITY verbose
 select version();
 create extension if not exists btree_gist;
