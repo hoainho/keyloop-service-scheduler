@@ -10,7 +10,7 @@ afterAll(() => rmSync(work, { recursive: true, force: true }));
 function capture(out: string, args: string[], env: Record<string, string> = {}) {
   return spawnSync(process.execPath, ['tools/delivery/capture.mjs', out, '--', ...args], {
     encoding: 'utf8',
-    env: { ...process.env, ...env },
+    env: { ...process.env, KEYLOOP_CAPTURE_OWNED_ROOT: work, ...env },
   });
 }
 

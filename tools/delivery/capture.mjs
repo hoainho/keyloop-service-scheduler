@@ -65,7 +65,10 @@ function main() {
   const redact = redactor(process.cwd(), homedir());
   let target;
   try {
-    target = insideRoots(out);
+    // The repository by default; a caller that owns a scratch directory (a test's mkdtemp)
+    // names it explicitly through KEYLOOP_CAPTURE_OWNED_ROOT.
+    const owned = process.env.KEYLOOP_CAPTURE_OWNED_ROOT;
+    target = owned ? insideRoots(out, [owned]) : insideRoots(out);
   } catch (error) {
     process.stderr.write(`${error.message}\n`);
     process.exit(2);
