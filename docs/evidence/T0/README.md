@@ -1,0 +1,48 @@
+# T0 evidence index
+
+Scaffold, health, readiness and CI. Approved architecture: commit `746e1e3dfe74b89bfd11414c97fd35739145ee57` (design history, never runtime evidence). Seed: `34be3edcf7c43738d84231f7f21223a6f288e0d2` (empty). Implementation branch `keyloop/t0-bootstrap`, PR into `main`.
+
+Every capture was produced by `node scripts/capture.mjs <file> -- <command>` and starts with a provenance header (UTC time, redacted working directory, base and head SHA with worktree state, Node/npm/Docker versions, image mode, full command) and ends with the exact `exit status`. A red capture is a real nonzero exit caused by the named assertion; infrastructure failures are never counted as red. The hosted-run URLs and the exact-head conclusions are **not** in this tree (they would change the head); they are recorded in the pull request body.
+
+## How to read the image mode header
+
+- `official image, default Ryuk`: the digest-pinned official `postgres:16-alpine` with default Testcontainers Ryuk. This is the only mode in CI and the authority for the official image.
+- `local alternate image, Ryuk off`: **host-only diagnostic** (opt-in `KEYLOOP_LOCAL_IMAGE_MODE=alternate-pg16` plus an explicit process-local `TESTCONTAINERS_RYUK_DISABLED=true`). It uses the locally cached `pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a` (PostgreSQL 16.15) because this workstation's Docker daemon cannot pull from Docker Hub through its own proxy ([official pull probe](local-official-pull-probe.txt), [default-mode probe](local-default-mode-probe.txt)). It is refused in CI, resources are removed by owned cleanup (container ids created by the run, plus a label sweep), and it proves only its stated provenance: local official-image acceptance is **not** claimed; the hosted run is.
+
+Captures without that header line ran no container (static validators, unit tests).
+
+## Criteria
+
+| ID | Acceptance | Evidence |
+| --- | --- | --- |
+| T0-01 | Runtime pin and strict build | [red](T0-01-red.txt) [green](T0-01-green.txt) |
+| T0-02 | Factory isolation | [red](T0-02-red.txt) [green](T0-02-green.txt) |
+| T0-03 | DB-independent liveness | [red](T0-03-red.txt) [green](T0-03-green.txt) |
+| T0-04 | DB-ready response (real PostgreSQL, no migrations) | [red](T0-04-red.txt) [green](T0-04-green.txt) |
+| T0-05 | DB unavailable, sanitized, same-endpoint recovery and forced port rotation | [red](T0-05-red.txt) [green](T0-05-green.txt) |
+| T0-06 | Bounded failure and recovery (fake-clock unit, stalled DB, saturation, leak checks) | [unit red](T0-06-unit-red.txt) [unit green](T0-06-unit-green.txt) [integration red](T0-06-integration-red.txt) [integration green](T0-06-integration-green.txt) |
+| T0-07 | Lifecycle with the real executable | [red](T0-07-red.txt) [green](T0-07-green.txt) [smoke green](T0-07-smoke-green.txt) [shutdown unit green](T0-07-unit-green.txt) [shutdown mutation red](T0-07-unit-mutation-red.txt) |
+| T0-08 | Compose, PostgreSQL 16, persistence | [red](T0-08-red.txt) [green](T0-08-green.txt) |
+| T0-09 | Lint, format, Make aliases | [red](T0-09-red.txt) [green](T0-09-green.txt) |
+| T0-10 | Capture wrapper, CI, docs, evidence | [capture red](T0-10-capture-red.txt) [capture green](T0-10-capture-green.txt) [delivery red](T0-10-red.txt) [unbounded job red](T0-10-red-unbounded-job.txt) [uncancelled red](T0-10-red-uncancelled.txt) [real-tree red](T0-10-red-real-tree.txt) [delivery green](T0-10-green.txt) |
+| T0-11 | Layer boundaries | [red](T0-11-red.txt) [green](T0-11-green.txt) |
+| T0-12 | Agent rules, README, ignores | [red](T0-12-red.txt) [narrative red](T0-12-red-ai-narrative.txt) [real-tree red](T0-12-red-real-tree.txt) [green](T0-12-green.txt) |
+| T0-13 | Commitlint | [red](T0-13-red.txt) [trailer red](T0-13-red-trailer.txt) [green](T0-13-green.txt) |
+| T0-14 | Semgrep OSS, SARIF artifact-only | [red](T0-14-red.txt) [static red](T0-14-red-static.txt) [green](T0-14-green.txt) |
+| T0-15 | npm audit and exception policy | [red](T0-15-red.txt) [expired red](T0-15-red-expired.txt) [missing approval red](T0-15-red-missing-approval.txt) [real-tree red](T0-15-red-exceptions-real-tree.txt) [green](T0-15-green.txt) |
+| T0-16 | OSV lockfile scan | [red](T0-16-red.txt) [green](T0-16-green.txt) |
+| T0-17 | ESLint security | [red](T0-17-red.txt) [rules red](T0-17-red-rules.txt) [green](T0-17-green.txt) |
+| T0-18 | Dormant CodeQL and approved decision | [red](T0-18-red.txt) [loose-null red](T0-18-red-loose-null.txt) [real-tree red](T0-18-red-real-tree.txt) [ADR red](T0-18-adr-red-real-tree.txt) [green](T0-18-green.txt) |
+| T0-19 | Preload helper: explicit deferral to T9 | [handoff](preload-handoff.md) [red](T0-19-red.txt) [green](T0-19-green.txt) |
+
+Final full gate: [final verify](final-verify.txt).
+
+## Notes a reviewer should know
+
+- **Seed versus product red.** The empty seed has no `package.json`; its failing `npm test` is [seed evidence only](seed-probe.txt).
+- **Temporary seams.** To obtain real assertion failures the runner and seams were created first: a deliberately shared-instance `buildApp` (T0-02), an app with no routes (T0-03/04/05/07: expected 200, actual 404) and a naive readiness probe with no deadline or cleanup (T0-06). Each red was captured against that seam and the identical unchanged test then passed against the real code. Where a test harness bug (not production behavior) surfaced it was fixed and the red was re-captured against the same seam (see the AI log).
+- **T0-06 integration red is narrower than the unit red.** The readiness pool's driver timeouts (`connectionTimeoutMillis`, `query_timeout`) are defense in depth and already bounded the stalled-DB case under the naive probe; the integration red therefore comes from the saturation control (a probe sharing the saturated application pool never settles), while the exact 500 ms, late-acquisition, single-flight and cleanup assertions are proven red in the fake-clock unit tests.
+- **Self-tests.** `node scripts/check-bootstrap.mjs --self-test <criterion>` builds only temporary fixtures, accepts the good one and rejects each bad one with the named rule; its exit 0 means the negative controls behaved, and the nested validator exits (1) are printed. Static fixture reds that report "missing required file" are valid for required docs and configuration; the real-tree reds show the same validator failing before the artifact existed. Compose, tooling and boundaries validators were written before their artifacts, but their real-tree reds were not captured; their fixture reds are synthetic and unaffected by that ordering.
+- **Scanner findings on this repository.** The first live scans of the repository found real issues that were fixed rather than excepted: Semgrep `npm-missing-minimum-release-age` for `.npmrc` (fixed with `min-release-age=7`), and OSV GHSA-3g3m-2fjr-6pw4 (glob 10.5.0) and GHSA-g3hv-75wg-m249 (minimatch 9.0.9 and 10.2.6), moderate advisories in dev dependencies reached through `testcontainers -> archiver`. They are resolved by `package.json` `overrides` (`archiver` 8.0.0, whose dependency tree drops `archiver-utils`/`glob`, and `readdir-glob` using `minimatch` 11.0.9). The repository does not use Testcontainers' file-copy features, so the override does not change tested behavior. The original transcripts of those two failing runs were overwritten by the green reruns; the advisory IDs above come from the raw reports at the time.
+- **Network flakiness.** GitHub API/release downloads and Docker Hub were intermittently unreachable from this workstation; the scanner installers retry with bounded attempts and fail as infrastructure, never as a clean scan.
+- **Not claimed here.** Hosted CI, official-image default-Ryuk startup, the CodeQL job being skipped on the private repository and the exact-head run conclusions are external gates recorded in the PR; the T0-19 helper is deferred, not executed.

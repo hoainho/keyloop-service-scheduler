@@ -1,0 +1,14 @@
+utc: 2026-11-25T14:32:22.888Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: 34be3edcf7c43738d84231f7f21223a6f288e0d2 (worktree dirty: 24 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: bash -c node scripts/check-bootstrap.mjs delivery && node scripts/check-bootstrap.mjs --self-test delivery && npm run test:unit -- test/unit/capture.test.ts -t T0-10
+---
+check-bootstrap delivery: FAILED
+  - docs/evidence/T0/README.md: broken link target local-default-mode-probe.txt
+  - docs/evidence/T0/README.md: broken link target final-verify.txt
+---
+exit status: 1
