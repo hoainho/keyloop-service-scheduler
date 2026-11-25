@@ -35,7 +35,7 @@ Captures without that header line ran no container (static validators, unit test
 | T0-18 | Dormant CodeQL and approved decision | [red](T0-18-red.txt) [loose-null red](T0-18-red-loose-null.txt) [real-tree red](T0-18-red-real-tree.txt) [ADR red](T0-18-adr-red-real-tree.txt) [green](T0-18-green.txt) |
 | T0-19 | Preload helper: explicit deferral to T9 | [handoff](preload-handoff.md) [red](T0-19-red.txt) [green](T0-19-green.txt) |
 
-Final full gate: [final verify](final-verify.txt).
+Final full gate: [final verify](final-verify.txt). Normal entry points (`make run`, `make db-down` data preservation, `npm run dev`, `npm start` without configuration): [entry points](entry-points.txt) (`make run` there used the host-only image override `KEYLOOP_DB_IMAGE`, because the daemon cannot pull the official image).
 
 ## Notes a reviewer should know
 

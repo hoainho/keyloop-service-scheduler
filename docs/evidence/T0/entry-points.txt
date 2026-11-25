@@ -1,0 +1,33 @@
+utc: 2026-11-25T14:43:41.856Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: fc27456fe0abeef535a90297ecd58c6d516bea5e (worktree clean)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: bash /tmp/entry.sh
+---
+== make run (local alternate image override via KEYLOOP_DB_IMAGE; PostgreSQL 16.15, host-only)
+ready port: 3000
+{"status":"ok"} [200]
+{"status":"ready"} [200]
+{"event":"shutdown","signal":"SIGTERM"}
+{"event":"shutdown_complete","ok":true,"failed":[],"timedOut":false}
+== make db-down (data preserved), then cleanup of this check's own compose project
+Container keyloop-t0-implement-db-1  Stopping
+Container keyloop-t0-implement-db-1  Stopped
+keyloop-t0-implement_db-data
+Network keyloop-t0-implement_default  Removing
+Volume keyloop-t0-implement_db-data  Removed
+Network keyloop-t0-implement_default  Removed
+== npm run dev (tsx watch) starts and serves
+dev port: 63285
+{"status":"ok"} [200]
+{"status":"not_ready"} [503]
+== npm start without DATABASE_URL
+> node dist/server.js
+
+configuration error: DATABASE_URL is required
+exit=1
+---
+exit status: 0
