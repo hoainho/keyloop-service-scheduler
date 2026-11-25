@@ -2,6 +2,7 @@
 // Nothing global is touched. Every artifact is verified against tools/delivery/security/tools.lock.json.
 import { chmodSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { insideRoots } from '../safe-path.mjs';
 import { InfraError, exec, sha256 } from './lib.mjs';
 
 const root = resolve(new URL('../../..', import.meta.url).pathname);
@@ -30,7 +31,7 @@ export async function ensureOsv() {
   const key = `${process.platform}-${process.arch}`;
   const artifact = new Map(Object.entries(lock['osv-scanner'].artifacts)).get(key);
   if (!artifact) throw new InfraError(`no pinned osv-scanner artifact for ${key}`);
-  const dir = join(root, '.tools/osv-scanner', lock['osv-scanner'].version);
+  const dir = insideRoots(join(root, '.tools/osv-scanner', lock['osv-scanner'].version));
   const bin = join(dir, 'osv-scanner');
   if (existsSync(bin) && sha256(readFileSync(bin)) === artifact.sha256) return bin;
   mkdirSync(dir, { recursive: true });
@@ -54,7 +55,7 @@ export function ensureSemgrep() {
   const check = () =>
     existsSync(bin) ? exec(bin, ['--version']).stdout.trim() === version : false;
   if (check()) return bin;
-  mkdirSync(join(root, '.tools/semgrep', version), { recursive: true });
+  mkdirSync(insideRoots(join(root, '.tools/semgrep', version)), { recursive: true });
   const py = process.env.PYTHON ?? 'python3';
   let r = exec(py, ['-m', 'venv', venv]);
   if (r.status !== 0) throw new InfraError(`python venv creation failed: ${r.stderr.slice(-300)}`);

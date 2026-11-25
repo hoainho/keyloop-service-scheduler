@@ -6,6 +6,7 @@ import { json, text } from './util.mjs';
 const DISABLE = ['eslint', 'disable'].join('-');
 const REQUIRED = ['security/detect-object-injection', 'security/detect-eval-with-expression'];
 const EXEMPTABLE = new Set(['security/detect-non-literal-fs-filename']);
+const APPROVED_GLOBS = ['test/**', 'tools/delivery/**'];
 
 function walk(dir, out = []) {
   if (!existsSync(dir)) return out;
@@ -21,7 +22,7 @@ function walk(dir, out = []) {
 /** T0-17: reviewed ESLint security policy intact; no warn-only rules, no disables. */
 export function validate(root) {
   const errors = [];
-  const policy = json(root, 'tools/delivery/security/eslint-rules.json', errors);
+  const policy = json(root, 'tools/security/eslint-rules.json', errors);
   if (policy) {
     const levels = new Map(Object.entries(policy.rules ?? {}));
     for (const rule of REQUIRED) {
@@ -34,11 +35,17 @@ export function validate(root) {
     }
     if (Object.keys(policy.rules ?? {}).length < 15)
       errors.push('reviewed list must contain the full recommended set (15 rules)');
-    for (const [rule, reason] of Object.entries(policy.toolingExemptions ?? {})) {
+    for (const { rule, files, reason, approval } of policy.exemptions ?? []) {
       if (!EXEMPTABLE.has(rule))
         errors.push(`${rule} may not be exempted (blanket disables are not allowed)`);
+      if (JSON.stringify(files) !== JSON.stringify(APPROVED_GLOBS))
+        errors.push(
+          `exemption globs must be exactly ${APPROVED_GLOBS.join(', ')} (no src/** or scripts/**)`,
+        );
       if (typeof reason !== 'string' || reason.length < 20)
         errors.push(`exemption for ${rule} needs a documented reason`);
+      if (approval !== 'Approved by Nho #42 2026-11-25')
+        errors.push(`exemption for ${rule} needs the recorded Nho #42 approval`);
     }
   }
   const lint = text(root, 'eslint.config.mjs', errors);
@@ -84,12 +91,16 @@ export function good() {
     ].map((r) => [`security/${r}`, 'error']),
   );
   return {
-    'tools/delivery/security/eslint-rules.json': JSON.stringify({
+    'tools/security/eslint-rules.json': JSON.stringify({
       rules,
-      toolingExemptions: {
-        'security/detect-non-literal-fs-filename':
-          'tooling reads caller-supplied project paths by design',
-      },
+      exemptions: [
+        {
+          rule: 'security/detect-non-literal-fs-filename',
+          files: ['test/**', 'tools/delivery/**'],
+          reason: 'repo-owned constants and local CLI arguments, no network input',
+          approval: 'Approved by Nho #42 2026-11-25',
+        },
+      ],
     }),
     'eslint.config.mjs': "import './tools/delivery/security/eslint-policy.mjs';\n",
     'tools/delivery/security/eslint.security.config.mjs': "import './eslint-policy.mjs';\n",
@@ -107,19 +118,31 @@ export const fixtures = {
   'missing-security-rule': {
     expect: /missing or demoted/,
     mutate(files) {
-      const doc = JSON.parse(files['tools/delivery/security/eslint-rules.json']);
+      const doc = JSON.parse(files['tools/security/eslint-rules.json']);
       doc.rules['security/detect-eval-with-expression'] = 'warn';
       delete doc.rules['security/detect-object-injection'];
-      files['tools/delivery/security/eslint-rules.json'] = JSON.stringify(doc);
+      files['tools/security/eslint-rules.json'] = JSON.stringify(doc);
     },
   },
   'blanket-exemption': {
     expect: /may not be exempted/,
     mutate(files) {
-      const doc = JSON.parse(files['tools/delivery/security/eslint-rules.json']);
-      doc.toolingExemptions['security/detect-eval-with-expression'] =
-        'we do not want this rule at all in tooling';
-      files['tools/delivery/security/eslint-rules.json'] = JSON.stringify(doc);
+      const doc = JSON.parse(files['tools/security/eslint-rules.json']);
+      doc.exemptions.push({
+        rule: 'security/detect-eval-with-expression',
+        files: ['test/**', 'tools/delivery/**'],
+        reason: 'we do not want this rule at all in tooling',
+        approval: 'Approved by Nho #42 2026-11-25',
+      });
+      files['tools/security/eslint-rules.json'] = JSON.stringify(doc);
+    },
+  },
+  'src-or-scripts-exemption': {
+    expect: /exemption globs must be exactly/,
+    mutate(files) {
+      const doc = JSON.parse(files['tools/security/eslint-rules.json']);
+      doc.exemptions[0].files = ['src/**', 'scripts/**'];
+      files['tools/security/eslint-rules.json'] = JSON.stringify(doc);
     },
   },
   'inline-disable': {

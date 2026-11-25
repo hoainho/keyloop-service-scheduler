@@ -6,11 +6,12 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { GOOD, VIOLATIONS, check } from './boundaries.mjs';
+import { insideRoots } from './safe-path.mjs';
 
 function materialize(files) {
   const dir = mkdtempSync(join(tmpdir(), 'keyloop-boundaries-'));
   for (const [path, content] of Object.entries(files)) {
-    const full = join(dir, path);
+    const full = insideRoots(join(dir, path), [dir]);
     mkdirSync(dirname(full), { recursive: true });
     writeFileSync(full, content);
   }

@@ -2,7 +2,7 @@
   "version": 1,
   "plugin": "eslint-plugin-security@4.2.1",
   "derivedFrom": "configs.recommended (all 15 rules, warn upstream)",
-  "review": "Reviewed list. src/** gets every rule at error with no exemption. Tooling gets the same list except the single reviewed exemption below. lint and security:eslint load this same file. Changing it requires the same review gate; no blanket or per-line disables.",
+  "review": "Reviewed list. Every rule is an error everywhere, including all of src/** without exception. The single approved exemption below turns off one rule for exact globs only; there is no scripts/** blanket and no per-line disable. lint and security:eslint load this same file (verification code lives under tools/delivery/).",
   "required": ["security/detect-object-injection", "security/detect-eval-with-expression"],
   "rules": {
     "security/detect-unsafe-regex": "error",
@@ -21,11 +21,12 @@
     "security/detect-bidi-characters": "error",
     "security/detect-invisible-characters": "error"
   },
-  "scopes": {
-    "shipped": ["src/**/*.ts"],
-    "tooling": ["**/*.{ts,mts,cts,js,mjs,cjs}"]
-  },
-  "toolingExemptions": {
-    "security/detect-non-literal-fs-filename": "Repository tooling (scripts/, tools/, test/) reads and writes caller-supplied project paths by design; no network input reaches these files and nothing under them ships. Never exempt for src/**."
-  }
+  "exemptions": [
+    {
+      "rule": "security/detect-non-literal-fs-filename",
+      "files": ["test/**", "tools/delivery/**"],
+      "reason": "Repo-owned constants and local CLI arguments only, no network input; nothing under these paths ships. Evidence/report writers route dynamic write paths through tools/delivery/safe-path.mjs (must stay inside the repository root or the writer's own mkdtemp).",
+      "approval": "Approved by Nho #42 2026-11-25"
+    }
+  ]
 }

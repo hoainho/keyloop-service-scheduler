@@ -8,6 +8,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
+import { insideRoots } from './safe-path.mjs';
 
 const CRITERIA = [
   'runtime',
@@ -31,7 +32,7 @@ async function load(name) {
 function materialize(files) {
   const dir = mkdtempSync(join(tmpdir(), 'keyloop-fixture-'));
   for (const [path, content] of Object.entries(files)) {
-    const full = join(dir, path);
+    const full = insideRoots(join(dir, path), [dir]);
     mkdirSync(dirname(full), { recursive: true });
     writeFileSync(full, content);
   }

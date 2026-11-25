@@ -7,6 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
+import { insideRoots } from '../safe-path.mjs';
 
 export const EXIT = { CLEAN: 0, FINDINGS: 1, USAGE: 2, INFRA: 3 };
 export const REPORT_DIR = 'reports/security';
@@ -25,8 +26,9 @@ export function targetFrom(argv) {
 }
 
 export function write(path, content) {
-  mkdirSync(dirname(resolve(path)), { recursive: true });
-  writeFileSync(path, content);
+  const target = insideRoots(path);
+  mkdirSync(dirname(target), { recursive: true });
+  writeFileSync(target, content);
 }
 
 export function sha256(bufferOrString) {

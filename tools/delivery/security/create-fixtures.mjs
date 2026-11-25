@@ -2,8 +2,9 @@
 //   node tools/delivery/security/create-fixtures.mjs --output <dir>
 // Fixtures are never installed into the application and never shipped.
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { insideRoots } from '../safe-path.mjs';
 
 const i = process.argv.indexOf('--output');
 if (i === -1 || !process.argv[i + 1]) {
@@ -36,12 +37,13 @@ const lockProject = JSON.stringify(
 );
 
 for (const [path, content] of Object.entries(files)) {
-  mkdirSync(join(out, path, '..'), { recursive: true });
-  writeFileSync(join(out, path), content);
+  const target = insideRoots(join(out, path), [out]);
+  mkdirSync(dirname(target), { recursive: true });
+  writeFileSync(target, content);
 }
 for (const dir of ['audit', 'osv']) {
-  mkdirSync(join(out, dir), { recursive: true });
-  writeFileSync(join(out, dir, 'package.json'), `${lockProject}\n`);
+  mkdirSync(insideRoots(join(out, dir), [out]), { recursive: true });
+  writeFileSync(insideRoots(join(out, dir, 'package.json'), [out]), `${lockProject}\n`);
   const r = spawnSync(
     'npm',
     ['install', '--package-lock-only', '--ignore-scripts', '--no-audit', '--no-fund'],

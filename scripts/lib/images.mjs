@@ -1,6 +1,4 @@
-import { readFileSync } from 'node:fs';
-
-const pins = JSON.parse(readFileSync(new URL('../../tools/images.json', import.meta.url), 'utf8'));
+import pins from '../../tools/images.json' with { type: 'json' };
 
 export const ALTERNATE_HEADER = 'local alternate image, Ryuk off';
 export const OFFICIAL_HEADER = 'official image, default Ryuk';

@@ -4,8 +4,9 @@
 import { spawn, spawnSync } from 'node:child_process';
 import { createWriteStream, mkdirSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { dirname, resolve } from 'node:path';
+import { dirname } from 'node:path';
 import { describeImageMode } from '../../scripts/lib/images.mjs';
+import { insideRoots } from './safe-path.mjs';
 
 const SIGNAL_NUMBERS = new Map([
   ['SIGINT', 2],
@@ -62,8 +63,15 @@ function main() {
   }
 
   const redact = redactor(process.cwd(), homedir());
-  mkdirSync(dirname(resolve(out)), { recursive: true });
-  const file = createWriteStream(out);
+  let target;
+  try {
+    target = insideRoots(out);
+  } catch (error) {
+    process.stderr.write(`${error.message}\n`);
+    process.exit(2);
+  }
+  mkdirSync(dirname(target), { recursive: true });
+  const file = createWriteStream(target);
   const dirty = git(['status', '--porcelain']).split('\n').filter(Boolean).length;
   const header = [
     `utc: ${new Date().toISOString()}`,
