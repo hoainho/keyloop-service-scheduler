@@ -1,7 +1,7 @@
-utc: 2026-11-25T14:12:26.139Z
+utc: 2026-11-25T14:35:26.132Z
 cwd: <repo>
 base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
-head: 34be3edcf7c43738d84231f7f21223a6f288e0d2 (worktree dirty: 15 changed paths)
+head: 565e6a1e20be56feb44566f08cf67ce0b7043fc9 (worktree dirty: 2 changed paths)
 node: v22.22.3
 npm: 10.9.8
 docker: Docker version 20.10.16, build aa7e414
@@ -15,19 +15,24 @@ command: npm run test:unit -- test/unit/health.test.ts -t T0-03
  RUN  v5.1.2 <repo>
 
 image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
- ✓ test/unit/health.test.ts (3 tests | 1 skipped) 67ms
- ↓ test/unit/readiness.test.ts (9 tests | 9 skipped)
- ↓ test/unit/capture.test.ts (4 tests | 4 skipped)
+ ✓ test/unit/health.test.ts (3 tests | 1 skipped) 64ms
+ ↓ test/unit/capture.test.ts (5 tests | 5 skipped)
+ ↓ test/unit/config.test.ts (2 tests | 2 skipped)
+ ↓ test/unit/exceptions.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/gh-expr.test.ts (3 tests | 3 skipped)
  ↓ test/unit/images.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/nonempty.test.ts (1 test | 1 skipped)
+ ↓ test/unit/readiness.test.ts (9 tests | 9 skipped)
+ ↓ test/unit/scanner-classification.test.ts (5 tests | 5 skipped)
  ↓ test/unit/shutdown.test.ts (3 tests | 3 skipped)
 
- Test Files  1 passed | 4 skipped (5)
-      Tests  2 passed | 20 skipped (22)
-   Start at  21:12:26
-   Duration  607ms (tests 50%, import 34%, worker 7%, transform 7%)
+ Test Files  1 passed | 9 skipped (10)
+      Tests  2 passed | 35 skipped (37)
+   Start at  21:35:26
+   Duration  900ms (import 41%, tests 37%, transform 11%, worker 11%)
 
-    Isolate  5 workers spawned · ~63ms startup each (spawn + environment, per file)
-             at least ~254ms faster with isolate: false — reuses workers across files instead of one per file
+    Isolate  10 workers spawned · ~57ms startup each (spawn + environment, per file)
+             at least ~514ms faster with isolate: false — reuses workers across files instead of one per file
 
 ---
 exit status: 0

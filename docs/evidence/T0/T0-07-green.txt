@@ -1,7 +1,7 @@
-utc: 2026-11-25T14:16:50.564Z
+utc: 2026-11-25T14:36:01.584Z
 cwd: <repo>
 base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
-head: 34be3edcf7c43738d84231f7f21223a6f288e0d2 (worktree dirty: 15 changed paths)
+head: 565e6a1e20be56feb44566f08cf67ce0b7043fc9 (worktree dirty: 15 changed paths)
 node: v22.22.3
 npm: 10.9.8
 docker: Docker version 20.10.16, build aa7e414
@@ -16,16 +16,16 @@ command: npm run test:integration -- test/integration/lifecycle.test.ts -t T0-07
  RUN  v5.1.2 <repo>
 
 image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
- ✓ test/integration/lifecycle.test.ts (3 tests) 7832ms
-   ✓ real executable lifecycle (3)
-     ✓ T0-07 serves health/readiness on a PORT=0 address and drains both pools within 5 s 302ms
-     ✓ T0-07 an unfinished in-flight request never makes the process outlive the 5 s drain bound 5286ms
  ↓ test/integration/readiness.pg.test.ts (5 tests | 5 skipped)
+ ✓ test/integration/lifecycle.test.ts (3 tests) 8092ms
+   ✓ real executable lifecycle (3)
+     ✓ T0-07 serves health/readiness on a PORT=0 address and drains both pools within 5 s 334ms
+     ✓ T0-07 an unfinished in-flight request never makes the process outlive the 5 s drain bound 5322ms
 
  Test Files  1 passed | 1 skipped (2)
       Tests  3 passed | 5 skipped (8)
-   Start at  21:16:51
-   Duration  8.43s (tests 96%, import 4%)
+   Start at  21:36:02
+   Duration  8.71s (tests 96%, import 4%)
 
 ---
 exit status: 0
