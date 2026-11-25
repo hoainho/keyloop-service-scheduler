@@ -1,0 +1,29 @@
+flowchart LR
+    advisor(["Person: Service advisor<br/>REST client stub"])
+
+    subgraph api["Scheduler API process: Node 22, TypeScript strict, Fastify 5; stateless, N replicas"]
+        direction LR
+        adapters["Adapters<br/>Fastify routes, pg, IANA calendar, telemetry<br/>validate input, hold trusted tenant, map errors, own all I/O"]
+        application["Application<br/>use cases and ports<br/>admission, transaction order, idempotency, outbox enqueue"]
+        domain["Domain<br/>pure TypeScript over UTC intervals<br/>slot grid and allocation; no I/O, HTTP, pg, process, environment"]
+        mgmt["Management listener :9090<br/>metrics and health, private network only"]
+        adapters -- "invokes" --> application
+        application -- "calls pure functions" --> domain
+    end
+
+    pg[("PostgreSQL 16<br/>btree_gist exclusions, composite tenant FKs<br/>idempotency keys, outbox rows")]
+    telemetry["Telemetry backends<br/>optional OTLP, Prometheus, Jaeger, Grafana"]
+    dms["Dealer management system<br/>future outbox consumer, not built"]
+
+    advisor -- "HTTPS JSON" --> adapters
+    adapters -- "SQL: app pool max 10, readiness pool max 1" --> pg
+    adapters -- "OTLP" --> telemetry
+    telemetry -- "scrapes app:9090" --> mgmt
+    pg -. "pending outbox rows, no publisher yet" .-> dms
+
+    classDef person fill:#08427b,color:#fff,stroke:#052e56
+    classDef container fill:#438dd5,color:#fff,stroke:#2e6295
+    classDef ext fill:#999,color:#fff,stroke:#666
+    class advisor person
+    class adapters,application,domain,mgmt,pg container
+    class telemetry,dms ext
