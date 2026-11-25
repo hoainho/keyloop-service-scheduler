@@ -14,7 +14,11 @@ sequenceDiagram
     App->>DB: Reserve scoped idempotency key
     alt Same key and same request hash already committed
         DB-->>App: Stored response
+        App->>DB: COMMIT read transaction
         App-->>Advisor: 201 original body, no second appointment
+    else Same scoped key but different request hash
+        App->>DB: ROLLBACK
+        App-->>Advisor: 409 idempotency_conflict
     else New key
         App->>DB: Lock dealership FOR NO KEY UPDATE
         App->>DB: Read catalog, hours, skills, vehicle and occupancy

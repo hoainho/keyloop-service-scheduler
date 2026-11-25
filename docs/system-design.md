@@ -164,11 +164,11 @@ The **dealership is the data tenant**. Customers and vehicles are tenant-owned r
 
 ## 14. Scope tiers and approved cut order
 
-| Tier   | Scope                                                                                                                                                      | Cut policy                                                                   |
-| ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| Must   | Protected core, real PostgreSQL collision and tenant invariants, deterministic tests, security gates, required submission evidence; `AppointmentConfirmed` | Never traded for extras                                                      |
-| Should | T5 `AppointmentCancelled` / `AppointmentRescheduled` events with one assertion per path; reschedule, security, design, observability, load, mutation       | First Should cut if late, recorded in ADR 0004; never weaken or delete tests |
-| Could  | Extra dashboard drill-downs, decorative media transitions, extra fixture catalogs, exploratory second-host runs                                            | Cut first when late                                                          |
+| Tier   | Scope                                                                                                                                                                                                      | Cut policy                                                                   |
+| ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Must   | Protected core, real PostgreSQL collision and tenant invariants, reschedule, security, design, observability, load, mutation, deterministic tests and required submission evidence; `AppointmentConfirmed` | Never traded for extras                                                      |
+| Should | T5 `AppointmentCancelled` / `AppointmentRescheduled` events with one assertion per path                                                                                                                    | First Should cut if late, recorded in ADR 0004; never weaken or delete tests |
+| Could  | Extra dashboard drill-downs, decorative media transitions, extra fixture catalogs, exploratory second-host runs                                                                                            | Cut first when late                                                          |
 
 Approved order if time runs out: **Could, then the Should lifecycle events, then extra media.** Core correctness, tests, this design and the README narrative are protected. No cut has been executed.
 

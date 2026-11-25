@@ -108,11 +108,11 @@ function validate(files) {
       errors.push(`T1-EVIDENCE: docs/evidence/T1/${f} is missing`);
   }
   for (const [rel, buf] of files) {
-    for (const m of rel.endsWith('.md')
-      ? buf.toString('utf8').matchAll(/\]\(([^)#\s:]+)[^)\s]*\)/g)
-      : []) {
+    for (const m of rel.endsWith('.md') ? buf.toString('utf8').matchAll(/\]\(([^)\s]+)\)/g) : []) {
+      const href = m[1].split('#')[0];
+      if (!href || /^[a-z][a-z0-9+.-]*:/i.test(href)) continue;
       const parts = rel.split('/').slice(0, -1);
-      for (const seg of m[1].split('/')) {
+      for (const seg of href.split('/')) {
         if (seg === '..') parts.pop();
         else if (seg !== '.') parts.push(seg);
       }

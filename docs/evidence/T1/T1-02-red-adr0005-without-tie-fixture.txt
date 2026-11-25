@@ -1,0 +1,13 @@
+utc: 2026-11-25T15:17:06.310Z
+cwd: <repo>
+base: 0f844903146705dd1d5d5e51d82d64b3f41dbaed
+head: bff050022488b68a5b443bb65831fb42db2d834e (worktree dirty: 10 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node tools/delivery/check-docs.mjs T1 --fixture adr0005-without-tie-fixture
+---
+docs:check T1 --fixture adr0005-without-tie-fixture: FAILED
+  - T1-ADR-0005: lacks "EQUAL-SKILL-TIE"
+---
+exit status: 1

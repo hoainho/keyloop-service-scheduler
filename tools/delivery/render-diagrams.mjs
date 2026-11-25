@@ -1,101 +1,80 @@
-// Renders every docs/diagrams/*.mmd to a PNG with the pinned official Mermaid CLI (real parser, real browser).
-//   node tools/delivery/render-diagrams.mjs T1 [--out <dir>] [--fixture unterminated-label]
-// Delivery-only tooling; needs `npm ci --prefix tools/delivery` first. Exit 1 when any diagram fails to parse or
-// render, so the red and the green run through the same code path. Each diagram is bounded to 60 seconds.
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+// Real pinned official mmdc CLI; delivery-only, never imported by the product.
+// node tools/delivery/render-diagrams.mjs T1 [--out <dir>] [--fixture unterminated-label]
+import { spawnSync } from 'node:child_process';
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 const ROOT = new URL('../../', import.meta.url).pathname;
 const SOURCE = join(ROOT, 'docs/diagrams');
-const LIMIT_MS = 60_000;
-// Fixture id -> [diagram to sabotage, mutation]. An unterminated quoted label is a genuine Mermaid parse error.
-const FIXTURES = new Map([
-  ['unterminated-label', ['context.mmd', (src) => `${src}\n    Broken["unterminated\n`]],
-]);
-
-let run;
-try {
-  ({ run } = await import('@mermaid-js/mermaid-cli'));
-} catch {
-  process.stderr.write(
-    'render-diagrams: Mermaid CLI not installed; run `npm ci --prefix tools/delivery` first\n',
-  );
-  process.exit(2);
-}
-
-function pngSize(file) {
-  const buf = readFileSync(file);
-  if (buf.length < 1000 || buf.readUInt32BE(0) !== 0x89504e47)
-    throw new Error('output is not a PNG');
-  return `${buf.readUInt32BE(16)}x${buf.readUInt32BE(20)}, ${buf.length} bytes`;
-}
-
-async function render(name, srcDir, outDir) {
-  const out = join(outDir, name.replace('.mmd', '.png'));
-  const config = process.env.CI ? { args: ['--no-sandbox'] } : {}; // hosted Ubuntu blocks Chrome's user-namespace sandbox
-  const timer = new Promise((_, reject) =>
-    setTimeout(() => reject(new Error(`timed out after ${LIMIT_MS} ms`)), LIMIT_MS).unref(),
-  );
-  await Promise.race([
-    run(join(srcDir, name), out, {
-      quiet: true,
-      outputFormat: 'png',
-      puppeteerConfig: config,
-      parseMMDOptions: {
-        viewport: { width: 800, height: 600, deviceScaleFactor: 2 },
-        backgroundColor: 'white',
-      },
-    }),
-    timer,
-  ]);
-  return pngSize(out);
-}
-
+const CLI = new URL('./node_modules/@mermaid-js/mermaid-cli/src/cli.js', import.meta.url).pathname;
 const argv = process.argv.slice(2);
-if (argv[0] !== 'T1') {
-  process.stderr.write('usage: render-diagrams.mjs T1 [--fixture <id>]\n');
+const option = (name) => (argv.includes(name) ? argv[argv.indexOf(name) + 1] : undefined);
+const fixture = option('--fixture');
+if (argv[0] !== 'T1' || (fixture && fixture !== 'unterminated-label')) {
+  console.error('usage: render-diagrams.mjs T1 [--out <dir>] [--fixture unterminated-label]');
   process.exit(2);
 }
-const fixture = argv.includes('--fixture') ? argv[argv.indexOf('--fixture') + 1] : undefined;
-if (fixture !== undefined && !FIXTURES.has(fixture)) {
-  process.stderr.write(
-    `unknown fixture ${fixture}; available: ${[...FIXTURES.keys()].join(', ')}\n`,
-  );
+if (!existsSync(CLI)) {
+  console.error('Mermaid CLI missing: run npm ci --prefix tools/delivery');
   process.exit(2);
 }
-let srcDir = SOURCE;
-let outDir = argv.includes('--out') ? resolve(argv[argv.indexOf('--out') + 1]) : SOURCE;
-mkdirSync(outDir, { recursive: true });
-const scratch = fixture ? mkdtempSync(join(tmpdir(), 'keyloop-diagrams-')) : undefined;
-if (scratch) {
-  srcDir = outDir = scratch;
-  for (const name of readdirSync(SOURCE).filter((n) => n.endsWith('.mmd'))) {
-    const [target, mutate] = FIXTURES.get(fixture);
-    const src = readFileSync(join(SOURCE, name), 'utf8');
-    writeFileSync(join(scratch, name), name === target ? mutate(src) : src);
-  }
-}
-const names = readdirSync(srcDir)
-  .filter((n) => n.endsWith('.mmd'))
-  .sort();
-let failed = names.length === 0;
-for (const name of names) {
-  try {
-    process.stdout.write(`rendered ${name}: ${await render(name, srcDir, outDir)}\n`);
-  } catch (err) {
-    failed = true;
-    process.stdout.write(
-      `FAILED ${name}: ${String(err instanceof Error ? err.message : err)
-        .split('\n')
-        .slice(0, 4)
-        .join(' | ')}\n`,
+const scratch = mkdtempSync(join(tmpdir(), 'keyloop-diagrams-'));
+const out = fixture ? scratch : resolve(option('--out') ?? SOURCE);
+mkdirSync(out, { recursive: true });
+const config = join(scratch, 'puppeteer.json');
+// Ubuntu CI restricts unprivileged Chrome user namespaces; only trusted repo-owned diagrams run here.
+writeFileSync(config, JSON.stringify(process.env.CI ? { args: ['--no-sandbox'] } : {}));
+let failed = false;
+try {
+  const names = readdirSync(SOURCE)
+    .filter((n) => n.endsWith('.mmd'))
+    .sort();
+  if (names.length !== 3) throw new Error(`T1 expects 3 diagrams, found ${names.length}`);
+  for (const name of names) {
+    let input = join(SOURCE, name);
+    if (fixture && name === 'context.mmd') {
+      input = join(scratch, name);
+      writeFileSync(
+        input,
+        `${readFileSync(join(SOURCE, name), 'utf8')}\n    Broken["unterminated\n`,
+      );
+    }
+    const output = join(out, name.replace('.mmd', '.png'));
+    const result = spawnSync(
+      process.execPath,
+      [CLI, '-q', '-i', input, '-o', output, '-s', '2', '-b', 'white', '-p', config],
+      { encoding: 'utf8', timeout: 60_000, killSignal: 'SIGKILL' },
+    );
+    if (result.status !== 0 || result.error) {
+      failed = true;
+      console.error(
+        `FAILED ${name}: ${result.error?.message ?? result.stderr.trim().split('\n').slice(0, 6).join(' | ')}`,
+      );
+      continue;
+    }
+    const png = readFileSync(output);
+    if (png.length < 1000 || png.readUInt32BE(0) !== 0x89504e47)
+      throw new Error(`${name}: not a PNG`);
+    console.log(
+      `rendered ${name}: ${png.readUInt32BE(16)}x${png.readUInt32BE(20)}, ${png.length} bytes`,
     );
   }
+} catch (error) {
+  failed = true;
+  console.error(error instanceof Error ? error.message : String(error));
+} finally {
+  rmSync(scratch, { recursive: true, force: true });
 }
-if (scratch) rmSync(scratch, { recursive: true, force: true });
-if (names.length === 0) process.stdout.write('FAILED: no .mmd sources found\n');
-process.stdout.write(
-  `diagrams:render T1${fixture ? ` --fixture ${fixture}` : ''}: ${failed ? 'FAILED' : `OK, ${names.length} diagrams`}\n`,
+console.log(
+  `diagrams:render T1${fixture ? ` --fixture ${fixture}` : ''}: ${failed ? 'FAILED' : 'OK, 3 diagrams'}`,
 );
-process.exit(failed ? 1 : 0);
+process.exitCode = failed ? 1 : 0;
