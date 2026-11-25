@@ -1,0 +1,29 @@
+utc: 2026-11-25T14:13:33.888Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: 34be3edcf7c43738d84231f7f21223a6f288e0d2 (worktree dirty: 15 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: npm run test:integration -- test/integration/readiness.pg.test.ts -t T0-04
+---
+
+> keyloop-service-scheduler@0.0.0 test:integration
+> vitest run test/integration test/integration/readiness.pg.test.ts -t T0-04
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+setup: SQL ready through stable endpoint after 1 attempt(s), 13 ms: {"value":1,"version":"PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit"} image=pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a mode=alternate-pg16
+ ✓ test/integration/readiness.pg.test.ts (5 tests | 4 skipped) 1983ms
+ ↓ test/integration/lifecycle.test.ts (3 tests | 3 skipped)
+
+ Test Files  1 passed | 1 skipped (2)
+      Tests  1 passed | 7 skipped (8)
+   Start at  21:13:34
+   Duration  2.61s (tests 85%, import 14%, transform 1%)
+
+---
+exit status: 0

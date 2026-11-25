@@ -1,0 +1,157 @@
+utc: 2026-11-25T14:15:49.600Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: 34be3edcf7c43738d84231f7f21223a6f288e0d2 (worktree dirty: 15 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm run test:unit -- test/unit/readiness.test.ts -t T0-06
+---
+
+> keyloop-service-scheduler@0.0.0 test:unit
+> vitest run test/unit test/unit/readiness.test.ts -t T0-06
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+ ❯ test/unit/readiness.test.ts (9 tests | 7 failed) 30015ms
+   ❯ readiness probe deadline and cleanup (7)
+     × T0-06 enforces an exact 500 ms deadline when acquisition never completes 5ms
+     × T0-06 acquisition and query share one 500 ms budget and the client is destroyed 1ms
+     × T0-06 a late acquisition after the deadline is destroyed exactly once and never queried 1ms
+     ✓ T0-06 a late rejected acquisition produces no unhandled rejection 1ms
+     ✓ T0-06 a healthy probe releases the client back to the pool without destroying it 1ms
+     × T0-06 a failed query is not ready and destroys the client 1ms
+     × T0-06 repeated timeouts never exhaust the pool: every acquired client is destroyed once 30003ms
+   ❯ readiness single-flight (2)
+     × T0-06 concurrent probes share one query; a completed result is not cached 1ms
+     × T0-06 a failing first caller settles every waiter and the next request recovers 2ms
+ ↓ test/unit/health.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/capture.test.ts (4 tests | 4 skipped)
+ ↓ test/unit/images.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/shutdown.test.ts (3 tests | 3 skipped)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/unit/readiness.test.ts > readiness probe deadline and cleanup > T0-06 enforces an exact 500 ms deadline when acquisition never completes
+AssertionError: expected undefined to be false // Object.is equality
+
+- Expected:
+false
+
++ Received:
+undefined
+
+ ❯ test/unit/readiness.test.ts:67:20
+     65|     expect(result).toBeUndefined();
+     66|     await vi.advanceTimersByTimeAsync(1);
+     67|     expect(result).toBe(false);
+       |                    ^
+     68|     expect(vi.getTimerCount()).toBe(0);
+     69|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  test/unit/readiness.test.ts > readiness probe deadline and cleanup > T0-06 acquisition and query share one 500 ms budget and the client is destroyed
+AssertionError: expected undefined to be false // Object.is equality
+
+- Expected:
+false
+
++ Received:
+undefined
+
+ ❯ test/unit/readiness.test.ts:83:20
+     81|     expect(c.query).toHaveBeenCalledTimes(1);
+     82|     await vi.advanceTimersByTimeAsync(1);
+     83|     expect(result).toBe(false);
+       |                    ^
+     84|     expect(c.release).toHaveBeenCalledTimes(1);
+     85|     expect(c.release).toHaveBeenCalledWith(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  test/unit/readiness.test.ts > readiness probe deadline and cleanup > T0-06 a late acquisition after the deadline is destroyed exactly once and never queried
+AssertionError: expected undefined to be false // Object.is equality
+
+- Expected:
+false
+
++ Received:
+undefined
+
+ ❯ test/unit/readiness.test.ts:100:20
+     98|     });
+     99|     await vi.advanceTimersByTimeAsync(500);
+    100|     expect(result).toBe(false);
+       |                    ^
+    101|     await vi.advanceTimersByTimeAsync(1_000);
+    102|     expect(c.query).not.toHaveBeenCalled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  test/unit/readiness.test.ts > readiness probe deadline and cleanup > T0-06 a failed query is not ready and destroys the client
+AssertionError: expected undefined to be truthy
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ test/unit/readiness.test.ts:142:42
+    140|     expect(await pending).toBe(false);
+    141|     expect(c.release).toHaveBeenCalledTimes(1);
+    142|     expect(c.release.mock.calls[0]?.[0]).toBeTruthy();
+       |                                          ^
+    143|     expect(vi.getTimerCount()).toBe(0);
+    144|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  test/unit/readiness.test.ts > readiness probe deadline and cleanup > T0-06 repeated timeouts never exhaust the pool: every acquired client is destroyed once
+TestTimeoutError: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/unit/readiness.test.ts:146:3
+    144|   });
+    145|
+    146|   it('T0-06 repeated timeouts never exhaust the pool: every acquired c…
+       |   ^
+    147|     const acquired: FakeClient[] = [];
+    148|     const pool: ReadinessPool = {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  test/unit/readiness.test.ts > readiness single-flight > T0-06 concurrent probes share one query; a completed result is not cached
+AssertionError: expected "vi.fn()" to be called 1 times, but got 3 times
+ ❯ test/unit/readiness.test.ts:178:21
+    176|     await vi.advanceTimersByTimeAsync(50);
+    177|     expect(await first).toEqual([true, true, true]);
+    178|     expect(connect).toHaveBeenCalledTimes(1);
+       |                     ^
+    179|     const second = probe.check();
+    180|     await vi.advanceTimersByTimeAsync(50);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  test/unit/readiness.test.ts > readiness single-flight > T0-06 a failing first caller settles every waiter and the next request recovers
+AssertionError: expected "vi.fn()" to be called 1 times, but got 3 times
+ ❯ test/unit/readiness.test.ts:196:21
+    194|     await vi.advanceTimersByTimeAsync(0);
+    195|     expect(await waiters).toEqual([false, false, false]);
+    196|     expect(connect).toHaveBeenCalledTimes(1);
+       |                     ^
+    197|     healthy = true;
+    198|     const recovered = probe.check();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed | 4 skipped (5)
+      Tests  7 failed | 2 passed | 13 skipped (22)
+   Start at  21:15:50
+   Duration  30.58s (tests 100%)
+
+---
+exit status: 1

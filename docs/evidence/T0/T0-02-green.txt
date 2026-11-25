@@ -1,0 +1,30 @@
+utc: 2026-11-25T14:12:23.823Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: 34be3edcf7c43738d84231f7f21223a6f288e0d2 (worktree dirty: 15 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm run test:unit -- test/unit/health.test.ts -t T0-02
+---
+
+> keyloop-service-scheduler@0.0.0 test:unit
+> vitest run test/unit test/unit/health.test.ts -t T0-02
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+ ✓ test/unit/health.test.ts (3 tests | 2 skipped) 66ms
+ ↓ test/unit/readiness.test.ts (9 tests | 9 skipped)
+ ↓ test/unit/capture.test.ts (4 tests | 4 skipped)
+ ↓ test/unit/images.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/shutdown.test.ts (3 tests | 3 skipped)
+
+ Test Files  1 passed | 4 skipped (5)
+      Tests  1 passed | 21 skipped (22)
+   Start at  21:12:24
+   Duration  599ms (tests 49%, import 35%, transform 8%, worker 7%)
+
+---
+exit status: 0

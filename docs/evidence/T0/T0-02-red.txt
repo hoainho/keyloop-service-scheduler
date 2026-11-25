@@ -1,0 +1,59 @@
+utc: 2026-11-25T14:12:22.656Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: 34be3edcf7c43738d84231f7f21223a6f288e0d2 (worktree dirty: 15 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm run test:unit -- test/unit/health.test.ts -t T0-02
+---
+
+> keyloop-service-scheduler@0.0.0 test:unit
+> vitest run test/unit test/unit/health.test.ts -t T0-02
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+ ❯ test/unit/health.test.ts (3 tests | 1 failed | 2 skipped) 63ms
+   ❯ app factory and liveness (3)
+     × T0-02 factory builds isolated instances without sockets or DB access 62ms
+     ↓ T0-03 liveness is exactly 200 {"status":"ok"} and never touches the DB probe
+     ↓ T0-03 liveness stays 200 while a hung probe is never consulted
+ ↓ test/unit/readiness.test.ts (9 tests | 9 skipped)
+ ↓ test/unit/capture.test.ts (4 tests | 4 skipped)
+ ↓ test/unit/images.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/shutdown.test.ts (3 tests | 3 skipped)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/unit/health.test.ts > app factory and liveness > T0-02 factory builds isolated instances without sockets or DB access
+AssertionError: buildApp returned a shared instance: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/unit/health.test.ts:30:62
+     28|     });
+     29|     try {
+     30|       expect(a === b, "buildApp returned a shared instance").toBe(fals…
+       |                                                              ^
+     31|       expect(a.server === b.server, "instances share an http server").…
+     32|       await a.ready();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 skipped (5)
+      Tests  1 failed | 21 skipped (22)
+   Start at  21:12:23
+   Duration  621ms (tests 45%, import 32%, transform 15%, worker 7%)
+
+    Isolate  5 workers spawned · ~63ms startup each (spawn + environment, per file)
+             at least ~253ms faster with isolate: false — reuses workers across files instead of one per file
+
+---
+exit status: 1
