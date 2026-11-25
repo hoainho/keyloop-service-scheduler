@@ -1,11 +1,11 @@
-// Evidence capture: node scripts/capture.mjs <output> -- <executable> [args...]
+// Evidence capture: node tools/delivery/capture.mjs <output> -- <executable> [args...]
 // Writes a provenance header, streams the child's stdout/stderr verbatim (after
 // secret redaction), records the exact exit status and propagates it.
 import { spawn, spawnSync } from 'node:child_process';
 import { createWriteStream, mkdirSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, resolve } from 'node:path';
-import { describeImageMode } from './lib/images.mjs';
+import { describeImageMode } from '../../scripts/lib/images.mjs';
 
 const SIGNAL_NUMBERS = new Map([
   ['SIGINT', 2],
@@ -55,7 +55,9 @@ function main() {
   const out = argv[0];
   const cmd = sep === -1 ? [] : argv.slice(sep + 1);
   if (!out || sep !== 1 || cmd.length === 0) {
-    process.stderr.write('usage: node scripts/capture.mjs <output> -- <executable> [args...]\n');
+    process.stderr.write(
+      'usage: node tools/delivery/capture.mjs <output> -- <executable> [args...]\n',
+    );
     process.exit(2);
   }
 

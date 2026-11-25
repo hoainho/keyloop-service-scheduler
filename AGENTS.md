@@ -6,7 +6,7 @@ Scope: whole repository. Keyloop Scenario A service scheduler (Node 22.22.3, Fas
 
 1. **Inherited-green preflight.** Before changing anything run `npm ci && npm run verify` on the exact base you start from and record the result. Do not stack work on a red base.
 2. **Tests first (TDD).** For every acceptance criterion write the test or validator first and capture its real failing assertion, then implement, then capture the identical unchanged test green. Seed or tooling failures (no `package.json`, missing runner, Docker/network errors) are infrastructure, never a behavioral red.
-3. **Red/green evidence per criterion.** Capture with `node scripts/capture.mjs <output> -- <command>`; keep both captures under `docs/evidence/T<n>/`. The wrapper preserves the child's real exit status and output and redacts secrets and host paths.
+3. **Red/green evidence per criterion.** Capture with `node tools/delivery/capture.mjs <output> -- <command>`; keep both captures under `docs/evidence/T<n>/`. The wrapper preserves the child's real exit status and output and redacts secrets and host paths.
 4. **Owned files only.** Change only the files your task owns; ask the coordinator before touching anything else. No concurrent writers to one file.
 5. **Never weaken, skip or delete tests** (no `.skip`, `.only`, loosened assertions, narrowed selections, deleted cases) to get green. Fix the production code. If a test is wrong, say so in your report instead of editing it silently.
 6. **No empty selections.** A test selection that executes zero tests fails (`test/helpers/require-executed-reporter.mjs`).

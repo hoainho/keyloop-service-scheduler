@@ -1,11 +1,13 @@
 // Installs the pinned scanner executables into the project-local, git-ignored .tools/.
-// Nothing global is touched. Every artifact is verified against tools/security/tools.lock.json.
+// Nothing global is touched. Every artifact is verified against tools/delivery/security/tools.lock.json.
 import { chmodSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { InfraError, exec, sha256 } from './lib.mjs';
 
-const root = resolve(new URL('../..', import.meta.url).pathname);
-const lock = JSON.parse(readFileSync(join(root, 'tools/security/tools.lock.json'), 'utf8'));
+const root = resolve(new URL('../../..', import.meta.url).pathname);
+const lock = JSON.parse(
+  readFileSync(join(root, 'tools/delivery/security/tools.lock.json'), 'utf8'),
+);
 
 async function download(url, attempts = 4) {
   let last = 'no attempt';

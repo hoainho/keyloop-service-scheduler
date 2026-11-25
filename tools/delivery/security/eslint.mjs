@@ -27,8 +27,8 @@ export function classify(status, results) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   await main('eslint-security', async () => {
     const target = targetFrom(process.argv.slice(2));
-    const root = new URL('../..', import.meta.url).pathname;
-    const config = join(root, 'tools/security/eslint.security.config.mjs');
+    const root = new URL('../../..', import.meta.url).pathname;
+    const config = join(root, 'tools/delivery/security/eslint.security.config.mjs');
     const r = exec(
       join(root, 'node_modules/.bin/eslint'),
       ['--config', config, '--no-config-lookup', '--max-warnings=0', '--format', 'json', '.'],

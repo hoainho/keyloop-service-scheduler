@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isExcepted, validateExceptions } from '../../scripts/security/exceptions.mjs';
+import { isExcepted, validateExceptions } from '../../tools/delivery/security/exceptions.mjs';
 
 const NOW = new Date('2026-11-25T12:00:00.000Z');
 const SYNTHETIC = {

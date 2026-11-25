@@ -21,7 +21,7 @@ function walk(dir, out = []) {
 /** T0-17: reviewed ESLint security policy intact; no warn-only rules, no disables. */
 export function validate(root) {
   const errors = [];
-  const policy = json(root, 'tools/security/eslint-rules.json', errors);
+  const policy = json(root, 'tools/delivery/security/eslint-rules.json', errors);
   if (policy) {
     const levels = new Map(Object.entries(policy.rules ?? {}));
     for (const rule of REQUIRED) {
@@ -44,14 +44,14 @@ export function validate(root) {
   const lint = text(root, 'eslint.config.mjs', errors);
   if (lint !== null && !lint.includes('eslint-policy.mjs'))
     errors.push('eslint.config.mjs must load the shared reviewed policy');
-  const gate = text(root, 'tools/security/eslint.security.config.mjs', errors);
+  const gate = text(root, 'tools/delivery/security/eslint.security.config.mjs', errors);
   if (gate !== null && !gate.includes('eslint-policy.mjs'))
     errors.push('security gate config must load the shared reviewed policy');
   const pkg = json(root, 'package.json', errors);
   if (pkg) {
     if (!/--max-warnings[= ]0/.test(pkg.scripts?.lint ?? ''))
       errors.push('lint must use --max-warnings=0');
-    if (!/scripts\/security\/eslint\.mjs/.test(pkg.scripts?.['security:eslint'] ?? ''))
+    if (!/tools\/delivery\/security\/eslint\.mjs/.test(pkg.scripts?.['security:eslint'] ?? ''))
       errors.push('security:eslint must run the wrapper');
   }
   for (const dir of ['src', 'scripts', 'test', 'tools']) {
@@ -84,19 +84,19 @@ export function good() {
     ].map((r) => [`security/${r}`, 'error']),
   );
   return {
-    'tools/security/eslint-rules.json': JSON.stringify({
+    'tools/delivery/security/eslint-rules.json': JSON.stringify({
       rules,
       toolingExemptions: {
         'security/detect-non-literal-fs-filename':
           'tooling reads caller-supplied project paths by design',
       },
     }),
-    'eslint.config.mjs': "import './tools/security/eslint-policy.mjs';\n",
-    'tools/security/eslint.security.config.mjs': "import './eslint-policy.mjs';\n",
+    'eslint.config.mjs': "import './tools/delivery/security/eslint-policy.mjs';\n",
+    'tools/delivery/security/eslint.security.config.mjs': "import './eslint-policy.mjs';\n",
     'package.json': JSON.stringify({
       scripts: {
         lint: 'eslint . --max-warnings=0',
-        'security:eslint': 'node scripts/security/eslint.mjs',
+        'security:eslint': 'node tools/delivery/security/eslint.mjs',
       },
     }),
     'src/app.ts': 'export const x = 1;\n',
@@ -107,19 +107,19 @@ export const fixtures = {
   'missing-security-rule': {
     expect: /missing or demoted/,
     mutate(files) {
-      const doc = JSON.parse(files['tools/security/eslint-rules.json']);
+      const doc = JSON.parse(files['tools/delivery/security/eslint-rules.json']);
       doc.rules['security/detect-eval-with-expression'] = 'warn';
       delete doc.rules['security/detect-object-injection'];
-      files['tools/security/eslint-rules.json'] = JSON.stringify(doc);
+      files['tools/delivery/security/eslint-rules.json'] = JSON.stringify(doc);
     },
   },
   'blanket-exemption': {
     expect: /may not be exempted/,
     mutate(files) {
-      const doc = JSON.parse(files['tools/security/eslint-rules.json']);
+      const doc = JSON.parse(files['tools/delivery/security/eslint-rules.json']);
       doc.toolingExemptions['security/detect-eval-with-expression'] =
         'we do not want this rule at all in tooling';
-      files['tools/security/eslint-rules.json'] = JSON.stringify(doc);
+      files['tools/delivery/security/eslint-rules.json'] = JSON.stringify(doc);
     },
   },
   'inline-disable': {
@@ -133,7 +133,7 @@ export const fixtures = {
     expect: /--max-warnings=0/,
     mutate(files) {
       files['package.json'] = JSON.stringify({
-        scripts: { lint: 'eslint .', 'security:eslint': 'node scripts/security/eslint.mjs' },
+        scripts: { lint: 'eslint .', 'security:eslint': 'node tools/delivery/security/eslint.mjs' },
       });
     },
   },

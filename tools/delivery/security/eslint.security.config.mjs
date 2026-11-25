@@ -1,5 +1,5 @@
 // Security-only ESLint configuration used by `npm run security:eslint`. It applies the same
-// reviewed rule policy (tools/security/eslint-rules.json) that eslint.config.mjs applies to lint.
+// reviewed rule policy (tools/delivery/security/eslint-rules.json) that eslint.config.mjs applies to lint.
 import tseslint from 'typescript-eslint';
 import { securityBlocks } from './eslint-policy.mjs';
 

@@ -24,7 +24,7 @@
   },
   "semgrep": {
     "version": "1.187.0",
-    "requirements": "tools/security/semgrep-requirements.txt",
+    "requirements": "tools/delivery/security/semgrep-requirements.txt",
     "note": "Installed into a project-local venv with pip --require-hashes; hashes cover semgrep wheels per platform and every dependency. Rule packs are live (approved), see provenance output."
   },
   "semgrepPacks": ["p/typescript", "p/nodejs", "p/owasp-top-ten"]

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { classify as classifyAudit } from '../../scripts/security/audit.mjs';
-import { classify as classifyEslint } from '../../scripts/security/eslint.mjs';
-import { extract } from '../../scripts/security/osv.mjs';
-import { sarifFindings } from '../../scripts/security/semgrep.mjs';
+import { classify as classifyAudit } from '../../tools/delivery/security/audit.mjs';
+import { classify as classifyEslint } from '../../tools/delivery/security/eslint.mjs';
+import { extract } from '../../tools/delivery/security/osv.mjs';
+import { sarifFindings } from '../../tools/delivery/security/semgrep.mjs';
 
 const highAdvisory = {
   vulnerabilities: {

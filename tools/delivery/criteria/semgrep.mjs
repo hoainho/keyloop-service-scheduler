@@ -6,7 +6,7 @@ import { json, text } from './util.mjs';
 /** T0-14 (static half): pinned engine/hashes/packs, wrapper flags, SARIF artifact-only, provenance. */
 export function validate(root) {
   const errors = [];
-  const lock = json(root, 'tools/security/tools.lock.json', errors);
+  const lock = json(root, 'tools/delivery/security/tools.lock.json', errors);
   if (lock) {
     if (!/^\d+\.\d+\.\d+$/.test(lock.semgrep?.version ?? ''))
       errors.push('semgrep version must be pinned exactly');
@@ -20,7 +20,7 @@ export function validate(root) {
     if (!/^\d+\.\d+\.\d+$/.test(lock['osv-scanner']?.version ?? ''))
       errors.push('osv-scanner version must be pinned exactly');
   }
-  const reqs = text(root, 'tools/security/semgrep-requirements.txt', errors);
+  const reqs = text(root, 'tools/delivery/security/semgrep-requirements.txt', errors);
   if (reqs !== null) {
     const pinned = [...reqs.matchAll(/^([A-Za-z0-9_.-]+)==\S+/gm)];
     if (pinned.length === 0) errors.push('semgrep requirements must pin packages');
@@ -38,7 +38,7 @@ export function validate(root) {
       errors.push('requirements semgrep version differs from the lock');
     }
   }
-  const wrapper = text(root, 'scripts/security/semgrep.mjs', errors);
+  const wrapper = text(root, 'tools/delivery/security/semgrep.mjs', errors);
   if (wrapper !== null) {
     for (const flag of ["'--metrics=off'", "'--error'", "'--sarif'", "'--output'"]) {
       if (!wrapper.includes(flag)) errors.push(`wrapper must pass ${flag.replaceAll("'", '')}`);
@@ -67,7 +67,7 @@ export function validate(root) {
 
 export function good() {
   return {
-    'tools/security/tools.lock.json': JSON.stringify({
+    'tools/delivery/security/tools.lock.json': JSON.stringify({
       'osv-scanner': {
         version: '2.7.1',
         artifacts: { 'darwin-arm64': { sha256: 'a'.repeat(64) } },
@@ -75,8 +75,8 @@ export function good() {
       semgrep: { version: '1.187.0' },
       semgrepPacks: ['p/typescript', 'p/nodejs', 'p/owasp-top-ten'],
     }),
-    'tools/security/semgrep-requirements.txt': `semgrep==1.187.0 \\\n    --hash=sha256:${'b'.repeat(64)}\nattrs==26.1.0 \\\n    --hash=sha256:${'c'.repeat(64)}\n`,
-    'scripts/security/semgrep.mjs':
+    'tools/delivery/security/semgrep-requirements.txt': `semgrep==1.187.0 \\\n    --hash=sha256:${'b'.repeat(64)}\nattrs==26.1.0 \\\n    --hash=sha256:${'c'.repeat(64)}\n`,
+    'tools/delivery/security/semgrep.mjs':
       "args.push('--metrics=off', '--error', '--sarif', '--output');\n",
   };
 }
@@ -85,21 +85,21 @@ export const fixtures = {
   'unhashed-requirement': {
     expect: /requirement without hash: idna/,
     mutate(files) {
-      files['tools/security/semgrep-requirements.txt'] += 'idna==3.0\n';
+      files['tools/delivery/security/semgrep-requirements.txt'] += 'idna==3.0\n';
     },
   },
   'wrong-packs': {
     expect: /packs must be exactly/,
     mutate(files) {
-      const lock = JSON.parse(files['tools/security/tools.lock.json']);
+      const lock = JSON.parse(files['tools/delivery/security/tools.lock.json']);
       lock.semgrepPacks = ['p/typescript'];
-      files['tools/security/tools.lock.json'] = JSON.stringify(lock);
+      files['tools/delivery/security/tools.lock.json'] = JSON.stringify(lock);
     },
   },
   'missing-error-flag': {
     expect: /wrapper must pass --error/,
     mutate(files) {
-      files['scripts/security/semgrep.mjs'] =
+      files['tools/delivery/security/semgrep.mjs'] =
         "args.push('--metrics=off', '--sarif', '--output');\n";
     },
   },

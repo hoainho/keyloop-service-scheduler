@@ -1,11 +1,11 @@
 // Verifies layer boundaries on resolved TypeScript imports.
-//   node scripts/check-boundaries.mjs                       check ./src
-//   node scripts/check-boundaries.mjs --fixture <name>      check a temporary violating fixture
-//   node scripts/check-boundaries.mjs --self-test           good fixture passes, every violation kind is caught
+//   node tools/delivery/check-boundaries.mjs                       check ./src
+//   node tools/delivery/check-boundaries.mjs --fixture <name>      check a temporary violating fixture
+//   node tools/delivery/check-boundaries.mjs --self-test           good fixture passes, every violation kind is caught
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { GOOD, VIOLATIONS, check } from './lib/boundaries.mjs';
+import { GOOD, VIOLATIONS, check } from './boundaries.mjs';
 
 function materialize(files) {
   const dir = mkdtempSync(join(tmpdir(), 'keyloop-boundaries-'));

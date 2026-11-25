@@ -1,7 +1,7 @@
 // Static contract validator. Usage:
-//   node scripts/check-bootstrap.mjs <criterion> [--fixture <name>] [--root <dir>]
-//   node scripts/check-bootstrap.mjs --self-test <criterion|all>
-//   node scripts/check-bootstrap.mjs all
+//   node tools/delivery/check-bootstrap.mjs <criterion> [--fixture <name>] [--root <dir>]
+//   node tools/delivery/check-bootstrap.mjs --self-test <criterion|all>
+//   node tools/delivery/check-bootstrap.mjs all
 // Fixtures are minimal temporary artifacts that violate exactly one rule; --self-test
 // proves each validator both accepts its good fixture and rejects every bad one.
 import { spawnSync } from 'node:child_process';
@@ -25,7 +25,7 @@ const CRITERIA = [
 ];
 
 async function load(name) {
-  return import(new URL(`./lib/criteria/${name}.mjs`, import.meta.url));
+  return import(new URL(`./criteria/${name}.mjs`, import.meta.url));
 }
 
 function materialize(files) {

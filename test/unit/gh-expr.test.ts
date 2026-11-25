@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { evaluate, jobRuns, looseEquals } from '../../scripts/lib/gh-expr.mjs';
+import { evaluate, jobRuns, looseEquals } from '../../tools/delivery/gh-expr.mjs';
 
 const ctx = (repository: unknown) => ({
   event_name: 'push',

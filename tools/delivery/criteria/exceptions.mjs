@@ -1,4 +1,4 @@
-import { validateExceptions } from '../../security/exceptions.mjs';
+import { validateExceptions } from '../security/exceptions.mjs';
 import { json, text } from './util.mjs';
 
 /** T0-15 (policy half): parse and validate security/exceptions.json. */

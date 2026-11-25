@@ -24,4 +24,4 @@ Nho's latest direction allows the helper in T0 only if its timebox permits; othe
 
 Hosted GitHub Actions runs the official digest PostgreSQL image with default Ryuk against real SQL, readiness and cleanup; that is the authority for the official image. The local daemon cannot pull through its own proxy, so local runs use the labelled alternate-image mode (see [T0 evidence](README.md)), which proves only its stated provenance.
 
-Validated by `node scripts/check-bootstrap.mjs preload-plan`; that check validates the handoff, not helper success.
+Validated by `node tools/delivery/check-bootstrap.mjs preload-plan`; that check validates the handoff, not helper success.

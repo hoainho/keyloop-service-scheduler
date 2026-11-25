@@ -1,5 +1,5 @@
 // Creates artificial vulnerable fixtures in an isolated, caller-owned directory:
-//   node scripts/security/create-fixtures.mjs --output <dir>
+//   node tools/delivery/security/create-fixtures.mjs --output <dir>
 // Fixtures are never installed into the application and never shipped.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';

@@ -22,7 +22,7 @@ Four checks run in CI and locally and all block (`npm run security`):
 - **Semgrep OSS**: pinned engine (project venv, hash-locked requirements), live packs `p/typescript`, `p/nodejs`, `p/owasp-top-ten`, `--metrics=off --error`; SARIF is a private workflow artifact only and is never uploaded to code scanning. Pack hashes and fetch time are recorded as provenance.
 - **npm audit** at `--audit-level=high --include=dev`, raw JSON and exit status preserved.
 - **OSV** (`scan source --lockfile`), pinned binary with per-platform SHA-256.
-- **ESLint security** over the reviewed rule list in `tools/security/eslint-rules.json`, every rule an error, `--max-warnings=0`; `lint` and the gate load the same policy.
+- **ESLint security** over the reviewed rule list in `tools/delivery/security/eslint-rules.json`, every rule an error, `--max-warnings=0`; `lint` and the gate load the same policy.
 
 Wrappers separate scanner findings from infrastructure failures (exit 1 vs exit 3); any unknown status fails closed and a registry or network failure blocks rather than passes. `security/exceptions.json` is empty by default; a real exception needs advisory ID, exact package and version, reason, a recorded Nho #42 approval and an expiry at most 14 days from approval. There are no Semgrep or ESLint waivers.
 
@@ -37,6 +37,6 @@ CodeQL pending public visibility: this is the recorded state. `.github/workflows
 
 ## Linked tests
 
-- `node scripts/check-bootstrap.mjs codeql` and `node scripts/check-bootstrap.mjs --self-test codeql` (guard evaluated against private, public, null, missing and malformed contexts)
-- `node scripts/check-bootstrap.mjs security-adr`, `semgrep`, `exceptions`, `security-rules`
+- `node tools/delivery/check-bootstrap.mjs codeql` and `node tools/delivery/check-bootstrap.mjs --self-test codeql` (guard evaluated against private, public, null, missing and malformed contexts)
+- `node tools/delivery/check-bootstrap.mjs security-adr`, `semgrep`, `exceptions`, `security-rules`
 - `npm run security` and the per-criterion captures in [T0 evidence](../evidence/T0/README.md)

@@ -1,5 +1,5 @@
 // npm audit wrapper: raw report preserved, classification fails closed.
-//   node scripts/security/audit.mjs [--target <dir>]
+//   node tools/delivery/security/audit.mjs [--target <dir>]
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { EXIT, InfraError, REPORT_DIR, exec, main, targetFrom, write } from './lib.mjs';
