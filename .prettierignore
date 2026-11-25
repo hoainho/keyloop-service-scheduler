@@ -1,0 +1,7 @@
+node_modules/
+dist/
+coverage/
+reports/
+.tools/
+package-lock.json
+docs/evidence/

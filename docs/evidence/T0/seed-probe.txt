@@ -1,0 +1,16 @@
+# T0 seed evidence (not a behavioral red)
+UTC: 2026-11-25T14:00:05Z
+HEAD: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+node: v22.22.3
+tracked files: 0
+$ npm test
+npm error code ENOENT
+npm error syscall open
+npm error path <worktree>/package.json
+npm error errno -2
+npm error enoent Could not read package.json: Error: ENOENT: no such file or directory, open '<worktree>/package.json'
+npm error enoent This is related to npm not being able to find a file.
+npm error enoent
+npm error A complete log of this run can be found in: <npm-debug-log>
+exit status: 16777214
+note: exit status is the shell value printed after npm's ENOENT; seed has no package.json, so this is seed evidence only.

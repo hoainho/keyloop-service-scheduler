@@ -1,0 +1,61 @@
+{
+  "name": "keyloop-service-scheduler",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Keyloop Scenario A service appointment scheduler (backend REST)",
+  "type": "module",
+  "engines": {
+    "node": "22.22.3"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/server.js",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:unit": "vitest run test/unit",
+    "test:integration": "vitest run test/integration",
+    "check:bootstrap": "node scripts/check-bootstrap.mjs all",
+    "check:boundaries": "node scripts/check-boundaries.mjs",
+    "smoke:t0": "node scripts/smoke-t0.mjs",
+    "security:semgrep": "node scripts/security/semgrep.mjs",
+    "security:audit": "node scripts/security/audit.mjs",
+    "security:osv": "node scripts/security/osv.mjs",
+    "security:eslint": "node scripts/security/eslint.mjs",
+    "security": "npm run security:semgrep && npm run security:audit && npm run security:osv && npm run security:eslint",
+    "verify": "npm run lint && npm run format:check && npm run typecheck && npm test && npm run build && npm run check:bootstrap && npm run check:boundaries && npm run security && npm run smoke:t0",
+    "commitlint": "commitlint"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "fastify": "5.12.8",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.2.4",
+    "@commitlint/config-conventional": "21.2.4",
+    "@eslint/js": "10.0.1",
+    "@testcontainers/postgresql": "12.2.2",
+    "@types/node": "22.20.7",
+    "@types/pg": "8.23.1",
+    "eslint": "10.15.0",
+    "eslint-plugin-security": "4.2.1",
+    "globals": "17.14.0",
+    "prettier": "3.10.1",
+    "testcontainers": "12.2.2",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2",
+    "yaml": "2.9.1"
+  },
+  "overrides": {
+    "archiver": "8.0.0",
+    "readdir-glob": {
+      "minimatch": "11.0.9"
+    }
+  }
+}
