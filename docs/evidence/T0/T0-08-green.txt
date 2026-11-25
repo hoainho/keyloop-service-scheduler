@@ -1,12 +1,12 @@
-utc: 2026-11-25T14:36:18.593Z
+utc: 2026-11-25T15:11:52.931Z
 cwd: <repo>
 base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
-head: 565e6a1e20be56feb44566f08cf67ce0b7043fc9 (worktree dirty: 17 changed paths)
+head: bdb526bb0d5818400232cbc43ebfde982f8351c9 (worktree dirty: 6 changed paths)
 node: v22.22.3
 npm: 10.9.8
 docker: Docker version 20.10.16, build aa7e414
 image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
-command: bash -c node scripts/check-bootstrap.mjs compose && node scripts/check-bootstrap.mjs --self-test compose && docker compose config --quiet && npm run smoke:t0 -- --compose
+command: bash -c node tools/delivery/check-bootstrap.mjs compose && node tools/delivery/check-bootstrap.mjs --self-test compose && docker compose config --quiet && npm run smoke:t0 -- --compose
 ---
 check-bootstrap compose: OK
 self-test compose good fixture: nested exit 0 PASS
@@ -19,32 +19,11 @@ self-test compose --fixture bind-mount-data: nested exit 1, expected rule matche
 > node scripts/smoke-t0.mjs --compose
 
 image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
-Network keyloop-smoke-3a2c7241_default  Creating
-Network keyloop-smoke-3a2c7241_default  Created
-Volume "keyloop-smoke-3a2c7241_db-data"  Creating
-Volume "keyloop-smoke-3a2c7241_db-data"  Created
-Container keyloop-smoke-3a2c7241-db-1  Creating
-Container keyloop-smoke-3a2c7241-db-1  Created
-Container keyloop-smoke-3a2c7241-db-1  Starting
-Container keyloop-smoke-3a2c7241-db-1  Started
-compose project keyloop-smoke-3a2c7241 published db on 127.0.0.1:62380
-compose db: SQL ready after 7 attempt(s), 635 ms: {"value":1,"version":"PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit"}
+compose project keyloop-smoke-6d4c7153
+compose db: SQL ready after 9 attempt(s), 847 ms: {"value":1,"version":"PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit"}
 server_version 16.15 (Debian 16.15-1.pgdg12+2)
-Container keyloop-smoke-3a2c7241-db-1  Stopping
-Container keyloop-smoke-3a2c7241-db-1  Stopped
-Container keyloop-smoke-3a2c7241-db-1  Starting
-Container keyloop-smoke-3a2c7241-db-1  Started
-compose db after restart: SQL ready after 1 attempt(s), 9 ms: {"value":1,"version":"PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit"}
+compose db: SQL ready after 1 attempt(s), 13 ms: {"value":1,"version":"PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit"}
 row after stop/start: {"id":1,"note":"survives stop/start"}
 smoke:t0 --compose OK
-Container keyloop-smoke-3a2c7241-db-1  Stopping
-Container keyloop-smoke-3a2c7241-db-1  Stopping
-Container keyloop-smoke-3a2c7241-db-1  Stopped
-Container keyloop-smoke-3a2c7241-db-1  Removing
-Container keyloop-smoke-3a2c7241-db-1  Removed
-Volume keyloop-smoke-3a2c7241_db-data  Removing
-Network keyloop-smoke-3a2c7241_default  Removing
-Volume keyloop-smoke-3a2c7241_db-data  Removed
-Network keyloop-smoke-3a2c7241_default  Removed
 ---
 exit status: 0
