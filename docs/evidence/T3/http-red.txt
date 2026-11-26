@@ -1,0 +1,207 @@
+utc: 2026-11-26T05:46:14.189Z
+cwd: <repo>
+base: 5966c12f7fc52ae6aff808e1d3097f55b0acbc47
+head: 6de08c1a0d39d45677c9925f1b68754020657415 (worktree dirty: 2 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: node_modules/.bin/vitest run test/integration/availability.test.ts --reporter=verbose --reporter=./test/helpers/require-executed-reporter.mjs
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+stdout | test/integration/availability.test.ts
+owned fixture 501378d58805ccba5a7a9b3df68e62c17d7c48c8815742dcb1bb35189ef8399a keyloop.test.owner cbe08ab9981f {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ × test/integration/availability.test.ts > AVAILABILITY-GET serves a complete grid with exact injected-now boundary and confirmed microsecond occupancy 523ms
+   → expected 404 to be 200 // Object.is equality
+ × test/integration/availability.test.ts > AVAILABILITY-CAPACITY requires both a qualified free technician and a free bay 320ms
+   → expected 404 to be 200 // Object.is equality
+ × test/integration/availability.test.ts > AVAILABILITY-ZONE returns elapsed slots across the Lord Howe half-hour gap 261ms
+   → expected 404 to be 200 // Object.is equality
+ × test/integration/availability.test.ts > AVAILABILITY-PORT rejects malformed canonical resource IDs and nonpositive occupancy from the storage boundary 379ms
+   → expected 404 to be 500 // Object.is equality
+ × test/integration/availability.test.ts > AVAILABILITY-SCOPE rejects malformed inputs, denies tenant overrides and hides foreign objects 250ms
+   → expected 404 to be 400 // Object.is equality
+ × test/integration/availability.test.ts > AVAILABILITY-SNAPSHOT returns one catalog and occupancy generation across a committed writer 244ms
+   → reader reached the occupancy barrier on its own backend: expected false to be true // Object.is equality
+ × test/integration/availability.test.ts > AVAILABILITY-READONLY runs catalog reads in an explicitly read-only transaction 264ms
+   → expected 404 to be 200 // Object.is equality
+ × test/integration/availability.test.ts > AVAILABILITY-ERROR handles invalid stored configuration and bounded database waits with a clean retry 286ms
+   → expected 404 to be 500 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/availability.test.ts > AVAILABILITY-GET serves a complete grid with exact injected-now boundary and confirmed microsecond occupancy
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ body test/integration/availability.test.ts:37:27
+     35| async function body(path = route()) {
+     36|   const response = await get(path);
+     37|   expect(response.status).toBe(200);
+       |                           ^
+     38|   return response.json();
+     39| }
+ ❯ test/integration/availability.test.ts:67:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  test/integration/availability.test.ts > AVAILABILITY-CAPACITY requires both a qualified free technician and a free bay
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ body test/integration/availability.test.ts:37:27
+     35| async function body(path = route()) {
+     36|   const response = await get(path);
+     37|   expect(response.status).toBe(200);
+       |                           ^
+     38|   return response.json();
+     39| }
+ ❯ test/integration/availability.test.ts:82:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  test/integration/availability.test.ts > AVAILABILITY-ZONE returns elapsed slots across the Lord Howe half-hour gap
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ body test/integration/availability.test.ts:37:27
+     35| async function body(path = route()) {
+     36|   const response = await get(path);
+     37|   expect(response.status).toBe(200);
+       |                           ^
+     38|   return response.json();
+     39| }
+ ❯ test/integration/availability.test.ts:92:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  test/integration/availability.test.ts > AVAILABILITY-PORT rejects malformed canonical resource IDs and nonpositive occupancy from the storage boundary
+AssertionError: expected 404 to be 500 // Object.is equality
+
+- Expected
++ Received
+
+- 500
++ 404
+
+ ❯ problem test/integration/availability.test.ts:114:27
+    112| async function problem(path: string, status: number) {
+    113|   const response = await get(path);
+    114|   expect(response.status).toBe(status);
+       |                           ^
+    115|   expect(response.headers.get('content-type')).toMatch(/^application\/…
+    116|   const doc = await response.json();
+ ❯ test/integration/availability.test.ts:104:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  test/integration/availability.test.ts > AVAILABILITY-SCOPE rejects malformed inputs, denies tenant overrides and hides foreign objects
+AssertionError: expected 404 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 404
+
+ ❯ problem test/integration/availability.test.ts:114:27
+    112| async function problem(path: string, status: number) {
+    113|   const response = await get(path);
+    114|   expect(response.status).toBe(status);
+       |                           ^
+    115|   expect(response.headers.get('content-type')).toMatch(/^application\/…
+    116|   const doc = await response.json();
+ ❯ test/integration/availability.test.ts:139:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  test/integration/availability.test.ts > AVAILABILITY-SNAPSHOT returns one catalog and occupancy generation across a committed writer
+AssertionError: reader reached the occupancy barrier on its own backend: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/integration/availability.test.ts:177:80
+    175|       await new Promise((resolve) => setTimeout(resolve, 10));
+    176|     }
+    177|     expect(blocked, 'reader reached the occupancy barrier on its own b…
+       |                                                                                ^
+    178|     console.log('observed occupancy lock', { reader, writer });
+    179|     await hours('tue', 660, 720);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  test/integration/availability.test.ts > AVAILABILITY-READONLY runs catalog reads in an explicitly read-only transaction
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ body test/integration/availability.test.ts:37:27
+     35| async function body(path = route()) {
+     36|   const response = await get(path);
+     37|   expect(response.status).toBe(200);
+       |                           ^
+     38|   return response.json();
+     39| }
+ ❯ test/integration/availability.test.ts:196:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  test/integration/availability.test.ts > AVAILABILITY-ERROR handles invalid stored configuration and bounded database waits with a clean retry
+AssertionError: expected 404 to be 500 // Object.is equality
+
+- Expected
++ Received
+
+- 500
++ 404
+
+ ❯ problem test/integration/availability.test.ts:114:27
+    112| async function problem(path: string, status: number) {
+    113|   const response = await get(path);
+    114|   expect(response.status).toBe(status);
+       |                           ^
+    115|   expect(response.headers.get('content-type')).toMatch(/^application\/…
+    116|   const doc = await response.json();
+ ❯ test/integration/availability.test.ts:201:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed (8)
+   Start at  12:46:14
+   Duration  6.86s (tests 93%, import 5%, transform 2%)
+
+owned cleanup (label keyloop.test.owner=cbe08ab9981f): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 1
