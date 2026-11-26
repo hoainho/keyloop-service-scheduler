@@ -51,7 +51,11 @@ export function bookingFixture() {
       status: res.status,
       location: res.headers.get('location'),
       retry: res.headers.get('retry-after'),
-      body: await res.json(),
+      body: (await res.json()) as {
+        appointmentId: string;
+        code: string;
+        alternatives: { startAt: string; endAt: string }[];
+      },
     };
   }
   async function counts() {

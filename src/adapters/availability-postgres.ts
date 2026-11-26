@@ -20,10 +20,11 @@ function epochNs(micros: unknown): bigint {
   return BigInt(micros) * 1000n;
 }
 
-async function readDay(
+export async function readDay(
   client: pg.PoolClient,
   calendar: DealershipCalendar,
   query: AvailabilityQuery,
+  vehicleId?: string,
 ) {
   const tenant = [query.dealershipId];
   const {
@@ -70,11 +71,12 @@ async function readDay(
   const busy = await client.query<{
     bay_id: string;
     technician_id: string;
+    vehicle_id: string;
     start_us: string;
     end_us: string;
   }>(
     `
-    SELECT bay_id,technician_id,
+    SELECT bay_id,technician_id,vehicle_id,
            (extract(epoch FROM start_at)*1000000)::numeric(24,0)::text AS start_us,
            (extract(epoch FROM end_at)*1000000)::numeric(24,0)::text AS end_us
     FROM public.appointments
@@ -82,16 +84,19 @@ async function readDay(
       AND during && tstzrange(to_timestamp($2),to_timestamp($3),'[)')`,
     [query.dealershipId, Number(day.startNs / 1_000_000_000n), Number(day.endNs / 1_000_000_000n)],
   );
+  const vehicleBusy: UtcInterval[] = [];
   for (const row of busy.rows) {
     const block = { startNs: epochNs(row.start_us), endNs: epochNs(row.end_us) };
     if (block.endNs <= block.startNs) throw new RangeError('Invalid occupancy interval');
     const bay = bayMap.get(canonical(row.bay_id));
     const tech = techMap.get(canonical(row.technician_id));
     if (!bay || !tech) throw new RangeError('Occupancy refers to a missing resource');
+    if (row.vehicle_id === vehicleId) vehicleBusy.push(block);
     bay.busy.push(block);
     tech.busy.push(block);
   }
   return {
+    vehicleBusy,
     timeZone: service.timezone,
     durationMinutes: service.minutes,
     serviceTypeId,

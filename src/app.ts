@@ -1,3 +1,7 @@
+import { randomUUID } from 'node:crypto';
+import { bookingService, type BookingOptions } from './adapters/booking-postgres.js';
+import { BookingAdmission } from './adapters/booking-admission.js';
+import { registerBooking } from './adapters/http/booking.js';
 import type pg from 'pg';
 import { createAvailabilityReader } from './adapters/availability-postgres.js';
 import { ianaCalendar } from './adapters/calendar/iana-calendar.js';
@@ -8,6 +12,7 @@ import { registerHealthRoutes } from './adapters/http/health.js';
 import type { ReadinessProbe } from './application/ports/readiness.js';
 
 export interface BuildAppOptions {
+  readonly booking?: BookingOptions;
   readonly readiness: ReadinessProbe;
   readonly availability?: {
     readonly pool: pg.Pool;
@@ -24,11 +29,19 @@ export interface BuildAppOptions {
 export function buildApp(options: BuildAppOptions): FastifyInstance {
   const level = options.logLevel;
   const app = Fastify({
+    requestIdHeader: false,
+    genReqId: () => randomUUID(),
     logger:
       level === undefined || level === 'silent'
         ? false
         : { level, serializers: { req: (req) => ({ method: req.method }) } },
   });
+  if (options.booking)
+    registerBooking(
+      app,
+      options.booking.scope,
+      bookingService(options.booking, new BookingAdmission()),
+    );
   registerHealthRoutes(app, options.readiness);
   if (options.availability) {
     const { pool, dealershipId, nowNs } = options.availability;

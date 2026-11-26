@@ -1,17 +1,7 @@
 import { createHash } from 'node:crypto';
 
-export interface BookingInput {
-  readonly customerId: string;
-  readonly vehicleId: string;
-  readonly dealershipId: string;
-  readonly serviceTypeId: string;
-  readonly startAt: string;
-}
-
-interface TrustedScope {
-  readonly dealershipId: string;
-  readonly subjectId: string;
-}
+import type { BookingInput, BookingScope, PreparedBooking } from '../../application/booking.js';
+export type { BookingInput } from '../../application/booking.js';
 
 export class BookingInputError extends Error {
   readonly status: 400 | 403;
@@ -46,7 +36,11 @@ function utcMinute(value: string): string {
 }
 
 /** Called after strict body/header parsing and trusted scope resolution, before checkout. */
-export function prepareBooking(input: BookingInput, trusted: TrustedScope, key: string) {
+export function prepareBooking(
+  input: BookingInput,
+  trusted: BookingScope,
+  key: string,
+): PreparedBooking {
   if (key.length < 1 || key.length > 128 || /[^ -~]/.test(key)) {
     throw new BookingInputError('invalid_request');
   }

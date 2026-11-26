@@ -108,7 +108,7 @@ it('AVAILABILITY-PORT rejects malformed canonical resource IDs and nonpositive o
   await f.c.query('DROP VIEW bays; ALTER TABLE bay_data RENAME TO bays');
   await book(f.c);
   await f.c.query(`ALTER TABLE appointments RENAME TO booked_data;
-    CREATE VIEW appointments AS SELECT dealership_id,status,during,bay_id,technician_id,start_at,start_at AS end_at FROM booked_data`);
+    CREATE VIEW appointments AS SELECT dealership_id,status,during,bay_id,technician_id,vehicle_id,start_at,start_at AS end_at FROM booked_data`);
   await problem(route(), 500);
 });
 
