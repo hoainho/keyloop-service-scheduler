@@ -1,7 +1,7 @@
-utc: 2026-11-26T10:10:16.560Z
+utc: 2026-11-26T10:15:11.615Z
 cwd: <repo>
 base: b2c5288ef0b498a8ab80f5856eee4d2cf9b28ad0
-head: 05e650f7826d1d24913ad270de684274922c193a (worktree dirty: 35 changed paths)
+head: e23cac1d740d67a9e8a8b6978b7082c29c504dba (worktree dirty: 1 changed paths)
 node: v22.22.3
 npm: 10.9.8
 docker: Docker version 20.10.16, build aa7e414
@@ -12,7 +12,7 @@ command: bash scripts/replay-submission.sh swagger
 
 image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
 stdout | test/integration/client-demo.test.ts
-owned fixture 71ce55f30fe42c7977ff55401fd5c1cf5cdd3eb54446f1fa7259233cb0ae7d5a keyloop.test.owner 3c677a3ff945 {
+owned fixture a0193cf71a99a1f9b9742ec8832a3131f1d09204f4095beab3755930af1969af keyloop.test.owner 7772ce9cd957 {
   value: 1,
   version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
 }
@@ -23,9 +23,9 @@ POST /appointments -> 201
 POST /appointments -> 201
 POST /appointments -> 409
 GET /appointments -> 200
-GET /appointments/70e29ebd-e226-4523-9cc7-d2ac5b9ca412 -> 200
-POST /appointments/70e29ebd-e226-4523-9cc7-d2ac5b9ca412/reschedule -> 200
-POST /appointments/70e29ebd-e226-4523-9cc7-d2ac5b9ca412/cancel -> 200
+GET /appointments/1fde29d7-2bb9-4562-8c18-89833a190d32 -> 200
+POST /appointments/1fde29d7-2bb9-4562-8c18-89833a190d32/reschedule -> 200
+POST /appointments/1fde29d7-2bb9-4562-8c18-89833a190d32/cancel -> 200
 GET /appointments -> 403
 GET /appointments/51600000-0000-0000-0000-000000000060 -> 404
 30 unauthenticated requests -> 401
@@ -36,13 +36,13 @@ stdout | test/integration/client-demo.test.ts > CLIENT exercises the curl walkth
 Swagger executed authenticated GET /appointments, returned 200 and the cancelled row
 
 
- ✓ test/integration/client-demo.test.ts (1 test) 8337ms
-   ✓ CLIENT exercises the curl walkthrough against a fresh listening application 6551ms
+ ✓ test/integration/client-demo.test.ts (1 test) 12683ms
+   ✓ CLIENT exercises the curl walkthrough against a fresh listening application 11112ms
 
  Test Files  1 passed (1)
       Tests  1 passed (1)
-   Start at  17:10:16
-   Duration  8.71s (tests 98%, import 2%)
+   Start at  17:15:11
+   Duration  13.26s (tests 98%, import 2%)
 
 ---
 exit status: 0

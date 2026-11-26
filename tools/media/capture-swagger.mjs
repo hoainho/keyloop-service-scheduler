@@ -41,7 +41,12 @@ try {
   const result = operation.locator('.live-responses-table');
   await result.waitFor();
   await result.scrollIntoViewIfNeeded();
-  await result.screenshot({ path: 'docs/evidence/T6/swagger-response.png' });
+  if (submission) {
+    await result.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(4000);
+  } else {
+    await result.screenshot({ path: 'docs/evidence/T6/swagger-response.png' });
+  }
   const observedId = (await response.json()).appointments[0].appointmentId;
   const video = page.video();
   await context.close();

@@ -1,7 +1,7 @@
-utc: 2026-11-26T10:10:25.582Z
+utc: 2026-11-26T10:15:25.259Z
 cwd: <repo>
 base: b2c5288ef0b498a8ab80f5856eee4d2cf9b28ad0
-head: 05e650f7826d1d24913ad270de684274922c193a (worktree dirty: 37 changed paths)
+head: e23cac1d740d67a9e8a8b6978b7082c29c504dba (worktree dirty: 3 changed paths)
 node: v22.22.3
 npm: 10.9.8
 docker: Docker version 20.10.16, build aa7e414
@@ -16,7 +16,7 @@ booking.mp4 4.8 seconds, decoded
 race.mp4 7.4 seconds, decoded
 idempotency.mp4 4.88 seconds, decoded
 cancel.mp4 4.84 seconds, decoded
-swagger.webm 5.68 seconds, decoded
+swagger.webm 9.84 seconds, decoded
 observability.webm 12.08 seconds, decoded
 Submission links, narrative, replay command and seven decoded clips passed
 ---
