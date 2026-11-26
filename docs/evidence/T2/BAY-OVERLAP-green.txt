@@ -1,0 +1,73 @@
+utc: 2026-11-26T05:25:05.248Z
+cwd: <repo>
+base: 64d6910650b27039488bf615661b6b8dc65c6a23
+head: e99574eab65ff965a056ed23aa9db8438faa8cca (worktree clean)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: npm run test:integration -- test/integration/constraints.test.ts -t BAY-OVERLAP
+---
+
+> keyloop-service-scheduler@0.0.0 test:integration
+> vitest run test/integration test/integration/constraints.test.ts -t BAY-OVERLAP
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+ ↓ test/integration/startup-budget.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/readiness.pg.test.ts (5 tests | 5 skipped)
+ ↓ test/integration/ownership.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/lifecycle.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/duration.test.ts (14 tests | 14 skipped)
+ ↓ test/integration/last-attempt.test.ts (4 tests | 4 skipped)
+stdout | test/integration/constraints.test.ts
+owned fixture 089c974d0241a4ce79d3a6d98d7c3363ddb7bcbfbca889ac139840dedd97db0a keyloop.test.owner keyloop-t2-f980b038-9ced-4fe4-9016-ddc6f06e249b {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+stdout | test/integration/constraints.test.ts > BAY-OVERLAP equal
+SQL rejection 23P01 appt_bay_no_overlap
+
+stdout | test/integration/constraints.test.ts > BAY-OVERLAP partial
+SQL rejection 23P01 appt_bay_no_overlap
+
+stdout | test/integration/constraints.test.ts > BAY-OVERLAP contained
+SQL rejection 23P01 appt_bay_no_overlap
+
+stdout | test/integration/constraints.test.ts > BAY-OVERLAP containing
+SQL rejection 23P01 appt_bay_no_overlap
+
+stdout | test/integration/constraints.test.ts > BAY-OVERLAP move
+SQL rejection 23P01 appt_bay_no_overlap
+
+stdout | test/integration/constraints.test.ts > BAY-OVERLAP restore cancelled
+SQL rejection 23P01 appt_bay_no_overlap
+
+stdout | test/integration/constraints.test.ts > BAY-OVERLAP immediate
+SQL rejection 23P01 appt_bay_no_overlap
+
+ ✓ test/integration/constraints.test.ts (30 tests | 20 skipped) 6310ms
+   ✓ BAY-OVERLAP equal 490ms
+   ✓ BAY-OVERLAP partial 576ms
+   ✓ BAY-OVERLAP contained 346ms
+   ✓ BAY-OVERLAP adjacent 314ms
+   ✓ BAY-OVERLAP restore cancelled 319ms
+ ↓ test/integration/migrations.test.ts (58 tests | 58 skipped)
+ ↓ test/integration/tenant-fks.test.ts (64 tests | 64 skipped)
+ ↓ test/integration/vehicle-constraints.test.ts (10 tests | 10 skipped)
+
+ Test Files  1 passed | 9 skipped (10)
+      Tests  10 passed | 184 skipped (194)
+   Start at  12:25:05
+   Duration  10.13s (tests 71%, import 28%, transform 1%)
+
+     Import  29 modules were evaluated 37 times · 2.47s total, 28% of tracked time
+             ~535ms faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+owned cleanup (label keyloop.test.owner=keyloop-t2-f980b038-9ced-4fe4-9016-ddc6f06e249b): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 0

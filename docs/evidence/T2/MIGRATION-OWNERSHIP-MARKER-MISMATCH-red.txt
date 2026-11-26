@@ -1,0 +1,98 @@
+utc: 2026-11-26T01:15:36.301Z
+cwd: <repo>
+base: 9de071269192bd421bd9a95e38c127648d4ecc97
+head: 9de071269192bd421bd9a95e38c127648d4ecc97 (worktree dirty: 11 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: npm run test:integration -- test/integration/migrations.test.ts -t MIGRATION-OWNERSHIP-MARKER-MISMATCH
+---
+
+> keyloop-service-scheduler@0.0.0 test:integration
+> vitest run test/integration test/integration/migrations.test.ts -t MIGRATION-OWNERSHIP-MARKER-MISMATCH
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+stdout | test/integration/migrations.test.ts
+owned fixture d9667416ca2ce68af11b09eeab8c4041a42cc8500b5ec3bb79ebecea222f6c67 keyloop.test.owner keyloop-t2-1e6d2295-e894-4adb-9fdd-214126843058 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+(node:82611) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ❯ test/integration/migrations.test.ts (37 tests | 2 failed | 31 skipped) 10174ms
+   ↓ MIGRATION-CYCLE
+   ↓ MIGRATION-CHECKSUM up
+   ↓ MIGRATION-CHECKSUM down
+   ↓ MIGRATION-ROLLBACK up preserves prior committed steps
+   ↓ MIGRATION-ROLLBACK down preserves the failed step after reverting its successor
+   ↓ MIGRATION-CHECKSUM rejects missing or out-of-order files and noncontiguous ledger
+   ↓ SCHEMA-RUNNER-INDEPENDENT
+   ↓ MIGRATION-LOCK second runner waits on the first and rereads the ledger
+   ↓ MIGRATION-OWNERSHIP-DATABASE down 
+   ↓ MIGRATION-OWNERSHIP-MARKER-MISSING down 
+   ✓ MIGRATION-OWNERSHIP-MARKER-MISMATCH down keyloop.test.owner=unrelated 231ms
+   ✓ MIGRATION-OWNERSHIP-MARKER-MISMATCH down malformed 307ms
+   ↓ MIGRATION-OWNERSHIP-LOOPBACK down
+   ↓ MIGRATION-DOWN-SAFETY requires flags and refuses production for down
+   ↓ MIGRATION-OWNERSHIP-DATABASE seed 
+   ↓ MIGRATION-OWNERSHIP-MARKER-MISSING seed 
+   ✓ MIGRATION-OWNERSHIP-MARKER-MISMATCH seed keyloop.test.owner=unrelated 226ms
+   ✓ MIGRATION-OWNERSHIP-MARKER-MISMATCH seed malformed 300ms
+   ↓ MIGRATION-OWNERSHIP-LOOPBACK seed
+   ↓ MIGRATION-DOWN-SAFETY requires flags and refuses production for seed
+   ↓ SEED-IDEMPOTENT
+   ↓ SEED-REFUSAL partial
+   ↓ SEED-REFUSAL extra
+   ↓ SEED-REFUSAL duration
+   ↓ SEED-REFUSAL owner
+   ↓ SEED-REFUSAL zone
+   ↓ SEED-ROLLBACK after parent insert
+   ↓ APPOINTMENT-OUTBOX-ROLLBACK
+   ↓ MIGRATION-DOWN-SAFETY concurrent writer commits a cancelled booking before down inspects
+   ↓ MIGRATION-LOCK seed locks lexical prefix and times out cleanly
+   ↓ MIGRATION-LOCK down locks lexical prefix and times out cleanly
+   ↓ MIGRATION-DOWN-SAFETY refuses unknown tables and earlier dirty domain tables
+   ↓ SEED-IDEMPOTENT holds catalog writers out of the comparison and preserves the exact demo
+   ↓ MIGRATION-ROLLBACK restores successful DDL when the ledger write fails
+   ↓ MIGRATION-DOWN-SAFETY reports every populated business relation and preserves both rows
+   × MIGRATION-OWNERSHIP-MARKER-MISMATCH rechecks after advisory wait for seed 3736ms
+   × MIGRATION-OWNERSHIP-MARKER-MISMATCH rechecks after advisory wait for down 3652ms
+ ↓ test/integration/tenant-fks.test.ts (64 tests | 64 skipped)
+ ↓ test/integration/startup-budget.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/readiness.pg.test.ts (5 tests | 5 skipped)
+ ↓ test/integration/ownership.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/lifecycle.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/constraints.test.ts (30 tests | 30 skipped)
+ ↓ test/integration/duration.test.ts (14 tests | 14 skipped)
+ ↓ test/integration/vehicle-constraints.test.ts (10 tests | 10 skipped)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/migrations.test.ts > MIGRATION-OWNERSHIP-MARKER-MISMATCH rechecks after advisory wait for seed
+ FAIL  test/integration/migrations.test.ts > MIGRATION-OWNERSHIP-MARKER-MISMATCH rechecks after advisory wait for down
+Error: expected real runner lock wait
+ ❯ waitingRunner test/integration/migrations.test.ts:234:9
+    232|     await new Promise((r) => setTimeout(r, 15));
+    233|   } while (Date.now() < until);
+    234|   throw new Error('expected real runner lock wait');
+       |         ^
+    235| }
+    236| async function heldLocks(pid: number, mode: string) {
+ ❯ test/integration/migrations.test.ts:575:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 8 skipped (9)
+      Tests  2 failed | 4 passed | 163 skipped (169)
+   Start at  08:15:36
+   Duration  12.27s (tests 88%, import 12%)
+
+owned cleanup (label keyloop.test.owner=keyloop-t2-1e6d2295-e894-4adb-9fdd-214126843058): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 1

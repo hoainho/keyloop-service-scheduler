@@ -1,0 +1,171 @@
+utc: 2026-11-26T01:19:00.357Z
+cwd: <repo>
+base: 9de071269192bd421bd9a95e38c127648d4ecc97
+head: 9de071269192bd421bd9a95e38c127648d4ecc97 (worktree dirty: 23 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: npm run test:integration -- test/integration/vehicle-constraints.test.ts -t VEHICLE-OVERLAP
+---
+
+> keyloop-service-scheduler@0.0.0 test:integration
+> vitest run test/integration test/integration/vehicle-constraints.test.ts -t VEHICLE-OVERLAP
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+ ↓ test/integration/constraints.test.ts (30 tests | 30 skipped)
+ ↓ test/integration/duration.test.ts (14 tests | 14 skipped)
+ ↓ test/integration/startup-budget.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/migrations.test.ts (40 tests | 40 skipped)
+ ↓ test/integration/readiness.pg.test.ts (5 tests | 5 skipped)
+ ↓ test/integration/ownership.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/tenant-fks.test.ts (64 tests | 64 skipped)
+ ↓ test/integration/lifecycle.test.ts (3 tests | 3 skipped)
+stdout | test/integration/vehicle-constraints.test.ts
+owned fixture dfce802862eb8e35f7dde5951d62565f78d34ccade6678fa75087ff8ecfc2a19 keyloop.test.owner keyloop-t2-b2f98715-bdbf-44ba-a77f-da03af101531 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+stdout | test/integration/vehicle-constraints.test.ts > VEHICLE-OVERLAP equal
+isolated negative control vehicle ALTER TABLE public.appointments DROP CONSTRAINT appt_vehicle_no_overlap
+
+stdout | test/integration/vehicle-constraints.test.ts > VEHICLE-OVERLAP partial
+isolated negative control vehicle ALTER TABLE public.appointments DROP CONSTRAINT appt_vehicle_no_overlap
+
+stdout | test/integration/vehicle-constraints.test.ts > VEHICLE-OVERLAP contained
+isolated negative control vehicle ALTER TABLE public.appointments DROP CONSTRAINT appt_vehicle_no_overlap
+
+stdout | test/integration/vehicle-constraints.test.ts > VEHICLE-OVERLAP containing
+isolated negative control vehicle ALTER TABLE public.appointments DROP CONSTRAINT appt_vehicle_no_overlap
+
+stdout | test/integration/vehicle-constraints.test.ts > VEHICLE-OVERLAP adjacent
+isolated negative control vehicle ALTER TABLE public.appointments DROP CONSTRAINT appt_vehicle_no_overlap
+
+stdout | test/integration/vehicle-constraints.test.ts > VEHICLE-OVERLAP cancel candidate
+isolated negative control vehicle ALTER TABLE public.appointments DROP CONSTRAINT appt_vehicle_no_overlap
+
+stdout | test/integration/vehicle-constraints.test.ts > VEHICLE-OVERLAP cancel first
+isolated negative control vehicle ALTER TABLE public.appointments DROP CONSTRAINT appt_vehicle_no_overlap
+
+stdout | test/integration/vehicle-constraints.test.ts > VEHICLE-OVERLAP move
+isolated negative control vehicle ALTER TABLE public.appointments DROP CONSTRAINT appt_vehicle_no_overlap
+
+stdout | test/integration/vehicle-constraints.test.ts > VEHICLE-OVERLAP restore cancelled
+isolated negative control vehicle ALTER TABLE public.appointments DROP CONSTRAINT appt_vehicle_no_overlap
+
+stdout | test/integration/vehicle-constraints.test.ts > VEHICLE-OVERLAP immediate
+isolated negative control vehicle ALTER TABLE public.appointments DROP CONSTRAINT appt_vehicle_no_overlap
+
+ ❯ test/integration/vehicle-constraints.test.ts (10 tests | 7 failed) 3884ms
+   × VEHICLE-OVERLAP equal 178ms
+   × VEHICLE-OVERLAP partial 241ms
+   × VEHICLE-OVERLAP contained 216ms
+   × VEHICLE-OVERLAP containing 263ms
+   ✓ VEHICLE-OVERLAP adjacent 159ms
+   ✓ VEHICLE-OVERLAP cancel candidate 109ms
+   ✓ VEHICLE-OVERLAP cancel first 220ms
+   × VEHICLE-OVERLAP move 120ms
+   × VEHICLE-OVERLAP restore cancelled 234ms
+   × VEHICLE-OVERLAP immediate 223ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/vehicle-constraints.test.ts > VEHICLE-OVERLAP equal
+ FAIL  test/integration/vehicle-constraints.test.ts > VEHICLE-OVERLAP partial
+ FAIL  test/integration/vehicle-constraints.test.ts > VEHICLE-OVERLAP contained
+ FAIL  test/integration/vehicle-constraints.test.ts > VEHICLE-OVERLAP containing
+AssertionError: SQL unexpectedly accepted the write: expected null to be truthy
+
+- Expected:
+true
+
++ Received:
+null
+
+ ❯ rejected test/helpers/schema-fixture.ts:115:57
+    113|     (e: pg.DatabaseError) => e,
+    114|   );
+    115|   expect(result, 'SQL unexpectedly accepted the write').toBeTruthy();
+       |                                                         ^
+    116|   expect(result?.code).toBe(code);
+    117|   if (names.length) expect(names).toContain(result?.constraint);
+ ❯ overlap test/helpers/schema-fixture.ts:282:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  test/integration/vehicle-constraints.test.ts > VEHICLE-OVERLAP move
+AssertionError: SQL unexpectedly accepted the write: expected null to be truthy
+
+- Expected:
+true
+
++ Received:
+null
+
+ ❯ rejected test/helpers/schema-fixture.ts:115:57
+    113|     (e: pg.DatabaseError) => e,
+    114|   );
+    115|   expect(result, 'SQL unexpectedly accepted the write').toBeTruthy();
+       |                                                         ^
+    116|   expect(result?.code).toBe(code);
+    117|   if (names.length) expect(names).toContain(result?.constraint);
+ ❯ overlap test/helpers/schema-fixture.ts:232:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  test/integration/vehicle-constraints.test.ts > VEHICLE-OVERLAP restore cancelled
+AssertionError: SQL unexpectedly accepted the write: expected null to be truthy
+
+- Expected:
+true
+
++ Received:
+null
+
+ ❯ rejected test/helpers/schema-fixture.ts:115:57
+    113|     (e: pg.DatabaseError) => e,
+    114|   );
+    115|   expect(result, 'SQL unexpectedly accepted the write').toBeTruthy();
+       |                                                         ^
+    116|   expect(result?.code).toBe(code);
+    117|   if (names.length) expect(names).toContain(result?.constraint);
+ ❯ overlap test/helpers/schema-fixture.ts:222:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  test/integration/vehicle-constraints.test.ts > VEHICLE-OVERLAP immediate
+AssertionError: SQL unexpectedly accepted the write: expected null to be truthy
+
+- Expected:
+true
+
++ Received:
+null
+
+ ❯ rejected test/helpers/schema-fixture.ts:115:57
+    113|     (e: pg.DatabaseError) => e,
+    114|   );
+    115|   expect(result, 'SQL unexpectedly accepted the write').toBeTruthy();
+       |                                                         ^
+    116|   expect(result?.code).toBe(code);
+    117|   if (names.length) expect(names).toContain(result?.constraint);
+ ❯ overlap test/helpers/schema-fixture.ts:251:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed | 8 skipped (9)
+      Tests  7 failed | 3 passed | 162 skipped (172)
+   Start at  08:19:00
+   Duration  6.27s (tests 71%, import 28%, transform 1%)
+
+    Isolate  9 workers spawned · ~66ms startup each (spawn + environment, per file)
+             at least ~526ms faster with isolate: false — reuses workers across files instead of one per file
+
+owned cleanup (label keyloop.test.owner=keyloop-t2-b2f98715-bdbf-44ba-a77f-da03af101531): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 1

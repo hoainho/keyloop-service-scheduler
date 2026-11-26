@@ -1,5 +1,5 @@
 // Real pinned official mmdc CLI; delivery-only, never imported by the product.
-// node tools/delivery/render-diagrams.mjs T1 [--out <dir>] [--fixture unterminated-label]
+// node tools/delivery/render-diagrams.mjs T1|T2 [--out <dir>] [--fixture unterminated-label]
 import { spawnSync } from 'node:child_process';
 import {
   existsSync,
@@ -22,8 +22,14 @@ const CLI = fileURLToPath(
 const argv = process.argv.slice(2);
 const option = (name) => (argv.includes(name) ? argv[argv.indexOf(name) + 1] : undefined);
 const fixture = option('--fixture');
-if (argv[0] !== 'T1' || (argv.includes('--fixture') && fixture !== 'unterminated-label')) {
-  console.error('usage: render-diagrams.mjs T1 [--out <dir>] [--fixture unterminated-label]');
+const task = argv[0];
+const names =
+  task === 'T2' ? ['erd.mmd'] : ['booking-sequence.mmd', 'container.mmd', 'context.mmd'];
+if (
+  !['T1', 'T2'].includes(task) ||
+  (argv.includes('--fixture') && fixture !== 'unterminated-label')
+) {
+  console.error('usage: render-diagrams.mjs T1|T2 [--out <dir>] [--fixture unterminated-label]');
   process.exit(2);
 }
 if (!existsSync(CLI)) {
@@ -38,13 +44,14 @@ const config = join(scratch, 'puppeteer.json');
 writeFileSync(config, JSON.stringify(process.env.CI ? { args: ['--no-sandbox'] } : {}));
 let failed = false;
 try {
-  const names = readdirSync(SOURCE)
-    .filter((n) => n.endsWith('.mmd'))
+  const inventory = readdirSync(SOURCE)
+    .filter((n) => n.endsWith('.mmd') && (task !== 'T1' || n !== 'erd.mmd'))
     .sort();
-  if (names.length !== 3) throw new Error(`T1 expects 3 diagrams, found ${names.length}`);
+  if (task === 'T1' && inventory.join(',') !== names.join(','))
+    throw new Error('T1 expects exactly its 3 named diagrams');
   for (const name of names) {
     let input = join(SOURCE, name);
-    if (fixture && name === 'context.mmd') {
+    if (fixture && (name === 'context.mmd' || name === 'erd.mmd')) {
       input = join(scratch, name);
       writeFileSync(
         input,
@@ -78,6 +85,6 @@ try {
   rmSync(scratch, { recursive: true, force: true });
 }
 console.log(
-  `diagrams:render T1${fixture ? ` --fixture ${fixture}` : ''}: ${failed ? 'FAILED' : 'OK, 3 diagrams'}`,
+  `diagrams:render ${task}${fixture ? ` --fixture ${fixture}` : ''}: ${failed ? 'FAILED' : task === 'T1' ? 'OK, 3 diagrams' : 'OK, 1 diagram'}`,
 );
 process.exitCode = failed ? 1 : 0;

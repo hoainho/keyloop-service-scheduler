@@ -1,0 +1,9 @@
+{
+  "source_sha256": "4e13287cd7c6ce6041aaa2481b920b74a6a6a8303f3d270cd5827827613a0a08",
+  "png_sha256": "0816460f27672b5dbe1b098c9925862f4b79749eb698f39d59504c5099c15872",
+  "width": 1568,
+  "height": 1894,
+  "bytes": 199450,
+  "renderer": "@mermaid-js/mermaid-cli 12.2.0",
+  "browser": "HeadlessChrome/157.0.8103.78"
+}

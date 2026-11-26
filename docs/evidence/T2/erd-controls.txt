@@ -1,0 +1,14 @@
+utc: 2026-11-26T01:18:35.736Z
+cwd: <repo>
+base: 9de071269192bd421bd9a95e38c127648d4ecc97
+head: 9de071269192bd421bd9a95e38c127648d4ecc97 (worktree dirty: 23 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: node tools/delivery/check-docs.mjs --self-test T2
+---
+self-test --fixture missing-erd: 2 error(s), expected T2-DIAGRAM-erd PASS
+self-test --fixture wrong-erd: 1 error(s), expected T2-DIAGRAM-erd PASS
+---
+exit status: 0

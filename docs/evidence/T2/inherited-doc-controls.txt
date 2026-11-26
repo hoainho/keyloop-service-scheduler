@@ -1,0 +1,54 @@
+utc: 2026-11-26T05:31:16.766Z
+cwd: <repo>
+base: 64d6910650b27039488bf615661b6b8dc65c6a23
+head: e99574eab65ff965a056ed23aa9db8438faa8cca (worktree clean)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: bash docs/evidence/T1/correction-controls.sh
+---
+exit 128: capture not-a-keyloop-commit
+PASS test 128 -ne 0
+PASS cmp -s <tmp>/tmp.QZyjBPXEbN/base-before docs/evidence/T1/base-sha.txt
+PASS test ! -e <tmp>/tmp.QZyjBPXEbN/calls
+PASS test ! -e docs/evidence/T1/T1-08-clean-render-da17e53.txt
+exit 47: capture da17e53de37ed05d78da09fc12c4504db1e692cc
+PASS test 47 -ne 0
+PASS cmp -s <tmp>/tmp.QZyjBPXEbN/base-before docs/evidence/T1/base-sha.txt
+PASS test ! -e <tmp>/tmp.QZyjBPXEbN/calls
+PASS test ! -e docs/evidence/T1/T1-08-clean-render-da17e53.txt
+exit 1: capture da17e53de37ed05d78da09fc12c4504db1e692cc
+PASS test ! -e docs/evidence/T1/T1-08-clean-render-da17e53.txt
+exit 1: node tools/delivery/check-docs.mjs T1
+PASS test 1 -eq 1
+PASS grep -q T1-LINK:.*missing docs/evidence/T1/T1-08-clean-render-da17e53.txt <tmp>/tmp.QZyjBPXEbN/output
+exit 1: node tools/delivery/check-docs.mjs T1
+PASS test 1 -eq 1
+PASS grep -q T1-.*empty docs/evidence/T1/T1-08-clean-render-da17e53.txt <tmp>/tmp.QZyjBPXEbN/output
+exit 1: node tools/delivery/check-docs.mjs T1
+PASS test 1 -eq 1
+PASS grep -q T1-DIAGRAM-booking-sequence:.*does not embed <tmp>/tmp.QZyjBPXEbN/output
+exit 2: node tools/delivery/check-docs.mjs T1 --fixture
+PASS test 2 -eq 2
+PASS grep -q ^usage: <tmp>/tmp.QZyjBPXEbN/output
+exit 2: node tools/delivery/render-diagrams.mjs T1 --fixture
+PASS test 2 -eq 2
+PASS grep -q ^usage: <tmp>/tmp.QZyjBPXEbN/output
+exit 0: npm run docs:check -- T1
+PASS test 0 -eq 0
+exit 0: npm run diagrams:render -- T1 --out reports/diagrams
+
+> keyloop-service-scheduler@0.0.0 diagrams:render
+> node tools/delivery/render-diagrams.mjs T1 --out reports/diagrams
+
+rendered booking-sequence.mmd: 1568x1494, 228197 bytes
+rendered container.mmd: 1568x546, 103779 bytes
+rendered context.mmd: 1568x636, 117694 bytes
+diagrams:render T1: OK, 3 diagrams
+PASS test 0 -eq 0
+PASS test -s reports/diagrams/booking-sequence.png
+PASS test -s reports/diagrams/container.png
+PASS test -s reports/diagrams/context.png
+---
+exit status: 0

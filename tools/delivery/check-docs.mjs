@@ -2,6 +2,7 @@
 //   node tools/delivery/check-docs.mjs T1 [--fixture <id>]   real tree, or real tree after one sabotage
 //   node tools/delivery/check-docs.mjs --self-test T1        each fixture must fail with its rule ID
 // Fixtures sabotage an in-memory copy of the real files and run the SAME validate() as the real check.
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,6 +12,7 @@ const D = 'docs/system-design.md';
 const ADR = 'docs/adr/';
 const PARTS = ['Status', 'Context', 'Options', 'Decision', 'Consequences', 'Where to verify'];
 // section <rule> | <heading keyword> | <terms>;  adr <file> | <terms>;  diagram <name> <first token>
+const T2_DESIGN = 'docs/design/T2.md';
 const SPEC = `
 section T1-PROBLEM | business problem | protected core
 section T1-WHY-REST | why rest | PostgreSQL
@@ -36,6 +38,10 @@ diagram container flowchart
 diagram booking-sequence sequenceDiagram
 `;
 // <id> | <rule that must fire> | <file> | <from> | <to>   (no <from>: delete the file)
+const T2_FIXTURES = `
+missing-erd | T2-DIAGRAM-erd | docs/diagrams/erd.png
+wrong-erd | T2-DIAGRAM-erd | docs/diagrams/erd.png
+`;
 const FIXTURE_SPEC = `
 missing-capacity | T1-CAPACITY | ${D} | ## 9. Capacity assumptions | ## 9. Sizing
 missing-tenancy-scope | T1-TENANCY | ${D} | ## 11. Tenancy | ## 11. Privacy
@@ -61,6 +67,11 @@ function load() {
     for (const n of existsSync(join(ROOT, dir)) ? readdirSync(join(ROOT, dir)) : [])
       files.set(`${dir}/${n}`, readFileSync(join(ROOT, dir, n)));
   }
+  const meta = 'docs/evidence/T2/erd.json';
+  if (task === 'T2' && existsSync(join(ROOT, meta)))
+    files.set(meta, readFileSync(join(ROOT, meta)));
+  if (task === 'T2' && existsSync(join(ROOT, T2_DESIGN)))
+    files.set(T2_DESIGN, readFileSync(join(ROOT, T2_DESIGN)));
   return files;
 }
 
@@ -82,7 +93,7 @@ function embeddedDiagrams(design) {
       if (!fence) fence = marker[1];
       else if (marker[1].startsWith(fence) && !marker[2].trim()) fence = '';
     } else if (!fence) {
-      const image = /^ {0,3}!\[[^\]\n]*\]\((diagrams\/[\w-]+\.png)\)[ \t]*$/.exec(line);
+      const image = /^ {0,3}!\[[^\]\n]*\]\(((?:\.\.\/)?diagrams\/[\w-]+\.png)\)[ \t]*$/.exec(line);
       if (image) embeds.add(image[1]);
     }
   }
@@ -93,11 +104,11 @@ function validate(files) {
   const errors = [];
   const text = (rel) => files.get(rel)?.toString('utf8') ?? null;
   const design = text(D) ?? '';
-  const embeds = embeddedDiagrams(design);
+  const embeds = embeddedDiagrams(task === 'T2' ? (text(T2_DESIGN) ?? '') : design);
   const lacks = (id, body, terms) =>
     terms.forEach((t) => body.includes(t) || errors.push(`${id}: lacks "${t}"`));
   if (!design) errors.push(`T1-DESIGN: ${D} is missing`);
-  for (const [head, a, b] of rows(SPEC)) {
+  for (const [head, a, b] of rows(task === 'T2' ? 'diagram erd erDiagram' : SPEC)) {
     const [kind, name, kind2] = head.split(' ');
     if (kind === 'section') {
       const body = section(design, a ?? '');
@@ -112,16 +123,18 @@ function validate(files) {
           ...list(a ?? ''),
         ]);
     } else {
-      const id = `T1-DIAGRAM-${name}`;
+      const id = `${task}-DIAGRAM-${name}`;
       const png = files.get(`docs/diagrams/${name}.png`);
       if (!text(`docs/diagrams/${name}.mmd`)?.trimStart().startsWith(kind2))
         errors.push(`${id}: ${name}.mmd missing or not a ${kind2}`);
-      if (!embeds.has(`diagrams/${name}.png`))
-        errors.push(`${id}: ${D} does not embed ${name}.png`);
+      if (!embeds.has(task === 'T2' ? '../diagrams/erd.png' : `diagrams/${name}.png`))
+        errors.push(`${id}: ${task === 'T2' ? T2_DESIGN : D} does not embed ${name}.png`);
       if (!png || png.length < 1000 || png.readUInt32BE(0) !== 0x89504e47)
         errors.push(`${id}: ${name}.png missing or not a PNG`);
     }
   }
+  if (task === 'T2' && !design.includes('](design/T2.md)'))
+    errors.push('T2-LINK: missing schema design from SDD');
   for (const f of ['README.md', 'genai-in-design.md']) {
     if (!files.has(`docs/evidence/T1/${f}`))
       errors.push(`T1-EVIDENCE: docs/evidence/T1/${f} is missing`);
@@ -147,29 +160,41 @@ function validate(files) {
       }
     }
   }
+  if (task === 'T2') {
+    const meta = JSON.parse(text('docs/evidence/T2/erd.json') ?? '{}');
+    for (const [file, expected] of [
+      ['erd.mmd', meta.source_sha256],
+      ['erd.png', meta.png_sha256],
+    ]) {
+      const data = files.get('docs/diagrams/' + file);
+      if (!data || createHash('sha256').update(data).digest('hex') !== expected)
+        errors.push('T2-DIAGRAM-erd: ' + file + ' does not match the reviewed render record');
+    }
+  }
   return errors;
-}
-
-const FIXTURES = new Map(rows(FIXTURE_SPEC).map((r) => [r[0], r]));
-function check(id) {
-  const files = load();
-  const [, , file, from, to] = FIXTURES.get(id) ?? [];
-  if (from === undefined) files.delete(file);
-  else files.set(file, Buffer.from(files.get(file).toString('utf8').replaceAll(from, to)));
-  return validate(files);
 }
 
 const args = process.argv.slice(2);
 const [first, second, third] = args;
 const task = first === '--self-test' ? second : first;
+const FIXTURES = new Map(rows(task === 'T2' ? T2_FIXTURES : FIXTURE_SPEC).map((r) => [r[0], r]));
+function check(id) {
+  const files = load();
+  const [, , file, from, to] = FIXTURES.get(id) ?? [];
+  if (id === 'wrong-erd') files.set(file, files.get('docs/diagrams/container.png'));
+  else if (from === undefined) files.delete(file);
+  else files.set(file, Buffer.from(files.get(file).toString('utf8').replaceAll(from, to)));
+  return validate(files);
+}
+
 const out = (s) => process.stdout.write(`${s}\n`);
 const validArgs =
   (first === '--self-test' && args.length === 2) ||
-  (first === 'T1' &&
+  (['T1', 'T2'].includes(first) &&
     (args.length === 1 || (args.length === 3 && second === '--fixture' && FIXTURES.has(third))));
-if (task !== 'T1' || !validArgs) {
+if (!['T1', 'T2'].includes(task) || !validArgs) {
   process.stderr.write(
-    `usage: check-docs.mjs T1 [--fixture <${[...FIXTURES.keys()].join('|')}>] | --self-test T1\n`,
+    `usage: check-docs.mjs T1|T2 [--fixture <${[...FIXTURES.keys()].join('|')}>] | --self-test T1\n`,
   );
   process.exit(2);
 } else if (first === '--self-test') {

@@ -1,0 +1,92 @@
+utc: 2026-11-26T01:09:55.997Z
+cwd: <repo>
+base: 9de071269192bd421bd9a95e38c127648d4ecc97
+head: 9de071269192bd421bd9a95e38c127648d4ecc97 (worktree dirty: 7 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: npm run test:integration -- test/integration/constraints.test.ts -t EXCLUSION-WAIT-ROLLBACK
+---
+
+> keyloop-service-scheduler@0.0.0 test:integration
+> vitest run test/integration test/integration/constraints.test.ts -t EXCLUSION-WAIT-ROLLBACK
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+stdout | test/integration/constraints.test.ts
+owned fixture 25d8252b4fbfb85590f5013c279397e53d499960890e432df7c39993e548a063 keyloop.test.owner keyloop-t2-7010ae2b-af3b-464e-b98e-c7e46352d937 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ ❯ test/integration/constraints.test.ts (30 tests | 3 failed | 27 skipped) 2093ms
+   ↓ BAY-OVERLAP equal
+   ↓ BAY-OVERLAP partial
+   ↓ BAY-OVERLAP contained
+   ↓ BAY-OVERLAP containing
+   ↓ BAY-OVERLAP adjacent
+   ↓ BAY-OVERLAP cancel candidate
+   ↓ BAY-OVERLAP cancel first
+   ↓ BAY-OVERLAP move
+   ↓ BAY-OVERLAP restore cancelled
+   ↓ BAY-OVERLAP immediate
+   ↓ TECH-OVERLAP equal
+   ↓ TECH-OVERLAP partial
+   ↓ TECH-OVERLAP contained
+   ↓ TECH-OVERLAP containing
+   ↓ TECH-OVERLAP adjacent
+   ↓ TECH-OVERLAP cancel candidate
+   ↓ TECH-OVERLAP cancel first
+   ↓ TECH-OVERLAP move
+   ↓ TECH-OVERLAP restore cancelled
+   ↓ TECH-OVERLAP immediate
+   ↓ EXACT-DUPLICATE-ALLOCATION
+   ↓ DISTINCT-RESOURCES
+   ↓ EXCLUSION-WAIT-COMMIT bay
+   × EXCLUSION-WAIT-ROLLBACK bay 118ms
+   ↓ EXCLUSION-WAIT-COMMIT technician
+   × EXCLUSION-WAIT-ROLLBACK technician 186ms
+   ↓ EXCLUSION-WAIT-COMMIT vehicle
+   × EXCLUSION-WAIT-ROLLBACK vehicle 85ms
+   ↓ SQL-ENTRY-POINTS INSERT SELECT
+   ↓ SQL-ENTRY-POINTS COPY
+ ↓ test/integration/duration.test.ts (14 tests | 14 skipped)
+ ↓ test/integration/startup-budget.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/readiness.pg.test.ts (5 tests | 5 skipped)
+ ↓ test/integration/ownership.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/lifecycle.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/tenant-fks.test.ts (64 tests | 64 skipped)
+ ↓ test/integration/vehicle-constraints.test.ts (10 tests | 10 skipped)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/constraints.test.ts > EXCLUSION-WAIT-ROLLBACK bay
+ FAIL  test/integration/constraints.test.ts > EXCLUSION-WAIT-ROLLBACK technician
+ FAIL  test/integration/constraints.test.ts > EXCLUSION-WAIT-ROLLBACK vehicle
+Error: No active Lock wait with the expected blocking PID observed
+ ❯ observeBlock test/helpers/schema-fixture.ts:316:9
+    314|     await new Promise((r) => setTimeout(r, 15));
+    315|   } while (Date.now() < deadline);
+    316|   throw new Error('No active Lock wait with the expected blocking PID …
+       |         ^
+    317| }
+    318|
+ ❯ test/integration/constraints.test.ts:66:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 7 skipped (8)
+      Tests  3 failed | 129 skipped (132)
+   Start at  08:09:56
+   Duration  4.05s (tests 61%, import 38%, transform 1%)
+
+    Isolate  8 workers spawned · ~60ms startup each (spawn + environment, per file)
+             at least ~423ms faster with isolate: false — reuses workers across files instead of one per file
+
+owned cleanup (label keyloop.test.owner=keyloop-t2-7010ae2b-af3b-464e-b98e-c7e46352d937): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 1

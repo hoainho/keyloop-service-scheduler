@@ -28,6 +28,8 @@ On one checked-out client, never transactional `pool.query`:
 
 **Events.** `AppointmentConfirmed` (version 1) is **mandatory** and commits with the booking. `AppointmentCancelled` and `AppointmentRescheduled` are Should-tier (T5), atomic with their change, with one assertion per path. **Cut policy:** if the schedule slips, these two are the first Should item to cut, before their optional tests are authored; the consequence is that DMS lifecycle events for cancel and reschedule would be unsupported. The cut is recorded here, never silent, and never deletes an existing test.
 
+T2 validates the stable appointment ID and event envelope. T4 serializes the canonical stored UUID into its Confirmed event. T5 must anchor events to real immutable revisions and add the immediate, update/delete-restricted composite `outbox_revision_fk` described in the [schema contract](../design/T2.md).
+
 ## Consequences
 
 - The tenant lock lowers per-dealership write throughput on purpose; exclusions still guard direct writers.

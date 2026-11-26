@@ -1,0 +1,106 @@
+utc: 2026-11-26T01:15:49.431Z
+cwd: <repo>
+base: 9de071269192bd421bd9a95e38c127648d4ecc97
+head: 9de071269192bd421bd9a95e38c127648d4ecc97 (worktree dirty: 11 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: npm run test:integration -- test/integration/migrations.test.ts -t MIGRATION-DOWN-SAFETY
+---
+
+> keyloop-service-scheduler@0.0.0 test:integration
+> vitest run test/integration test/integration/migrations.test.ts -t MIGRATION-DOWN-SAFETY
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+stdout | test/integration/migrations.test.ts
+owned fixture 337c8dc1c2ce3369384612fbabc065940f44fff1351d42ecaf6407afe5699c7c keyloop.test.owner keyloop-t2-169c5119-bb14-4b0b-8ec5-2102dfa0b953 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+stdout | test/integration/migrations.test.ts > MIGRATION-DOWN-SAFETY concurrent writer commits a cancelled booking before down inspects
+runner wait [ { pid: 206, wait_event: 'relation', blockers: [ 205 ] } ]
+
+(node:83693) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ❯ test/integration/migrations.test.ts (37 tests | 1 failed | 32 skipped) 2861ms
+   ↓ MIGRATION-CYCLE
+   ↓ MIGRATION-CHECKSUM up
+   ↓ MIGRATION-CHECKSUM down
+   ↓ MIGRATION-ROLLBACK up preserves prior committed steps
+   ↓ MIGRATION-ROLLBACK down preserves the failed step after reverting its successor
+   ↓ MIGRATION-CHECKSUM rejects missing or out-of-order files and noncontiguous ledger
+   ↓ SCHEMA-RUNNER-INDEPENDENT
+   ↓ MIGRATION-LOCK second runner waits on the first and rereads the ledger
+   ↓ MIGRATION-OWNERSHIP-DATABASE down 
+   ↓ MIGRATION-OWNERSHIP-MARKER-MISSING down 
+   ↓ MIGRATION-OWNERSHIP-MARKER-MISMATCH down keyloop.test.owner=unrelated
+   ↓ MIGRATION-OWNERSHIP-MARKER-MISMATCH down malformed
+   ↓ MIGRATION-OWNERSHIP-LOOPBACK down
+   ✓ MIGRATION-DOWN-SAFETY requires flags and refuses production for down 237ms
+   ↓ MIGRATION-OWNERSHIP-DATABASE seed 
+   ↓ MIGRATION-OWNERSHIP-MARKER-MISSING seed 
+   ↓ MIGRATION-OWNERSHIP-MARKER-MISMATCH seed keyloop.test.owner=unrelated
+   ↓ MIGRATION-OWNERSHIP-MARKER-MISMATCH seed malformed
+   ↓ MIGRATION-OWNERSHIP-LOOPBACK seed
+   ✓ MIGRATION-DOWN-SAFETY requires flags and refuses production for seed 210ms
+   ↓ SEED-IDEMPOTENT
+   ↓ SEED-REFUSAL partial
+   ↓ SEED-REFUSAL extra
+   ↓ SEED-REFUSAL duration
+   ↓ SEED-REFUSAL owner
+   ↓ SEED-REFUSAL zone
+   ↓ SEED-ROLLBACK after parent insert
+   ↓ APPOINTMENT-OUTBOX-ROLLBACK
+   ✓ MIGRATION-DOWN-SAFETY concurrent writer commits a cancelled booking before down inspects 300ms
+   ↓ MIGRATION-LOCK seed locks lexical prefix and times out cleanly
+   ↓ MIGRATION-LOCK down locks lexical prefix and times out cleanly
+   ✓ MIGRATION-DOWN-SAFETY refuses unknown tables and earlier dirty domain tables 160ms
+   ↓ SEED-IDEMPOTENT holds catalog writers out of the comparison and preserves the exact demo
+   ↓ MIGRATION-ROLLBACK restores successful DDL when the ledger write fails
+   × MIGRATION-DOWN-SAFETY reports every populated business relation and preserves both rows 194ms
+   ↓ MIGRATION-OWNERSHIP-MARKER-MISMATCH rechecks after advisory wait for seed
+   ↓ MIGRATION-OWNERSHIP-MARKER-MISMATCH rechecks after advisory wait for down
+ ↓ test/integration/tenant-fks.test.ts (64 tests | 64 skipped)
+ ↓ test/integration/startup-budget.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/readiness.pg.test.ts (5 tests | 5 skipped)
+ ↓ test/integration/ownership.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/lifecycle.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/constraints.test.ts (30 tests | 30 skipped)
+ ↓ test/integration/duration.test.ts (14 tests | 14 skipped)
+ ↓ test/integration/vehicle-constraints.test.ts (10 tests | 10 skipped)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/migrations.test.ts > MIGRATION-DOWN-SAFETY reports every populated business relation and preserves both rows
+AssertionError: expected [Function] to throw error including 'DB_BUSINESS_ROWS: appointments,outbox…' but got 'DB_BUSINESS_ROWS'
+
+Expected: "DB_BUSINESS_ROWS: appointments,outbox_events"
+Received: "DB_BUSINESS_ROWS"
+
+ ❯ test/integration/migrations.test.ts:559:28
+    557|   await insert(f.c, 'outbox_events', { ...envelope(a.id), dealership_i…
+    558|   const before = await snapshot(all);
+    559|   await expect(run('down')).rejects.toThrow('DB_BUSINESS_ROWS: appoint…
+       |                            ^
+    560|   expect(await snapshot(all)).toEqual(before);
+    561| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 8 skipped (9)
+      Tests  1 failed | 4 passed | 164 skipped (169)
+   Start at  08:15:49
+   Duration  4.95s (tests 68%, import 32%)
+
+    Isolate  9 workers spawned · ~58ms startup each (spawn + environment, per file)
+             at least ~465ms faster with isolate: false — reuses workers across files instead of one per file
+
+owned cleanup (label keyloop.test.owner=keyloop-t2-169c5119-bb14-4b0b-8ec5-2102dfa0b953): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 1

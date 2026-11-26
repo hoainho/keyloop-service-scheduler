@@ -1,0 +1,75 @@
+utc: 2026-11-26T05:28:11.855Z
+cwd: <repo>
+base: 64d6910650b27039488bf615661b6b8dc65c6a23
+head: e99574eab65ff965a056ed23aa9db8438faa8cca (worktree clean)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: npm run test:integration -- test/integration/migrations.test.ts -t MIGRATION-CHECKSUM
+---
+
+> keyloop-service-scheduler@0.0.0 test:integration
+> vitest run test/integration test/integration/migrations.test.ts -t MIGRATION-CHECKSUM
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+ ↓ test/integration/startup-budget.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/readiness.pg.test.ts (5 tests | 5 skipped)
+ ↓ test/integration/ownership.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/lifecycle.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/duration.test.ts (14 tests | 14 skipped)
+ ↓ test/integration/last-attempt.test.ts (4 tests | 4 skipped)
+ ↓ test/integration/constraints.test.ts (30 tests | 30 skipped)
+stdout | test/integration/migrations.test.ts
+owned fixture 0660b29f70bae7c4d4e4ea2541fb7f5c665aa371987a64c221457bfff9c990a1 keyloop.test.owner keyloop-t2-19c22349-1fcb-42f4-ac3b-43fb0c99d2bb {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+stdout | test/integration/migrations.test.ts > MIGRATION-CHECKSUM up
+observed runner failure policy  MIGRATION_CHECKSUM_MISMATCH; applied migration IDs: [1]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-CHECKSUM down
+observed runner failure policy  MIGRATION_CHECKSUM_MISMATCH; applied migration IDs: [1]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-CHECKSUM rejects missing or out-of-order files and noncontiguous ledger
+observed runner failure policy  MIGRATION_ORDER: missing migration or pair; applied migration IDs: [1]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-CHECKSUM rejects missing or out-of-order files and noncontiguous ledger
+observed runner failure policy  MIGRATION_ORDER: unexpected ledger or missing file; applied migration IDs: [1,3]
+
+(node:15767) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | test/integration/migrations.test.ts > MIGRATION-CHECKSUM rejects missing applied pair before SQL
+observed runner failure policy  MIGRATION_ORDER: missing migration or pair; applied migration IDs: [1]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-CHECKSUM rejects incomplete pair before SQL
+observed runner failure policy  MIGRATION_ORDER: missing migration or pair; applied migration IDs: [1]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-CHECKSUM rejects duplicate ordinal before SQL
+observed runner failure policy  MIGRATION_ORDER: duplicate id or direction; applied migration IDs: [1]
+
+ ✓ test/integration/migrations.test.ts (58 tests | 52 skipped) 6024ms
+   ✓ MIGRATION-CHECKSUM up 428ms
+   ✓ MIGRATION-CHECKSUM down 327ms
+   ✓ MIGRATION-CHECKSUM rejects missing or out-of-order files and noncontiguous ledger 408ms
+   ✓ MIGRATION-CHECKSUM rejects missing applied pair before SQL 447ms
+   ✓ MIGRATION-CHECKSUM rejects incomplete pair before SQL 450ms
+ ↓ test/integration/tenant-fks.test.ts (64 tests | 64 skipped)
+ ↓ test/integration/vehicle-constraints.test.ts (10 tests | 10 skipped)
+
+ Test Files  1 passed | 9 skipped (10)
+      Tests  6 passed | 188 skipped (194)
+   Start at  12:28:12
+   Duration  9.55s (tests 71%, import 27%, transform 1%)
+
+     Import  29 modules were evaluated 37 times · 2.32s total, 27% of tracked time
+             ~501ms faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+owned cleanup (label keyloop.test.owner=keyloop-t2-19c22349-1fcb-42f4-ac3b-43fb0c99d2bb): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 0

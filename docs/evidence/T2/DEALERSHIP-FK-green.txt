@@ -1,0 +1,64 @@
+utc: 2026-11-26T05:24:46.232Z
+cwd: <repo>
+base: 64d6910650b27039488bf615661b6b8dc65c6a23
+head: e99574eab65ff965a056ed23aa9db8438faa8cca (worktree clean)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: npm run test:integration -- test/integration/tenant-fks.test.ts -t DEALERSHIP-FK
+---
+
+> keyloop-service-scheduler@0.0.0 test:integration
+> vitest run test/integration test/integration/tenant-fks.test.ts -t DEALERSHIP-FK
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+ ↓ test/integration/startup-budget.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/readiness.pg.test.ts (5 tests | 5 skipped)
+ ↓ test/integration/ownership.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/lifecycle.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/duration.test.ts (14 tests | 14 skipped)
+ ↓ test/integration/last-attempt.test.ts (4 tests | 4 skipped)
+ ↓ test/integration/constraints.test.ts (30 tests | 30 skipped)
+ ↓ test/integration/migrations.test.ts (58 tests | 58 skipped)
+stdout | test/integration/tenant-fks.test.ts
+owned fixture 5de11d21ce085636488cb8bff12119d5d24a06271106469819114fd736b4e0f9 keyloop.test.owner keyloop-t2-7e7f17b8-9fb0-4030-96e2-b240f75b5f9a {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+stdout | test/integration/tenant-fks.test.ts > DEALERSHIP-FK bays
+SQL rejection 23503 bays_dealership_fk
+
+stdout | test/integration/tenant-fks.test.ts > DEALERSHIP-FK technicians
+SQL rejection 23503 technicians_dealership_fk
+
+stdout | test/integration/tenant-fks.test.ts > DEALERSHIP-FK customers
+SQL rejection 23503 customers_dealership_fk
+
+stdout | test/integration/tenant-fks.test.ts > DEALERSHIP-FK service_types
+SQL rejection 23503 service_types_dealership_fk
+
+stdout | test/integration/tenant-fks.test.ts > DEALERSHIP-FK vehicles
+SQL rejection 23503 vehicles_dealership_fk
+
+ ✓ test/integration/tenant-fks.test.ts (64 tests | 59 skipped) 3893ms
+   ✓ DEALERSHIP-FK technicians 329ms
+   ✓ DEALERSHIP-FK service_types 333ms
+ ↓ test/integration/vehicle-constraints.test.ts (10 tests | 10 skipped)
+
+ Test Files  1 passed | 9 skipped (10)
+      Tests  5 passed | 189 skipped (194)
+   Start at  12:24:46
+   Duration  7.37s (tests 62%, import 36%, transform 1%)
+
+     Import  29 modules were evaluated 37 times · 2.28s total, 36% of tracked time
+             ~492ms faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+owned cleanup (label keyloop.test.owner=keyloop-t2-7e7f17b8-9fb0-4030-96e2-b240f75b5f9a): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 0

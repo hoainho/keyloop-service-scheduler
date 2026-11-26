@@ -1,0 +1,9 @@
+DROP TABLE public.outbox_events;
+DROP TABLE public.appointments;
+DROP TABLE public.technician_skills;
+DROP TABLE public.vehicles;
+DROP TABLE public.customers;
+DROP TABLE public.service_types;
+DROP TABLE public.technicians;
+DROP TABLE public.bays;
+DROP TABLE public.dealerships;

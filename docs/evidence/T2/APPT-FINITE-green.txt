@@ -1,0 +1,60 @@
+utc: 2026-11-26T05:23:52.170Z
+cwd: <repo>
+base: 64d6910650b27039488bf615661b6b8dc65c6a23
+head: e99574eab65ff965a056ed23aa9db8438faa8cca (worktree clean)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: npm run test:integration -- test/integration/duration.test.ts -t APPT-FINITE
+---
+
+> keyloop-service-scheduler@0.0.0 test:integration
+> vitest run test/integration test/integration/duration.test.ts -t APPT-FINITE
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+ ↓ test/integration/startup-budget.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/readiness.pg.test.ts (5 tests | 5 skipped)
+ ↓ test/integration/ownership.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/lifecycle.test.ts (3 tests | 3 skipped)
+stdout | test/integration/duration.test.ts
+owned fixture fbd0f6ac12cf95ca62f438e7bdc0ff7ff367505a45e224285713e9a505688822 keyloop.test.owner keyloop-t2-a2153fb2-4961-4c73-bf17-44e18c1501cd {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+stdout | test/integration/duration.test.ts > APPT-FINITE
+SQL rejection 23514 appt_finite_ck
+
+stdout | test/integration/duration.test.ts > APPT-FINITE
+SQL rejection 23514 appt_finite_ck
+
+stdout | test/integration/duration.test.ts > APPT-FINITE
+SQL rejection 23514 appt_finite_ck
+
+stdout | test/integration/duration.test.ts > APPT-FINITE
+SQL rejection 23514 appt_finite_ck
+
+ ✓ test/integration/duration.test.ts (14 tests | 13 skipped) 2853ms
+   ✓ APPT-FINITE 388ms
+ ↓ test/integration/last-attempt.test.ts (4 tests | 4 skipped)
+ ↓ test/integration/constraints.test.ts (30 tests | 30 skipped)
+ ↓ test/integration/migrations.test.ts (58 tests | 58 skipped)
+ ↓ test/integration/tenant-fks.test.ts (64 tests | 64 skipped)
+ ↓ test/integration/vehicle-constraints.test.ts (10 tests | 10 skipped)
+
+ Test Files  1 passed | 9 skipped (10)
+      Tests  1 passed | 193 skipped (194)
+   Start at  12:23:52
+   Duration  6.04s (tests 58%, import 41%, transform 1%, worker 1%)
+
+     Import  29 modules were evaluated 37 times · 2.01s total, 41% of tracked time
+             ~434ms faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+owned cleanup (label keyloop.test.owner=keyloop-t2-a2153fb2-4961-4c73-bf17-44e18c1501cd): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 0

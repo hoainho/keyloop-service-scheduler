@@ -44,6 +44,7 @@ jobs:
       - run: npm run check:bootstrap
       - run: npm run docs:check -- T1
       - run: node tools/delivery/check-docs.mjs --self-test T1
+      - run: npm run docs:check -- T2 && node tools/delivery/check-docs.mjs --self-test T2
       - run: node tools/delivery/check-t1-wiring.mjs
       - run: node tools/delivery/check-bootstrap.mjs --self-test all
       - run: node tools/delivery/check-boundaries.mjs --self-test
@@ -144,6 +145,7 @@ jobs:
       - run: node tools/delivery/capture.mjs reports/ci/diagrams-audit.txt -- node tools/delivery/security/audit.mjs --target tools/delivery
       - run: node tools/delivery/capture.mjs reports/ci/diagrams-osv.txt -- node tools/delivery/security/osv.mjs --target tools/delivery
       - run: node tools/delivery/capture.mjs reports/ci/diagrams-render.txt -- npm run diagrams:render -- T1 --out reports/diagrams
+      - run: node tools/delivery/capture.mjs reports/ci/erd-render.txt -- npm run diagrams:render -- T2 --out reports/diagrams
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:

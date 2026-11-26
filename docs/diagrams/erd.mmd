@@ -1,0 +1,87 @@
+erDiagram
+    dealerships ||--o{ bays : tenant
+    dealerships ||--o{ technicians : tenant
+    dealerships ||--o{ service_types : tenant
+    dealerships ||--o{ customers : tenant
+    dealerships ||--o{ vehicles : tenant
+    dealerships ||--o{ technician_skills : tenant
+    dealerships ||--o{ appointments : tenant
+    dealerships ||--o{ outbox_events : tenant
+    customers ||--o{ vehicles : "tenant and owner"
+    technicians ||--o{ technician_skills : "tenant and technician"
+    service_types ||--o{ technician_skills : "tenant and service version"
+    customers ||--o{ appointments : "tenant and customer"
+    vehicles ||--o{ appointments : "tenant vehicle and owner"
+    technicians ||--o{ appointments : "tenant and technician"
+    bays ||--o{ appointments : "tenant and bay"
+    service_types ||--o{ appointments : "tenant version and duration"
+    technician_skills ||--o{ appointments : "tenant technician and service"
+    appointments ||--o{ outbox_events : "tenant and stable appointment ID"
+
+    dealerships {
+        uuid id PK
+        text name
+        text timezone "tenant IANA zone"
+        jsonb weekly_opening_hours "seven local-day arrays"
+    }
+    bays {
+        uuid id PK
+        uuid dealership_id FK,UK
+        text label
+    }
+    technicians {
+        uuid id PK
+        uuid dealership_id FK,UK
+        text label
+    }
+    service_types {
+        uuid id PK "UUID is immutable duration version identity"
+        uuid dealership_id FK,UK
+        text name
+        integer minutes UK "positive"
+    }
+    technician_skills {
+        uuid dealership_id PK,FK
+        uuid technician_id PK,FK
+        uuid service_type_id PK,FK
+    }
+    customers {
+        uuid id PK
+        uuid dealership_id FK,UK
+        text reference "artificial only"
+    }
+    vehicles {
+        uuid id PK
+        uuid dealership_id FK,UK
+        uuid customer_id FK,UK
+        text reference "artificial only"
+    }
+    appointments {
+        uuid id PK
+        uuid dealership_id FK,UK
+        uuid customer_id FK
+        uuid vehicle_id FK
+        uuid service_type_id FK
+        uuid technician_id FK
+        uuid bay_id FK
+        integer duration_minutes FK "positive service snapshot"
+        timestamptz start_at "finite"
+        timestamptz end_at "finite and exact duration"
+        tstzrange during "GENERATED ALWAYS STORED half-open"
+        text status "confirmed or cancelled"
+        integer version "positive default 1"
+        timestamptz created_at "finite"
+        timestamptz cancelled_at "NULL only when confirmed"
+    }
+    outbox_events {
+        uuid id PK
+        uuid dealership_id FK,UK
+        uuid appointment_id FK,UK
+        integer appointment_version UK "event aggregate version"
+        text event_type UK
+        integer schema_version "payload v1"
+        timestamptz occurred_at "finite"
+        jsonb payload "only matching appointmentId"
+        uuid request_id "server-generated provenance"
+        text traceparent "NULL or canonical active context"
+    }
