@@ -187,6 +187,11 @@ describe('T0-19 offline preload', () => {
     ['missing-blob', 'download failed', 0],
     ['tag-collision', 'conflicting tag', 0],
     ['wrong-rootfs', 'loaded identity mismatch', 1],
+    ['daemon-offline', 'Cannot connect to the Docker daemon', 0],
+    ['wrong-ref', 'No such image: unrelated:tag', 0],
+    ['ambiguous', 'request failed: No such image:', 0],
+    ['wrong-status', 'No such image:', 0],
+    ['docker28', 'verified tag', 2],
     ['ok', 'verified tag', 2],
   ] as const)(
     'host preload %s checks both archives before load and verifies the daemon',
@@ -227,6 +232,14 @@ describe('T0-19 offline preload', () => {
           '  "image inspect") ref="$3"; img=postgres; [[ "$ref" != testcontainers/ryuk* ]] || img=ryuk',
           '    if [[ "$CASE" == tag-collision && "$ref" == testcontainers/ryuk:0.14.0 ]]; then cat "$STATE/other.json"; exit 0; fi',
           '    if [[ "$ref" != *@* && -f "$STATE/$img.tar.loaded" ]]; then cat "$STATE/inspect.json"; exit 0; fi',
+          '    case "$CASE" in',
+          '      daemon-offline) echo "Cannot connect to the Docker daemon" >&2; exit 1;;',
+          '      wrong-ref) echo "Error response from daemon: No such image: unrelated:tag" >&2; exit 1;;',
+          '      ambiguous) echo "request failed: No such image: $ref" >&2; exit 1;;',
+          '      wrong-status) echo "Error response from daemon: No such image: $ref" >&2; exit 2;;',
+          '      registered) cat "$STATE/inspect.json"; exit 0;;',
+          '      docker28) echo "Error response from daemon: No such image: $ref" >&2; exit 1;;',
+          '    esac',
           '    echo "Error: No such image: $ref" >&2; exit 1;;',
           '  *) exit 98;;',
           'esac',
@@ -274,12 +287,12 @@ describe('T0-19 offline preload', () => {
         },
       );
       expect(result.stdout + result.stderr).toContain(diagnostic);
-      expect(result.status).toBe(scenario === 'ok' ? 0 : 1);
+      expect(result.status).toBe(loads === 2 ? 0 : 1);
       const log = join(dir, 'commands');
       const commands = existsSync(log) ? readFileSync(log, 'utf8') : '';
       const loadCommands = commands.match(/^load -i /gm) ?? [];
       expect(loadCommands).toHaveLength(loads);
-      if (scenario !== 'ok') {
+      if (loads !== 2) {
         console.log(
           scenario,
           'exit',
@@ -295,8 +308,38 @@ describe('T0-19 offline preload', () => {
           'failed acquisition must allow retry at the same destination',
         ).toBe(false);
       expect(result.stdout + result.stderr).not.toContain('fixture-token');
-      if (scenario === 'ok') {
+      if (loads === 2) {
         expect(result.stdout).toContain('digest lookup absent');
+        const proofDir = join(dir, 'out');
+        const startup = (mockCase: string = scenario) =>
+          spawnSync(
+            process.execPath,
+            [join(dir, 'scripts/images/load-images.mjs'), platform, '--startup-image'],
+            {
+              cwd: proofDir,
+              encoding: 'utf8',
+              env: {
+                ...process.env,
+                PATH: bin + ':' + process.env.PATH,
+                CASE: mockCase,
+                STATE: dir,
+              },
+            },
+          );
+        const selected = startup();
+        expect(selected.stdout.trim(), selected.stderr).toBe(lock.postgres.tag);
+        expect(selected.status).toBe(0);
+        const qualified = startup('registered');
+        expect(qualified.status, qualified.stderr).toBe(0);
+        expect(qualified.stdout.trim()).toBe(lock.postgres.tag + '@' + digest(index));
+        writeFileSync(
+          join(dir, 'inspect.json'),
+          JSON.stringify([{ ...identity, RootFS: { Layers: [...diffIds].reverse() } }]),
+        );
+        const changed = startup();
+        expect(changed.status).toBe(1);
+        expect(changed.stderr).toContain('identity mismatch');
+        expect(readFileSync(log, 'utf8').match(/^load -i /gm)).toHaveLength(2);
         for (const name of ['postgres', 'ryuk'])
           expect(existsSync(join(dir, 'out', name + '.tar'))).toBe(true);
       }

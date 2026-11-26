@@ -1,0 +1,29 @@
+Hosted excerpts at 03c2fac2e492d8fc125a8fc3f3725a6ff2bf3892. Push 45805382272, pull_request 45807205114.
+
+Push static, job 139859120400
+2026-11-26T10:53:38.4580870Z 5 upgraded, 99 newly installed, 0 to remove and 86 not upgraded.
+2026-11-26T10:53:38.4582852Z Need to get 105 MB of archives.
+2026-11-26T11:00:55.4717320Z ##[error]The operation was canceled.
+
+Push submission, job 139859120285
+2026-11-26T10:53:15.7050308Z 5 upgraded, 99 newly installed, 0 to remove and 86 not upgraded.
+2026-11-26T10:53:15.7051566Z Need to get 105 MB of archives.
+2026-11-26T11:03:39.5727293Z availability.mp4 15.56 seconds, decoded
+2026-11-26T11:03:39.7437209Z booking.mp4 4.8 seconds, decoded
+2026-11-26T11:03:39.9060044Z race.mp4 7.4 seconds, decoded
+2026-11-26T11:03:40.0634112Z idempotency.mp4 4.88 seconds, decoded
+2026-11-26T11:03:40.2100192Z cancel.mp4 4.84 seconds, decoded
+2026-11-26T11:03:40.3921094Z swagger.webm 9.84 seconds, decoded
+2026-11-26T11:03:40.6379135Z observability.webm 12.08 seconds, decoded
+2026-11-26T11:03:40.6379848Z Submission links, narrative, replay command and seven decoded clips passed
+2026-11-26T11:03:47.3999144Z verified postgres linux/amd64 config sha256:a3c40a6a77a9a545ed6d766860c45f82ab8bc254148266e56c4139f91beec635
+2026-11-26T11:03:48.6860704Z verified ryuk linux/amd64 config sha256:9a5f93e8f9300530b91866bcf41c0b8a5d72f0e5a7b4365167a48df9816cd36e
+2026-11-26T11:03:54.6415325Z verified postgres linux/amd64 config sha256:a3c40a6a77a9a545ed6d766860c45f82ab8bc254148266e56c4139f91beec635
+2026-11-26T11:03:54.6756358Z docker image inspect postgres:16-alpine failed: Error response from daemon: No such image: postgres:16-alpine
+2026-11-26T11:03:54.7549535Z ##[error]Process completed with exit code 1.
+
+Pull request submission, job 139865484053
+2026-11-26T11:05:03.1445542Z Need to get 105 MB of archives.
+2026-11-26T11:07:21.3670354Z Submission links, narrative, replay command and seven decoded clips passed
+2026-11-26T11:07:35.4194731Z docker image inspect postgres:16-alpine failed: Error response from daemon: No such image: postgres:16-alpine
+2026-11-26T11:07:35.4638791Z ##[error]Process completed with exit code 1.

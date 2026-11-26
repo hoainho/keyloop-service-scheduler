@@ -27,7 +27,7 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm run typecheck
-      - run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - run: bash tools/media/install-linux-ffmpeg.sh
       - run: npm run test:unit
       - run: npm run build
       - run: npm run check:boundaries
@@ -218,12 +218,14 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - run: bash tools/media/install-linux-ffmpeg.sh
       - run: npm ci
-      - run: npm run smoke:readme
       - run: npm run evidence:check
       - run: node tools/delivery/capture.mjs reports/ci/preload.txt -- bash scripts/preload-images.sh --platform linux/amd64 --output reports/preload
       - run: node tools/delivery/capture.mjs reports/ci/preload-sql.txt -- npm run test:integration -- test/integration/preload-images.test.ts -t T0-19
+        env:
+          KEYLOOP_T9_VERIFIED_PRELOAD: '1'
+      - run: npm run smoke:readme
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:

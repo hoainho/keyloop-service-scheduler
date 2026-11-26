@@ -1,7 +1,7 @@
 // CWD is the acquisition run's private stage. Both archives pass the independent
 // verifier and both current tags are inspected before the first daemon mutation.
 import { execFileSync, spawnSync } from 'node:child_process';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import lock from '../../tools/images.lock.json' with { type: 'json' };
@@ -14,7 +14,11 @@ function inspect(ref) {
   const result = spawnSync('docker', ['image', 'inspect', ref], bounded);
   if (result.error) throw result.error;
   if (result.status !== 0) {
-    if (result.status === 1 && result.stderr.trim() === 'Error: No such image: ' + ref) return null;
+    const missing = [
+      'Error: No such image: ' + ref,
+      'Error response from daemon: No such image: ' + ref,
+    ];
+    if (result.status === 1 && missing.includes(result.stderr.trim())) return null;
     throw new Error('docker image inspect ' + ref + ' failed: ' + result.stderr.trim());
   }
   const [image] = JSON.parse(result.stdout);
@@ -92,8 +96,33 @@ function load() {
   }
   writeFileSync('proof.json', JSON.stringify(proof, null, 2) + '\n', { flag: 'wx' });
 }
+// Used only by the submission SQL fixture, immediately before Testcontainers starts.
+function startupImage() {
+  if (!['linux/amd64', 'linux/arm64'].includes(platform)) throw new Error('unsupported platform');
+  const proof = JSON.parse(readFileSync('proof.json', 'utf8'));
+  let postgres = lock.postgres.tag + '@' + lock.postgres.index;
+  for (const pin of Object.values(lock)) {
+    const ref = pin.tag.split(':')[0] + '@' + pin.index;
+    const expected = pin.platforms[platform].config;
+    const rows = proof.filter(
+      (row) => row.tag === pin.tag && row.ref === ref && row.expected === expected,
+    );
+    if (rows.length !== 1) throw new Error('missing or duplicate preload identity for ' + ref);
+    const { tag, digest } = rows[0].after;
+    if (!Array.isArray(tag.rootfs) || !tag.rootfs.length)
+      throw new Error('missing ordered rootfs for ' + ref);
+    checkIdentity(pin.tag, tag, expected, tag.rootfs);
+    checkIdentity(pin.tag, inspect(pin.tag), expected, tag.rootfs);
+    const current = inspect(ref);
+    if (current || digest !== null) checkIdentity(ref, current, expected, tag.rootfs);
+    if (pin === lock.postgres && !current) postgres = pin.tag;
+  }
+  console.log(postgres);
+}
+
 try {
-  load();
+  if (process.argv[3] === '--startup-image') startupImage();
+  else load();
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;

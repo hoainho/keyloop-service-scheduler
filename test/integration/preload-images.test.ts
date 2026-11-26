@@ -12,7 +12,9 @@ const title =
 it(
   title,
   async () => {
-    const { db, proxy, ready } = await startDatabaseWithProxy();
+    const { db, proxy, ready } = await startDatabaseWithProxy({
+      verifiedPreload: process.env.KEYLOOP_T9_VERIFIED_PRELOAD === '1',
+    });
     const field = (id: string, format: string) =>
       dockerSync(['container', 'inspect', '--format', format, id]);
     let volumes: string[];
