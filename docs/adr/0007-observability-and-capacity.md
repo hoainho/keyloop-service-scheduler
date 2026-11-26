@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted as design (Nho, `746e1e3dfe74b89bfd11414c97fd35739145ee57`). Only the readiness part is implemented (T0); traces, metrics and dashboards are T7 and load evidence is T8.
+Proposed for T1 review. Nho approved the upstream architecture at `746e1e3dfe74b89bfd11414c97fd35739145ee57`. T0 implements readiness. T7 supplies telemetry and T8 supplies load evidence.
 
 ## Context
 
@@ -31,4 +31,4 @@ A scheduler must say whether it is healthy, whether it is close to its limits, a
 
 ## Where to verify
 
-Today: `test/integration/readiness.pg.test.ts` and `test/unit/readiness.test.ts` (500 ms deadline, saturation, stalled DB, cleanup). Not yet written: T7 `observability.test.ts`, `observability:check` with an inert-alert fixture, promtool fire and quiet fixtures; T8 local k6 run, `resilience.test.ts`.
+Today: `test/integration/readiness.pg.test.ts` and `test/unit/readiness.test.ts` (exact 500 ms on a fake clock, separate pool under saturation, external 1,500 ms ceiling for a stalled DB, cleanup). Not yet written: T7 `observability.test.ts`, `observability:check` with an inert-alert fixture, promtool fire and quiet fixtures; T8 local k6 run, `resilience.test.ts`.

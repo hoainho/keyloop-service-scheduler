@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted as design (Nho, `746e1e3dfe74b89bfd11414c97fd35739145ee57`). Implementation is T4. The Should-tier event cut policy below is part of this decision.
+Proposed for T1 review. Nho approved the upstream architecture at `746e1e3dfe74b89bfd11414c97fd35739145ee57`. T4 implements booking and the required outbox event.
 
 ## Context
 
@@ -20,11 +20,11 @@ Two clients can book the same slot at once, a response can be lost after commit,
 On one checked-out client, never transactional `pool.query`:
 
 1. Validate, normalize and hash the request; establish the trusted tenant before any DB access; take bounded admission (6 global, 2 per dealership, 20 queued, FIFO per tenant; overflow 503 with `Retry-After`). Then `BEGIN ISOLATION LEVEL READ COMMITTED` explicitly, so a role default of `REPEATABLE READ` cannot change behavior.
-2. Reserve the idempotency key scoped by `(dealership_id, subject_id, operation, key)`. Same hash replays the stored 201 body before any availability check; a different hash is 409 `idempotency_conflict`. Failures are never retained as successes. Replay window 24 hours from the committed record, not extended by replay.
+2. Check that the requested dealership matches the trusted tenant and verify the scoped dealership exists before reserving or replaying `(dealership_id, subject_id, operation, key)`. A matching hash returns the original 201 body and Location before time or availability checks. A changed hash immediately returns 409 `idempotency_conflict` with `alternatives: []`. ADR 0006 applies the same key scope to an authorized reschedule and its stored 200. Failures are never retained as successes. Replay window 24 hours from the committed record, not extended by replay.
 3. Lock the dealership `FOR NO KEY UPDATE` (so inserts of referencing rows still progress), then read catalog, ownership, vehicle, hours, skills and occupancy. The occupancy read is never before the lock.
 4. Domain chooses resources (ADR 0005). Insert appointment, the required `AppointmentConfirmed` outbox row and the stored response; commit; then respond. Enqueue, never publish.
 5. Retry the **whole** transaction only for external-writer `23P01` or deadlock `40P01`, at most 3 attempts inside the 4-second mutation phase. Lock timeout `55P03`, admission or connection failure, or an exhausted budget is 503. A genuine fresh no-capacity result is 409. Ordinary `READ COMMITTED` scheduling does not produce `40001`; an unexpected one is reported as 503.
-6. After a conflict rollback, a fresh read-only `REPEATABLE READ` snapshot yields up to 3 non-overlapping alternatives across at most 7 local dates, excluding vehicle-busy slots; advisory, not held.
+6. Only a scheduling conflict triggers an alternatives search. Roll back first, then take a fresh read-only `REPEATABLE READ` snapshot for the same dealership and service version. Offer up to 3 non-overlapping alternatives over at most 7 local dates, excluding confirmed vehicle occupancy. An empty search returns 409 with `[]`. An unavailable snapshot or expired one-second search budget returns 503. The suggestions are advisory.
 
 **Events.** `AppointmentConfirmed` (version 1) is **mandatory** and commits with the booking. `AppointmentCancelled` and `AppointmentRescheduled` are Should-tier (T5), atomic with their change, with one assertion per path. **Cut policy:** if the schedule slips, these two are the first Should item to cut, before their optional tests are authored; the consequence is that DMS lifecycle events for cancel and reschedule would be unsupported. The cut is recorded here, never silent, and never deletes an existing test.
 

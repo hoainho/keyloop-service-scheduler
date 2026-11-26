@@ -1,0 +1,50 @@
+utc: 2026-11-26T01:15:08.101Z
+cwd: <repo>
+base: 9de071269192bd421bd9a95e38c127648d4ecc97
+head: 9de071269192bd421bd9a95e38c127648d4ecc97 (worktree dirty: 1 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: bash docs/evidence/T1/correction-controls.sh
+---
+exit 1: capture not-a-keyloop-commit
+PASS test 1 -ne 0
+FAIL cmp -s <tmp>/tmp.jmiSMrqS4P/base-before docs/evidence/T1/base-sha.txt
+FAIL test ! -e <tmp>/tmp.jmiSMrqS4P/calls
+FAIL test ! -e docs/evidence/T1/T1-08-clean-render-da17e53.txt
+exit 1: capture da17e53de37ed05d78da09fc12c4504db1e692cc
+PASS test 1 -ne 0
+FAIL cmp -s <tmp>/tmp.jmiSMrqS4P/base-before docs/evidence/T1/base-sha.txt
+FAIL test ! -e <tmp>/tmp.jmiSMrqS4P/calls
+FAIL test ! -e docs/evidence/T1/T1-08-clean-render-da17e53.txt
+exit 1: capture da17e53de37ed05d78da09fc12c4504db1e692cc
+FAIL test ! -e docs/evidence/T1/T1-08-clean-render-da17e53.txt
+exit 1: node tools/delivery/check-docs.mjs T1
+PASS test 1 -eq 1
+PASS grep -q T1-LINK:.*missing docs/evidence/T1/T1-08-clean-render-da17e53.txt <tmp>/tmp.jmiSMrqS4P/output
+exit 0: node tools/delivery/check-docs.mjs T1
+FAIL test 0 -eq 1
+FAIL grep -q T1-.*empty docs/evidence/T1/T1-08-clean-render-da17e53.txt <tmp>/tmp.jmiSMrqS4P/output
+exit 0: node tools/delivery/check-docs.mjs T1
+FAIL test 0 -eq 1
+FAIL grep -q T1-DIAGRAM-booking-sequence:.*does not embed <tmp>/tmp.jmiSMrqS4P/output
+exit 0: node tools/delivery/check-docs.mjs T1 --fixture
+FAIL test 0 -eq 2
+FAIL grep -q ^usage: <tmp>/tmp.jmiSMrqS4P/output
+exit 0: node tools/delivery/render-diagrams.mjs T1 --fixture
+FAIL test 0 -eq 2
+FAIL grep -q ^usage: <tmp>/tmp.jmiSMrqS4P/output
+exit 1: npm run docs:check -- T1
+FAIL test 1 -eq 0
+exit 2: npm run diagrams:render -- T1 --out reports/diagrams
+
+> keyloop-service-scheduler@0.0.0 diagrams:render
+> node tools/delivery/render-diagrams.mjs T1 --out reports/diagrams
+
+Mermaid CLI missing: run npm ci --prefix tools/delivery
+FAIL test 2 -eq 0
+FAIL test -s reports/diagrams/booking-sequence.png
+FAIL test -s reports/diagrams/container.png
+FAIL test -s reports/diagrams/context.png
+---
+exit status: 1

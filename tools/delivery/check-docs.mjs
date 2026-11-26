@@ -4,8 +4,9 @@
 // Fixtures sabotage an in-memory copy of the real files and run the SAME validate() as the real check.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = new URL('../../', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const D = 'docs/system-design.md';
 const ADR = 'docs/adr/';
 const PARTS = ['Status', 'Context', 'Options', 'Decision', 'Consequences', 'Where to verify'];
@@ -44,7 +45,7 @@ adr-without-consequences | T1-ADR-0004 | ${ADR}0004-transaction-idempotency-outb
 adr0005-without-tie-fixture | T1-ADR-0005 | ${ADR}0005-calendar-and-nonoverlapping-slots.md | EQUAL-SKILL-TIE | TIE
 adr0002-without-vehicle-constraint | T1-ADR-0002 | ${ADR}0002-layering-and-postgres-authority.md | appt_vehicle_no_overlap | x
 missing-diagram-png | T1-DIAGRAM-container | docs/diagrams/container.png
-diagram-not-embedded | T1-DIAGRAM-booking-sequence | ${D} | (diagrams/booking-sequence.png) | (diagrams/x.png)
+diagram-not-embedded | T1-DIAGRAM-booking-sequence | ${D} | ![Booking sequence] | [Booking sequence]
 broken-link | T1-LINK | ${D} | (adr/0001-private-repo-security.md) | (adr/0001-gone.md)
 `;
 const rows = (spec) =>
@@ -71,10 +72,28 @@ function section(text, keyword) {
   return lines.slice(start, end === -1 ? undefined : end).join('\n');
 }
 
+// The SDD embeds each diagram on its own line, outside comments and code blocks.
+function embeddedDiagrams(design) {
+  const embeds = new Set();
+  let fence = '';
+  for (const line of design.replace(/<!--[^]*?(?:-->|$)/g, '').split('\n')) {
+    const marker = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
+    if (marker) {
+      if (!fence) fence = marker[1];
+      else if (marker[1].startsWith(fence) && !marker[2].trim()) fence = '';
+    } else if (!fence) {
+      const image = /^ {0,3}!\[[^\]\n]*\]\((diagrams\/[\w-]+\.png)\)[ \t]*$/.exec(line);
+      if (image) embeds.add(image[1]);
+    }
+  }
+  return embeds;
+}
+
 function validate(files) {
   const errors = [];
   const text = (rel) => files.get(rel)?.toString('utf8') ?? null;
   const design = text(D) ?? '';
+  const embeds = embeddedDiagrams(design);
   const lacks = (id, body, terms) =>
     terms.forEach((t) => body.includes(t) || errors.push(`${id}: lacks "${t}"`));
   if (!design) errors.push(`T1-DESIGN: ${D} is missing`);
@@ -97,7 +116,7 @@ function validate(files) {
       const png = files.get(`docs/diagrams/${name}.png`);
       if (!text(`docs/diagrams/${name}.mmd`)?.trimStart().startsWith(kind2))
         errors.push(`${id}: ${name}.mmd missing or not a ${kind2}`);
-      if (!design.includes(`(diagrams/${name}.png)`))
+      if (!embeds.has(`diagrams/${name}.png`))
         errors.push(`${id}: ${D} does not embed ${name}.png`);
       if (!png || png.length < 1000 || png.readUInt32BE(0) !== 0x89504e47)
         errors.push(`${id}: ${name}.png missing or not a PNG`);
@@ -119,6 +138,12 @@ function validate(files) {
       const target = parts.join('/');
       if (!files.has(target) && !statSync(join(ROOT, target), { throwIfNoEntry: false })) {
         errors.push(`T1-LINK: ${rel} links to missing ${target}`);
+      } else if (
+        rel === 'docs/evidence/T1/README.md' &&
+        target.endsWith('.txt') &&
+        !files.get(target)?.toString().trim()
+      ) {
+        errors.push(`T1-EVIDENCE: ${rel} links to empty ${target}`);
       }
     }
   }
@@ -134,10 +159,15 @@ function check(id) {
   return validate(files);
 }
 
-const [first, second, third] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const [first, second, third] = args;
 const task = first === '--self-test' ? second : first;
 const out = (s) => process.stdout.write(`${s}\n`);
-if (task !== 'T1' || (third !== undefined && !FIXTURES.has(third))) {
+const validArgs =
+  (first === '--self-test' && args.length === 2) ||
+  (first === 'T1' &&
+    (args.length === 1 || (args.length === 3 && second === '--fixture' && FIXTURES.has(third))));
+if (task !== 'T1' || !validArgs) {
   process.stderr.write(
     `usage: check-docs.mjs T1 [--fixture <${[...FIXTURES.keys()].join('|')}>] | --self-test T1\n`,
   );

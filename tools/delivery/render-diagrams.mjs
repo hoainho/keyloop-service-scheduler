@@ -12,14 +12,17 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = new URL('../../', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const SOURCE = join(ROOT, 'docs/diagrams');
-const CLI = new URL('./node_modules/@mermaid-js/mermaid-cli/src/cli.js', import.meta.url).pathname;
+const CLI = fileURLToPath(
+  new URL('./node_modules/@mermaid-js/mermaid-cli/src/cli.js', import.meta.url),
+);
 const argv = process.argv.slice(2);
 const option = (name) => (argv.includes(name) ? argv[argv.indexOf(name) + 1] : undefined);
 const fixture = option('--fixture');
-if (argv[0] !== 'T1' || (fixture && fixture !== 'unterminated-label')) {
+if (argv[0] !== 'T1' || (argv.includes('--fixture') && fixture !== 'unterminated-label')) {
   console.error('usage: render-diagrams.mjs T1 [--out <dir>] [--fixture unterminated-label]');
   process.exit(2);
 }

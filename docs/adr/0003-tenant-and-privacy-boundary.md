@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted as design (Nho, `746e1e3dfe74b89bfd11414c97fd35739145ee57`). Not implemented: tenant context arrives with T2 fixtures and T6 verified tokens.
+Proposed for T1 review. Nho approved the upstream architecture at `746e1e3dfe74b89bfd11414c97fd35739145ee57`. T2 supplies trusted fixtures and T6 supplies verified tokens.
 
 ## Context
 

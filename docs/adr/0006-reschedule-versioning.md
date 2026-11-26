@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted as design (Nho, `746e1e3dfe74b89bfd11414c97fd35739145ee57`). Implementation is T5; the duration versioning rule constrains the T2 schema.
+Proposed for T1 review. Nho approved the upstream architecture at `746e1e3dfe74b89bfd11414c97fd35739145ee57`. T5 implements reschedule and cancellation.
 
 ## Context
 
@@ -17,10 +17,11 @@ A customer moves an appointment. If the move is a cancel followed by a create in
 
 ## Decision
 
-- **Reschedule** (`POST /appointments/:id/reschedule`, with `dealershipId`, `startAt`, `expectedVersion` and a required `Idempotency-Key`) cannot change service, customer, vehicle or dealership. One client, one transaction: reserve the operation-scoped key, lock the dealership, lock the scoped appointment (tenant then appointment, the same order as cancel), require `confirmed` and the expected version, compute the new pair excluding this appointment's old interval and the vehicle's own occupancy, write old values to `appointment_revisions`, update the same row and increment `version`, enqueue one `AppointmentRescheduled` event if that Should item is retained, store the response, commit.
-- A cross-tenant target never allocates. Stale version or conflict is 409 with the original booking intact and fresh alternatives that exclude itself.
+- **Scope and replay.** `POST /appointments/:id/reschedule` takes `dealershipId`, `startAt`, `expectedVersion` and a required `Idempotency-Key`. The service, customer, vehicle and dealership are fixed. Reject an explicit tenant mismatch with 403. On one client in a bounded `READ COMMITTED` transaction, verify the source appointment and target dealership in the authorized tenant before reserving or replaying the subject- and operation-scoped key (ADR 0004). Unknown and foreign objects both yield 404. A matching hash returns the stored 200 before checking the current version. A changed hash immediately returns 409 `idempotency_conflict` with `alternatives: []`.
+- **New move.** Lock the dealership, then the scoped appointment, in the same order as cancel. Require confirmed status and the expected version. During allocation exclude only the source appointment's old interval. Every other confirmed interval remains busy, including those for this vehicle on another bay or technician. Write prior values to `appointment_revisions`, update the same row and increment its version, enqueue one `AppointmentRescheduled` event if retained, store the 200 response and commit.
+- **Scheduling conflict.** A stale version or unavailable slot rolls back all changes from this attempt. Only after rollback, search a fresh snapshot under ADR 0004 for alternatives, excluding only the source appointment from occupancy. Return 409 with the results (possibly empty), or 503 if the snapshot is unavailable or the one-second budget expires.
 - **Cancel** is idempotent: returns the current record (200), keeps the first `cancelled_at`; rebooking creates a new ID. Past cancellation is allowed; reschedule requires a future start and a confirmed appointment.
-- **Duration versioning.** The catalog has no mutable application API. A duration change creates a **new service-type UUID** (identity is the catalog version) with its skills added by an explicit migration; a referenced row's minutes are never updated. Appointments and revisions keep their original service ID and duration snapshot; a reschedule keeps the original duration. Foreign keys use `ON UPDATE RESTRICT`, so even direct SQL cannot edit it.
+- **Duration versioning.** The catalog has no mutable application API. Unused rows allow duration corrections. Changing an established duration creates a **new service-type UUID** (identity is the catalog version) with its skills added by an explicit migration; a referenced row's minutes are never updated. Appointments and revisions keep their original service ID and duration snapshot; a reschedule keeps the original duration. Foreign keys use `ON UPDATE RESTRICT`, so even direct SQL cannot edit it.
 
 ## Consequences
 

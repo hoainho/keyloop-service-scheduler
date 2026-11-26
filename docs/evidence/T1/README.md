@@ -2,7 +2,7 @@
 
 System design, ADRs 0002–0007 and rendered architecture. Current parent: corrected green T0 `da17e53de37ed05d78da09fc12c4504db1e692cc` ([base-sha.txt](base-sha.txt)); original provisional base `0f84490` and its completed captures remain preserved. Branch `keyloop/t1-design`, one draft PR into `keyloop/t0-bootstrap`. Design approval `746e1e3` is not implementation acceptance; this worker does not self-approve T0.
 
-Current captures use `node tools/delivery/capture.mjs <file> -- <command>` with timestamp, base/head, versions, image mode, command and real exit status. Older captures retain the historical `scripts/capture.mjs` path. `local alternate image, Ryuk off` is a host-only diagnostic, never hosted authority. Reproduce the current SHA-suffixed set with `T1_BASE_SHA=da17e53de37ed05d78da09fc12c4504db1e692cc bash docs/evidence/T1/capture-all.sh`.
+Current captures use `node tools/delivery/capture.mjs <file> -- <command>` with timestamp, base/head, versions, image mode, command and real exit status. Older captures retain the historical `scripts/capture.mjs` path. `local alternate image, Ryuk off` is a host-only diagnostic, never hosted authority. In a disposable checkout containing the indexed evidence, reproduce the SHA-suffixed set with `T1_BASE_SHA=da17e53de37ed05d78da09fc12c4504db1e692cc bash docs/evidence/T1/capture-all.sh`.
 
 ## How the checks work (and their limits)
 
@@ -10,7 +10,7 @@ Current captures use `node tools/delivery/capture.mjs <file> -- <command>` with 
 - **Red fixtures** run the same checker after one deliberate defect on an in-memory copy of the real files, so red and green share one code path. The real-tree red runs the same checker against the base commit that has no T1 documents.
 - **Diagram render** `tools/delivery/render-diagrams.mjs T1`: the pinned official Mermaid CLI 12.2.0 parses and renders every source with a real browser, each bounded to 60 seconds. Parse success is not legibility; the PNGs were also viewed.
 - **Entry points.** `npm run docs:check -- T1` and `npm run diagrams:render -- T1` preserve checker scope; rendering requires `npm ci --prefix tools/delivery`. CI uses `--out reports/diagrams`; the committed PNGs are genuine local renders. Both child-lock scanners remain blocking.
-- **Size.** One 163-line documentation validator (about 45 data rows), an 82-line wiring acceptance checker and an 80-line mmdc wrapper; all delivery-only. Nick accepted the original validator size for review and carries that justification to Nho #42.
+- **Size.** One documentation validator with a data table, a wiring acceptance checker and an mmdc wrapper; all delivery-only. Nick accepted the original validator size for review and carries that justification to Nho #42.
 
 ## Criteria
 
@@ -32,3 +32,12 @@ Other evidence: original [45/45 inherited baseline](baseline-verify-0f84490.txt)
 
 - **Order of work.** Prose-before-validator is the one Nho-approved disclosed deviation: archived-base and controlled-omission evidence is retrospective, not original TDD. Real shared wiring was tested red before actual call-site edits and unchanged green afterward. Current-base captures use distinct SHA-suffixed files; completed provisional-base evidence was not overwritten or re-labelled.
 - **Not claimed.** No application, schema, API, auth, tracing or load behavior is implemented or tested by T1. The scratch spike did not prove Fastify or hosted tracing. T0 acceptance and the hosted result for this pull request are recorded in the pull request, not here.
+
+## Corrective review of 9de0712
+
+Both independent reviewers verified the exact clean head `9de071269192bd421bd9a95e38c127648d4ecc97` with 100 tests. Codex requested nine changes on Anthropic-derived material. Claude passed the prior OpenAI scope. [PR CI 45732522980](https://github.com/hoainho/keyloop-service-scheduler/actions/runs/45732522980) passed on merge checkout `5b65dad3b9addd4d4ab9a9582aebc2e4ae969b61` with three real PNGs. The Codex reviewer's first OSV download timed out (full command exit 3). Only the fresh successful run counts.
+
+- **Capture setup and preservation (findings 2–3).** The [same controls](correction-controls.sh) ran [before](correction-controls-red.txt) and [after](correction-controls-green.txt) the repair. In an isolated clone they supply an invalid ref, force a tar failure, record any downstream capture invocation, and remove or truncate the separately produced T1-08 file. Setup now returns the failing command's status before changing evidence. Required captures must contain data. Reproduction retains the independent T1-07 and T1-08 records and stages completed command output before replacing a capture. A [disposable positive reproduction](correction-reproduction.txt) ran the real commands and matched all 19 expected statuses, including both child scanners, before the final link check passed.
+- **Embeds, paths and usage (4, 7, 9).** Removing the booking image’s leading `!` leaves an ordinary link and now fails its diagram rule. A missing fixture ID exits 2. The same controls run the normal docs and three-PNG render commands in a Git checkout with a space in its name. They use the installed pinned child CLI.
+- **Semantic check (1, 5, 6, 8).** Compared ADRs 0002–0007 and SDD sections 1, 6, 8 and 10 with the architecture at `746e1e3` (lines 60–61, 134–141, 157–163 of the plan). The upstream decisions are approved and these six ADRs are proposed. Authorized scope precedes replay. An identical reschedule replays 200 before version validation. A changed hash returns 409 with empty alternatives immediately. Other confirmed vehicle intervals block allocation and alternatives. Only scheduling conflicts trigger a fresh snapshot after rollback, bounded to one second with 503 on expiry. The unit clock asserts 500 ms. The stalled-database integration asserts at most 1,500 ms.
+- **Scope.** This batch changes T1 delivery tooling, prose and evidence. It leaves the archived captures and the original prose-first chronology intact. The corrective code requires targeted independent review. Coordinator verification of stack integration remains open.

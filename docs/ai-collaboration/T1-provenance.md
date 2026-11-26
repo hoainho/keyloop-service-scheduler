@@ -1,6 +1,6 @@
 # T1 artifact provenance and independent-review routing
 
-**Current candidate content anchor:** `54e60ca96d38ef55c4aec85278f1da4aef4ffb10` on corrected green T0 `da17e53de37ed05d78da09fc12c4504db1e692cc`. The cumulative Git delta is **75 paths**: 71 additions and four modified inherited files. Every path and final changed source range is mapped below. The only subsequent change in this refresh commit is this provenance document, itself fully attributed to OpenAI R15; its containing/final reviewed SHA is recorded externally in the draft PR, avoiding a self-referential commit hash. No review pass or T0 acceptance is self-asserted.
+**Historical content anchor for the baseline map below:** `54e60ca96d38ef55c4aec85278f1da4aef4ffb10` on corrected green T0 `da17e53de37ed05d78da09fc12c4504db1e692cc`. The cumulative Git delta is **75 paths**: 71 additions and four modified inherited files. Every path and final changed source range is mapped below. The only subsequent change in this refresh commit is this provenance document, itself fully attributed to OpenAI R15; its containing/final reviewed SHA is recorded externally in the draft PR, avoiding a self-referential commit hash. No review pass or T0 acceptance is self-asserted.
 
 Historical anchors remain explicit: provisional parent `0f844903146705dd1d5d5e51d82d64b3f41dbaed`, saved T1 `a960c4b1c8043ff6d1e5bed65de14e2fd785bf9e`, initial provenance commit `88916881c65e4709393ec17f745d03cdd46ba185`, and rebased provenance head `98773f30adc47a2d6be65c4b64f78f8c421bdb23`. Rebase did not change original authorship or prose/validator chronology.
 
@@ -24,9 +24,9 @@ Historical anchors remain explicit: provisional parent `0f844903146705dd1d5d5e51
 
 The earlier draft statement “no fallback observed” and its single-model T1 table were incorrect. They are corrected in [the disjoint log entry](../evidence/T1/ai-log-entry.md) and [GenAI design note](../evidence/T1/genai-in-design.md). The corrected root AI log and reviewer README now reflect both actual serving models. Shared ownership was explicitly released by the coordinator for corrected green T0 `da17e53`.
 
-## Complete path and final-range map
+## Baseline path and range map at 9de0712
 
-One-based inclusive ranges refer to the current candidate content (plus this map-only refresh). Generated-file A/O identifies the invoking model, not the author of npm/scanner/database stdout or image bytes. Both vendor-directed reviews include mixed source and its generated derivations.
+One-based inclusive ranges in this table refer to the independently reviewed baseline at `9de0712`. The corrective overlay at the end supplies the current ranges for every changed path. Generated-file A/O identifies the invoking model, not the author of npm/scanner/database stdout or image bytes. Both vendor-directed reviews include mixed source and its generated derivations.
 
 | Changed path                                                                | Creation, edits or generated-output lineage                                                                                                                                                                                                      | Final-diff extent / surviving ranges                                                    | Event references                  |
 | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- | --------------------------------- |
@@ -206,5 +206,31 @@ UTC invocation times below come from persisted assistant entries. IDs are the fu
 - R04/R07: identical real wiring checker, red before shared edits and green afterward. R09: clean isolated Mermaid install plus normal npm render command succeeded. R11: all 19 expected current-base capture statuses matched, including actual invalid Mermaid parse exit 1, three valid PNGs, and blocking child-lock audit/OSV red and green.
 - Existing provisional captures retain their own UTC/head headers. R11 did not overwrite them. Candidate-wide clean verification, exact-head hosted CI and review outcomes are external evidence, never inferred from the older baseline or screenshot generation.
   **Coverage is complete, but identical retained text has unresolved intellectual provenance.** All 75 paths and changed source ranges are assigned or explicitly generated, not guessed. Whole-file replacement, formatter equality and last-generator metadata do not establish independent conception; mixed artifacts conservatively remain in both scopes.
-- **Required, not yet passed:** direct Claude Code reviews O-authored/touched hunks/derivations; direct Codex reviews A-authored/touched hunks/derivations. Each must run full clean-clone `npm ci && npm run verify` on the reviewed head. This worker did not dispatch or approve either review.
+- **Review requirement as recorded before the 9de0712 reviews:** direct Claude Code reviews O-authored/touched hunks/derivations; direct Codex reviews A-authored/touched hunks/derivations. Each must run full clean-clone `npm ci && npm run verify` on the reviewed head. This worker did not dispatch or approve either review.
 - Any later code, evidence, workflow, log or documentation fix reopens map coverage and exact-head gates. The root AI log now records both vendors and the approved retrospective prose-check deviation. No stale content anchor may be described as final reviewed-head provenance.
+
+## Corrective overlay on 9de0712
+
+The earlier tables document the 75 paths reviewed at `9de071269192bd421bd9a95e38c127648d4ecc97` against `da17e53`. Codex requested changes on Anthropic-derived material. Claude passed the OpenAI scope. Both exact-head full verifies passed 100 tests. The hosted PR merge-checkout evidence was accepted. These outcomes apply to the prior head.
+
+For this batch **C** denotes OpenAI `gpt-6.2-astra`, confirmed by the session metadata and turn records of direct Codex session `01a2156a-6ac8-7073-baa7-9527dcbd6129`. **A** and **O** retain their earlier meanings (Anthropic Sonnet 5.5 and OpenAI gpt-6.1-sol). The following inclusive ranges partition final text for changed paths. Each new or replaced line, including formatting, is C. Generated captures credit the invoking model. The earlier table records the removed lines and the Anthropic derivation of the OpenAI renderer and AI log. Unlisted paths retain their baseline ranges.
+
+- `docs/adr/0002-layering-and-postgres-authority.md` — A 1–4, 6–26, 28–33, 35–39 · C 5, 27, 34.
+- `docs/adr/0003-tenant-and-privacy-boundary.md` — A 1–4, 6–35 · C 5.
+- `docs/adr/0004-transaction-idempotency-outbox.md` — A 1–4, 6–22, 24–26, 28–40 · C 5, 23, 27.
+- `docs/adr/0005-calendar-and-nonoverlapping-slots.md` — A 1–4, 6–22, 24–40 · O 23 · C 5.
+- `docs/adr/0006-reschedule-versioning.md` — A 1–4, 6–19, 23, 25–35 · C 5, 20–22, 24.
+- `docs/adr/0007-observability-and-capacity.md` — A 1–4, 6–33 · C 5, 34.
+- `docs/ai-collaboration/log.md` — O 56–64 · C 65–66 · inherited 1–55.
+- `docs/evidence/T1/README.md` — A 1–2, 4, 6–11, 14–18, 28, 30–32, 34 · O 3, 12, 19–27, 29, 33 · C 5, 13, 35–43.
+- `docs/evidence/T1/capture-all.sh` — A 1, 3, 5, 15–16, 34–35, 37–55, 58, 60–63 · O 2, 13–14, 17–19, 24–25, 31–33, 66 · C 4, 6–12, 20–23, 26–30, 36, 56–57, 59, 64–65.
+- `docs/evidence/T1/correction-controls-green.txt` — C 1–53.
+- `docs/evidence/T1/correction-controls-red.txt` — C 1–50.
+- `docs/evidence/T1/correction-controls.sh` — C 1–83.
+- `docs/evidence/T1/correction-reproduction.txt` — C 1–31.
+- `docs/system-design.md` — A 1–6, 8–67, 71–88, 98–127, 129–166, 172–192 · O 167–171 · C 7, 68–70, 89–97, 128.
+- `tools/delivery/check-docs.mjs` — A 1–6, 8, 10–47, 49–74, 92–95, 97–118, 120–129, 133, 135–140, 147–161, 164–165, 171–193 · O 130–132, 134 · C 7, 9, 48, 75–91, 96, 119, 141–146, 162–163, 166–170.
+- `tools/delivery/render-diagrams.mjs` — O 1–14, 16, 18, 22–24, 26–83 · C 15, 17, 19–21, 25.
+- `docs/ai-collaboration/T1-provenance.md` — C 3, 27, 29, 209 and 211–236. O authored the other baseline lines.
+
+All corrections and their captures route to the independent Claude reviewer for the OpenAI delta. Mixed artifacts retain both prior review scopes. Independent acceptance of the corrected batch and coordinator verification of stack integration remain open.

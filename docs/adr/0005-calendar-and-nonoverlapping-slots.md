@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted as design (Nho M2 decision recorded on `746e1e3dfe74b89bfd11414c97fd35739145ee57`). Implementation is T3, which will refine this ADR with real property-test evidence.
+Proposed for T1 review. Nho approved the upstream architecture at `746e1e3dfe74b89bfd11414c97fd35739145ee57`. Nho's M2 allocation decision applies. T3 supplies property-test evidence.
 
 ## Context
 
