@@ -44,6 +44,50 @@ describe('evidence and report writers stay inside their owned root', () => {
     expect(existsSync(join(outside, 'new'))).toBe(false);
   });
 
+  it('T0-F3 fails closed on a dangling terminal symlink, even one pointing outside', () => {
+    const root = scratch();
+    const outside = scratch();
+    const target = join(outside, 'not-yet-created.txt');
+    symlinkSync(target, join(root, 'dangling.txt'));
+    expect(() => insideRoots(join(root, 'dangling.txt'), [root])).toThrow(/symlink|ambiguous/);
+    expect(existsSync(target)).toBe(false);
+  });
+
+  it('T0-F3 fails closed on a dangling parent symlink and on an unresolvable symlink loop', () => {
+    const root = scratch();
+    const outside = scratch();
+    symlinkSync(join(outside, 'missing-dir'), join(root, 'parent'));
+    expect(() => insideRoots(join(root, 'parent', 'new', 'file.txt'), [root])).toThrow(
+      /symlink|ambiguous/,
+    );
+    symlinkSync(join(root, 'loop-b'), join(root, 'loop-a'));
+    symlinkSync(join(root, 'loop-a'), join(root, 'loop-b'));
+    expect(() => insideRoots(join(root, 'loop-a', 'file.txt'), [root])).toThrow(
+      /symlink|ambiguous/,
+    );
+    expect(existsSync(join(outside, 'missing-dir'))).toBe(false);
+  });
+
+  it('T0-F3 the capture writer refuses a dangling symlink output without writing through it', () => {
+    const outside = scratch();
+    const target = join(outside, 'written-through.txt');
+    const link = join('reports', `f3-dangling-${process.pid}`);
+    mkdirSync('reports', { recursive: true });
+    symlinkSync(target, link);
+    try {
+      const r = spawnSync(
+        process.execPath,
+        ['tools/delivery/capture.mjs', link, '--', process.execPath, '-e', '0'],
+        { encoding: 'utf8' },
+      );
+      expect(r.status).not.toBe(0);
+      expect(`${r.stdout}${r.stderr}`).toMatch(/symlink|ambiguous/);
+      expect(existsSync(target)).toBe(false);
+    } finally {
+      rmSync(link, { force: true });
+    }
+  });
+
   it('T0-F3 resolves a symlinked root alias and accepts any one of several roots', () => {
     const real = scratch();
     const aliasParent = scratch();
