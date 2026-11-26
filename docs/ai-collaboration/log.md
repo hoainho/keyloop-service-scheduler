@@ -112,3 +112,7 @@ The coordinator returned the unpublished checkpoint after the cumulative verific
 ### T8 performance checkpoint
 
 OpenAI Codex GPT-6.2 Astra implemented and exercised the local-only load fixture from the released T7 commit. An initial negative run exposed a reconciliation query error and the fixed-arrival scheduler produced an extra boundary iteration. The author corrected the query, reserved disjoint warmup IDs and compared durable rows to observed successes. The full negative rerun exited 99 and the healthy run exited 0. [Metrics and transcripts](../evidence/T8/README.md)
+
+### T8 resilience, mutation and recording continuation
+
+The retained OpenAI Codex GPT-6.2 Astra author continued from `c9c7ebf`. Its scoped NanoBrain session query returned no results. Instrumenting the precommit barrier distinguished a successful SQL commit from an HTTP keep-alive socket that outlived the response. The author implemented the shutdown-only fix, verified durable commit and rollback on real PostgreSQL, fixed the pinned mutation runner invocation, and added a finite-opening regression that killed a previously timed-out domain mutant. Five child-lock OSV findings were resolved with scoped transitive pins. The author recorded live 30-second load and database restart replays with the verified macOS VHS kit. The measured 300-second load belongs to `96f59d6`. The independent review is pending. [T8 evidence](../evidence/T8/README.md)

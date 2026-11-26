@@ -22,7 +22,7 @@ The 300-second ordinary phase returned 6,000 availability successes and 1,501 ne
 
 Removing technician qualifications caused 1,501 booking conflicts and zero successes. Both the 30-second and 300-second phases exited 99 with identical thresholds. The first run also found a reserved SQL alias in the reconciliation query. [Corrected negative](LOAD-red.txt) · [First attempt](LOAD-first-attempt.txt)
 
-The [SQL omission controls](sql/) killed all ten approved omissions at the intended assertion and passed the identical tests after restoration. These real PostgreSQL results are separate from the pending domain mutation score.
+The [SQL omission controls](sql/) killed all ten approved omissions at the intended assertion and passed the identical tests after restoration. These ten PostgreSQL controls are counted separately from the [94.02% runtime-domain mutation score](#domain-mutation).
 
 ## PostgreSQL outage and SIGTERM
 
@@ -37,3 +37,12 @@ The pinned StrykerJS 10.1.1 and Vitest 5.1.2 kit ran in two workers against both
 The first full run reported a backwards loop increment as a timeout. The report gate refused it. A two-slot opening with a bounded observation of its closing time now kills the backwards walk with a finite-domain assertion. The final run killed 110 of 117 mutants (94.02%), with seven survivors, zero timeouts and zero uncovered mutants. [Rejected timeout](domain/rejected-timeout.txt) · [Full run](domain/full.txt) · [Survivors](domain/report.txt) · [JSON](domain/mutation.json) · [HTML](domain/mutation.html)
 
 A child-lock OSV scan found five advisories in transitive minimatch and qs. The tool-specific overrides pin the verified patched versions. [OSV before](domain/osv-initial.txt) · [OSV after](domain/osv-green.txt) · [npm audit](domain/audit-green.txt). The report reader rejects missing coverage, invalid JSON, truncated HTML, an empty run and any timed-out mutant. [Guard red](domain/guards-red.txt) · [Guard green](domain/guards-green.txt). The original launcher refused to resolve the tool executable through the scratch directory's external dependency symlink. [Original full invocation](DOMAIN-full.txt)
+
+## Native macOS recordings
+
+| Live replay | Decoded H.264 | Reproduction |
+| --- | --- | --- |
+| [Local load](load.mp4) | 59.16 s, 230,712 bytes | [Tape](load.tape) · [Decode and digest](load-recorded.txt) |
+| [Database outage and recovery](db-down.mp4) | 9.00 s, 58,041 bytes | [Tape](db-down.tape) · [Decode and digest](db-down-recorded.txt) |
+
+With the [pinned VHS v0.12.1 kit](../../../tools/media/README.md), Node 22.22.3 and a built service, run the capture tool with the selected tape and a fresh output filename. Both tapes run [the live replay](../../../scripts/replay-quality.sh). The load recording provisions a fresh fixture and exercises the same arrival rates for 30 seconds. The 300-second measurements above were taken separately at `96f59d6`. The database replay runs the actual stop, HTTP, recovery and durable-state assertions. Each completion message requires a successful command. [First load recording timeout](load-media.txt) · [First database recording timeout](db-media.txt)

@@ -1,0 +1,32 @@
+utc: 2026-11-26T09:51:13.331Z
+cwd: <repo>
+base: 3592142e62ad8ad1572f44f1b4b1c4dc4704b81d
+head: c575055bc84560368d78da1e73fe7bc386b527e0 (worktree dirty: 7 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: python3 tools/media/capture_terminal.py docs/evidence/T8/db-down.tape docs/evidence/T8/db-down.mp4
+---
+native macOS VHS v0.12.1
+ttyd version 1.7.7-unknown
+File: <repo>/docs/evidence/T8/db-down.tape
+Set Shell bash
+Set Width 1260
+Set Height 760
+Set FontSize 19
+Set TypingSpeed 25ms
+Set WaitTimeout 60s
+Hide 
+Type cd "$KEYLOOP_PROJECT_ROOT" && export PS1="$ " && clear
+Enter 1
+Sleep 500ms
+Show 
+Type bash scripts/replay-quality.sh db-down
+Enter 1
+Wait Screen Outage and recovery assertions passed
+Sleep 4s
+Creating capture.mp4...
+Host your GIF on vhs.charm.sh: vhs publish <file>.gif
+full decode passed: h264 1260x760, 9.000000 seconds, 58041 bytes, sha256 5a0b3756b682e7ac03b6c10a354a6fddfc2ff1950525380c0509880969a3ac0f
+---
+exit status: 0
