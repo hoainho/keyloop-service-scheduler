@@ -1,0 +1,158 @@
+utc: 2026-11-26T05:13:33.006Z
+cwd: <repo>
+base: 93ffefcfcc2117e0461c9815cec45f069ad77e5b
+head: d6e58d2562f35e35a76de3c4f684a499fdca72c8 (worktree dirty: 1 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: node_modules/.bin/vitest run test/unit/booking-request.test.ts --reporter=verbose --reporter=./test/helpers/require-executed-reporter.mjs
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+ × test/unit/booking-request.test.ts > typed booking preparation > UUID canonicalizes every ID 5ms
+   → expected { …(5) } to deeply equal { …(5) }
+ × test/unit/booking-request.test.ts > typed booking preparation > UUID rejects malformed UUID text in each position 1ms
+   → expected function to throw an error, but it didn't
+ × test/unit/booking-request.test.ts > typed booking preparation > INSTANT normalizes equivalent instants across UTC day boundaries 2ms
+   → expected '2032-03-01T05:30:00+05:45' to be '2032-02-29T23:45:00.000Z' // Object.is equality
+ × test/unit/booking-request.test.ts > typed booking preparation > INSTANT rejects invalid dates, implicit zones and sub-minute instants 0ms
+   → 2031-02-29T12:00:00Z
+ × test/unit/booking-request.test.ts > typed booking preparation > KEY accepts and preserves 1–128 printable ASCII characters only 4ms
+   → expected function to throw an error, but it didn't
+ × test/unit/booking-request.test.ts > typed booking preparation > HASH has a stable operation-specific SHA-256 vector after reordering and normalization 2ms
+   → expected 'afce5dd964d2292f3b6eebeebf3367145ff39…' to be '1fb21d0f0df61bdf4e08f823fe589a97b8510…' // Object.is equality
+ ✓ test/unit/booking-request.test.ts > typed booking preparation > HASH changes when any validated field changes, including swapped UUID roles 1ms
+ × test/unit/booking-request.test.ts > typed booking preparation > SCOPE separates subject, tenant, operation and key from payload identity 1ms
+   → expected { …(4) } to deeply equal { …(4) }
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/unit/booking-request.test.ts > typed booking preparation > UUID canonicalizes every ID
+AssertionError: expected { …(5) } to deeply equal { …(5) }
+
+- Expected
++ Received
+
+  {
+-   "customerId": "aaaaaaaa-aaaa-4bbb-8ccc-aaaaaaaaaaaa",
++   "customerId": "AAAAAAAA-AAAA-4BBB-8CCC-AAAAAAAAAAAA",
+    "dealershipId": "cccccccc-aaaa-4bbb-8ccc-cccccccccccc",
+    "serviceTypeId": "dddddddd-aaaa-4bbb-8ccc-dddddddddddd",
+    "startAt": "2032-02-29T23:45:00.000Z",
+    "vehicleId": "bbbbbbbb-aaaa-4bbb-8ccc-bbbbbbbbbbbb",
+  }
+
+ ❯ test/unit/booking-request.test.ts:24:74
+     22|   it('UUID canonicalizes every ID', () => {
+     23|     for (const [field, original] of ids) {
+     24|       expect(prepare({ ...body, [field]: original.toUpperCase() }).bod…
+       |                                                                          ^
+     25|     }
+     26|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  test/unit/booking-request.test.ts > typed booking preparation > UUID rejects malformed UUID text in each position
+AssertionError: expected function to throw an error, but it didn't
+ ❯ test/unit/booking-request.test.ts:36:58
+     34|         'g' + original.slice(1),
+     35|       ]) {
+     36|         expect(() => prepare({ ...body, [field]: bad })).toThrowError(…
+       |                                                          ^
+     37|       }
+     38|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  test/unit/booking-request.test.ts > typed booking preparation > INSTANT normalizes equivalent instants across UTC day boundaries
+AssertionError: expected '2032-03-01T05:30:00+05:45' to be '2032-02-29T23:45:00.000Z' // Object.is equality
+
+Expected: "2032-02-29T23:45:00.000Z"
+Received: "2032-03-01T05:30:00+05:45"
+
+ ❯ test/unit/booking-request.test.ts:48:58
+     46|       '2032-02-29T23:45:00-00:00',
+     47|     ]) {
+     48|       expect(prepare({ ...body, startAt }).body.startAt).toBe(body.sta…
+       |                                                          ^
+     49|     }
+     50|     expect(prepare({ ...body, startAt: '0099-01-02T00:00:00+01:00' }).…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  test/unit/booking-request.test.ts > typed booking preparation > INSTANT rejects invalid dates, implicit zones and sub-minute instants
+AssertionError: 2031-02-29T12:00:00Z
+ ❯ test/unit/booking-request.test.ts:75:60
+     73|       '9999-12-31T23:59:00-01:00',
+     74|     ]) {
+     75|       expect(() => prepare({ ...body, startAt }), startAt).toThrowErro…
+       |                                                            ^
+     76|     }
+     77|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  test/unit/booking-request.test.ts > typed booking preparation > KEY accepts and preserves 1–128 printable ASCII characters only
+AssertionError: expected function to throw an error, but it didn't
+ ❯ test/unit/booking-request.test.ts:87:56
+     85|     }
+     86|     for (const key of ['', 'a'.repeat(129), '\x00', 'valid\n', 'a\tb',…
+     87|       expect(() => prepareBooking(body, trusted, key)).toThrowError(in…
+       |                                                        ^
+     88|     }
+     89|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  test/unit/booking-request.test.ts > typed booking preparation > HASH has a stable operation-specific SHA-256 vector after reordering and normalization
+AssertionError: expected 'afce5dd964d2292f3b6eebeebf3367145ff39…' to be '1fb21d0f0df61bdf4e08f823fe589a97b8510…' // Object.is equality
+
+Expected: "1fb21d0f0df61bdf4e08f823fe589a97b8510fe231e2072003590c6fba096fbd"
+Received: "afce5dd964d2292f3b6eebeebf3367145ff39b2d376aac67c02e1d64531cce22"
+
+ ❯ test/unit/booking-request.test.ts:100:39
+     98|     });
+     99|     const digest = '1fb21d0f0df61bdf4e08f823fe589a97b8510fe231e2072003…
+    100|     expect(prepare(body).fingerprint).toBe(digest);
+       |                                       ^
+    101|     expect(prepare(reversed)).toEqual(prepare(body));
+    102|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  test/unit/booking-request.test.ts > typed booking preparation > SCOPE separates subject, tenant, operation and key from payload identity
+AssertionError: expected { …(4) } to deeply equal { …(4) }
+
+- Expected
++ Received
+
+  {
+-   "dealershipId": "cccccccc-aaaa-4bbb-8ccc-cccccccccccc",
++   "dealershipId": "CCCCCCCC-AAAA-4BBB-8CCC-CCCCCCCCCCCC",
+    "key": "C",
+    "operation": "book",
+    "subjectId": "fixture-A",
+  }
+
+ ❯ test/unit/booking-request.test.ts:129:25
+    127|       'C',
+    128|     );
+    129|     expect(a.namespace).toEqual({
+       |                         ^
+    130|       dealershipId: body.dealershipId,
+    131|       subjectId: 'fixture-A',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 1 passed (8)
+   Start at  12:13:33
+   Duration  900ms (transform 43%, tests 23%, import 21%, worker 13%)
+
+owned cleanup (label keyloop.test.owner=d56e45988073): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 1
