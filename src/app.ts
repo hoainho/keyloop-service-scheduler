@@ -1,7 +1,8 @@
 import { createLifecycle } from './application/lifecycle.js';
 import { createLifecycleStore } from './adapters/lifecycle-postgres.js';
 import { createBooking } from './application/booking.js';
-import { randomUUID } from 'node:crypto';
+import { observeRequest, requestId } from './adapters/observability/request.js';
+import type { SchedulerMetrics } from './adapters/observability/metrics.js';
 import { createBookingStore, type BookingOptions } from './adapters/booking-postgres.js';
 import { BookingAdmission } from './application/booking-admission.js';
 import { registerBooking } from './adapters/http/booking.js';
@@ -10,7 +11,7 @@ import { createAvailabilityReader } from './adapters/availability-postgres.js';
 import { ianaCalendar } from './adapters/calendar/iana-calendar.js';
 import { registerAvailabilityRoute } from './adapters/http/availability.js';
 import { createAvailability } from './application/availability.js';
-import Fastify, { type FastifyInstance } from 'fastify';
+import Fastify, { LogController, type FastifyInstance } from 'fastify';
 import { registerHealthRoutes } from './adapters/http/health.js';
 import type { ReadinessProbe } from './application/ports/readiness.js';
 
@@ -23,6 +24,7 @@ const writerAdmission = new BookingAdmission();
 export interface BuildAppOptions {
   readonly authentication?: Authentication | undefined;
   readonly booking?: BookingOptions;
+  readonly metrics?: SchedulerMetrics;
   readonly readiness: ReadinessProbe;
   readonly availability?: {
     readonly pool: pg.Pool;
@@ -39,14 +41,24 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
   const level = options.logLevel;
   const auth = createAuthentication(options.authentication);
   const app = Fastify({
-    frameworkErrors: auth.frameworkErrors,
+    frameworkErrors: async (error, req, reply) => {
+      observeRequest(req, reply, options.metrics);
+      await auth.frameworkErrors(error, req, reply);
+    },
     ajv: { customOptions: { removeAdditional: false, coerceTypes: false } },
     requestIdHeader: false,
-    genReqId: () => randomUUID(),
+    genReqId: requestId,
+    logController: new LogController({
+      requestIdLogLabel: 'requestId',
+      disableRequestLogging: true,
+    }),
     logger:
       level === undefined || level === 'silent'
         ? false
         : { level, serializers: { req: (req) => ({ method: req.method }) } },
+  });
+  app.addHook('onRequest', async (req, reply) => {
+    observeRequest(req, reply, options.metrics);
   });
   auth.register(app);
   app.register(swagger, {
@@ -78,6 +90,7 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
           writerAdmission,
           options.booking.nowNs,
         ),
+        options.metrics,
       );
     registerHealthRoutes(routes, options.readiness);
     if (options.availability) {

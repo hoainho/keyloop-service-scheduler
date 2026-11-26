@@ -46,6 +46,8 @@ jobs:
       - run: node tools/delivery/check-docs.mjs --self-test T1
       - run: npm run docs:check -- T2 && node tools/delivery/check-docs.mjs --self-test T2
       - run: npm run docs:check -- T6 && node tools/delivery/check-docs.mjs --self-test T6
+      - run: npm run observability:check
+      - run: npm run observability:check -- --self-test
       - run: node tools/delivery/check-t1-wiring.mjs
       - run: node tools/delivery/check-bootstrap.mjs --self-test all
       - run: node tools/delivery/check-boundaries.mjs --self-test

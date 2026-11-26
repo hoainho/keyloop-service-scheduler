@@ -1,0 +1,140 @@
+utc: 2026-11-26T08:47:36.780Z
+cwd: <repo>
+base: 48abd9f6293bf0dc3beccb2a963b1d8fa2697ba2
+head: 75a91217b252cab842aadb97d120888b655f4af7 (worktree dirty: 23 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node_modules/.bin/vitest run test/integration/observability-sli.test.ts
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/observability-sli.test.ts
+owned fixture a42ac83493a09fc279b5ab72b6f90d6c3c4707715252b041b8ea6bc46f6e7b4a keyloop.test.owner 959c2fb41542 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ❯ test/integration/observability-sli.test.ts (1 test | 1 failed) 3365ms
+   × T7-SLI counts authenticated throttling and excludes denials and expected conflicts 740ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/observability-sli.test.ts > T7-SLI counts authenticated throttling and excludes denials and expected conflicts
+AssertionError: expected '# HELP keyloop_http_requests_total Co…' to contain 'keyloop_eligible_requests_total{outco…'
+
+- Expected
++ Received
+
+- keyloop_eligible_requests_total{outcome="success"} 59
++ # HELP keyloop_http_requests_total Completed public HTTP requests.
++ # TYPE keyloop_http_requests_total counter
++ keyloop_http_requests_total{route="/appointments",outcome="2xx"} 59
++ keyloop_http_requests_total{route="/appointments",outcome="4xx"} 33
++ keyloop_http_requests_total{route="/healthz",outcome="2xx"} 1
++
++ # HELP keyloop_http_duration_seconds Time to complete a public HTTP request.
++ # TYPE keyloop_http_duration_seconds histogram
++ keyloop_http_duration_seconds_bucket{le="0.005",route="/appointments",outcome="2xx"} 57
++ keyloop_http_duration_seconds_bucket{le="0.025",route="/appointments",outcome="2xx"} 58
++ keyloop_http_duration_seconds_bucket{le="0.05",route="/appointments",outcome="2xx"} 59
++ keyloop_http_duration_seconds_bucket{le="0.1",route="/appointments",outcome="2xx"} 59
++ keyloop_http_duration_seconds_bucket{le="0.3",route="/appointments",outcome="2xx"} 59
++ keyloop_http_duration_seconds_bucket{le="0.5",route="/appointments",outcome="2xx"} 59
++ keyloop_http_duration_seconds_bucket{le="1",route="/appointments",outcome="2xx"} 59
++ keyloop_http_duration_seconds_bucket{le="2",route="/appointments",outcome="2xx"} 59
++ keyloop_http_duration_seconds_bucket{le="5",route="/appointments",outcome="2xx"} 59
++ keyloop_http_duration_seconds_bucket{le="+Inf",route="/appointments",outcome="2xx"} 59
++ keyloop_http_duration_seconds_sum{route="/appointments",outcome="2xx"} 0.21141774899999977
++ keyloop_http_duration_seconds_count{route="/appointments",outcome="2xx"} 59
++ keyloop_http_duration_seconds_bucket{le="0.005",route="/appointments",outcome="4xx"} 32
++ keyloop_http_duration_seconds_bucket{le="0.025",route="/appointments",outcome="4xx"} 33
++ keyloop_http_duration_seconds_bucket{le="0.05",route="/appointments",outcome="4xx"} 33
++ keyloop_http_duration_seconds_bucket{le="0.1",route="/appointments",outcome="4xx"} 33
++ keyloop_http_duration_seconds_bucket{le="0.3",route="/appointments",outcome="4xx"} 33
++ keyloop_http_duration_seconds_bucket{le="0.5",route="/appointments",outcome="4xx"} 33
++ keyloop_http_duration_seconds_bucket{le="1",route="/appointments",outcome="4xx"} 33
++ keyloop_http_duration_seconds_bucket{le="2",route="/appointments",outcome="4xx"} 33
++ keyloop_http_duration_seconds_bucket{le="5",route="/appointments",outcome="4xx"} 33
++ keyloop_http_duration_seconds_bucket{le="+Inf",route="/appointments",outcome="4xx"} 33
++ keyloop_http_duration_seconds_sum{route="/appointments",outcome="4xx"} 0.018997250999999837
++ keyloop_http_duration_seconds_count{route="/appointments",outcome="4xx"} 33
++ keyloop_http_duration_seconds_bucket{le="0.005",route="/healthz",outcome="2xx"} 1
++ keyloop_http_duration_seconds_bucket{le="0.025",route="/healthz",outcome="2xx"} 1
++ keyloop_http_duration_seconds_bucket{le="0.05",route="/healthz",outcome="2xx"} 1
++ keyloop_http_duration_seconds_bucket{le="0.1",route="/healthz",outcome="2xx"} 1
++ keyloop_http_duration_seconds_bucket{le="0.3",route="/healthz",outcome="2xx"} 1
++ keyloop_http_duration_seconds_bucket{le="0.5",route="/healthz",outcome="2xx"} 1
++ keyloop_http_duration_seconds_bucket{le="1",route="/healthz",outcome="2xx"} 1
++ keyloop_http_duration_seconds_bucket{le="2",route="/healthz",outcome="2xx"} 1
++ keyloop_http_duration_seconds_bucket{le="5",route="/healthz",outcome="2xx"} 1
++ keyloop_http_duration_seconds_bucket{le="+Inf",route="/healthz",outcome="2xx"} 1
++ keyloop_http_duration_seconds_sum{route="/healthz",outcome="2xx"} 0.0001273750000000291
++ keyloop_http_duration_seconds_count{route="/healthz",outcome="2xx"} 1
++
++ # HELP keyloop_bookings_created_total New bookings after commit, excluding replays.
++ # TYPE keyloop_bookings_created_total counter
++ keyloop_bookings_created_total 1
++
++ # HELP keyloop_booking_conflicts_total Booking requests completed with HTTP 409.
++ # TYPE keyloop_booking_conflicts_total counter
++ keyloop_booking_conflicts_total 1
++
++ # HELP keyloop_pool_wait_seconds Application write transaction pool acquisition time.
++ # TYPE keyloop_pool_wait_seconds histogram
++ keyloop_pool_wait_seconds_bucket{le="0.005"} 1
++ keyloop_pool_wait_seconds_bucket{le="0.01"} 2
++ keyloop_pool_wait_seconds_bucket{le="0.025"} 2
++ keyloop_pool_wait_seconds_bucket{le="0.05"} 2
++ keyloop_pool_wait_seconds_bucket{le="0.1"} 2
++ keyloop_pool_wait_seconds_bucket{le="0.25"} 2
++ keyloop_pool_wait_seconds_bucket{le="0.5"} 2
++ keyloop_pool_wait_seconds_bucket{le="1"} 2
++ keyloop_pool_wait_seconds_bucket{le="2.5"} 2
++ keyloop_pool_wait_seconds_bucket{le="5"} 2
++ keyloop_pool_wait_seconds_bucket{le="10"} 2
++ keyloop_pool_wait_seconds_bucket{le="+Inf"} 2
++ keyloop_pool_wait_seconds_sum 0.0058553739999999835
++ keyloop_pool_wait_seconds_count 2
++
++ # HELP keyloop_idempotency_pruned_total Expired receipts deleted by this process.
++ # TYPE keyloop_idempotency_pruned_total counter
++ keyloop_idempotency_pruned_total 0
++
++ # HELP keyloop_outbox_pending Committed events awaiting dispatch.
++ # TYPE keyloop_outbox_pending gauge
++ keyloop_outbox_pending 1
++
++ # HELP keyloop_outbox_oldest_seconds Age of oldest durable pending event, zero when empty.
++ # TYPE keyloop_outbox_oldest_seconds gauge
++ keyloop_outbox_oldest_seconds 90000.010474
++
++ # HELP keyloop_idempotency_cleanup_stale Whether a receipt expired more than an hour ago.
++ # TYPE keyloop_idempotency_cleanup_stale gauge
++ keyloop_idempotency_cleanup_stale 1
++
++ # HELP keyloop_ready Current database readiness probe, one when ready.
++ # TYPE keyloop_ready gauge
++ keyloop_ready 1
++
+
+ ❯ test/integration/observability-sli.test.ts:25:21
+     23|       await fetch('http://127.0.0.1:' + s.ready.metricsPort + '/metric…
+     24|     ).text();
+     25|     expect(metrics).toContain('keyloop_eligible_requests_total{outcome…
+       |                     ^
+     26|     expect(metrics).toContain('keyloop_eligible_requests_total{outcome…
+     27|     expect(metrics).toContain('keyloop_idempotency_cleanup_stale 1');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  15:47:37
+   Duration  3.92s (tests 93%, import 6%, transform 1%)
+
+---
+exit status: 1

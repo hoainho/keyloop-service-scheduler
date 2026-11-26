@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc -p tsconfig.build.json",
-    "start": "node dist/server.js",
+    "start": "node --import ./dist/preload.js dist/server.js",
     "lint": "eslint . --max-warnings=0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -28,21 +28,32 @@
     "security:osv": "node tools/delivery/security/osv.mjs",
     "security:eslint": "node tools/delivery/security/eslint.mjs",
     "security": "npm run security:semgrep && npm run security:audit && npm run security:osv && npm run security:eslint",
-    "verify": "npm run lint && npm run format:check && npm run typecheck && npm test && npm run build && npm run check:bootstrap && npm run check:boundaries && npm run docs:check -- T1 && npm run docs:check -- T2 && npm run docs:check -- T6 && node tools/delivery/check-t1-wiring.mjs && npm run security && npm run smoke:t0",
+    "verify": "npm run lint && npm run format:check && npm run typecheck && npm test && npm run build && npm run check:bootstrap && npm run check:boundaries && npm run docs:check -- T1 && npm run docs:check -- T2 && npm run docs:check -- T6 && node tools/delivery/check-t1-wiring.mjs && npm run security && npm run smoke:t0 && npm run observability:check && npm run observability:check -- --self-test",
     "commitlint": "commitlint",
     "maintenance:prune-idempotency": "tsx scripts/prune-idempotency.ts",
     "db:up": "node scripts/db.mjs up",
     "db:down": "node scripts/db.mjs down",
-    "db:seed": "node scripts/db.mjs seed"
+    "db:seed": "node scripts/db.mjs seed",
+    "observability:check": "node tools/delivery/check-observability.mjs"
   },
   "license": "UNLICENSED",
   "dependencies": {
     "@fastify/swagger": "9.9.5",
     "@fastify/swagger-ui": "6.1.5",
     "@js-temporal/polyfill": "0.5.1",
+    "@opentelemetry/api": "1.10.0",
+    "@opentelemetry/context-async-hooks": "3.1.1",
+    "@opentelemetry/core": "3.1.1",
+    "@opentelemetry/exporter-trace-otlp-http": "0.301.2",
+    "@opentelemetry/instrumentation": "0.301.2",
+    "@opentelemetry/instrumentation-http": "0.301.2",
+    "@opentelemetry/instrumentation-pg": "0.78.0",
+    "@opentelemetry/resources": "3.1.1",
+    "@opentelemetry/sdk-trace": "3.1.1",
     "fastify": "5.12.8",
     "jose": "6.2.18",
     "pg": "8.23.1",
+    "prom-client": "15.1.3",
     "zod": "4.6.7"
   },
   "devDependencies": {
