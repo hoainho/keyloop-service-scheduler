@@ -212,3 +212,21 @@ it('AVAILABILITY-ERROR handles invalid stored configuration and bounded database
   }
   expect((await body()).slots).toEqual(slots(9, 10, 11));
 });
+
+it('AVAILABILITY-DATE rejects a dealership-local date skipped by its time zone', async () => {
+  await hours('fri', 540, 720, 'Pacific/Apia');
+  await problem(route('2011-12-30'), 400);
+});
+
+it('AVAILABILITY-POOL bounds checkout and removes the waiter when all ten sessions are held', async () => {
+  const held = await Promise.all(Array.from({ length: 10 }, () => pool.connect()));
+  try {
+    const started = performance.now();
+    await problem(route(), 503);
+    expect(performance.now() - started).toBeLessThan(5300);
+    expect(pool.waitingCount).toBe(0);
+  } finally {
+    for (const client of held) client.release();
+  }
+  expect((await body()).slots).toHaveLength(8);
+});
