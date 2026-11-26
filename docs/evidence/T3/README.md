@@ -1,4 +1,8 @@
-# Early T3 UTC domain checkpoint
+# T3 availability evidence
+
+The [integrated API proofs](#integrated-advisory-get) and [live clip](availability.mp4) use the released T2 schema. Earlier sections preserve the original unpublished checkpoints.
+
+## Early UTC domain checkpoint
 
 Local implementation on T0 `103d1913d986b405704fe20a5bde804b3777e985`. The tests are pinned at `30b0c7f0c1a8e6cc07a645fbfece6e011f0687ec` and the implementation at `123e2251f89838bcb11cecf91a6e2e567f13508b`. The independent T0 verifier recorded exit 0 and 100 passing tests on this exact T0 SHA with the local alternate PostgreSQL 16 image and Ryuk off. Its specification verdict was SPEC_FAIL. The open findings concern SQL setup deadlines, boundary-checker false positives, file-writer containment, Compose cleanup ownership and the historical outage/recovery red. The early-core authorization defers fresh real Compose and full verification until the guarded base transition.
 
@@ -40,7 +44,7 @@ London fixtures cover 23- and 25-hour days. Lord Howe fixtures cover 23.5- and 2
 
 Run `node_modules/.bin/vitest run test/unit/calendar.test.ts --reporter=verbose --reporter=./test/helpers/require-executed-reporter.mjs`. The red adapter returned zero day bounds, empty openings and an empty UTC string. All 17 tests failed before implementation. A test-only type annotation was corrected after the initial green. Both [final red](calendar-red.txt) and [final green](calendar-green.txt) used the identical corrected file, SHA-256 `e4ee639bd84820025a974aef8316fd7dade14abda65980503e8f22e219de60ae`. The implementation commit is `ba99d5d49a0e278550b69b7c75cf89362ba11dd3`. [Scoped checkpoint output](calendar-checkpoint.txt)
 
-## Coordinated T2 integration
+## Checklist at the calendar checkpoint
 
 - Verify guarded T0 and the eventual T2 head, run and record the full inherited baseline, then rebase the local core onto that T2 head.
 - Connect the snapshot use case to the calendar port and link the rebased DST/property evidence from ADR 0005.
@@ -48,3 +52,39 @@ Run `node_modules/.bin/vitest run test/unit/calendar.test.ts --reporter=verbose 
 - Exercise the live API demo script and record and decode its bounded availability clip with the native capture tool. Publish one T3 PR after the coordinated transition.
 
 The project-scoped NanoBrain query, symbol and impact requests each returned `workspace "keyloop-service-scheduler" not found`. The workstation session-context lookup returned zero matches.
+
+## Integrated advisory GET
+
+A fresh, clean checkout of released T2 `5966c12f7fc52ae6aff808e1d3097f55b0acbc47` ran `npm ci && npm run verify`, including 293 passing tests and the server smoke. The ten unpublished T3 commits rebased with matching patches. The local database used the labelled alternate PostgreSQL 16.15 image with Ryuk disabled. Hosted PR receipts identify the official image and exact PR head separately. [Inherited verification](inherited-t2.txt)
+
+All HTTP integration tests use a real listener, a private database per case and a server-injected dealership and clock. The server executable supplies the synthetic demo dealership until T6. The contract returns `{ timeZone, slots: [{ startAt, endAt }] }`. Stable RFC7807 errors include a generated request ID and an empty alternatives list. The application pool allows one second for checkout. A five-second wall deadline spans checkout and the database work, and a transaction-local SQL statement timeout limits stalled work in PostgreSQL.
+
+| Criterion | Comparison |
+| --- | --- |
+| HTTP grid, precise occupied endpoints, qualification, capacity, real Lord Howe transition, tenant scope, malformed input, read-only mode and safe failures | [Before registering the route](http-red.txt) and [working GET](http-green.txt) |
+| Same-client snapshot | The writer holds an access-exclusive lock on appointments. The test observes that writer blocking the known reader backend, updates Tuesday hours and inserts a booking, then commits. READ COMMITTED returned 10:00 and 11:00. REPEATABLE READ returned the original 09:00, 10:00 and 11:00, then only 11:00 on a fresh GET. [Isolation red](snapshot-read-committed-red.txt) · [Green](snapshot-green.txt) |
+| Wholly skipped local date and saturated pool | [Red](edge-red.txt) · [Green](edge-green.txt) |
+| Unexpected SQL error distinct from dependency unavailability | [503 instead of 500](internal-red.txt) · [Sanitized 500](internal-green.txt) |
+| A confirmed booking in another dealership | [Missing tenant predicate](foreign-occupancy-red.txt) · [Scoped occupancy](foreign-occupancy-green.txt) |
+| Checked-out connection lost | [Terminated owned backend, 503 and successful retry](disconnect-before.txt) |
+
+Use Node 22.22.3 and the repository's normal integration environment. Run `node_modules/.bin/vitest run test/integration/availability.test.ts --reporter=verbose --reporter=./test/helpers/require-executed-reporter.mjs`. Each receipt records the exact selection and child exit. The project-scoped NanoBrain operations again reported an unknown workspace during integration.
+
+## Measured mutation pilot
+
+StrykerJS 10.1.1 and its matching Vitest runner mutated lines 28–55 of `src/domain/allocation.ts` with two workers. The first pass killed 47 of 52. Disabling the preference for fewer skills survived when the catalog listed the specialist first. The new `SCARCE-SKILL-CATALOG` case lists the generalist first and fails that mutant. The final run killed 49 of 52 (94.23%) in 16 seconds, including endpoint comparisons and skill ordering. The dry run executed 14 tests with about 100 ms net test time. The survivors changed an error message and allowed equality for two UUID tie comparisons. The full-domain T8 gate remains pending. [Skill mutant red](skill-pilot-red.txt) · [Restored rule green](skill-pilot-green.txt) · [Final Stryker output](mutation-pilot.txt) · [Mutant details](pilot-mutants.json)
+
+To reproduce in a new private scratch directory, copy `src/domain/{allocation,availability}.ts` and `test/unit/{allocation,availability}.test.ts`, preserving paths. Copy [the pilot config](pilot-config.json) as `stryker.config.json`. Use a private ESM package with `vitest@5.1.2`, `@stryker-mutator/core@10.1.1` and `@stryker-mutator/vitest-runner@10.1.1` installed locally, then run `node_modules/.bin/stryker run`. [Runner documentation](https://stryker-mutator.io/docs/stryker-js/vitest-runner/)
+
+## Reproduce the live clip
+
+The test clock is 2026-12-01T08:00:00Z. The owned Tuesday fixture has three bays, a 60-minute oil service and a 30-minute inspection service. Its only inspection-qualified technician has a confirmed appointment from 09:00 to 10:00. The clip queries the real Fastify endpoint for both services and a closed Saturday. It reads the displayed counts and earliest times from the HTTP responses. The integration test checks all three before rendering on request. [Demo red](demo-red.txt) · [Demo green](demo-green.txt) · [Tape](availability.tape) · [Live recording](availability.mp4) · [HTTP and decode receipt](live-availability.txt)
+
+Prepare the [native macOS VHS v0.12.1 kit](../../../tools/media/README.md), set `KEYLOOP_VHS_DIR` to its absolute path, and select an unused MP4 path in an existing private directory. Hosted runs exercise the HTTP demo. Rendering runs on the owner's Mac.
+
+```sh
+KEYLOOP_T3_RECORD_TO="$private_directory/availability.mp4" \
+  node_modules/.bin/vitest run test/integration/availability.test.ts -t AVAILABILITY-DEMO
+```
+
+The MP4 contains 418 H.264 frames at 1280×740, spans 16.72 seconds and occupies 202,377 bytes. The owner tool decoded all video frames before publication. MP4 SHA-256 `16cc14c6aa9fd62fbc0fbe1763f113e30b6d4f98f67dc16772a46c3170d416bb`. Tape SHA-256 `4aad5b3458a55bb2fb2a97a60b5d8db8caa1b595f0d2d8458cd3814b317ef1f4`.

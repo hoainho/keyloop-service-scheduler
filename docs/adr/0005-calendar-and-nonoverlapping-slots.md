@@ -37,4 +37,6 @@ Opening hours are local wall-clock times in a dealership's time zone; booking is
 
 ## Where to verify
 
-Named tests, not yet written (T3): `npm run test:unit -- test/unit/calendar.test.ts` (Europe/London 23 h and 25 h days, Australia/Lord_Howe 23.5 h and 24.5 h days, gaps, folds, invalid boundaries, UTC round trip, seeded fast-check); `test/unit/availability.test.ts`; `test/unit/allocation.test.ts` `EQUAL-SKILL-TIE`, `SCARCE-SKILL-ORDER`; `test/integration/availability.test.ts` `AVAILABILITY-SNAPSHOT`. Today only the T0 boundary check keeps `src/domain/` free of I/O.
+The [calendar and seeded property tests](../../test/unit/calendar.test.ts) exercise both London transitions, both 30-minute Lord Howe transitions, invalid opening boundaries and UTC round trips. The [allocation tests](../../test/unit/allocation.test.ts) exercise both arrival orders, catalog order and equal-skill ties. Booking HTTP responses and both 201s in the scarce-skill fixture belong to T4.
+
+The [PostgreSQL reader](../../src/adapters/availability-postgres.ts) reads the scoped service, hours, skill catalog and confirmed occupancy on one client. A real writer changes hours and books the only qualified technician while the GET waits at the occupancy read. READ COMMITTED loses the first slot. REPEATABLE READ READ ONLY preserves the original offers and the next GET sees the committed schedule. [Snapshot comparison and live API evidence](../evidence/T3/README.md).

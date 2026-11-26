@@ -1,0 +1,1035 @@
+{
+  "src/domain/allocation.ts": [
+    {
+      "id": "0",
+      "mutatorName": "BlockStatement",
+      "location": {
+        "end": {
+          "column": 2,
+          "line": 30
+        },
+        "start": {
+          "column": 82,
+          "line": 28
+        }
+      },
+      "replacement": "{}",
+      "status": "Killed",
+      "duration": 6.279708000000028,
+      "killedBy": [
+        "7"
+      ]
+    },
+    {
+      "id": "1",
+      "mutatorName": "BooleanLiteral",
+      "location": {
+        "end": {
+          "column": 89,
+          "line": 29
+        },
+        "start": {
+          "column": 10,
+          "line": 29
+        }
+      },
+      "replacement": "busy.some(block => block.startNs < slot.endNs && slot.startNs < block.endNs)",
+      "status": "Killed",
+      "duration": 5.791915999999674,
+      "killedBy": [
+        "7"
+      ]
+    },
+    {
+      "id": "2",
+      "mutatorName": "MethodExpression",
+      "location": {
+        "end": {
+          "column": 89,
+          "line": 29
+        },
+        "start": {
+          "column": 11,
+          "line": 29
+        }
+      },
+      "replacement": "busy.every(block => block.startNs < slot.endNs && slot.startNs < block.endNs)",
+      "status": "Killed",
+      "duration": 5.681916999999885,
+      "killedBy": [
+        "7"
+      ]
+    },
+    {
+      "id": "3",
+      "mutatorName": "ArrowFunction",
+      "location": {
+        "end": {
+          "column": 88,
+          "line": 29
+        },
+        "start": {
+          "column": 21,
+          "line": 29
+        }
+      },
+      "replacement": "() => undefined",
+      "status": "Killed",
+      "duration": 14.295458999999482,
+      "killedBy": [
+        "11"
+      ]
+    },
+    {
+      "id": "4",
+      "mutatorName": "ConditionalExpression",
+      "location": {
+        "end": {
+          "column": 88,
+          "line": 29
+        },
+        "start": {
+          "column": 32,
+          "line": 29
+        }
+      },
+      "replacement": "true",
+      "status": "Killed",
+      "duration": 7.070416999999907,
+      "killedBy": [
+        "11"
+      ]
+    },
+    {
+      "id": "5",
+      "mutatorName": "ConditionalExpression",
+      "location": {
+        "end": {
+          "column": 88,
+          "line": 29
+        },
+        "start": {
+          "column": 32,
+          "line": 29
+        }
+      },
+      "replacement": "false",
+      "status": "Killed",
+      "duration": 16.8267079999996,
+      "killedBy": [
+        "11"
+      ]
+    },
+    {
+      "id": "6",
+      "mutatorName": "LogicalOperator",
+      "location": {
+        "end": {
+          "column": 88,
+          "line": 29
+        },
+        "start": {
+          "column": 32,
+          "line": 29
+        }
+      },
+      "replacement": "block.startNs < slot.endNs || slot.startNs < block.endNs",
+      "status": "Killed",
+      "duration": 16.390084000000115,
+      "killedBy": [
+        "11"
+      ]
+    },
+    {
+      "id": "7",
+      "mutatorName": "ConditionalExpression",
+      "location": {
+        "end": {
+          "column": 58,
+          "line": 29
+        },
+        "start": {
+          "column": 32,
+          "line": 29
+        }
+      },
+      "replacement": "true",
+      "status": "Killed",
+      "duration": 58.83812500000022,
+      "killedBy": [
+        "12"
+      ]
+    },
+    {
+      "id": "8",
+      "mutatorName": "EqualityOperator",
+      "location": {
+        "end": {
+          "column": 58,
+          "line": 29
+        },
+        "start": {
+          "column": 32,
+          "line": 29
+        }
+      },
+      "replacement": "block.startNs <= slot.endNs",
+      "status": "Killed",
+      "duration": 168.29716699999972,
+      "killedBy": [
+        "12"
+      ]
+    },
+    {
+      "id": "9",
+      "mutatorName": "EqualityOperator",
+      "location": {
+        "end": {
+          "column": 58,
+          "line": 29
+        },
+        "start": {
+          "column": 32,
+          "line": 29
+        }
+      },
+      "replacement": "block.startNs >= slot.endNs",
+      "status": "Killed",
+      "duration": 19.488999999999578,
+      "killedBy": [
+        "11"
+      ]
+    },
+    {
+      "id": "10",
+      "mutatorName": "ConditionalExpression",
+      "location": {
+        "end": {
+          "column": 88,
+          "line": 29
+        },
+        "start": {
+          "column": 62,
+          "line": 29
+        }
+      },
+      "replacement": "true",
+      "status": "Killed",
+      "duration": 16.325291000000107,
+      "killedBy": [
+        "11"
+      ]
+    },
+    {
+      "id": "11",
+      "mutatorName": "EqualityOperator",
+      "location": {
+        "end": {
+          "column": 88,
+          "line": 29
+        },
+        "start": {
+          "column": 62,
+          "line": 29
+        }
+      },
+      "replacement": "slot.startNs <= block.endNs",
+      "status": "Killed",
+      "duration": 47.378333999999995,
+      "killedBy": [
+        "12"
+      ]
+    },
+    {
+      "id": "12",
+      "mutatorName": "EqualityOperator",
+      "location": {
+        "end": {
+          "column": 88,
+          "line": 29
+        },
+        "start": {
+          "column": 62,
+          "line": 29
+        }
+      },
+      "replacement": "slot.startNs >= block.endNs",
+      "status": "Killed",
+      "duration": 14.585332999999991,
+      "killedBy": [
+        "11"
+      ]
+    },
+    {
+      "id": "13",
+      "mutatorName": "ConditionalExpression",
+      "location": {
+        "end": {
+          "column": 33,
+          "line": 38
+        },
+        "start": {
+          "column": 7,
+          "line": 38
+        }
+      },
+      "replacement": "true",
+      "status": "Killed",
+      "duration": 10.242583000000195,
+      "killedBy": [
+        "7"
+      ]
+    },
+    {
+      "id": "14",
+      "mutatorName": "ConditionalExpression",
+      "location": {
+        "end": {
+          "column": 33,
+          "line": 38
+        },
+        "start": {
+          "column": 7,
+          "line": 38
+        }
+      },
+      "replacement": "false",
+      "status": "Killed",
+      "duration": 87.46016699999927,
+      "killedBy": [
+        "5"
+      ]
+    },
+    {
+      "id": "15",
+      "mutatorName": "EqualityOperator",
+      "location": {
+        "end": {
+          "column": 33,
+          "line": 38
+        },
+        "start": {
+          "column": 7,
+          "line": 38
+        }
+      },
+      "replacement": "slot.startNs > slot.endNs",
+      "status": "Killed",
+      "duration": 97.62287499999911,
+      "killedBy": [
+        "5"
+      ]
+    },
+    {
+      "id": "16",
+      "mutatorName": "EqualityOperator",
+      "location": {
+        "end": {
+          "column": 33,
+          "line": 38
+        },
+        "start": {
+          "column": 7,
+          "line": 38
+        }
+      },
+      "replacement": "slot.startNs < slot.endNs",
+      "status": "Killed",
+      "duration": 6.147291999999652,
+      "killedBy": [
+        "0"
+      ]
+    },
+    {
+      "id": "18",
+      "mutatorName": "StringLiteral",
+      "location": {
+        "end": {
+          "column": 97,
+          "line": 38
+        },
+        "start": {
+          "column": 56,
+          "line": 38
+        }
+      },
+      "replacement": "\"\"",
+      "status": "Survived",
+      "duration": 1.3056670000005397
+    },
+    {
+      "id": "19",
+      "mutatorName": "BlockStatement",
+      "location": {
+        "end": {
+          "column": 4,
+          "line": 43
+        },
+        "start": {
+          "column": 43,
+          "line": 41
+        }
+      },
+      "replacement": "{}",
+      "status": "Killed",
+      "duration": 8.195166999999856,
+      "killedBy": [
+        "0"
+      ]
+    },
+    {
+      "id": "20",
+      "mutatorName": "ConditionalExpression",
+      "location": {
+        "end": {
+          "column": 72,
+          "line": 42
+        },
+        "start": {
+          "column": 9,
+          "line": 42
+        }
+      },
+      "replacement": "true",
+      "status": "Killed",
+      "duration": 10.657708999999159,
+      "killedBy": [
+        "0"
+      ]
+    },
+    {
+      "id": "21",
+      "mutatorName": "ConditionalExpression",
+      "location": {
+        "end": {
+          "column": 72,
+          "line": 42
+        },
+        "start": {
+          "column": 9,
+          "line": 42
+        }
+      },
+      "replacement": "false",
+      "status": "Killed",
+      "duration": 6.915458999999828,
+      "killedBy": [
+        "0"
+      ]
+    },
+    {
+      "id": "22",
+      "mutatorName": "LogicalOperator",
+      "location": {
+        "end": {
+          "column": 72,
+          "line": 42
+        },
+        "start": {
+          "column": 9,
+          "line": 42
+        }
+      },
+      "replacement": "!bay || candidate.id < bay.id || isFree(candidate.busy, slot)",
+      "status": "Killed",
+      "duration": 5.194625000000087,
+      "killedBy": [
+        "0"
+      ]
+    },
+    {
+      "id": "23",
+      "mutatorName": "ConditionalExpression",
+      "location": {
+        "end": {
+          "column": 39,
+          "line": 42
+        },
+        "start": {
+          "column": 10,
+          "line": 42
+        }
+      },
+      "replacement": "true",
+      "status": "Killed",
+      "duration": 10.812958000000435,
+      "killedBy": [
+        "2"
+      ]
+    },
+    {
+      "id": "24",
+      "mutatorName": "LogicalOperator",
+      "location": {
+        "end": {
+          "column": 39,
+          "line": 42
+        },
+        "start": {
+          "column": 10,
+          "line": 42
+        }
+      },
+      "replacement": "!bay && candidate.id < bay.id",
+      "status": "Killed",
+      "duration": 7.235541000000012,
+      "killedBy": [
+        "0"
+      ]
+    },
+    {
+      "id": "25",
+      "mutatorName": "BooleanLiteral",
+      "location": {
+        "end": {
+          "column": 14,
+          "line": 42
+        },
+        "start": {
+          "column": 10,
+          "line": 42
+        }
+      },
+      "replacement": "bay",
+      "status": "Killed",
+      "duration": 3.0018339999996897,
+      "killedBy": [
+        "0"
+      ]
+    },
+    {
+      "id": "26",
+      "mutatorName": "ConditionalExpression",
+      "location": {
+        "end": {
+          "column": 39,
+          "line": 42
+        },
+        "start": {
+          "column": 18,
+          "line": 42
+        }
+      },
+      "replacement": "false",
+      "status": "Killed",
+      "duration": 10.111375000000407,
+      "killedBy": [
+        "0"
+      ]
+    },
+    {
+      "id": "28",
+      "mutatorName": "EqualityOperator",
+      "location": {
+        "end": {
+          "column": 39,
+          "line": 42
+        },
+        "start": {
+          "column": 18,
+          "line": 42
+        }
+      },
+      "replacement": "candidate.id >= bay.id",
+      "status": "Killed",
+      "duration": 11.484958000000915,
+      "killedBy": [
+        "0"
+      ]
+    },
+    {
+      "id": "27",
+      "mutatorName": "EqualityOperator",
+      "location": {
+        "end": {
+          "column": 39,
+          "line": 42
+        },
+        "start": {
+          "column": 18,
+          "line": 42
+        }
+      },
+      "replacement": "candidate.id <= bay.id",
+      "status": "Survived",
+      "duration": 47.52758499999982
+    },
+    {
+      "id": "29",
+      "mutatorName": "BooleanLiteral",
+      "location": {
+        "end": {
+          "column": 11,
+          "line": 44
+        },
+        "start": {
+          "column": 7,
+          "line": 44
+        }
+      },
+      "replacement": "bay",
+      "status": "Killed",
+      "duration": 4.661041999999725,
+      "killedBy": [
+        "0"
+      ]
+    },
+    {
+      "id": "30",
+      "mutatorName": "ConditionalExpression",
+      "location": {
+        "end": {
+          "column": 11,
+          "line": 44
+        },
+        "start": {
+          "column": 7,
+          "line": 44
+        }
+      },
+      "replacement": "true",
+      "status": "Killed",
+      "duration": 5.609207999999853,
+      "killedBy": [
+        "7"
+      ]
+    },
+    {
+      "id": "31",
+      "mutatorName": "ConditionalExpression",
+      "location": {
+        "end": {
+          "column": 11,
+          "line": 44
+        },
+        "start": {
+          "column": 7,
+          "line": 44
+        }
+      },
+      "replacement": "false",
+      "status": "Killed",
+      "duration": 9.920333000000028,
+      "killedBy": [
+        "4"
+      ]
+    },
+    {
+      "id": "32",
+      "mutatorName": "ConditionalExpression",
+      "location": {
+        "end": {
+          "column": 91,
+          "line": 49
+        },
+        "start": {
+          "column": 9,
+          "line": 49
+        }
+      },
+      "replacement": "true",
+      "status": "Killed",
+      "duration": 13.75787500000024,
+      "killedBy": [
+        "7"
+      ]
+    },
+    {
+      "id": "33",
+      "mutatorName": "ConditionalExpression",
+      "location": {
+        "end": {
+          "column": 91,
+          "line": 49
+        },
+        "start": {
+          "column": 9,
+          "line": 49
+        }
+      },
+      "replacement": "false",
+      "status": "Killed",
+      "duration": 14.647500000000946,
+      "killedBy": [
+        "11"
+      ]
+    },
+    {
+      "id": "35",
+      "mutatorName": "BooleanLiteral",
+      "location": {
+        "end": {
+          "column": 58,
+          "line": 49
+        },
+        "start": {
+          "column": 9,
+          "line": 49
+        }
+      },
+      "replacement": "candidate.serviceTypeIds.includes(serviceTypeId)",
+      "status": "Killed",
+      "duration": 6.648375000000669,
+      "killedBy": [
+        "7"
+      ]
+    },
+    {
+      "id": "34",
+      "mutatorName": "LogicalOperator",
+      "location": {
+        "end": {
+          "column": 91,
+          "line": 49
+        },
+        "start": {
+          "column": 9,
+          "line": 49
+        }
+      },
+      "replacement": "!candidate.serviceTypeIds.includes(serviceTypeId) && !isFree(candidate.busy, slot)",
+      "status": "Killed",
+      "duration": 11.062415999999757,
+      "killedBy": [
+        "11"
+      ]
+    },
+    {
+      "id": "36",
+      "mutatorName": "BooleanLiteral",
+      "location": {
+        "end": {
+          "column": 91,
+          "line": 49
+        },
+        "start": {
+          "column": 62,
+          "line": 49
+        }
+      },
+      "replacement": "isFree(candidate.busy, slot)",
+      "status": "Killed",
+      "duration": 11.301250000000437,
+      "killedBy": [
+        "7"
+      ]
+    },
+    {
+      "id": "38",
+      "mutatorName": "ConditionalExpression",
+      "location": {
+        "end": {
+          "column": 64,
+          "line": 55
+        },
+        "start": {
+          "column": 7,
+          "line": 53
+        }
+      },
+      "replacement": "false",
+      "status": "Killed",
+      "duration": 8.924167000001034,
+      "killedBy": [
+        "7"
+      ]
+    },
+    {
+      "id": "37",
+      "mutatorName": "ConditionalExpression",
+      "location": {
+        "end": {
+          "column": 64,
+          "line": 55
+        },
+        "start": {
+          "column": 7,
+          "line": 53
+        }
+      },
+      "replacement": "true",
+      "status": "Killed",
+      "duration": 70.7096679999986,
+      "killedBy": [
+        "0"
+      ]
+    },
+    {
+      "id": "39",
+      "mutatorName": "LogicalOperator",
+      "location": {
+        "end": {
+          "column": 64,
+          "line": 55
+        },
+        "start": {
+          "column": 7,
+          "line": 53
+        }
+      },
+      "replacement": "(!technician || skills < fewestSkills) && skills === fewestSkills && candidate.id < technician.id",
+      "status": "Killed",
+      "duration": 10.616374999999607,
+      "killedBy": [
+        "7"
+      ]
+    },
+    {
+      "id": "40",
+      "mutatorName": "ConditionalExpression",
+      "location": {
+        "end": {
+          "column": 28,
+          "line": 54
+        },
+        "start": {
+          "column": 7,
+          "line": 53
+        }
+      },
+      "replacement": "false",
+      "status": "Killed",
+      "duration": 5.033374999999069,
+      "killedBy": [
+        "0"
+      ]
+    },
+    {
+      "id": "41",
+      "mutatorName": "LogicalOperator",
+      "location": {
+        "end": {
+          "column": 28,
+          "line": 54
+        },
+        "start": {
+          "column": 7,
+          "line": 53
+        }
+      },
+      "replacement": "!technician && skills < fewestSkills",
+      "status": "Killed",
+      "duration": 83.9053750000021,
+      "killedBy": [
+        "6"
+      ]
+    },
+    {
+      "id": "42",
+      "mutatorName": "BooleanLiteral",
+      "location": {
+        "end": {
+          "column": 18,
+          "line": 53
+        },
+        "start": {
+          "column": 7,
+          "line": 53
+        }
+      },
+      "replacement": "technician",
+      "status": "Killed",
+      "duration": 67.16970899999797,
+      "killedBy": [
+        "0"
+      ]
+    },
+    {
+      "id": "43",
+      "mutatorName": "ConditionalExpression",
+      "location": {
+        "end": {
+          "column": 28,
+          "line": 54
+        },
+        "start": {
+          "column": 7,
+          "line": 54
+        }
+      },
+      "replacement": "false",
+      "status": "Killed",
+      "duration": 14.552251999999498,
+      "killedBy": [
+        "6"
+      ]
+    },
+    {
+      "id": "44",
+      "mutatorName": "EqualityOperator",
+      "location": {
+        "end": {
+          "column": 28,
+          "line": 54
+        },
+        "start": {
+          "column": 7,
+          "line": 54
+        }
+      },
+      "replacement": "skills <= fewestSkills",
+      "status": "Killed",
+      "duration": 12.967125000002852,
+      "killedBy": [
+        "2"
+      ]
+    },
+    {
+      "id": "45",
+      "mutatorName": "EqualityOperator",
+      "location": {
+        "end": {
+          "column": 28,
+          "line": 54
+        },
+        "start": {
+          "column": 7,
+          "line": 54
+        }
+      },
+      "replacement": "skills >= fewestSkills",
+      "status": "Killed",
+      "duration": 10.84204200000022,
+      "killedBy": [
+        "0"
+      ]
+    },
+    {
+      "id": "46",
+      "mutatorName": "ConditionalExpression",
+      "location": {
+        "end": {
+          "column": 63,
+          "line": 55
+        },
+        "start": {
+          "column": 8,
+          "line": 55
+        }
+      },
+      "replacement": "false",
+      "status": "Killed",
+      "duration": 13.75641700000051,
+      "killedBy": [
+        "2"
+      ]
+    },
+    {
+      "id": "47",
+      "mutatorName": "LogicalOperator",
+      "location": {
+        "end": {
+          "column": 63,
+          "line": 55
+        },
+        "start": {
+          "column": 8,
+          "line": 55
+        }
+      },
+      "replacement": "skills === fewestSkills || candidate.id < technician.id",
+      "status": "Killed",
+      "duration": 10.519084000001385,
+      "killedBy": [
+        "0"
+      ]
+    },
+    {
+      "id": "48",
+      "mutatorName": "ConditionalExpression",
+      "location": {
+        "end": {
+          "column": 31,
+          "line": 55
+        },
+        "start": {
+          "column": 8,
+          "line": 55
+        }
+      },
+      "replacement": "true",
+      "status": "Killed",
+      "duration": 5.964500000000044,
+      "killedBy": [
+        "0"
+      ]
+    },
+    {
+      "id": "49",
+      "mutatorName": "EqualityOperator",
+      "location": {
+        "end": {
+          "column": 31,
+          "line": 55
+        },
+        "start": {
+          "column": 8,
+          "line": 55
+        }
+      },
+      "replacement": "skills !== fewestSkills",
+      "status": "Killed",
+      "duration": 11.784083000000464,
+      "killedBy": [
+        "0"
+      ]
+    },
+    {
+      "id": "50",
+      "mutatorName": "ConditionalExpression",
+      "location": {
+        "end": {
+          "column": 63,
+          "line": 55
+        },
+        "start": {
+          "column": 35,
+          "line": 55
+        }
+      },
+      "replacement": "true",
+      "status": "Killed",
+      "duration": 11.362750000000233,
+      "killedBy": [
+        "2"
+      ]
+    },
+    {
+      "id": "52",
+      "mutatorName": "EqualityOperator",
+      "location": {
+        "end": {
+          "column": 63,
+          "line": 55
+        },
+        "start": {
+          "column": 35,
+          "line": 55
+        }
+      },
+      "replacement": "candidate.id >= technician.id",
+      "status": "Killed",
+      "duration": 10.938833000000159,
+      "killedBy": [
+        "2"
+      ]
+    },
+    {
+      "id": "51",
+      "mutatorName": "EqualityOperator",
+      "location": {
+        "end": {
+          "column": 63,
+          "line": 55
+        },
+        "start": {
+          "column": 35,
+          "line": 55
+        }
+      },
+      "replacement": "candidate.id <= technician.id",
+      "status": "Survived",
+      "duration": 46.30920900000274
+    }
+  ]
+}

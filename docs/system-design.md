@@ -2,7 +2,7 @@
 
 ## 1. Status and how to read this
 
-**Implementation status.** The Fastify service exposes health and database readiness. T2 provides the PostgreSQL schema, standalone migrations and artificial demo seed. Availability, booking, authorization and telemetry remain planned. Each decision below names its owning ADR and verification task.
+**Implementation status.** The Fastify service exposes health and database readiness. T2 provides the PostgreSQL schema, standalone migrations and artificial demo seed. T3 serves advisory availability from a read-only repeatable-read snapshot. A Temporal adapter resolves local hours and the UTC domain checks capacity across each whole slot. Booking, authorization and telemetry remain planned. [T3 verification](evidence/T3/README.md). Each decision below names its owning ADR and verification task.
 
 The upstream architecture was approved by Nho at commit `746e1e3dfe74b89bfd11414c97fd35739145ee57` after an independent semantic review (30 review IDs, all closed at design level on that commit). ADRs 0002–0007 are proposed in this T1 review. T0 itself is a provisional green base in independent review.
 

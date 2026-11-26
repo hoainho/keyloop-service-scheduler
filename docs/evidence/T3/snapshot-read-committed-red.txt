@@ -1,0 +1,75 @@
+utc: 2026-11-26T05:47:47.036Z
+cwd: <repo>
+base: 5966c12f7fc52ae6aff808e1d3097f55b0acbc47
+head: 4cca609abd0428342bc6c7039a95119ab4cf0bd1 (worktree dirty: 8 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: node_modules/.bin/vitest run test/integration/availability.test.ts --reporter=verbose --reporter=./test/helpers/require-executed-reporter.mjs -t AVAILABILITY-SNAPSHOT
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+stdout | test/integration/availability.test.ts
+owned fixture d2b2c593caa36f87199b93f1e7ea20163cc9a2d8f84ca3fc5e28caa521f18e58 keyloop.test.owner 3f0374d406be {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ ↓ test/integration/availability.test.ts > AVAILABILITY-GET serves a complete grid with exact injected-now boundary and confirmed microsecond occupancy
+ ↓ test/integration/availability.test.ts > AVAILABILITY-CAPACITY requires both a qualified free technician and a free bay
+ ↓ test/integration/availability.test.ts > AVAILABILITY-ZONE returns elapsed slots across the Lord Howe half-hour gap
+ ↓ test/integration/availability.test.ts > AVAILABILITY-PORT rejects malformed canonical resource IDs and nonpositive occupancy from the storage boundary
+ ↓ test/integration/availability.test.ts > AVAILABILITY-SCOPE rejects malformed inputs, denies tenant overrides and hides foreign objects
+stdout | test/integration/availability.test.ts > AVAILABILITY-SNAPSHOT returns one catalog and occupancy generation across a committed writer
+observed occupancy lock { reader: 231, writer: 222 }
+
+ × test/integration/availability.test.ts > AVAILABILITY-SNAPSHOT returns one catalog and occupancy generation across a committed writer 720ms
+   → expected [ { …(2) }, { …(2) } ] to deeply equal [ { …(2) }, { …(2) }, { …(2) } ]
+ ↓ test/integration/availability.test.ts > AVAILABILITY-READONLY runs catalog reads in an explicitly read-only transaction
+ ↓ test/integration/availability.test.ts > AVAILABILITY-ERROR handles invalid stored configuration and bounded database waits with a clean retry
+ ↓ test/integration/availability.test.ts > AVAILABILITY-DATE rejects a dealership-local date skipped by its time zone
+ ↓ test/integration/availability.test.ts > AVAILABILITY-POOL bounds checkout and removes the waiter when all ten sessions are held
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/availability.test.ts > AVAILABILITY-SNAPSHOT returns one catalog and occupancy generation across a committed writer
+AssertionError: expected [ { …(2) }, { …(2) } ] to deeply equal [ { …(2) }, { …(2) }, { …(2) } ]
+
+- Expected
++ Received
+
+@@ -1,11 +1,7 @@
+  [
+    {
+-     "endAt": "2026-12-01T10:00:00Z",
+-     "startAt": "2026-12-01T09:00:00Z",
+-   },
+-   {
+      "endAt": "2026-12-01T11:00:00Z",
+      "startAt": "2026-12-01T10:00:00Z",
+    },
+    {
+      "endAt": "2026-12-01T12:00:00Z",
+
+ ❯ test/integration/availability.test.ts:184:40
+    182|     const first = await reply;
+    183|     expect(first.status).toBe(200);
+    184|     expect((await first.json()).slots).toEqual(slots(9, 10, 11));
+       |                                        ^
+    185|     expect((await body()).slots).toEqual(slots(11));
+    186|   } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (10)
+   Start at  12:47:47
+   Duration  5.90s (tests 87%, import 10%, transform 3%)
+
+owned cleanup (label keyloop.test.owner=3f0374d406be): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 1

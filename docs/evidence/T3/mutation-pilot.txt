@@ -1,0 +1,77 @@
+utc: 2026-11-26T05:52:03.360Z
+cwd: <repo>
+base: 5966c12f7fc52ae6aff808e1d3097f55b0acbc47
+head: 4cca609abd0428342bc6c7039a95119ab4cf0bd1 (worktree dirty: 23 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: sh -ec cd "$1" && NO_COLOR=1 node_modules/.bin/stryker run sh <tmp>/keyloop-t3-integration.0hOL8ctsQr/pilot
+---
+[32m12:52:09 (41192) INFO ProjectReader[39m Found 1 of 10 file(s) to be mutated.
+[32m12:52:09 (41192) INFO Instrumenter[39m Instrumented 1 source file(s) with 52 mutant(s)
+[32m12:52:09 (41192) INFO ConcurrencyTokenProvider[39m Creating 2 test runner process(es).
+[32m12:52:14 (41192) INFO DryRunExecutor[39m Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+[32m12:52:15 (41192) INFO DryRunExecutor[39m Initial test run succeeded. Ran 14 tests in 1 second (net 100.03012399999989 ms, overhead 932.9698760000001 ms).
+
+All tests
+  allocation.test.ts
+    ✓ allocation within one dealership snapshot > SCARCE-SKILL-ORDER oil first = true [line 45] (killed 17)
+    ~ allocation within one dealership snapshot > SCARCE-SKILL-ORDER oil first = false [line 45] (covered 41)
+    ✓ allocation within one dealership snapshot > EQUAL-SKILL-TIE counts distinct skills then compares UUIDs regardless of row order [line 56] (killed 5)
+    ~ allocation within one dealership snapshot > documents the equal-skill limit: the first oil booking can exhaust inspection capacity [line 66] (covered 51)
+    ✓ allocation within one dealership snapshot > requires one qualified technician and one bay free for the entire half-open interval [line 78] (killed 1)
+    ✓ allocation within one dealership snapshot > rejects an empty or reversed requested interval [line 108] (killed 2)
+    ✓ SCARCE-SKILL-CATALOG replaces a free generalist seen before a free specialist [line 117] (killed 2)
+  availability.test.ts
+    ✓ sorts and deduplicates opening intervals and anchors the grid separately at each opening [line 20] (killed 10)
+    ✘ rejects distinct overlapping, empty and reversed openings [line 30] (covered 0)
+    ✘ rejects non-positive or non-whole service durations even on a closed day [line 41] (covered 0)
+    ~ uses elapsed minutes, includes now and exact closing, excludes a start one instant in the past [line 47] (covered 29)
+    ✓ cannot splice partially free resources or bridge a break to finish the service [line 63] (killed 9)
+    ✓ applies known vehicle occupancy to alternatives while resource-only availability includes those slots [line 83] (killed 3)
+    ~ matches an exhaustive minute-grid oracle and invariants (seed 0x7a310c) [line 98] (covered 51)
+
+[Survived] StringLiteral
+src/domain/allocation.ts:38:56
+-     if (slot.startNs >= slot.endNs) throw new RangeError('Expected a positive allocation interval');
++     if (slot.startNs >= slot.endNs) throw new RangeError("");
+Tests ran:
+    allocation within one dealership snapshot > rejects an empty or reversed requested interval
+
+
+[Survived] EqualityOperator
+src/domain/allocation.ts:42:18
+-       if ((!bay || candidate.id < bay.id) && isFree(candidate.busy, slot)) bay = candidate;
++       if ((!bay || candidate.id <= bay.id) && isFree(candidate.busy, slot)) bay = candidate;
+Tests ran:
+    allocation within one dealership snapshot > SCARCE-SKILL-ORDER oil first = true
+    allocation within one dealership snapshot > SCARCE-SKILL-ORDER oil first = false
+    allocation within one dealership snapshot > EQUAL-SKILL-TIE counts distinct skills then compares UUIDs regardless of row order
+  and 4 more tests!
+
+
+[Survived] EqualityOperator
+src/domain/allocation.ts:55:35
+-         (skills === fewestSkills && candidate.id < technician.id)
++         (skills === fewestSkills && candidate.id <= technician.id)
+Tests ran:
+    allocation within one dealership snapshot > EQUAL-SKILL-TIE counts distinct skills then compares UUIDs regardless of row order
+    allocation within one dealership snapshot > documents the equal-skill limit: the first oil booking can exhaust inspection capacity
+    cannot splice partially free resources or bridge a break to finish the service
+  and 1 more test!
+
+
+Ran 2.33 tests per mutant on average.
+---------------|------------------|----------|-----------|------------|----------|----------|
+               | % Mutation score |          |           |            |          |          |
+File           |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+---------------|--------|---------|----------|-----------|------------|----------|----------|
+All files      |  94.23 |   94.23 |       49 |         0 |          3 |        0 |        0 |
+ allocation.ts |  94.23 |   94.23 |       49 |         0 |          3 |        0 |        0 |
+---------------|--------|---------|----------|-----------|------------|----------|----------|
+[32m12:52:25 (41192) INFO MutationTestReportHelper[39m Final mutation score of 94.23 is greater than or equal to break threshold 85
+[32m12:52:25 (41192) INFO JsonReporter[39m Your report can be found at: file://<tmp>/keyloop-t3-integration.0hOL8ctsQr/pilot/reports/mutation/mutation.json
+[32m12:52:25 (41192) INFO MutationTestExecutor[39m Done in 16 seconds.
+---
+exit status: 0

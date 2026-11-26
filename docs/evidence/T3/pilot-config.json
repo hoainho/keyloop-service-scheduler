@@ -1,0 +1,19 @@
+{
+  "mutate": [
+    "src/domain/allocation.ts:28-55"
+  ],
+  "testRunner": "vitest",
+  "concurrency": 2,
+  "coverageAnalysis": "perTest",
+  "incremental": false,
+  "allowEmpty": false,
+  "reporters": [
+    "clear-text",
+    "json"
+  ],
+  "thresholds": {
+    "high": 90,
+    "low": 85,
+    "break": 85
+  }
+}
