@@ -91,14 +91,35 @@ function isPropertyName(node) {
   );
 }
 
-/** A name bound by the file itself (parameter, local, catch, destructured) is not the ambient global. */
+/** The name being declared (`declare const process`) is not a read of the global. */
+function isAmbientDeclarationName(node) {
+  const parent = node.parent;
+  return (
+    (ts.isVariableDeclaration(parent) ||
+      ts.isFunctionDeclaration(parent) ||
+      ts.isModuleDeclaration(parent) ||
+      ts.isClassDeclaration(parent) ||
+      ts.isEnumDeclaration(parent)) &&
+    parent.name === node &&
+    (parent.flags & ts.NodeFlags.Ambient) !== 0
+  );
+}
+
+/**
+ * A name bound by the file itself (parameter, local, catch, destructured) is not the ambient
+ * global. A TypeScript ambient declaration (`declare const process`, `declare global`, ...) is
+ * compile-time only: it supplies no runtime value, so it does not count as a binding.
+ */
 function isLexicallyBound(checker, node) {
   const symbol = ts.isShorthandPropertyAssignment(node.parent)
     ? checker.getShorthandAssignmentValueSymbol(node.parent)
     : checker.getSymbolAtLocation(node);
   return (
-    symbol?.declarations?.some((declaration) => !declaration.getSourceFile().isDeclarationFile) ===
-    true
+    symbol?.declarations?.some(
+      (declaration) =>
+        !declaration.getSourceFile().isDeclarationFile &&
+        (declaration.flags & ts.NodeFlags.Ambient) === 0,
+    ) === true
   );
 }
 
@@ -114,6 +135,7 @@ function processUse(sourceFile, checker) {
       ts.isIdentifier(node) &&
       ENVIRONMENT_GLOBALS.has(node.text) &&
       !isPropertyName(node) &&
+      !isAmbientDeclarationName(node) &&
       !isLexicallyBound(checker, node)
     ) {
       hits.add(sourceFile.getLineAndCharacterOfPosition(node.getStart()).line + 1);

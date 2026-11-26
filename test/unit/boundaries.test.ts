@@ -85,6 +85,32 @@ describe('domain must stay independent of process and environment', () => {
     ]);
   });
 
+  it('T0-F2b treats TypeScript ambient declarations as nonbinding at runtime', () => {
+    const ambient = [
+      'declare const process: { env: Record<string, string> };\nexport const x = process.env.TZ;\n',
+      'declare var process: { env: Record<string, string> };\nexport const x = process.env.TZ;\n',
+      'declare function process(): void;\nexport const x = process();\n',
+      'declare global {\n  var process: { env: Record<string, string> };\n}\nexport const x = process.env.TZ;\n',
+      'declare namespace process {\n  const env: Record<string, string>;\n}\nexport const x = process.env.TZ;\n',
+      'declare const globalThis: { process: unknown };\nexport const x = globalThis.process;\n',
+    ];
+    for (const source of ambient) {
+      expect(errorsFor(domainOnly(source)), source).toEqual([
+        expect.stringMatching(/probe\.ts:\d+: domain must not touch process\/environment/),
+      ]);
+    }
+  });
+
+  it('T0-F2b still accepts true runtime bindings beside an ambient declaration of another name', () => {
+    expect(
+      errorsFor(
+        domainOnly(
+          'declare const other: number;\nexport const run = (process: number): number => process + other;\n',
+        ),
+      ),
+    ).toEqual([]);
+  });
+
   it('T0-11 registers every bypass as a named self-test control', () => {
     for (const name of ['globalthis-process-env', 'computed-process-env', 'destructured-process']) {
       expect(Object.keys(VIOLATIONS)).toContain(name);
