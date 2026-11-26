@@ -86,7 +86,7 @@ Dependency direction is `adapters -> application -> domain`; `npm run check:boun
 
 ## 8. Non-functional requirements and SLO candidates
 
-The table lists proposed targets. T7 measured synthetic request counts and latency histogram inputs. T8 owns sustained-load results.
+These are **proposals, not measurements.** No SLO below has been measured on running code; hosted CI is not a stable latency benchmark. T7 measured synthetic request counts and latency histogram inputs. T8 owns sustained-load results.
 
 | NFR               | Candidate target                                                                                                                                                                           | Measurement today                                          | Planned evidence                        |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------- | --------------------------------------- |

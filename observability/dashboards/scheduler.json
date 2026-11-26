@@ -103,8 +103,8 @@
     },
     {
       "id": 4,
-      "title": "Booking conflicts",
-      "type": "timeseries",
+      "title": "Booking conflict rate",
+      "type": "stat",
       "datasource": {
         "type": "prometheus",
         "uid": "keyloop-prometheus"
@@ -117,20 +117,30 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "short"
+          "unit": "percentunit",
+          "decimals": 1,
+          "noValue": "No booking traffic"
         }
       },
       "targets": [
         {
           "refId": "A",
-          "expr": "keyloop_booking_conflicts_total",
+          "expr": "sum(rate(keyloop_booking_conflicts_total[1m])) / (sum(rate(keyloop_booking_requests_total[1m])) > 0)",
           "datasource": {
             "type": "prometheus",
             "uid": "keyloop-prometheus"
           },
-          "legendFormat": "Conflicts"
+          "legendFormat": "Conflict rate",
+          "instant": true,
+          "range": false
         }
-      ]
+      ],
+      "description": "Completed booking POST responses with HTTP 409 over the past minute.",
+      "options": {
+        "colorMode": "none",
+        "graphMode": "none",
+        "textMode": "value"
+      }
     },
     {
       "id": 5,

@@ -104,3 +104,7 @@ The restart check disconnected a real HTTP client before commit and recovered th
 OpenAI Codex `gpt-6.2-astra`, xhigh, session `01a216fe-2ba2-77b3-ad84-8c46d9f9d01e`, worked from released T6 SHA `48abd9f6293bf0dc3beccb2a963b1d8fa2697ba2`. The author ran the inherited 411 tests, security gates and smoke on official PostgreSQL 16.16/default Ryuk before editing. Scoped NanoBrain returned zero search and symbol results and an empty impact result. The author consulted the approved plan, ADR 0007 and the running implementation.
 
 A completion-counter fault initially turned a committed booking into a 500. The unchanged integration test returned 201 after isolating the observer. A live dashboard capture exposed a cold histogram with too few samples for quantiles. Playback now establishes baseline scrapes for business traffic before the booking sequence. The availability test distinguishes a legitimate 429 from source throttling and business conflicts. Independent cross-vendor review remains pending. [Observed runs](../evidence/T7/README.md)
+
+### T7 focused correction
+
+The coordinator returned the unpublished checkpoint after the cumulative verification reached the T1 qualifier failure. The same Codex session reproduced the failure, restored the approved wording and measured the new booking POST denominator against a GET on the same route. The panel now uses the tested one-minute conflict fraction. The live fixture showed 33.3% for create, replay and conflict. [Continuation evidence](../evidence/T7/README.md#booking-conflict-rate-continuation)

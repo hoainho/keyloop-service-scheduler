@@ -23,3 +23,9 @@ The uniquely labelled Compose playback ran on the pinned Node, Prometheus, Jaege
 | [![Linked HTTP, booking, pg and outbox spans](jaeger.png)](jaeger.png) | [![Live RED, conflicts and durable backlog](grafana.png)](grafana.png) | [![Live management scrape](metrics.png)](metrics.png) |
 
 Scoped NanoBrain returned `{"results":[],"total":0,"query_ms":5}` for the session-context search, `{"count":0,"symbols":[]}` for `buildApp`, and `{"count":0,"impacted":null,"node":"src/app.ts"}` for the impact query. The author used local source and the design at `746e1e3`.
+
+## Booking conflict rate continuation
+
+The checkpoint at `20b91cb` passed 419 tests and stopped at the inherited T1 SLO qualifier check. The original output and the focused reproduction are preserved. The approved qualifier was restored alongside the T7 synthetic measurement description. [Checkpoint exit 1](conflict-rate/checkpoint-verify.txt) · [T1 red](conflict-rate/docs-red.txt) · [T1 green](conflict-rate/docs-green.txt)
+
+The numerator counts completed booking POSTs returning 409. The denominator counts every completed POST to the booking creation route, including replays and other failures. A GET on the same URL leaves both counters unchanged. Promtool exercised a one-third fraction and an empty result after traffic stopped. Chromium observed **33.3%** on the provisioned dashboard during the synthetic create/replay/conflict sequence. [HTTP red](conflict-rate/rate-red.txt) · [HTTP green](conflict-rate/rate-green.txt) · [Panel red](conflict-rate/stack-red.txt) · [Panel and promtool green](conflict-rate/stack-green.txt) · [Playback](conflict-rate/playback.txt) · [Refreshed dashboard](conflict-rate/grafana.png)

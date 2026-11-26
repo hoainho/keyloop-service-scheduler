@@ -34,6 +34,11 @@ export class SchedulerMetrics {
     help: 'New bookings after commit, excluding replays.',
     registers: this.registers,
   });
+  readonly bookingRequests = new Counter({
+    name: 'keyloop_booking_requests_total',
+    help: 'All completed POST /appointments responses, including replays and failures.',
+    registers: this.registers,
+  });
   readonly conflicts = new Counter({
     name: 'keyloop_booking_conflicts_total',
     help: 'Booking requests completed with HTTP 409.',

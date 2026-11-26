@@ -135,7 +135,13 @@ try {
     if (process.argv.includes('--capture'))
       execFileSync(
         process.execPath,
-        ['tools/media/capture-observability.mjs', traceUrl, dashboardUrl, metrics],
+        [
+          'tools/media/capture-observability.mjs',
+          traceUrl,
+          dashboardUrl,
+          metrics,
+          ...process.argv.slice(2).filter((arg) => arg === '--grafana-only'),
+        ],
         { stdio: 'inherit', env: process.env, timeout: 90000 },
       );
     if (process.argv.includes('--record')) await delay(90000);

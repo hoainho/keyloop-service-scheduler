@@ -25,8 +25,10 @@ export function observeRequest(
       const route = req.routeOptions.url ?? 'unmatched';
       const statusCode = reply.raw.statusCode;
       req.log.info({ route, statusCode }, 'request completed');
-      if (route === '/appointments' && req.method === 'POST' && statusCode === 409)
-        metrics?.conflicts.inc();
+      if (route === '/appointments' && req.method === 'POST') {
+        metrics?.bookingRequests.inc();
+        if (statusCode === 409) metrics?.conflicts.inc();
+      }
       metrics?.completed(
         route,
         statusCode,
