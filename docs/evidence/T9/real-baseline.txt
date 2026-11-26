@@ -1,0 +1,28 @@
+utc: 2026-11-26T08:08:20.619Z
+cwd: <repo>
+base: 5edc91fdd0ddb5e892c13dd49f89a892b4ed457d
+head: 5edc91fdd0ddb5e892c13dd49f89a892b4ed457d (worktree clean)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: bash -ec npm ci && ./node_modules/.bin/vitest run test/unit/images.test.ts test/unit/owned-resources.test.ts test/unit/preload-images.test.ts
+---
+
+added 389 packages in 4s
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+ ✓ test/unit/preload-images.test.ts (13 tests) 1701ms
+   ✓ T0-19 offline preload (13)
+     ✓ builds and verifies postgres with original config ID and ordered rootfs 306ms
+ ✓ test/unit/owned-resources.test.ts (6 tests) 3ms
+ ✓ test/unit/images.test.ts (3 tests) 2ms
+
+ Test Files  3 passed (3)
+      Tests  22 passed (22)
+   Start at  15:08:25
+   Duration  2.62s (tests 98%, transform 1%, import 1%)
+
+---
+exit status: 0

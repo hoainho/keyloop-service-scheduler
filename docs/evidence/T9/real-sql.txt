@@ -1,0 +1,42 @@
+utc: 2026-11-26T08:16:44.167Z
+cwd: <repo>
+base: 5edc91fdd0ddb5e892c13dd49f89a892b4ed457d
+head: 5edc91fdd0ddb5e892c13dd49f89a892b4ed457d (worktree dirty: 24 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm run test:integration -- test/integration/preload-images.test.ts -t T0-19
+---
+
+> keyloop-service-scheduler@0.0.0 test:integration
+> vitest run test/integration test/integration/preload-images.test.ts -t T0-19
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/preload-images.test.ts > T0-19 official PostgreSQL 16 executes SQL with default Ryuk and releases the owned fixture
+owned SQL fixture 40663c20660146cd1472534d04a8c449b973048e65c918c91cc099deedcca092 keyloop.test.owner=80658e051571 {"value":1,"version":"PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit"} volumes [ '3d15dc50fc82f137bedbc5b88052aeeb5b0d33a54f68aa132148e9b6b9d349f4' ]
+official fixture linux/arm64 postgres sha256:31b7df755869f3d5b0a8a87e0f29ea85cac62a522f008681d304e311160d181f running default Ryuk 5a2fb59079c4c765324caa3199f6ab485a9a9af0991e18503ada4184c616d976 sha256:52785d2485ac7df684b8740e233427b5ed4d0ee39132f1bb54ddc54df767bf38 org.testcontainers.session-id=be930e50fcc3
+
+stdout | test/integration/preload-images.test.ts > T0-19 official PostgreSQL 16 executes SQL with default Ryuk and releases the owned fixture
+owned cleanup verified 40663c20660146cd1472534d04a8c449b973048e65c918c91cc099deedcca092 and 1 attached volume(s) absent
+
+ ✓ test/integration/preload-images.test.ts (1 test) 2082ms
+   ✓ T0-19 official PostgreSQL 16 executes SQL with default Ryuk and releases the owned fixture 2081ms
+ ↓ test/integration/last-attempt.test.ts (4 tests | 4 skipped)
+ ↓ test/integration/lifecycle.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/ownership.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/readiness.pg.test.ts (5 tests | 5 skipped)
+ ↓ test/integration/startup-budget.test.ts (3 tests | 3 skipped)
+
+ Test Files  1 passed | 5 skipped (6)
+      Tests  1 passed | 18 skipped (19)
+   Start at  15:16:44
+   Duration  3.41s (tests 74%, import 25%, transform 1%)
+
+    Isolate  6 workers spawned · ~54ms startup each (spawn + environment, per file)
+             at least ~269ms faster with isolate: false — reuses workers across files instead of one per file
+
+---
+exit status: 0

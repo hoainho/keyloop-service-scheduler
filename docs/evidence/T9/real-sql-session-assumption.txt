@@ -1,0 +1,57 @@
+utc: 2026-11-26T08:12:21.045Z
+cwd: <repo>
+base: 5edc91fdd0ddb5e892c13dd49f89a892b4ed457d
+head: 5edc91fdd0ddb5e892c13dd49f89a892b4ed457d (worktree dirty: 12 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm run test:integration -- test/integration/preload-images.test.ts -t T0-19
+---
+
+> keyloop-service-scheduler@0.0.0 test:integration
+> vitest run test/integration test/integration/preload-images.test.ts -t T0-19
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+ ↓ test/integration/readiness.pg.test.ts (5 tests | 5 skipped)
+ ↓ test/integration/lifecycle.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/ownership.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/last-attempt.test.ts (4 tests | 4 skipped)
+stdout | test/integration/preload-images.test.ts > T0-19 official PostgreSQL 16 executes SQL with default Ryuk and releases the owned fixture
+owned SQL fixture ab053a413d6b0be8e35d3300139aaaa1e14135bde7d189d2a89a1ce432227e44 keyloop.test.owner=ea6f16ca3e52 {"value":1,"version":"PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit"} volumes [ 'acf19233561cf78dec56247dc167f077522d9d5708aca1339e486fa93e275ee6' ]
+
+ ❯ test/integration/preload-images.test.ts (1 test | 1 failed) 2050ms
+   × T0-19 official PostgreSQL 16 executes SQL with default Ryuk and releases the owned fixture 2050ms
+ ↓ test/integration/startup-budget.test.ts (3 tests | 3 skipped)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/preload-images.test.ts > T0-19 official PostgreSQL 16 executes SQL with default Ryuk and releases the owned fixture
+AssertionError: expected '34d8aa0462e8' to match /^[0-9a-f-]{36}$/
+
+- Expected:
+/^[0-9a-f-]{36}$/
+
++ Received:
+"34d8aa0462e8"
+
+ ❯ test/integration/preload-images.test.ts:49:25
+     47|         const sessionLabel = 'org.testcontainers.session-id';
+     48|         const session = field(db.id, '{{index .Config.Labels "org.test…
+     49|         expect(session).toMatch(/^[0-9a-f-]{36}$/);
+       |                         ^
+     50|         const ryuk = dockerSync([
+     51|           'ps',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 skipped (6)
+      Tests  1 failed | 18 skipped (19)
+   Start at  15:12:21
+   Duration  3.27s (tests 75%, import 23%, transform 2%)
+
+---
+exit status: 1

@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { spawnSync, execFileSync } from 'node:child_process';
 import {
+  chmodSync,
   cpSync,
   existsSync,
   mkdtempSync,
@@ -180,4 +181,125 @@ describe('T0-19 offline preload', () => {
     expect(built.status, built.stderr).toBe(0);
     expect(digest(member(configName))).toBe(configId);
   });
+  it.each([
+    ['wrong-pin', 'index digest mismatch', 0],
+    ['altered-ryuk', 'layer digest mismatch', 0],
+    ['missing-blob', 'download failed', 0],
+    ['tag-collision', 'conflicting tag', 0],
+    ['wrong-rootfs', 'loaded identity mismatch', 1],
+    ['ok', 'verified tag', 2],
+  ] as const)(
+    'host preload %s checks both archives before load and verifies the daemon',
+    (scenario, diagnostic, loads) => {
+      const bin = join(dir, 'bin');
+      mkdirSync(bin);
+      const install = (name: string, body: string) => {
+        const file = join(bin, name);
+        writeFileSync(file, '#!/bin/bash\nset -eu\n' + body);
+        chmodSync(file, 0o700);
+      };
+      install(
+        'curl',
+        [
+          'url="${!#}"',
+          'case "$*" in *fixture-token*) exit 96;; esac',
+          'case "$url" in',
+          '  https://auth.docker.io/token*) echo \'{"token":"fixture-token"}\'; exit 0;;',
+          '  https://registry-1.docker.io/v2/library/postgres/*|https://registry-1.docker.io/v2/testcontainers/ryuk/*) ;;',
+          '  *) exit 97;;',
+          'esac',
+          'read -r header',
+          '[[ "$header" == "Authorization: Bearer fixture-token" ]]',
+          'id="${url##*:}"',
+          'if [[ "$url" == */manifests/* && "$id" != "$MANIFEST" ]]; then cat "$SOURCE/index.json"; exit 0; fi',
+          'if [[ "$id" == "$LAST" && "$CASE" == missing-blob ]]; then exit 22; fi',
+          'if [[ "$url" == */testcontainers/ryuk/* && "$id" == "$LAST" && "$CASE" == altered-ryuk ]]; then echo altered; exit 0; fi',
+          'cat "$SOURCE/blobs/sha256/$id"',
+        ].join('\n'),
+      );
+      install(
+        'docker',
+        [
+          'echo "$*" >> "$STATE/commands"',
+          'case "$1 $2" in',
+          '  "version --format") echo linux/arm64;;',
+          '  "load -i") touch "$STATE/$(basename "$3").loaded"; echo "Loaded image";;',
+          '  "image inspect") ref="$3"; img=postgres; [[ "$ref" != testcontainers/ryuk* ]] || img=ryuk',
+          '    if [[ "$CASE" == tag-collision && "$ref" == testcontainers/ryuk:0.14.0 ]]; then cat "$STATE/other.json"; exit 0; fi',
+          '    if [[ "$ref" != *@* && -f "$STATE/$img.tar.loaded" ]]; then cat "$STATE/inspect.json"; exit 0; fi',
+          '    echo "Error: No such image: $ref" >&2; exit 1;;',
+          '  *) exit 98;;',
+          'esac',
+        ].join('\n'),
+      );
+      const identity = {
+        Id: configId,
+        Os: 'linux',
+        Architecture: 'arm64',
+        RepoDigests: [],
+        RootFS: { Layers: scenario === 'wrong-rootfs' ? [...diffIds].reverse() : diffIds },
+      };
+      writeFileSync(join(dir, 'inspect.json'), JSON.stringify([identity]));
+      writeFileSync(
+        join(dir, 'other.json'),
+        JSON.stringify([{ ...identity, Id: 'sha256:' + '1'.repeat(64) }]),
+      );
+      if (scenario === 'wrong-pin') {
+        const path = join(dir, 'tools/images.lock.json');
+        const pins = JSON.parse(readFileSync(path, 'utf8'));
+        pins.postgres.index = 'sha256:' + '0'.repeat(64);
+        writeFileSync(path, JSON.stringify(pins));
+      }
+      const result = spawnSync(
+        'bash',
+        [
+          join(dir, 'scripts/preload-images.sh'),
+          '--platform',
+          platform,
+          '--output',
+          join(dir, 'out'),
+        ],
+        {
+          encoding: 'utf8',
+          timeout: 20_000,
+          env: {
+            ...process.env,
+            PATH: bin + ':' + process.env.PATH,
+            CASE: scenario,
+            STATE: dir,
+            SOURCE: source,
+            MANIFEST: descriptor.digest.slice(7),
+            LAST: manifest.layers[1].digest.slice(7),
+          },
+        },
+      );
+      expect(result.stdout + result.stderr).toContain(diagnostic);
+      expect(result.status).toBe(scenario === 'ok' ? 0 : 1);
+      const log = join(dir, 'commands');
+      const commands = existsSync(log) ? readFileSync(log, 'utf8') : '';
+      const loadCommands = commands.match(/^load -i /gm) ?? [];
+      expect(loadCommands).toHaveLength(loads);
+      if (scenario !== 'ok') {
+        console.log(
+          scenario,
+          'exit',
+          result.status,
+          'Docker loads',
+          loadCommands.length,
+          result.stderr.trim(),
+        );
+      }
+      if (loads === 0)
+        expect(
+          existsSync(join(dir, 'out')),
+          'failed acquisition must allow retry at the same destination',
+        ).toBe(false);
+      expect(result.stdout + result.stderr).not.toContain('fixture-token');
+      if (scenario === 'ok') {
+        expect(result.stdout).toContain('digest lookup absent');
+        for (const name of ['postgres', 'ryuk'])
+          expect(existsSync(join(dir, 'out', name + '.tar'))).toBe(true);
+      }
+    },
+  );
 });

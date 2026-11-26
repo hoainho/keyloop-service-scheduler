@@ -68,6 +68,21 @@ function main() {
       ? imagePin.platforms['linux/amd64']
       : imagePin.platforms['linux/arm64'];
   const configName = hex(pin.config) + '.json';
+  if (operation === 'coordinates') {
+    console.log(
+      image === 'postgres' ? 'library/postgres' : 'testcontainers/ryuk',
+      'sha256:' + hex(imagePin.index),
+    );
+    return;
+  }
+  if (operation === 'downloads') {
+    const manifest = readManifest(pin);
+    for (const descriptor of [manifest.config, ...manifest.layers]) {
+      check(Number.isSafeInteger(descriptor.size) && descriptor.size > 0, 'invalid blob size');
+      console.log(hex(descriptor.digest), descriptor.size);
+    }
+    return;
+  }
   if (operation === 'config-name') return console.log(configName);
   if (operation === 'index') return selectManifest(imagePin, pin, arch);
   check(operation === 'build' || operation === 'archive', 'unknown metadata operation');

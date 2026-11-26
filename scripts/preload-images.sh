@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
-# Offline conversion only. --source contains index.json and blobs/sha256/<hex>.
+# --platform and --output alone acquire and load both approved images.
+# Offline conversion accepts index.json and blobs/sha256/<hex> under --source.
 set -euo pipefail
 export LC_ALL=C COPYFILE_DISABLE=1
 umask 077
 
 fail() { echo "$*" >&2; exit 1; }
 usage() {
-  fail 'usage: preload-images.sh --image postgres|ryuk --platform linux/arm64|linux/amd64 {--source DIR --output NEW_TAR | --verify-archive TAR}'
+  fail 'usage: preload-images.sh --platform PLATFORM --output NEW_DIRECTORY; or preload-images.sh --image postgres|ryuk --platform linux/arm64|linux/amd64 {--source DIR --output NEW_TAR | --verify-archive TAR}'
 }
 
 helper="$(cd "$(dirname "$0")" && pwd)/images/metadata.mjs"
@@ -23,6 +24,10 @@ while (( $# )); do
   esac
   shift 2
 done
+
+if [[ -z "$image$source_dir$archive" && -n "$platform" && -n "$output" ]]; then
+  exec bash "$(dirname "$helper")/acquire.sh" "$platform" "$output"
+fi
 
 metadata() { node "$helper" "$1" "$image" "$platform"; }
 config_name=$(metadata config-name)
