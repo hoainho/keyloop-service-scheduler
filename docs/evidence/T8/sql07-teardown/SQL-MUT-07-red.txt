@@ -1,0 +1,55 @@
+utc: 2026-11-26T10:20:32.072Z
+cwd: <repo>
+base: b2c5288ef0b498a8ab80f5856eee4d2cf9b28ad0
+head: b2c5288ef0b498a8ab80f5856eee4d2cf9b28ad0 (worktree dirty: 2 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: sh -ec cd "$1" && shift && exec "$@" sh <tmp>/keyloop-sql-FVEKq3 ~/.nvm/versions/node/v22.22.3/bin/node node_modules/vitest/vitest.mjs run test/integration/booking-ordering.test.ts -t LOCK-BEFORE-OCCUPANCY --reporter=default --reporter=json --outputFile.json=<tmp>/keyloop-sql-FVEKq3/result.json
+---
+
+ RUN  v5.1.2 <tmp>/keyloop-sql-FVEKq3
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/booking-ordering.test.ts
+owned fixture 1642cb8da18d289364f3546e9d47f81d7fc5804ed45bf7af18c62072b614527e keyloop.test.owner 1ffb134fa5de {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ❯ test/integration/booking-ordering.test.ts (2 tests | 1 failed | 1 skipped) 3317ms
+   × RC-AFTER-LOCK LOCK-BEFORE-OCCUPANCY NO-INTERNAL-EXCLUSION-RETRY FK-KEY-SHARE-PROGRESS 1701ms
+   ↓ EXTERNAL-WRITER-RETRY rolls back a genuine exclusion then classifies fresh vehicle occupancy
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/booking-ordering.test.ts > RC-AFTER-LOCK LOCK-BEFORE-OCCUPANCY NO-INTERNAL-EXCLUSION-RETRY FK-KEY-SHARE-PROGRESS
+AssertionError: expected undefined to be type of 'number'
+
+Expected: "number"
+Received: "undefined"
+
+ ❯ waiter test/integration/booking-ordering.test.ts:38:6
+     36|       { timeout: 1400, interval: 10 },
+     37|     )
+     38|     .toBeTypeOf('number');
+       |      ^
+     39|   return pid!;
+     40| }
+ ❯ test/integration/booking-ordering.test.ts:52:11
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ waiter test/integration/booking-ordering.test.ts:25:3
+ ❯ test/integration/booking-ordering.test.ts:52:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+   Start at  17:20:32
+   Duration  3.79s (tests 93%, import 5%, transform 2%)
+
+JSON report written to <tmp>/keyloop-sql-FVEKq3/result.json
+---
+exit status: 1
