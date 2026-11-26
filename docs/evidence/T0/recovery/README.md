@@ -1,6 +1,6 @@
 # T0-06 readiness after unstall
 
-The unchanged named test passed 30/30 serial local runs. Under controlled scheduling delay, its original immediate-200 assertion failed at `test/integration/readiness.pg.test.ts:173:49`. Nho approved observing recovery for the existing 10 s window after unstall. The corrected test checks each response against the exact HTTP status and body and uses the same monotonic deadline throughout. The application, 500 ms probe deadline, stall latency checks, and resource assertions are byte-identical or retained.
+The unchanged named test passed 30/30 serial local runs. Under controlled scheduling delay, its original immediate-200 assertion failed at `test/integration/readiness.pg.test.ts:173:49`. Nho approved observing recovery for the existing 10 s window after unstall. The corrected test checks each response against the exact HTTP status and body and uses the same monotonic deadline throughout. Product source is byte-identical to T0. The test retains its stall latency checks and resource assertions.
 
 ## Reproduction
 
@@ -32,3 +32,7 @@ A load-induced missed acquisition deadline explains the controlled result. Actua
 ## Predicate sensitivity
 
 A scratch validator exercised the exact corrected predicate block and existing polling function with a fake monotonic clock. HTTP 502, an unsanitized 503 body, and a wrong 200 body each failed their own assertion. Persistent sanitized 503 failed the final required 200, and 200 at 10,001 ms failed the elapsed-time check. [All five intentional failures, exit 1](predicate-controls.txt).
+
+## Comparable post-correction runs
+
+The same named command passed 30/30 on clean test commit `2e0b646f716d3dc48915db0ce4ffb3bed5c860c9`, with one fresh PostgreSQL fixture per invocation. The observed failure rate was 0/30 before and 0/30 after. The deterministic control demonstrates the difference in behavior. Test duration after correction was 3,443–3,647 ms, median 3,519 ms. All 30 exits were zero, with distinct owner labels, zero leftovers and no interrupted attempts. Host memory pressure had returned to normal before starting each invocation. [All 30 post-correction exits and timings](corrected-runs.csv).
