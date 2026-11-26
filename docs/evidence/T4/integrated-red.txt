@@ -1,0 +1,428 @@
+utc: 2026-11-26T06:48:16.878Z
+cwd: <repo>
+base: a99bba84f318e399648a0d27dbccabd8ebda6c48
+head: 8127ce5f27a36be863baedcd97f47eea31eabb2a (worktree dirty: 11 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: node_modules/.bin/vitest run test/integration/booking.test.ts test/integration/idempotency.test.ts test/integration/outbox.test.ts test/integration/booking-vehicle.test.ts test/integration/booking-allocation.test.ts test/integration/booking-ordering.test.ts test/integration/contention.test.ts test/integration/idempotency-retention.test.ts test/integration/conflict-alternatives.test.ts test/integration/booking-race.test.ts --reporter=verbose --reporter=./test/helpers/require-executed-reporter.mjs
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+stdout | test/integration/booking-ordering.test.ts
+owned fixture e8a461dfea56923c3061eee2e0c160d9698067e15517d67f944499ef0775c66d keyloop.test.owner 5e4b32d0f252 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ × test/integration/booking-ordering.test.ts > RC-AFTER-LOCK LOCK-BEFORE-OCCUPANCY NO-INTERNAL-EXCLUSION-RETRY FK-KEY-SHARE-PROGRESS 1864ms
+   → expected undefined to be type of 'number'
+ × test/integration/booking-ordering.test.ts > EXTERNAL-WRITER-RETRY rolls back a genuine exclusion then classifies fresh vehicle occupancy 1526ms
+   → expected undefined to be type of 'number'
+stdout | test/integration/conflict-alternatives.test.ts
+owned fixture 8c65a96ddd90188e9c6de612144c7b78fe5aa1c2f529737726c2e5a1c5542d3f keyloop.test.owner 5e4b32d0f252 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ × test/integration/conflict-alternatives.test.ts > fresh read-only RR alternatives after rollback see a later commit and stop after seven dates 864ms
+   → expected +0 to be 1 // Object.is equality
+stdout | test/integration/booking.test.ts
+owned fixture 99c963be02fc2c6de7263adc9f2e007e48ddaca8546251a762a66a8d96983526 keyloop.test.owner 5e4b32d0f252 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ × test/integration/booking.test.ts > strict body, trusted dealership and key errors precede checkout 170ms
+   → expected { status: 404, location: null, …(2) } to match object { status: 400, body: { …(2) } }
+(5 matching properties omitted from actual)
+ × test/integration/booking.test.ts > scoped catalog, ownership, past and local hours failures leave no rows 107ms
+   → expected 404 to be 422 // Object.is equality
+ × test/integration/booking.test.ts > 201 persists links and accepts an off-grid whole minute 122ms
+   → expected 404 to be 201 // Object.is equality
+stdout | test/integration/idempotency.test.ts
+owned fixture 5d859d47a7ef646f2b3ca1b492044b6b88139a9db1b8acb8fb309c81b7bb56d1 keyloop.test.owner 5e4b32d0f252 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ × test/integration/idempotency.test.ts > concurrent same-key creates once and replays the committed response after clock and server change 190ms
+   → expected [ 404, 404, 404, 404, 404, 404, …(4) ] to deeply equal [ 201, 201, 201, 201, 201, 201, …(4) ]
+ × test/integration/idempotency.test.ts > racing unequal payloads bind a single hash 234ms
+   → expected [ 404, 404 ] to deeply equal [ 201, 409 ]
+stdout | test/integration/contention.test.ts
+owned fixture 46d2d2341884edcda1a74eb663fa519d8c30c79fac96376e4c8bc6c4cc320ddc keyloop.test.owner 5e4b32d0f252 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ × test/integration/contention.test.ts > bounded tenant admission, reader and other tenant progress, timeout with no checkout held by queued requests 773ms
+   → expected +0 to be 2 // Object.is equality
+stdout | test/integration/booking-race.test.ts
+owned fixture bfc96fdc08b3e391ae0e6adc965771133efc602d82913080cd7ce5d2d0becad8 keyloop.test.owner 5e4b32d0f252 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ × test/integration/booking-race.test.ts > N10 distinct vehicles and keys contest one pair, one committed appointment and event 184ms
+   → expected [] to have a length of 1 but got +0
+stdout | test/integration/outbox.test.ts
+owned fixture 26882108f007f01f12b3d52cfcfc180bee4037c800f86ca912519ef52d43fbb4 keyloop.test.owner 5e4b32d0f252 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ × test/integration/outbox.test.ts > EVENT-IFF-COMMIT and OUTBOX-UUID-CANONICAL survive replay and roll back an outbox write error 205ms
+   → expected 404 to be 500 // Object.is equality
+stdout | test/integration/idempotency-retention.test.ts
+owned fixture 90a3d045deec0b51304cef32b832b16551cf6cfdeddc4c36052d5097eba9b17d keyloop.test.owner 5e4b32d0f252 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ × test/integration/idempotency-retention.test.ts > IDEMPOTENCY-RETENTION 24h from creation, preserved across replay, expired key gets a new booking 174ms
+   → expected 404 to be 201 // Object.is equality
+stdout | test/integration/booking-allocation.test.ts
+owned fixture 866e2b1318a04091893759f98bd903db677e21e94c0227c02540f9074724df05 keyloop.test.owner 5e4b32d0f252 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ × test/integration/booking-allocation.test.ts > SCARCE-SKILL-ORDER oil first true 206ms
+   → expected 404 to be 201 // Object.is equality
+ × test/integration/booking-allocation.test.ts > SCARCE-SKILL-ORDER oil first false 207ms
+   → expected 404 to be 201 // Object.is equality
+stdout | test/integration/booking-vehicle.test.ts
+owned fixture 88be0d2d799cca161f805b114db26575bfb8b61c364afda490c24c972ad6abe0 keyloop.test.owner 5e4b32d0f252 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ × test/integration/booking-vehicle.test.ts > VEHICLE-CONFLICT excludes occupied vehicle times even with a free pair 191ms
+   → expected 404 to be 201 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/booking-allocation.test.ts > SCARCE-SKILL-ORDER oil first true
+ FAIL  test/integration/booking-allocation.test.ts > SCARCE-SKILL-ORDER oil first false
+AssertionError: expected 404 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 404
+
+ ❯ test/integration/booking-allocation.test.ts:18:55
+     16|     };
+     17|   for (const b of oilFirst ? [oil, inspection] : [inspection, oil])
+     18|     expect((await f.post(b, b.serviceTypeId)).status).toBe(201);
+       |                                                       ^
+     19|   expect(
+     20|     (
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯
+
+ FAIL  test/integration/booking-ordering.test.ts > RC-AFTER-LOCK LOCK-BEFORE-OCCUPANCY NO-INTERNAL-EXCLUSION-RETRY FK-KEY-SHARE-PROGRESS
+AssertionError: expected undefined to be type of 'number'
+
+Expected: "number"
+Received: "undefined"
+
+ ❯ waiter test/integration/booking-ordering.test.ts:34:6
+     32|       { timeout: 1400, interval: 10 },
+     33|     )
+     34|     .toBeTypeOf('number');
+       |      ^
+     35|   return pid!;
+     36| }
+ ❯ test/integration/booking-ordering.test.ts:42:23
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ waiter test/integration/booking-ordering.test.ts:21:3
+ ❯ test/integration/booking-ordering.test.ts:42:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯
+
+ FAIL  test/integration/booking-ordering.test.ts > EXTERNAL-WRITER-RETRY rolls back a genuine exclusion then classifies fresh vehicle occupancy
+AssertionError: expected undefined to be type of 'number'
+
+Expected: "number"
+Received: "undefined"
+
+ ❯ waiter test/integration/booking-ordering.test.ts:34:6
+     32|       { timeout: 1400, interval: 10 },
+     33|     )
+     34|     .toBeTypeOf('number');
+       |      ^
+     35|   return pid!;
+     36| }
+ ❯ test/integration/booking-ordering.test.ts:63:11
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ waiter test/integration/booking-ordering.test.ts:21:3
+ ❯ test/integration/booking-ordering.test.ts:63:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+
+ FAIL  test/integration/booking-race.test.ts > N10 distinct vehicles and keys contest one pair, one committed appointment and event
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/integration/booking-race.test.ts:23:53
+     21|     vehicles.map((v) => f.post({ ...requestBody, vehicleId: v.id }, 'r…
+     22|   );
+     23|   expect(responses.filter((r) => r.status === 201)).toHaveLength(1);
+       |                                                     ^
+     24|   expect(
+     25|     responses.filter((r) => r.status === 409 && r.body.code === 'slot_…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯
+
+ FAIL  test/integration/booking-vehicle.test.ts > VEHICLE-CONFLICT excludes occupied vehicle times even with a free pair
+AssertionError: expected 404 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 404
+
+ ❯ test/integration/booking-vehicle.test.ts:6:35
+      4| const f = bookingFixture();
+      5| it('VEHICLE-CONFLICT excludes occupied vehicle times even with a free …
+      6|   expect((await f.post()).status).toBe(201);
+       |                                   ^
+      7|   const conflict = await f.post(requestBody, 'retry');
+      8|   expect(conflict).toMatchObject({ status: 409, body: { code: 'vehicle…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯
+
+ FAIL  test/integration/booking.test.ts > strict body, trusted dealership and key errors precede checkout
+AssertionError: expected { status: 404, location: null, …(2) } to match object { status: 400, body: { …(2) } }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "body": {
+-     "alternatives": [],
+-     "code": "invalid_request",
++     "error": "Not Found",
++     "message": "Route POST:/appointments not found",
++     "statusCode": 404,
+    },
+-   "status": 400,
++   "status": 404,
+  }
+
+ ❯ test/integration/booking.test.ts:14:32
+     12|     { ...requestBody, vehicleId: 1 },
+     13|   ]) {
+     14|     expect(await f.post(body)).toMatchObject({
+       |                                ^
+     15|       status: 400,
+     16|       body: { code: 'invalid_request', alternatives: [] },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯
+
+ FAIL  test/integration/booking.test.ts > scoped catalog, ownership, past and local hours failures leave no rows
+AssertionError: expected 404 to be 422 // Object.is equality
+
+- Expected
++ Received
+
+- 422
++ 404
+
+ ❯ test/integration/booking.test.ts:32:65
+     30|     [{ startAt: stamp('16:30') }, 422],
+     31|   ] as const) {
+     32|     expect((await f.post({ ...requestBody, ...patch })).status).toBe(s…
+       |                                                                 ^
+     33|   }
+     34|   expect(await f.counts()).toEqual({ appointments: 0, events: 0, keys:…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯
+
+ FAIL  test/integration/booking.test.ts > 201 persists links and accepts an off-grid whole minute
+AssertionError: expected 404 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 404
+
+ ❯ test/integration/booking.test.ts:38:20
+     36| it('201 persists links and accepts an off-grid whole minute', async ()…
+     37|   const r = await f.post({ ...requestBody, startAt: stamp('09:07') });
+     38|   expect(r.status).toBe(201);
+       |                    ^
+     39|   expect(r.location).toBe('/appointments/' + r.body.appointmentId);
+     40|   expect((await f.db.c.query('SELECT * FROM appointments')).rows).toMa…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/14]⎯
+
+ FAIL  test/integration/conflict-alternatives.test.ts > fresh read-only RR alternatives after rollback see a later commit and stop after seven dates
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/integration/conflict-alternatives.test.ts:36:8
+     34|         { timeout: 650, interval: 8 },
+     35|       )
+     36|       .toBe(1);
+       |        ^
+     37|     expect((await f.db.c.query('SELECT count(*)::int n FROM idempotenc…
+     38|   } finally {
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ test/integration/conflict-alternatives.test.ts:26:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/14]⎯
+
+ FAIL  test/integration/contention.test.ts > bounded tenant admission, reader and other tenant progress, timeout with no checkout held by queued requests
+AssertionError: expected +0 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ test/integration/contention.test.ts:10:80
+      8|   const pending = Array.from({ length: 22 }, (_, i) => f.post(requestB…
+      9|   try {
+     10|     await expect.poll(() => f.pool.totalCount, { timeout: 600, interva…
+       |                                                                                ^
+     11|     const excess = await f.post(requestBody, 'overflow');
+     12|     expect(excess).toMatchObject({ status: 503, retry: '1' });
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ test/integration/contention.test.ts:10:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/14]⎯
+
+ FAIL  test/integration/idempotency-retention.test.ts > IDEMPOTENCY-RETENTION 24h from creation, preserved across replay, expired key gets a new booking
+AssertionError: expected 404 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 404
+
+ ❯ test/integration/idempotency-retention.test.ts:7:24
+      5| it('IDEMPOTENCY-RETENTION 24h from creation, preserved across replay, …
+      6|   const first = await f.post();
+      7|   expect(first.status).toBe(201);
+       |                        ^
+      8|   const inspect = () =>
+      9|     f.db.c.query(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/14]⎯
+
+ FAIL  test/integration/idempotency.test.ts > concurrent same-key creates once and replays the committed response after clock and server change
+AssertionError: expected [ 404, 404, 404, 404, 404, 404, …(4) ] to deeply equal [ 201, 201, 201, 201, 201, 201, …(4) ]
+
+- Expected
++ Received
+
+  [
+-   201,
+-   201,
+-   201,
+-   201,
+-   201,
+-   201,
+-   201,
+-   201,
+-   201,
+-   201,
++   404,
++   404,
++   404,
++   404,
++   404,
++   404,
++   404,
++   404,
++   404,
++   404,
+  ]
+
+ ❯ test/integration/idempotency.test.ts:7:42
+      5| it('concurrent same-key creates once and replays the committed respons…
+      6|   const responses = await Promise.all(Array.from({ length: 10 }, () =>…
+      7|   expect(responses.map((r) => r.status)).toEqual(Array(10).fill(201));
+       |                                          ^
+      8|   expect(new Set(responses.map((r) => JSON.stringify(r))).size).toBe(1…
+      9|   expect(await f.counts()).toEqual({ appointments: 1, events: 1, keys:…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/14]⎯
+
+ FAIL  test/integration/idempotency.test.ts > racing unequal payloads bind a single hash
+AssertionError: expected [ 404, 404 ] to deeply equal [ 201, 409 ]
+
+- Expected
++ Received
+
+  [
+-   201,
+-   409,
++   404,
++   404,
+  ]
+
+ ❯ test/integration/idempotency.test.ts:26:41
+     24| it('racing unequal payloads bind a single hash', async () => {
+     25|   const r = await Promise.all([f.post(), f.post({ ...requestBody, star…
+     26|   expect(r.map((v) => v.status).sort()).toEqual([201, 409]);
+       |                                         ^
+     27|   expect(await f.counts()).toEqual({ appointments: 1, events: 1, keys:…
+     28| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/14]⎯
+
+ FAIL  test/integration/outbox.test.ts > EVENT-IFF-COMMIT and OUTBOX-UUID-CANONICAL survive replay and roll back an outbox write error
+AssertionError: expected 404 to be 500 // Object.is equality
+
+- Expected
++ Received
+
+- 500
++ 404
+
+ ❯ test/integration/outbox.test.ts:8:35
+      6|     "ALTER TABLE outbox_events ADD CONSTRAINT fail_event CHECK(event_t…
+      7|   );
+      8|   expect((await f.post()).status).toBe(500);
+       |                                   ^
+      9|   expect(await f.counts()).toEqual({ appointments: 0, events: 0, keys:…
+     10|   await f.db.c.query('ALTER TABLE outbox_events DROP CONSTRAINT fail_e…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/14]⎯
+
+
+ Test Files  10 failed (10)
+      Tests  15 failed (15)
+   Start at  13:48:17
+   Duration  27.81s (tests 92%, import 7%)
+
+owned cleanup (label keyloop.test.owner=5e4b32d0f252): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 1
