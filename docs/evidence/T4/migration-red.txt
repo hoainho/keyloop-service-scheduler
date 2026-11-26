@@ -1,0 +1,121 @@
+utc: 2026-11-26T06:49:09.610Z
+cwd: <repo>
+base: a99bba84f318e399648a0d27dbccabd8ebda6c48
+head: bb8c678ae70ea75cbb7839df98f1bb4f530d9c65 (worktree dirty: 3 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: node_modules/.bin/vitest run test/integration/migrations.test.ts -t MIGRATION-CYCLE
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+stdout | test/integration/migrations.test.ts
+owned fixture acc585506c63c4ec673df02db08f7e48eef82ce4de31e56cd828bbd2ee9d49e1 keyloop.test.owner 0253fef1f886 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ ❯ test/integration/migrations.test.ts (59 tests | 1 failed | 58 skipped) 1901ms
+   × MIGRATION-CYCLE 201ms
+   ↓ MIGRATION-CHECKSUM up
+   ↓ MIGRATION-CHECKSUM down
+   ↓ MIGRATION-ROLLBACK up preserves prior committed steps
+   ↓ MIGRATION-ROLLBACK down preserves the failed step after reverting its successor
+   ↓ MIGRATION-CHECKSUM rejects missing or out-of-order files and noncontiguous ledger
+   ↓ SCHEMA-RUNNER-INDEPENDENT
+   ↓ MIGRATION-LOCK second runner waits on the first and rereads the ledger
+   ↓ MIGRATION-OWNERSHIP-DATABASE down 
+   ↓ MIGRATION-OWNERSHIP-MARKER-MISSING down 
+   ↓ MIGRATION-OWNERSHIP-MARKER-MISMATCH down keyloop.test.owner=unrelated
+   ↓ MIGRATION-OWNERSHIP-MARKER-MISMATCH down malformed
+   ↓ MIGRATION-OWNERSHIP-LOOPBACK down
+   ↓ MIGRATION-DOWN-SAFETY requires flags and refuses production for down
+   ↓ MIGRATION-OWNERSHIP-DATABASE seed 
+   ↓ MIGRATION-OWNERSHIP-MARKER-MISSING seed 
+   ↓ MIGRATION-OWNERSHIP-MARKER-MISMATCH seed keyloop.test.owner=unrelated
+   ↓ MIGRATION-OWNERSHIP-MARKER-MISMATCH seed malformed
+   ↓ MIGRATION-OWNERSHIP-LOOPBACK seed
+   ↓ MIGRATION-DOWN-SAFETY requires flags and refuses production for seed
+   ↓ SEED-IDEMPOTENT
+   ↓ SEED-REFUSAL partial
+   ↓ SEED-REFUSAL extra
+   ↓ SEED-REFUSAL duration
+   ↓ SEED-REFUSAL owner
+   ↓ SEED-REFUSAL zone
+   ↓ SEED-ROLLBACK after parent insert
+   ↓ APPOINTMENT-OUTBOX-ROLLBACK
+   ↓ MIGRATION-DOWN-SAFETY concurrent writer commits a cancelled booking before down inspects
+   ↓ MIGRATION-LOCK seed locks lexical prefix and times out cleanly
+   ↓ MIGRATION-LOCK down locks lexical prefix and times out cleanly
+   ↓ MIGRATION-DOWN-SAFETY refuses unknown tables and earlier dirty domain tables
+   ↓ SEED-IDEMPOTENT holds catalog writers out of the comparison and preserves the exact demo
+   ↓ MIGRATION-ROLLBACK restores successful DDL when the ledger write fails
+   ↓ MIGRATION-DOWN-SAFETY reports every populated business relation and preserves both rows
+   ↓ MIGRATION-OWNERSHIP-MARKER-MISMATCH rechecks after advisory wait for seed
+   ↓ MIGRATION-OWNERSHIP-MARKER-MISMATCH rechecks after advisory wait for down
+   ↓ MIGRATION-CHECKSUM rejects missing applied pair before SQL
+   ↓ MIGRATION-CHECKSUM rejects incomplete pair before SQL
+   ↓ MIGRATION-CHECKSUM rejects duplicate ordinal before SQL
+   ↓ MIGRATION-DOWN-SAFETY protects registered later business relation idempotency_keys
+   ↓ MIGRATION-DOWN-SAFETY protects registered later business relation appointment_revisions
+   ↓ MIGRATION-LOCK lexical prefix seed stops at bays
+   ↓ MIGRATION-LOCK lexical prefix seed stops at customers
+   ↓ MIGRATION-LOCK lexical prefix seed stops at dealerships
+   ↓ MIGRATION-LOCK lexical prefix seed stops at service_types
+   ↓ MIGRATION-LOCK lexical prefix seed stops at technician_skills
+   ↓ MIGRATION-LOCK lexical prefix seed stops at technicians
+   ↓ MIGRATION-LOCK lexical prefix seed stops at vehicles
+   ↓ MIGRATION-LOCK lexical prefix down stops at appointments
+   ↓ MIGRATION-LOCK lexical prefix down stops at bays
+   ↓ MIGRATION-LOCK lexical prefix down stops at customers
+   ↓ MIGRATION-LOCK lexical prefix down stops at dealerships
+   ↓ MIGRATION-LOCK lexical prefix down stops at idempotency_keys
+   ↓ MIGRATION-LOCK lexical prefix down stops at outbox_events
+   ↓ MIGRATION-LOCK lexical prefix down stops at service_types
+   ↓ MIGRATION-LOCK lexical prefix down stops at technician_skills
+   ↓ MIGRATION-LOCK lexical prefix down stops at technicians
+   ↓ MIGRATION-LOCK lexical prefix down stops at vehicles
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/migrations.test.ts > MIGRATION-CYCLE
+AssertionError: expected [ 'appointments', 'bays', …(8) ] to deeply equal [ 'appointments', 'bays', …(9) ]
+
+- Expected
++ Received
+
+@@ -1,11 +1,10 @@
+  [
+    "appointments",
+    "bays",
+    "customers",
+    "dealerships",
+-   "idempotency_keys",
+    "outbox_events",
+    "schema_migrations",
+    "service_types",
+    "technician_skills",
+    "technicians",
+
+ ❯ test/integration/migrations.test.ts:119:26
+    117| it('MIGRATION-CYCLE', async () => {
+    118|   await cli('up');
+    119|   expect(await tables()).toEqual(all);
+       |                          ^
+    120|   const definitions = async () =>
+    121|     (
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 58 skipped (59)
+   Start at  13:49:09
+   Duration  2.25s (tests 92%, import 7%, transform 1%)
+
+owned cleanup (label keyloop.test.owner=0253fef1f886): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 1
