@@ -1,0 +1,17 @@
+utc: 2026-11-26T08:49:34.722Z
+cwd: <repo>
+base: 48abd9f6293bf0dc3beccb2a963b1d8fa2697ba2
+head: 644ca9d703718bbd308130262f26ecb1d47f44cf (worktree dirty: 9 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node tools/delivery/check-observability.mjs
+---
+Checking alerts.yml
+  SUCCESS: 5 rules found
+
+Processing test file: alert-tests.yml
+  SUCCESS
+
+---
+exit status: 0

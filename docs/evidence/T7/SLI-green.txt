@@ -1,0 +1,32 @@
+utc: 2026-11-26T08:49:28.567Z
+cwd: <repo>
+base: 48abd9f6293bf0dc3beccb2a963b1d8fa2697ba2
+head: 644ca9d703718bbd308130262f26ecb1d47f44cf (worktree dirty: 7 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node_modules/.bin/vitest run test/integration/observability-sli.test.ts
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/observability-sli.test.ts
+owned fixture e4b08112a2662380800423356c461d7145f92f871b476496c867d524bceacb22 keyloop.test.owner 355e27f65a54 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+stdout | test/integration/observability-sli.test.ts > T7-SLI counts authenticated throttling and excludes denials and expected conflicts
+59 successes, one authenticated 429; eligible denominator 60; stale cleanup and 25h pending event observed
+
+ ✓ test/integration/observability-sli.test.ts (1 test) 2908ms
+   ✓ T7-SLI counts authenticated throttling and excludes denials and expected conflicts 649ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  15:49:28
+   Duration  3.31s (tests 93%, import 7%, transform 1%)
+
+---
+exit status: 0

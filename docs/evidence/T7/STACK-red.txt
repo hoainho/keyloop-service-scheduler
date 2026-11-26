@@ -1,7 +1,7 @@
-utc: 2026-11-26T08:40:41.862Z
+utc: 2026-11-26T08:49:15.087Z
 cwd: <repo>
 base: 48abd9f6293bf0dc3beccb2a963b1d8fa2697ba2
-head: 48abd9f6293bf0dc3beccb2a963b1d8fa2697ba2 (worktree dirty: 6 changed paths)
+head: 75a91217b252cab842aadb97d120888b655f4af7 (worktree clean)
 node: v22.22.3
 npm: 10.9.8
 docker: Docker version 20.10.16, build aa7e414
@@ -12,7 +12,7 @@ node:internal/modules/run_main:123
     ^
 
 AssertionError [ERR_ASSERTION]: missing opt-in Compose service scheduler
-    at file://<repo>/tools/delivery/check-observability.mjs:51:10
+    at file://<repo>/tools/delivery/check-observability.mjs:72:10
     at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {

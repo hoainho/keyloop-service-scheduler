@@ -1,7 +1,7 @@
-utc: 2026-11-26T08:40:14.684Z
+utc: 2026-11-26T08:49:07.842Z
 cwd: <repo>
 base: 48abd9f6293bf0dc3beccb2a963b1d8fa2697ba2
-head: 48abd9f6293bf0dc3beccb2a963b1d8fa2697ba2 (worktree dirty: 6 changed paths)
+head: 75a91217b252cab842aadb97d120888b655f4af7 (worktree clean)
 node: v22.22.3
 npm: 10.9.8
 docker: Docker version 20.10.16, build aa7e414
@@ -12,22 +12,22 @@ command: node_modules/.bin/vitest run test/integration/observability.test.ts -t 
 
 image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
 stdout | test/integration/observability.test.ts
-owned fixture 6cfad0e49d72f671c19ab01affe4478ed3caa1606a4da2a850410f687df53cde keyloop.test.owner f03080a11e00 {
+owned fixture e50c405869d2512b7822a13cd4e89e210420f603c8a97bfc415817aadfe08d0f keyloop.test.owner 80b385bf1dfe {
   value: 1,
   version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
 }
 
- ❯ test/integration/observability.test.ts (2 tests | 1 failed | 1 skipped) 2985ms
-   × T7-LOG correlates accepted and rejected requests and excludes private fields 476ms
+ ❯ test/integration/observability.test.ts (2 tests | 1 failed | 1 skipped) 3104ms
+   × T7-LOG correlates accepted and rejected requests and excludes private fields 575ms
    ↓ T7-METRICS observes committed creation, replay, conflict and durable backlog on private listener
 
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
 
  FAIL  test/integration/observability.test.ts > T7-LOG correlates accepted and rejected requests and excludes private fields
-AssertionError: expected null to be '3f083212-78fc-46dc-8cde-537c3e9dd01d' // Object.is equality
+AssertionError: expected null to be 'c2f22629-3247-4533-af0a-4c377140fc04' // Object.is equality
 
 - Expected:
-"3f083212-78fc-46dc-8cde-537c3e9dd01d"
+"c2f22629-3247-4533-af0a-4c377140fc04"
 
 + Received:
 null
@@ -45,8 +45,8 @@ null
 
  Test Files  1 failed (1)
       Tests  1 failed | 1 skipped (2)
-   Start at  15:40:14
-   Duration  3.39s (tests 93%, import 6%, transform 1%)
+   Start at  15:49:08
+   Duration  3.65s (tests 92%, import 6%, transform 2%)
 
 ---
 exit status: 1
