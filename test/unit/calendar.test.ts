@@ -222,7 +222,7 @@ it('matches an independent feasible-grid oracle over transition days and resourc
       (event, duration, now, bays, techs) => {
         const anchor = utc(event.midnight);
         const instant = (m: number) => anchor + BigInt(m) * minuteNs;
-        const adapt = (r: fc.ArbitraryValue<typeof resource>, index: number) => ({
+        const adapt = (r: (typeof bays)[number], index: number) => ({
           id: String(index),
           serviceTypeIds: r.qualified ? ['oil'] : ['major'],
           busy: r.busy.map((b) => ({
@@ -231,7 +231,7 @@ it('matches an independent feasible-grid oracle over transition days and resourc
           })),
         });
         // Sample minute-by-minute throughout the candidate, independent of the domain's overlap predicate.
-        const fits = (r: fc.ArbitraryValue<typeof resource>, start: number) => {
+        const fits = (r: (typeof bays)[number], start: number) => {
           for (let m = start; m < start + duration; m++)
             if (r.busy.some((b) => m >= b.start && m < b.start + b.length)) return false;
           return true;
