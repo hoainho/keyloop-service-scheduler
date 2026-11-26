@@ -68,3 +68,19 @@ it('uses the dealership local date and elapsed UTC duration across a half-hour D
     },
   ]);
 });
+
+it('fails closed before checkout when the trusted server context is malformed', async () => {
+  for (const [dealer, subject] of [
+    [ids.D1, ''],
+    [ids.D1, 's'.repeat(129)],
+    [ids.D1, 's\u0001x'],
+    ['unconfigured', 'demo'],
+  ] as const) {
+    const result = await f.post(requestBody, 'invalid-scope', await f.listen(dealer, subject));
+    expect(result).toMatchObject({
+      status: 500,
+      body: { code: 'internal_error', alternatives: [] },
+    });
+    expect(f.pool.totalCount).toBe(0);
+  }
+});

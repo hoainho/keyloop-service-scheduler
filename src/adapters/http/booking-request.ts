@@ -51,7 +51,14 @@ export function prepareBooking(
     serviceTypeId: canonicalId(input.serviceTypeId),
     startAt: utcMinute(input.startAt),
   };
-  const dealershipId = canonicalId(trusted.dealershipId);
+  if (
+    !uuid.test(trusted.dealershipId) ||
+    typeof trusted.subjectId !== 'string' ||
+    !/^\P{Cc}{1,128}$/u.test(trusted.subjectId)
+  ) {
+    throw new Error('Invalid trusted booking scope');
+  }
+  const dealershipId = trusted.dealershipId.toLowerCase();
   if (body.dealershipId !== dealershipId) throw new BookingInputError('tenant_mismatch');
 
   const operation = 'book' as const;
