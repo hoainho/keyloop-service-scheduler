@@ -7,7 +7,7 @@ import { randomBytes } from 'node:crypto';
 import { PostgreSqlContainer } from '@testcontainers/postgresql';
 import pg from 'pg';
 import { describeImageMode, resolveImage } from './lib/images.mjs';
-import { listOwned, removeOwned, sweepOwned, verifiedOwned } from './lib/owned.mjs';
+import { listOwned, removeOwned, sweepOwned } from './lib/owned.mjs';
 import {
   boundedSetup,
   budgetFromEnv,
@@ -24,9 +24,8 @@ const SETUP_LABEL = 'keyloop.smoke.setup';
 const COMPOSE_OWNER_LABEL = 'keyloop.owner';
 
 const log = (message) => process.stdout.write(`${message}\n`);
-const docker = (...args) =>
-  execFileSync('docker', args, { encoding: 'utf8', timeout: 120_000 }).trim();
-const runDocker = (args) => docker(...args);
+const runDocker = (args, timeout = 120_000) =>
+  execFileSync('docker', args, { encoding: 'utf8', timeout }).trim();
 const urlFor = (port) => `postgres://${USER}:${PASSWORD}@127.0.0.1:${port}/${DB}`;
 
 async function sql(url, text) {
@@ -200,11 +199,11 @@ async function composeSmoke() {
     Number(compose(['port', 'db', '5432'], commandTimeout(budget, 10_000)).split(':').pop());
   const composeUrl = (budget) =>
     `postgres://keyloop:keyloop-local-dev@127.0.0.1:${hostPort(budget)}/keyloop`;
-  const startup = (budget, command) =>
+  const startup = (budget, start) =>
     boundedSetup({
       budget,
       secrets: ['keyloop-local-dev'],
-      start: async (b) => compose(command, commandTimeout(b)),
+      start,
       waitReady: async () => {
         const url = composeUrl(budget);
         await waitReady(url, 'compose db', budget);
@@ -224,22 +223,34 @@ async function composeSmoke() {
     log(`owned cleanup (guarded, per resource): ${JSON.stringify(swept)}`);
     return swept;
   };
-  // An explicit stop/start targets the project's service only after its container is verified.
-  const requireOwnedService = () => {
-    if (
-      verifiedOwned({
-        run: runDocker,
-        kind: 'container',
-        label: COMPOSE_OWNER_LABEL,
-        value: ownerId,
-      }).length === 0
-    )
-      throw new Error('refusing compose stop/start: no container verified as owned by this run');
+  const verifiedDbId = (budget, expectedId) => {
+    const id = runDocker(
+      [
+        'ps',
+        '-a',
+        '-q',
+        '--no-trunc',
+        '--filter',
+        `label=com.docker.compose.project=${project}`,
+        '--filter',
+        'label=com.docker.compose.service=db',
+      ],
+      commandTimeout(budget),
+    );
+    if (!/^(?:[a-f0-9]{12}|[a-f0-9]{64})$/.test(id) || (expectedId && id !== expectedId))
+      throw new Error('refusing db stop/start: expected one matching service container ID');
+    const owner = runDocker(
+      ['container', 'inspect', '-f', `{{index .Config.Labels "${COMPOSE_OWNER_LABEL}"}}`, id],
+      commandTimeout(budget),
+    );
+    if (owner !== ownerId)
+      throw new Error('refusing db stop/start: service container owner does not match this run');
+    return id;
   };
   log(`compose project ${project} (owner label ${COMPOSE_OWNER_LABEL}=${ownerId})`);
   try {
     const budget = createSetupBudget(budgetFromEnv(process.env));
-    await startup(budget, ['up', '-d', 'db']);
+    await startup(budget, (b) => compose(['up', '-d', 'db'], commandTimeout(b)));
     log(
       `owned resources: containers=${owned('container').length} volumes=${owned('volume').length} networks=${owned('network').length}`,
     );
@@ -249,10 +260,13 @@ async function composeSmoke() {
     if (!version.startsWith('16.')) throw new Error(`expected PostgreSQL 16, got ${version}`);
     await sql(url, 'CREATE TABLE smoke_marker (id int PRIMARY KEY, note text)');
     await sql(url, "INSERT INTO smoke_marker VALUES (1, 'survives stop/start')");
-    requireOwnedService();
-    compose(['stop', 'db']);
-    requireOwnedService();
-    await startup(createSetupBudget(budgetFromEnv(process.env)), ['start', 'db']);
+    const stopBudget = createSetupBudget();
+    const id = verifiedDbId(stopBudget);
+    runDocker(['stop', id], commandTimeout(stopBudget));
+    await startup(createSetupBudget(budgetFromEnv(process.env)), (b) => {
+      const stoppedId = verifiedDbId(b, id);
+      return runDocker(['start', stoppedId], commandTimeout(b));
+    });
     url = composeUrl(createSetupBudget());
     const row = (await sql(url, 'SELECT id, note FROM smoke_marker')).rows[0];
     log(`row after stop/start: ${JSON.stringify(row)}`);

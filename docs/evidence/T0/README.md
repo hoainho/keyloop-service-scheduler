@@ -90,6 +90,10 @@ Each fix was reproduced red first with a focused control, then the same unchange
 | F2 | The domain checker rejected a lexically bound name `process` (for example a parameter). It now asks the TypeScript checker whether the identifier resolves to a binding declared in the file; the three ambient bypasses and direct access still reject. | [red](F2-red.txt) [green](F2-green.txt) |
 | F3b | A dangling terminal or parent symlink was treated as a missing component, so the writer could open the original pathname through it. Only a definite ENOENT on `lstat` is now missing; an unresolvable symlink, loop or other error fails closed. Nested new outputs, the exact ESLint glob scope and the `src` negative are unchanged. The writer control uses a dangling link whose target sits in owned scratch. | [red](F3b-red.txt) [green](F3b-green.txt) |
 
+The follow-up F2 fixtures cover runtime reads through TypeScript ambient declarations. [F2b red](F2b-red.txt) · [F2b green](F2b-green.txt)
+
+The Compose lifecycle replay covers the successful restart and refusals for an absent, ambiguous or differently owned database container. Both runs used the same fixture, with the fake PostgreSQL readiness column typed as `int4`. Three cases failed at `d1114c6` and all four passed with the exact-ID fix. [OWN3 replay red](OWN3-replay-red.txt) · [OWN3 replay green](OWN3-replay-green.txt)
+
 ### T0-05 historical red limitation
 
 The committed [T0-05 red](T0-05-red.txt) captured both T0-05 tests failing at the first healthy-state assertion (route missing, 404) before the database was stopped or its port republished. It therefore proves the test harness failed in a seeded no-route state, not that the outage or recovery assertions fail against a faulty implementation. The capture bytes are preserved unchanged. The outage and recovery behaviour is evidenced by the [green capture](T0-05-green.txt), and again by the exact-head local and hosted integration runs. No outage-specific isolated red was added in this batch.
