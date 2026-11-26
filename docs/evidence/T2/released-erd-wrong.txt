@@ -1,0 +1,18 @@
+utc: 2026-11-26T05:35:51.257Z
+cwd: <repo>
+base: 64d6910650b27039488bf615661b6b8dc65c6a23
+head: e99574eab65ff965a056ed23aa9db8438faa8cca (worktree clean)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: npm run docs:check -- T2 --fixture wrong-erd
+---
+
+> keyloop-service-scheduler@0.0.0 docs:check
+> node tools/delivery/check-docs.mjs T2 --fixture wrong-erd
+
+docs:check T2 --fixture wrong-erd: FAILED
+  - T2-DIAGRAM-erd: erd.png does not match the reviewed render record
+---
+exit status: 1

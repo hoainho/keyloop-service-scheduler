@@ -1,0 +1,218 @@
+utc: 2026-11-26T05:27:33.781Z
+cwd: <repo>
+base: 64d6910650b27039488bf615661b6b8dc65c6a23
+head: e99574eab65ff965a056ed23aa9db8438faa8cca (worktree clean)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: npm run test:integration -- test/integration/migrations.test.ts -t MIGRATION-LOCK
+---
+
+> keyloop-service-scheduler@0.0.0 test:integration
+> vitest run test/integration test/integration/migrations.test.ts -t MIGRATION-LOCK
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+ ↓ test/integration/startup-budget.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/readiness.pg.test.ts (5 tests | 5 skipped)
+ ↓ test/integration/ownership.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/lifecycle.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/duration.test.ts (14 tests | 14 skipped)
+ ↓ test/integration/last-attempt.test.ts (4 tests | 4 skipped)
+ ↓ test/integration/constraints.test.ts (30 tests | 30 skipped)
+stdout | test/integration/migrations.test.ts
+owned fixture e08afffff6e7e4bfe600318cf20387ef7cbcf1653afe4a33bdc986792ae5a23c keyloop.test.owner keyloop-t2-469b15b6-b661-48ae-889c-91d58d8b968a {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK second runner waits on the first and rereads the ledger
+runner wait [ { pid: 226, wait_event: 'relation', blockers: [ 225 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK second runner waits on the first and rereads the ledger
+runner wait [ { pid: 234, wait_event: 'advisory', blockers: [ 226 ] } ]
+
+(node:13537) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK seed locks lexical prefix and times out cleanly
+runner wait [ { pid: 248, wait_event: 'relation', blockers: [ 247 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK seed locks lexical prefix and times out cleanly
+observed wait {"pid":249,"state":"active","wait_event_type":"Lock","wait_event":"relation","blockers":[248]}
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK seed locks lexical prefix and times out cleanly
+observed runner failure 55P03  canceling statement due to lock timeout; applied migration IDs: [1]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK down locks lexical prefix and times out cleanly
+runner wait [ { pid: 386, wait_event: 'relation', blockers: [ 384 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK down locks lexical prefix and times out cleanly
+observed runner failure 55P03  canceling statement due to lock timeout; applied migration IDs: [1]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at bays
+runner wait [ { pid: 512, wait_event: 'relation', blockers: [ 511 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at bays
+granted lexical prefix bays []
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at customers
+runner wait [ { pid: 532, wait_event: 'relation', blockers: [ 531 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at customers
+granted lexical prefix customers [ 'bays' ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at dealerships
+runner wait [ { pid: 546, wait_event: 'relation', blockers: [ 544 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at dealerships
+granted lexical prefix dealerships [ 'bays', 'customers' ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at service_types
+runner wait [ { pid: 566, wait_event: 'relation', blockers: [ 565 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at service_types
+granted lexical prefix service_types [ 'bays', 'customers', 'dealerships' ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at technician_skills
+runner wait [ { pid: 580, wait_event: 'relation', blockers: [ 579 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at technician_skills
+granted lexical prefix technician_skills [ 'bays', 'customers', 'dealerships', 'service_types' ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at technicians
+runner wait [ { pid: 593, wait_event: 'relation', blockers: [ 592 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at technicians
+granted lexical prefix technicians [
+  'bays',
+  'customers',
+  'dealerships',
+  'service_types',
+  'technician_skills'
+]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at vehicles
+runner wait [ { pid: 615, wait_event: 'relation', blockers: [ 613 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at vehicles
+granted lexical prefix vehicles [
+  'bays',
+  'customers',
+  'dealerships',
+  'service_types',
+  'technician_skills',
+  'technicians'
+]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at appointments
+runner wait [ { pid: 628, wait_event: 'relation', blockers: [ 627 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at appointments
+granted lexical prefix appointments []
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at bays
+runner wait [ { pid: 641, wait_event: 'relation', blockers: [ 640 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at bays
+granted lexical prefix bays [ 'appointments' ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at customers
+runner wait [ { pid: 663, wait_event: 'relation', blockers: [ 662 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at customers
+granted lexical prefix customers [ 'appointments', 'bays' ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at dealerships
+runner wait [ { pid: 676, wait_event: 'relation', blockers: [ 675 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at dealerships
+granted lexical prefix dealerships [ 'appointments', 'bays', 'customers' ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at outbox_events
+runner wait [ { pid: 695, wait_event: 'relation', blockers: [ 688 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at outbox_events
+granted lexical prefix outbox_events [ 'appointments', 'bays', 'customers', 'dealerships' ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at service_types
+runner wait [ { pid: 711, wait_event: 'relation', blockers: [ 710 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at service_types
+granted lexical prefix service_types [ 'appointments', 'bays', 'customers', 'dealerships', 'outbox_events' ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at technician_skills
+runner wait [ { pid: 732, wait_event: 'relation', blockers: [ 730 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at technician_skills
+granted lexical prefix technician_skills [
+  'appointments',
+  'bays',
+  'customers',
+  'dealerships',
+  'outbox_events',
+  'service_types'
+]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at technicians
+runner wait [ { pid: 746, wait_event: 'relation', blockers: [ 745 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at technicians
+granted lexical prefix technicians [
+  'appointments',
+  'bays',
+  'customers',
+  'dealerships',
+  'outbox_events',
+  'service_types',
+  'technician_skills'
+]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at vehicles
+runner wait [ { pid: 767, wait_event: 'relation', blockers: [ 766 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at vehicles
+granted lexical prefix vehicles [
+  'appointments',
+  'bays',
+  'customers',
+  'dealerships',
+  'outbox_events',
+  'service_types',
+  'technician_skills',
+  'technicians'
+]
+
+ ✓ test/integration/migrations.test.ts (58 tests | 39 skipped) 22761ms
+   ✓ MIGRATION-LOCK second runner waits on the first and rereads the ledger 439ms
+   ✓ MIGRATION-LOCK seed locks lexical prefix and times out cleanly 5682ms
+   ✓ MIGRATION-LOCK down locks lexical prefix and times out cleanly 5543ms
+   ✓ MIGRATION-LOCK lexical prefix seed stops at bays 530ms
+   ✓ MIGRATION-LOCK lexical prefix seed stops at customers 514ms
+   ✓ MIGRATION-LOCK lexical prefix seed stops at dealerships 442ms
+   ✓ MIGRATION-LOCK lexical prefix seed stops at service_types 406ms
+   ✓ MIGRATION-LOCK lexical prefix seed stops at technician_skills 496ms
+   ✓ MIGRATION-LOCK lexical prefix seed stops at technicians 472ms
+   ✓ MIGRATION-LOCK lexical prefix seed stops at vehicles 468ms
+   ✓ MIGRATION-LOCK lexical prefix down stops at appointments 446ms
+   ✓ MIGRATION-LOCK lexical prefix down stops at bays 460ms
+   ✓ MIGRATION-LOCK lexical prefix down stops at customers 544ms
+   ✓ MIGRATION-LOCK lexical prefix down stops at dealerships 452ms
+   ✓ MIGRATION-LOCK lexical prefix down stops at outbox_events 517ms
+   ✓ MIGRATION-LOCK lexical prefix down stops at service_types 530ms
+   ✓ MIGRATION-LOCK lexical prefix down stops at technician_skills 570ms
+   ✓ MIGRATION-LOCK lexical prefix down stops at technicians 576ms
+   ✓ MIGRATION-LOCK lexical prefix down stops at vehicles 539ms
+ ↓ test/integration/tenant-fks.test.ts (64 tests | 64 skipped)
+ ↓ test/integration/vehicle-constraints.test.ts (10 tests | 10 skipped)
+
+ Test Files  1 passed | 9 skipped (10)
+      Tests  19 passed | 175 skipped (194)
+   Start at  12:27:34
+   Duration  26.42s (tests 90%, import 10%)
+
+owned cleanup (label keyloop.test.owner=keyloop-t2-469b15b6-b661-48ae-889c-91d58d8b968a): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 0

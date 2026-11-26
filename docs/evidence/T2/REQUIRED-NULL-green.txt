@@ -1,0 +1,194 @@
+utc: 2026-11-26T05:24:26.091Z
+cwd: <repo>
+base: 64d6910650b27039488bf615661b6b8dc65c6a23
+head: e99574eab65ff965a056ed23aa9db8438faa8cca (worktree clean)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: npm run test:integration -- test/integration/tenant-fks.test.ts -t REQUIRED-NULL
+---
+
+> keyloop-service-scheduler@0.0.0 test:integration
+> vitest run test/integration test/integration/tenant-fks.test.ts -t REQUIRED-NULL
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+ ↓ test/integration/startup-budget.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/readiness.pg.test.ts (5 tests | 5 skipped)
+ ↓ test/integration/ownership.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/lifecycle.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/duration.test.ts (14 tests | 14 skipped)
+ ↓ test/integration/last-attempt.test.ts (4 tests | 4 skipped)
+ ↓ test/integration/constraints.test.ts (30 tests | 30 skipped)
+ ↓ test/integration/migrations.test.ts (58 tests | 58 skipped)
+stdout | test/integration/tenant-fks.test.ts
+owned fixture 3db54d9228746d2b732ad3e0a71ffa6f87fcc432ca2412130e8b19bcb2570482 keyloop.test.owner keyloop-t2-49132fea-99b3-4094-a8fb-2b08db0e10e6 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL bays.id
+rejected column 23502 bays id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL bays.dealership_id
+rejected column 23502 bays dealership_id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL bays.label
+rejected column 23502 bays label
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL technicians.id
+rejected column 23502 technicians id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL technicians.dealership_id
+rejected column 23502 technicians dealership_id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL technicians.label
+rejected column 23502 technicians label
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL customers.id
+rejected column 23502 customers id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL customers.dealership_id
+rejected column 23502 customers dealership_id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL customers.reference
+rejected column 23502 customers reference
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL service_types.id
+rejected column 23502 service_types id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL service_types.dealership_id
+rejected column 23502 service_types dealership_id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL service_types.name
+rejected column 23502 service_types name
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL service_types.minutes
+rejected column 23502 service_types minutes
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL vehicles.id
+rejected column 23502 vehicles id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL vehicles.dealership_id
+rejected column 23502 vehicles dealership_id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL vehicles.customer_id
+rejected column 23502 vehicles customer_id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL vehicles.reference
+rejected column 23502 vehicles reference
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL dealerships.id
+rejected column 23502 dealerships id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL dealerships.name
+rejected column 23502 dealerships name
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL dealerships.timezone
+rejected column 23502 dealerships timezone
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL dealerships.weekly_opening_hours
+rejected column 23502 dealerships weekly_opening_hours
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL technician_skills.dealership_id
+rejected column 23502 technician_skills dealership_id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL technician_skills.technician_id
+rejected column 23502 technician_skills technician_id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL technician_skills.service_type_id
+rejected column 23502 technician_skills service_type_id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL appointments.id
+rejected column 23502 appointments id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL appointments.dealership_id
+rejected column 23502 appointments dealership_id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL appointments.customer_id
+rejected column 23502 appointments customer_id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL appointments.vehicle_id
+rejected column 23502 appointments vehicle_id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL appointments.service_type_id
+rejected column 23502 appointments service_type_id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL appointments.technician_id
+rejected column 23502 appointments technician_id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL appointments.bay_id
+rejected column 23502 appointments bay_id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL appointments.duration_minutes
+rejected column 23502 appointments duration_minutes
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL appointments.start_at
+rejected column 23502 appointments start_at
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL appointments.end_at
+rejected column 23502 appointments end_at
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL appointments.status
+rejected column 23502 appointments status
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL appointments.version
+rejected column 23502 appointments version
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL appointments.created_at
+rejected column 23502 appointments created_at
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL outbox_events.id
+rejected column 23502 outbox_events id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL outbox_events.dealership_id
+rejected column 23502 outbox_events dealership_id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL outbox_events.appointment_id
+rejected column 23502 outbox_events appointment_id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL outbox_events.appointment_version
+rejected column 23502 outbox_events appointment_version
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL outbox_events.event_type
+rejected column 23502 outbox_events event_type
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL outbox_events.schema_version
+rejected column 23502 outbox_events schema_version
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL outbox_events.occurred_at
+rejected column 23502 outbox_events occurred_at
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL outbox_events.payload
+rejected column 23502 outbox_events payload
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL outbox_events.request_id
+rejected column 23502 outbox_events request_id
+
+ ✓ test/integration/tenant-fks.test.ts (64 tests | 18 skipped) 15313ms
+   ✓ REQUIRED-NULL bays.id 435ms
+   ✓ REQUIRED-NULL bays.dealership_id 326ms
+   ✓ REQUIRED-NULL bays.label 342ms
+   ✓ REQUIRED-NULL technicians.label 359ms
+   ✓ REQUIRED-NULL vehicles.id 320ms
+   ✓ REQUIRED-NULL vehicles.reference 307ms
+   ✓ REQUIRED-NULL technician_skills.dealership_id 300ms
+   ✓ REQUIRED-NULL technician_skills.technician_id 336ms
+   ✓ REQUIRED-NULL appointments.dealership_id 353ms
+   ✓ REQUIRED-NULL appointments.customer_id 373ms
+   ✓ REQUIRED-NULL appointments.vehicle_id 342ms
+   ✓ REQUIRED-NULL appointments.duration_minutes 339ms
+   ✓ REQUIRED-NULL appointments.status 327ms
+ ↓ test/integration/vehicle-constraints.test.ts (10 tests | 10 skipped)
+
+ Test Files  1 passed | 9 skipped (10)
+      Tests  46 passed | 148 skipped (194)
+   Start at  12:24:26
+   Duration  18.94s (tests 86%, import 14%)
+
+owned cleanup (label keyloop.test.owner=keyloop-t2-49132fea-99b3-4094-a8fb-2b08db0e10e6): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 0

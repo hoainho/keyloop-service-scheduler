@@ -1,0 +1,86 @@
+utc: 2026-11-26T05:35:31.663Z
+cwd: <repo>
+base: 64d6910650b27039488bf615661b6b8dc65c6a23
+head: e99574eab65ff965a056ed23aa9db8438faa8cca (worktree clean)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: npm run test:integration -- test/integration/duration.test.ts -t DURATION-BOUNDS
+---
+
+> keyloop-service-scheduler@0.0.0 test:integration
+> vitest run test/integration test/integration/duration.test.ts -t DURATION-BOUNDS
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+ ↓ test/integration/constraints.test.ts (30 tests | 30 skipped)
+stdout | test/integration/duration.test.ts
+owned fixture 8a7cd50ba0fc42b31a97f25c3ef4556c6a338234c566eefc8747d02b72af23fb keyloop.test.owner keyloop-t2-8643d4ae-38d1-4aa5-b7c5-48d4f82aadf4 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+stdout | test/integration/duration.test.ts > DURATION-BOUNDS
+isolated negative control lower ALTER TABLE public.service_types DROP CONSTRAINT service_types_minutes_ck, ADD CONSTRAINT service_types_minutes_ck CHECK(minutes <= 1440)
+
+ ❯ test/integration/duration.test.ts (14 tests | 1 failed | 13 skipped) 3534ms
+   ↓ DURATION-VALID
+   ↓ DURATION-SHORT
+   ↓ DURATION-FORGED
+   ↓ DURATION-NULL
+   ↓ DURATION-POSITIVE
+   × DURATION-BOUNDS 316ms
+   ↓ DURATION-VERSION
+   ↓ DURATION-UNUSED-CORRECTION
+   ↓ DURATION-ELAPSED
+   ↓ DURING-DIRECT-WRITE
+   ↓ DURING-GENERATED
+   ↓ APPT-FINITE
+   ↓ APPT-INTERVAL
+   ↓ APPT-STATUS
+ ↓ test/integration/vehicle-constraints.test.ts (10 tests | 10 skipped)
+ ↓ test/integration/migrations.test.ts (58 tests | 58 skipped)
+ ↓ test/integration/tenant-fks.test.ts (64 tests | 64 skipped)
+ ↓ test/integration/startup-budget.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/ownership.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/readiness.pg.test.ts (5 tests | 5 skipped)
+ ↓ test/integration/lifecycle.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/last-attempt.test.ts (4 tests | 4 skipped)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/duration.test.ts > DURATION-BOUNDS
+AssertionError: SQL unexpectedly accepted the write: expected null to be truthy
+
+- Expected:
+true
+
++ Received:
+null
+
+ ❯ rejected test/helpers/schema-fixture.ts:120:57
+    118|     (e: pg.DatabaseError) => e,
+    119|   );
+    120|   expect(result, 'SQL unexpectedly accepted the write').toBeTruthy();
+       |                                                         ^
+    121|   expect(result?.code).toBe(code);
+    122|   if (names.length) expect(names).toContain(result?.constraint);
+ ❯ test/integration/duration.test.ts:80:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 9 skipped (10)
+      Tests  1 failed | 193 skipped (194)
+   Start at  12:35:32
+   Duration  8.78s (import 50%, tests 49%, worker 1%, transform 1%)
+
+    Isolate  10 workers spawned · ~117ms startup each (spawn + environment, per file)
+             at least ~1.05s faster with isolate: false — reuses workers across files instead of one per file
+
+owned cleanup (label keyloop.test.owner=keyloop-t2-8643d4ae-38d1-4aa5-b7c5-48d4f82aadf4): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 1

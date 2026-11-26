@@ -1,0 +1,95 @@
+utc: 2026-11-26T05:24:14.759Z
+cwd: <repo>
+base: 64d6910650b27039488bf615661b6b8dc65c6a23
+head: e99574eab65ff965a056ed23aa9db8438faa8cca (worktree clean)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: npm run test:integration -- test/integration/tenant-fks.test.ts -t TENANT-FK
+---
+
+> keyloop-service-scheduler@0.0.0 test:integration
+> vitest run test/integration test/integration/tenant-fks.test.ts -t TENANT-FK
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+ ↓ test/integration/startup-budget.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/readiness.pg.test.ts (5 tests | 5 skipped)
+ ↓ test/integration/ownership.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/lifecycle.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/duration.test.ts (14 tests | 14 skipped)
+ ↓ test/integration/last-attempt.test.ts (4 tests | 4 skipped)
+ ↓ test/integration/constraints.test.ts (30 tests | 30 skipped)
+ ↓ test/integration/migrations.test.ts (58 tests | 58 skipped)
+stdout | test/integration/tenant-fks.test.ts
+owned fixture 83569b97be1ac02dc7226fb1f574404968094f2f68eefd0a4e2294bb3c043c11 keyloop.test.owner keyloop-t2-ccff794b-db38-4f5c-830d-8edd3b19f3c2 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+stdout | test/integration/tenant-fks.test.ts > TENANT-FK vehicles undefined {"customer_id":"c2100000-0000-0000-0000-000000000021"} ["vehicles_customer_fk"]
+SQL rejection 23503 vehicles_customer_fk
+
+stdout | test/integration/tenant-fks.test.ts > TENANT-FK technician_skills undefined {"technician_id":"a2100000-0000-0000-0000-000000000021"} ["skills_technician_fk"]
+SQL rejection 23503 skills_technician_fk
+
+stdout | test/integration/tenant-fks.test.ts > TENANT-FK technician_skills undefined {"service_type_id":"52600000-0000-0000-0000-000000000260"} ["skills_service_fk"]
+SQL rejection 23503 skills_service_fk
+
+stdout | test/integration/tenant-fks.test.ts > TENANT-FK appointments undefined {"vehicle_id":"e2100000-0000-0000-0000-000000000021"} ["appt_vehicle_owner_fk"]
+SQL rejection 23503 appt_vehicle_owner_fk
+
+stdout | test/integration/tenant-fks.test.ts > TENANT-FK appointments undefined {"customer_id":"c1200000-0000-0000-0000-000000000012"} ["appt_vehicle_owner_fk"]
+SQL rejection 23503 appt_vehicle_owner_fk
+
+stdout | test/integration/tenant-fks.test.ts > TENANT-FK appointments undefined {"bay_id":"b2100000-0000-0000-0000-000000000021"} ["appt_bay_fk"]
+SQL rejection 23503 appt_bay_fk
+
+stdout | test/integration/tenant-fks.test.ts > TENANT-FK appointments undefined {"technician_id":"a1300000-0000-0000-0000-000000000013"} ["appt_skill_fk"]
+SQL rejection 23503 appt_skill_fk
+
+stdout | test/integration/tenant-fks.test.ts > TENANT-FK appointments undefined {"customer_id":"c2100000-0000-0000-0000-000000000021"} ["appt_customer_fk","appt_vehicle_owner_fk"]
+SQL rejection 23503 appt_customer_fk
+
+stdout | test/integration/tenant-fks.test.ts > TENANT-FK appointments undefined {"technician_id":"a2100000-0000-0000-0000-000000000021"} ["appt_technician_fk","appt_skill_fk"]
+SQL rejection 23503 appt_technician_fk
+
+stdout | test/integration/tenant-fks.test.ts > TENANT-FK appointments undefined {"service_type_id":"52600000-0000-0000-0000-000000000260"} ["appt_service_duration_fk","appt_skill_fk"]
+SQL rejection 23503 appt_service_duration_fk
+
+stdout | test/integration/tenant-fks.test.ts > TENANT-FK update and parent history
+SQL rejection 23503 appt_skill_fk
+
+stdout | test/integration/tenant-fks.test.ts > TENANT-FK update and parent history
+SQL rejection 23503 appt_skill_fk
+
+stdout | test/integration/tenant-fks.test.ts > TENANT-FK update and parent history
+SQL rejection 23503 appt_vehicle_owner_fk
+
+stdout | test/integration/tenant-fks.test.ts > TENANT-FK update and parent history
+SQL rejection 23503 outbox_appointment_fk
+
+ ✓ test/integration/tenant-fks.test.ts (64 tests | 52 skipped) 6196ms
+   ✓ TENANT-FK vehicles undefined {"customer_id":"c2100000-0000-0000-0000-000000000021"} ["vehicles_customer_fk"] 352ms
+   ✓ TENANT-FK technician_skills undefined {"technician_id":"a2100000-0000-0000-0000-000000000021"} ["skills_technician_fk"] 304ms
+   ✓ TENANT-FK appointments undefined {"technician_id":"a1300000-0000-0000-0000-000000000013"} ["appt_skill_fk"] 314ms
+   ✓ TENANT-FK appointments undefined {"service_type_id":"52600000-0000-0000-0000-000000000260"} ["appt_service_duration_fk","appt_skill_fk"] 333ms
+   ✓ TENANT-FK update and parent history 428ms
+   ✓ TENANT-FK catalog matches all immediate RESTRICT tuple definitions 347ms
+ ↓ test/integration/vehicle-constraints.test.ts (10 tests | 10 skipped)
+
+ Test Files  1 passed | 9 skipped (10)
+      Tests  12 passed | 182 skipped (194)
+   Start at  12:24:15
+   Duration  10.09s (tests 70%, import 29%, transform 1%)
+
+     Import  29 modules were evaluated 37 times · 2.61s total, 29% of tracked time
+             ~564ms faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+owned cleanup (label keyloop.test.owner=keyloop-t2-ccff794b-db38-4f5c-830d-8edd3b19f3c2): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 0

@@ -1,0 +1,87 @@
+utc: 2026-11-26T05:24:55.078Z
+cwd: <repo>
+base: 64d6910650b27039488bf615661b6b8dc65c6a23
+head: e99574eab65ff965a056ed23aa9db8438faa8cca (worktree clean)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: npm run test:integration -- test/integration/tenant-fks.test.ts -t OUTBOX-SCHEMA
+---
+
+> keyloop-service-scheduler@0.0.0 test:integration
+> vitest run test/integration test/integration/tenant-fks.test.ts -t OUTBOX-SCHEMA
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+ ↓ test/integration/startup-budget.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/readiness.pg.test.ts (5 tests | 5 skipped)
+ ↓ test/integration/ownership.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/lifecycle.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/duration.test.ts (14 tests | 14 skipped)
+ ↓ test/integration/last-attempt.test.ts (4 tests | 4 skipped)
+ ↓ test/integration/constraints.test.ts (30 tests | 30 skipped)
+ ↓ test/integration/migrations.test.ts (58 tests | 58 skipped)
+stdout | test/integration/tenant-fks.test.ts
+owned fixture 30f7f3849948f8e4067077b6b9fcbeb87e19ce8a2b2780b4491bd4699dcf9487 keyloop.test.owner keyloop-t2-dc900824-2639-4ed1-9613-964185b4634a {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+stdout | test/integration/tenant-fks.test.ts > OUTBOX-SCHEMA
+SQL rejection 23505 outbox_event_key_uq
+
+stdout | test/integration/tenant-fks.test.ts > OUTBOX-SCHEMA
+SQL rejection 23514 outbox_payload_ck
+
+stdout | test/integration/tenant-fks.test.ts > OUTBOX-SCHEMA
+SQL rejection 23514 outbox_payload_ck
+
+stdout | test/integration/tenant-fks.test.ts > OUTBOX-SCHEMA
+SQL rejection 23514 outbox_payload_ck
+
+stdout | test/integration/tenant-fks.test.ts > OUTBOX-SCHEMA
+SQL rejection 23514 outbox_type_version_ck
+
+stdout | test/integration/tenant-fks.test.ts > OUTBOX-SCHEMA
+SQL rejection 23514 outbox_type_version_ck
+
+stdout | test/integration/tenant-fks.test.ts > OUTBOX-SCHEMA
+SQL rejection 23514 outbox_type_version_ck
+
+stdout | test/integration/tenant-fks.test.ts > OUTBOX-SCHEMA
+SQL rejection 23514 outbox_type_ck
+
+stdout | test/integration/tenant-fks.test.ts > OUTBOX-SCHEMA
+SQL rejection 23514 outbox_schema_ck
+
+stdout | test/integration/tenant-fks.test.ts > OUTBOX-SCHEMA
+SQL rejection 23514 outbox_finite_ck
+
+stdout | test/integration/tenant-fks.test.ts > OUTBOX-SCHEMA
+SQL rejection 23514 outbox_traceparent_ck
+
+stdout | test/integration/tenant-fks.test.ts > OUTBOX-SCHEMA
+SQL rejection 23514 outbox_traceparent_ck
+
+stdout | test/integration/tenant-fks.test.ts > OUTBOX-SCHEMA
+SQL rejection 23514 outbox_traceparent_ck
+
+ ✓ test/integration/tenant-fks.test.ts (64 tests | 63 skipped) 3439ms
+   ✓ OUTBOX-SCHEMA 553ms
+ ↓ test/integration/vehicle-constraints.test.ts (10 tests | 10 skipped)
+
+ Test Files  1 passed | 9 skipped (10)
+      Tests  1 passed | 193 skipped (194)
+   Start at  12:24:55
+   Duration  8.83s (import 51%, tests 48%, transform 1%, worker 1%)
+
+     Import  29 modules were evaluated 37 times · 3.65s total, 51% of tracked time
+             ~788ms faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+owned cleanup (label keyloop.test.owner=keyloop-t2-dc900824-2639-4ed1-9613-964185b4634a): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 0
