@@ -31,6 +31,12 @@ async function main(): Promise<void> {
   const app = buildApp({
     readiness: createReadinessProbe(readinessPool),
     logLevel: config.logLevel,
+    availability: {
+      // Trusted synthetic dealership context for the T2–T5 demo. T6 supplies authenticated scope.
+      dealershipId: 'd1000000-0000-0000-0000-000000000001',
+      pool: applicationPool,
+      nowNs: () => BigInt(Date.now()) * 1_000_000n,
+    },
   });
 
   const shutdown = createShutdown({

@@ -1,5 +1,5 @@
 import { Temporal } from '@js-temporal/polyfill';
-import type { DealershipCalendar } from '../../application/ports/calendar.js';
+import { InvalidLocalDate, type DealershipCalendar } from '../../application/ports/calendar.js';
 
 const weekdays = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const;
 type Minutes = [number, number];
@@ -48,7 +48,7 @@ export const ianaCalendar: DealershipCalendar = {
     const local = Temporal.PlainDate.from(date);
     const first = local.toZonedDateTime(timeZone);
     if (!first.toPlainDate().equals(local))
-      throw new RangeError('Local date does not exist in this zone');
+      throw new InvalidLocalDate('Local date does not exist in this zone');
     const next = local.add({ days: 1 }).toZonedDateTime(timeZone);
 
     // Calendar-day bounds can use the first actual instant after a skipped midnight.

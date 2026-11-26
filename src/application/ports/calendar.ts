@@ -10,3 +10,5 @@ export interface DealershipCalendar {
   resolveDay(date: string, timeZone: string, weeklyHours: unknown): CalendarDay;
   formatUtc(epochNanoseconds: bigint): string;
 }
+
+export class InvalidLocalDate extends RangeError {}

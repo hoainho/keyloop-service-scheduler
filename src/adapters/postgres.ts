@@ -22,6 +22,7 @@ export function createApplicationPool(databaseUrl: string, options: PoolOptions 
     new pg.Pool({
       connectionString: databaseUrl,
       max: 10,
+      connectionTimeoutMillis: 1000,
       application_name: options.applicationName ?? 'keyloop-app',
     }),
     'application',
