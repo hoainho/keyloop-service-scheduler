@@ -1,0 +1,52 @@
+utc: 2026-11-26T08:40:18.425Z
+cwd: <repo>
+base: 48abd9f6293bf0dc3beccb2a963b1d8fa2697ba2
+head: 48abd9f6293bf0dc3beccb2a963b1d8fa2697ba2 (worktree dirty: 6 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node_modules/.bin/vitest run test/integration/observability.test.ts -t T7-METRICS
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/observability.test.ts
+owned fixture cf8b3a6818b6b157fdbcff966832a67545f83e48b1c4a45ba2ca79bca8ce0801 keyloop.test.owner 3f29a29ec00c {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ❯ test/integration/observability.test.ts (2 tests | 1 failed | 1 skipped) 2764ms
+   ↓ T7-LOG correlates accepted and rejected requests and excludes private fields
+   × T7-METRICS observes committed creation, replay, conflict and durable backlog on private listener 456ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/observability.test.ts > T7-METRICS observes committed creation, replay, conflict and durable backlog on private listener
+AssertionError: expected undefined to be '127.0.0.1' // Object.is equality
+
+- Expected:
+"127.0.0.1"
+
++ Received:
+undefined
+
+ ❯ test/integration/observability.test.ts:71:33
+     69|   const s = await server(f.db.url);
+     70|   try {
+     71|     expect(s.ready.metricsHost).toBe('127.0.0.1');
+       |                                 ^
+     72|     expect((await fetch(s.url + '/metrics')).status).toBe(404);
+     73|     const scrape = async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+   Start at  15:40:18
+   Duration  3.15s (tests 93%, import 6%, transform 1%)
+
+---
+exit status: 1

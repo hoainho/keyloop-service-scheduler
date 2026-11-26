@@ -1,0 +1,72 @@
+utc: 2026-11-26T08:40:21.875Z
+cwd: <repo>
+base: 48abd9f6293bf0dc3beccb2a963b1d8fa2697ba2
+head: 48abd9f6293bf0dc3beccb2a963b1d8fa2697ba2 (worktree dirty: 6 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node_modules/.bin/vitest run test/integration/observability-trace.test.ts -t T7-TRACE
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/observability-trace.test.ts
+owned fixture 120538842e4c930d919f350d15eff61447e5f2e02f25ccd51ecab7da9845863b keyloop.test.owner 532f5adff139 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ❯ test/integration/observability-trace.test.ts (3 tests | 3 failed) 18573ms
+   × T7-TRACE commit exercises built HTTP application and pg via OTLP 5432ms
+   × T7-TRACE rollback exercises built HTTP application and pg via OTLP 5419ms
+   × T7-TRACE outage exercises built HTTP application and pg via OTLP 5415ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/observability-trace.test.ts > T7-TRACE commit exercises built HTTP application and pg via OTLP
+ FAIL  test/integration/observability-trace.test.ts > T7-TRACE rollback exercises built HTTP application and pg via OTLP
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/integration/observability-trace.test.ts:62:12
+     60|         await expect
+     61|           .poll(() => spans.some((s) => s.name === 'booking.create'), …
+     62|           .toBe(true);
+       |            ^
+     63|         const book = spans.find((s) => s.name === 'booking.create')!;
+     64|         const linked = spans.filter((s) => s.traceId === book.traceId);
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ test/integration/observability-trace.test.ts:60:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/integration/observability-trace.test.ts > T7-TRACE outage exercises built HTTP application and pg via OTLP
+AssertionError: expected 0 to be greater than 0
+ ❯ test/integration/observability-trace.test.ts:57:64
+     55|         expect((await fetch(app.url + '/healthz')).status).toBe(200);
+     56|         if (mode === 'outage') {
+     57|           await expect.poll(() => attempts, { timeout: 5000 }).toBeGre…
+       |                                                                ^
+     58|           return;
+     59|         }
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ test/integration/observability-trace.test.ts:57:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  15:40:22
+   Duration  18.98s (tests 99%, import 1%)
+
+---
+exit status: 1
