@@ -35,3 +35,5 @@ The recordings show real, synthetic HTTP calls against a listening Fastify serve
 ## Implementation provenance
 
 Codex CLI 0.171.0, session `01a216c4-68f1-7c62-84e9-a1022c2558cb`, model `gpt-6.2-astra`, high effort. The managed alternate Personal Pro subscription showed 3% weekly usage at launch. Login used ChatGPT and the worker environment contained no API-key variables. The scoped session-context lookup returned zero documents. NanoBrain returned workspace not found for the project-name search, symbol and impact requests. Implementation used the pinned plan, ADRs 0004 and 0006, approved T2 N2 schema and inherited T4 sources.
+
+The first clean implementation run passed 399 tests, then stopped at the README check. The introduction now identifies authentication as planned for T6. [README check red](readme-red.txt) · [Green](readme-green.txt)
