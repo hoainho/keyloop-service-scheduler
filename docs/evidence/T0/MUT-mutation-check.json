@@ -1,0 +1,413 @@
+{
+  "schema_version": 1,
+  "worktree": "<clean clone of da17e53>",
+  "base": "34be3edcf7c43738d84231f7f21223a6f288e0d2",
+  "min_score": 0.6,
+  "status": "pass",
+  "stack": "javascript",
+  "score": 0.7488,
+  "killed": 158,
+  "survived": 53,
+  "survived_mutants": [
+    {
+      "file": "src/adapters/http/health.ts",
+      "line": 16,
+      "mutator": "BlockStatement",
+      "replacement": "{}",
+      "status": "Survived"
+    },
+    {
+      "file": "src/adapters/postgres.ts",
+      "line": 87,
+      "mutator": "ConditionalExpression",
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "file": "src/adapters/postgres.ts",
+      "line": 87,
+      "mutator": "LogicalOperator",
+      "replacement": "client === undefined && released",
+      "status": "Survived"
+    },
+    {
+      "file": "src/adapters/postgres.ts",
+      "line": 87,
+      "mutator": "ConditionalExpression",
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "file": "src/adapters/postgres.ts",
+      "line": 88,
+      "mutator": "BooleanLiteral",
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "file": "src/adapters/postgres.ts",
+      "line": 97,
+      "mutator": "ConditionalExpression",
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "file": "src/lifecycle.ts",
+      "line": 42,
+      "mutator": "ObjectLiteral",
+      "replacement": "{}",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 12,
+      "mutator": "BlockStatement",
+      "replacement": "{}",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 13,
+      "mutator": "StringLiteral",
+      "replacement": "``",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 16,
+      "mutator": "BlockStatement",
+      "replacement": "{}",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 18,
+      "mutator": "BlockStatement",
+      "replacement": "{}",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 20,
+      "mutator": "BlockStatement",
+      "replacement": "{}",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 21,
+      "mutator": "StringLiteral",
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 22,
+      "mutator": "StringLiteral",
+      "replacement": "``",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 26,
+      "mutator": "BlockStatement",
+      "replacement": "{}",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 27,
+      "mutator": "ObjectLiteral",
+      "replacement": "{}",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 27,
+      "mutator": "StringLiteral",
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 27,
+      "mutator": "LogicalOperator",
+      "replacement": "event.code && null",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 29,
+      "mutator": "ObjectLiteral",
+      "replacement": "{}",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 30,
+      "mutator": "ObjectLiteral",
+      "replacement": "{}",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 31,
+      "mutator": "ObjectLiteral",
+      "replacement": "{}",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 36,
+      "mutator": "ObjectLiteral",
+      "replacement": "{}",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 38,
+      "mutator": "ArrayDeclaration",
+      "replacement": "[]",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 39,
+      "mutator": "ObjectLiteral",
+      "replacement": "{}",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 39,
+      "mutator": "StringLiteral",
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 39,
+      "mutator": "ArrowFunction",
+      "replacement": "() => undefined",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 40,
+      "mutator": "ObjectLiteral",
+      "replacement": "{}",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 40,
+      "mutator": "StringLiteral",
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 40,
+      "mutator": "ArrowFunction",
+      "replacement": "() => undefined",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 40,
+      "mutator": "ArrayDeclaration",
+      "replacement": "[]",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 43,
+      "mutator": "BlockStatement",
+      "replacement": "{}",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 44,
+      "mutator": "ObjectLiteral",
+      "replacement": "{}",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 44,
+      "mutator": "StringLiteral",
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 45,
+      "mutator": "BlockStatement",
+      "replacement": "{}",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 46,
+      "mutator": "ObjectLiteral",
+      "replacement": "{}",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 47,
+      "mutator": "StringLiteral",
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 55,
+      "mutator": "StringLiteral",
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 56,
+      "mutator": "StringLiteral",
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 58,
+      "mutator": "ObjectLiteral",
+      "replacement": "{}",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 60,
+      "mutator": "ConditionalExpression",
+      "replacement": "true",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 60,
+      "mutator": "ConditionalExpression",
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 60,
+      "mutator": "LogicalOperator",
+      "replacement": "address === null && typeof address === 'string'",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 60,
+      "mutator": "ConditionalExpression",
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 60,
+      "mutator": "EqualityOperator",
+      "replacement": "address !== null",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 60,
+      "mutator": "ConditionalExpression",
+      "replacement": "false",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 60,
+      "mutator": "EqualityOperator",
+      "replacement": "typeof address !== 'string'",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 60,
+      "mutator": "StringLiteral",
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 60,
+      "mutator": "StringLiteral",
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 61,
+      "mutator": "ObjectLiteral",
+      "replacement": "{}",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 61,
+      "mutator": "StringLiteral",
+      "replacement": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 64,
+      "mutator": "BlockStatement",
+      "replacement": "{}",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 65,
+      "mutator": "StringLiteral",
+      "replacement": "``",
+      "status": "Survived"
+    },
+    {
+      "file": "src/server.ts",
+      "line": 65,
+      "mutator": "StringLiteral",
+      "replacement": "\"\"",
+      "status": "Survived"
+    }
+  ],
+  "files": [
+    "src/adapters/http/health.ts",
+    "src/adapters/postgres.ts",
+    "src/app.ts",
+    "src/application/ports/readiness.ts",
+    "src/config.ts",
+    "src/lifecycle.ts",
+    "src/server.ts"
+  ],
+  "no_coverage": 0,
+  "timeout_killed": 22,
+  "ignored": 0,
+  "tools": [
+    {
+      "tool": "stryker 9.6.1",
+      "duration_s": 1086.0,
+      "test_command": "env -u CI -u GITHUB_ACTIONS npm run test:unit --silent",
+      "mutate": [
+        "src/adapters/http/health.ts:1-23",
+        "src/adapters/postgres.ts:1-141",
+        "src/app.ts:1-21",
+        "src/application/ports/readiness.ts:1-8",
+        "src/config.ts:1-49",
+        "src/lifecycle.ts:1-53",
+        "src/server.ts:1-67"
+      ]
+    }
+  ],
+  "exit": 0
+}
