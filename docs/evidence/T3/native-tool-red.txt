@@ -1,0 +1,61 @@
+utc: 2026-11-26T01:30:05.477Z
+cwd: <repo>
+base: 5f63c27bcbe50ddff11e2571a36fc0cbc7c9f0ec
+head: 5f63c27bcbe50ddff11e2571a36fc0cbc7c9f0ec (worktree dirty: 1 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: python3 -B tools/media/test_capture_terminal.py
+---
+test_duration_limit (__main__.NativeCaptureTests.test_duration_limit) ... FAIL
+test_full_decode_rejects_corrupt_video_with_readable_metadata (__main__.NativeCaptureTests.test_full_decode_rejects_corrupt_video_with_readable_metadata) ... FAIL
+test_inclusive_byte_and_duration_limits (__main__.NativeCaptureTests.test_inclusive_byte_and_duration_limits) ... FAIL
+test_invalid_tape_preserves_real_vhs_failure (__main__.NativeCaptureTests.test_invalid_tape_preserves_real_vhs_failure) ... FAIL
+test_missing_kit_names_the_required_input (__main__.NativeCaptureTests.test_missing_kit_names_the_required_input) ... FAIL
+
+======================================================================
+FAIL: test_duration_limit (__main__.NativeCaptureTests.test_duration_limit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tools/media/test_capture_terminal.py", line 51, in test_duration_limit
+    with self.assertRaisesRegex(ValueError, "120"):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_full_decode_rejects_corrupt_video_with_readable_metadata (__main__.NativeCaptureTests.test_full_decode_rejects_corrupt_video_with_readable_metadata)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tools/media/test_capture_terminal.py", line 72, in test_full_decode_rejects_corrupt_video_with_readable_metadata
+    with self.assertRaises(subprocess.CalledProcessError) as error:
+AssertionError: CalledProcessError not raised
+
+======================================================================
+FAIL: test_inclusive_byte_and_duration_limits (__main__.NativeCaptureTests.test_inclusive_byte_and_duration_limits)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tools/media/test_capture_terminal.py", line 63, in test_inclusive_byte_and_duration_limits
+    with self.assertRaisesRegex(ValueError, "8000000"):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_tape_preserves_real_vhs_failure (__main__.NativeCaptureTests.test_invalid_tape_preserves_real_vhs_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tools/media/test_capture_terminal.py", line 31, in test_invalid_tape_preserves_real_vhs_failure
+    self.assertEqual(result.returncode, 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_missing_kit_names_the_required_input (__main__.NativeCaptureTests.test_missing_kit_names_the_required_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tools/media/test_capture_terminal.py", line 37, in test_missing_kit_names_the_required_input
+    self.assertNotEqual(result.returncode, 0)
+AssertionError: 0 == 0
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.271s
+
+FAILED (failures=5)
+---
+exit status: 1
