@@ -16,7 +16,7 @@ import type { ReadinessProbe } from './application/ports/readiness.js';
 
 import swagger from '@fastify/swagger';
 import swaggerUi from '@fastify/swagger-ui';
-import { registerAuthentication, type Authentication } from './adapters/http/authentication.js';
+import { createAuthentication, type Authentication } from './adapters/http/authentication.js';
 
 const writerAdmission = new BookingAdmission();
 
@@ -37,7 +37,9 @@ export interface BuildAppOptions {
  */
 export function buildApp(options: BuildAppOptions): FastifyInstance {
   const level = options.logLevel;
+  const auth = createAuthentication(options.authentication);
   const app = Fastify({
+    frameworkErrors: auth.frameworkErrors,
     ajv: { customOptions: { removeAdditional: false, coerceTypes: false } },
     requestIdHeader: false,
     genReqId: () => randomUUID(),
@@ -46,7 +48,7 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
         ? false
         : { level, serializers: { req: (req) => ({ method: req.method }) } },
   });
-  registerAuthentication(app, options.authentication);
+  auth.register(app);
   app.register(swagger, {
     openapi: {
       openapi: '3.0.3',

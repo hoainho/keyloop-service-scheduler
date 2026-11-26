@@ -44,7 +44,7 @@ function problem(
     });
 }
 
-export function registerAuthentication(app: FastifyInstance, config?: Authentication) {
+export function createAuthentication(config?: Authentication) {
   const key = config && createPublicKey(config.publicKey);
   if (
     config &&
@@ -57,10 +57,7 @@ export function registerAuthentication(app: FastifyInstance, config?: Authentica
   const now = config?.now ?? Date.now;
   const counts = new Map<string, number>();
   let minute = -1;
-  app.decorateRequest('tenant', null);
-  app.addHook('onRequest', async (req, reply) => {
-    const route = req.routeOptions.url;
-    if (route === '/healthz' || route === '/readyz') return;
+  async function authorize(req: FastifyRequest, reply: FastifyReply, unregistered = false) {
     const timestamp = now();
     const credential = req.headers.authorization;
     if (config && key && credential && /^Bearer /i.test(credential)) {
@@ -96,12 +93,36 @@ export function registerAuthentication(app: FastifyInstance, config?: Authentica
       return problem(req, reply, 429, 'rate_limited', 'Too many requests');
     }
     counts.set(principal, count + 1);
-    if (!req.tenant) {
+    if (!req.tenant && !unregistered) {
       reply.header('WWW-Authenticate', 'Bearer');
       return problem(req, reply, 401, 'unauthorized', 'A valid bearer token is required');
     }
-  });
-  app.setNotFoundHandler((req, reply) => problem(req, reply, 404, 'not_found', 'Route not found'));
+  }
+  return {
+    register(app: FastifyInstance) {
+      app.decorateRequest('tenant', null);
+      app.addHook('onRequest', async (req, reply) => {
+        const route = req.routeOptions.url;
+        if (route === '/healthz' || route === '/readyz') return;
+        return authorize(req, reply, req.is404);
+      });
+      app.setNotFoundHandler((req, reply) =>
+        problem(req, reply, 404, 'not_found', 'Route not found'),
+      );
+    },
+    async frameworkErrors(
+      error: { statusCode?: number },
+      req: FastifyRequest,
+      reply: FastifyReply,
+    ) {
+      // The router can reject a URL before invoking any onRequest hook.
+      await authorize(req, reply);
+      if (reply.sent) return;
+      if (error.statusCode && error.statusCode < 500)
+        return problem(req, reply, error.statusCode, 'invalid_request', 'Invalid request');
+      return problem(req, reply, 500, 'internal_error', 'Internal server error');
+    },
+  };
 }
 
 export function authenticationFromEnv(env: NodeJS.ProcessEnv): Authentication | undefined {

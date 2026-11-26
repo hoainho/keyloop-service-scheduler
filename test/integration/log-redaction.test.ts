@@ -91,6 +91,16 @@ it('SECRET-CANARIES scrubs actual Pino and HTTP errors at the production entry p
       errors += JSON.stringify(error);
       await f.db.c.query('DROP TRIGGER canary_failure ON appointments');
     }
+    const malformedBody = await fetch(base + '/appointments', {
+      method: 'POST',
+      headers,
+      body: '{"private":"' + canary + '",',
+    });
+    expect(malformedBody.status).toBe(400);
+    errors += await malformedBody.text();
+    const malformedPath = await fetch(base + '/' + canary + '/%zz', { headers });
+    expect(malformedPath.status).toBe(400);
+    errors += await malformedPath.text();
     const missing = await fetch(base + '/' + canary, { headers });
     errors += await missing.text();
     expect(logs).toContain('request completed');

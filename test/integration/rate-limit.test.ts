@@ -52,3 +52,14 @@ it('SOURCE-LIMIT shares 30 invalid and missing requests by socket IP despite for
   f.advance(60000);
   expect((await f.app.inject({ url: '/appointments' })).statusCode).toBe(401);
 });
+
+it('ROUTER-ERROR applies the IP quota and safe problem type before a route can match', async () => {
+  const url = '/synthetic-canary/%zz';
+  const authorized = await f.app.inject({ url, headers: { authorization: bearer() } });
+  expect(authorized.statusCode).toBe(400);
+  expect(authorized.headers['content-type']).toContain('application/problem+json');
+  expect(authorized.body).not.toContain('synthetic-canary');
+  for (let i = 0; i < 30; i++) expect((await f.app.inject({ url })).statusCode).toBe(401);
+  expect((await f.app.inject({ url: '/appointments' })).statusCode).toBe(429);
+  expect(f.pool.totalCount).toBe(0);
+});

@@ -1,0 +1,114 @@
+utc: 2026-11-26T08:19:02.386Z
+cwd: <repo>
+base: 2b71abf280b7d4687c2566c3a967c4bae8d9e611
+head: 1a35042788f0d2b3524b0e714fd20c784ccff7c0 (worktree dirty: 2 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node_modules/.bin/vitest run test/integration/log-redaction.test.ts test/integration/rate-limit.test.ts test/unit/health.test.ts -t ROUTER-ERROR|SECRET-CANARIES|T0-02
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+ ❯ test/unit/health.test.ts (3 tests | 1 failed | 2 skipped) 125ms
+   ❯ app factory and liveness (3)
+     × T0-02 factory builds isolated instances without sockets or DB access 124ms
+     ↓ T0-03 liveness is exactly 200 {"status":"ok"} and never touches the DB probe
+     ↓ T0-03 liveness stays 200 while a hung probe is never consulted
+stdout | test/integration/log-redaction.test.ts
+owned fixture 42f26d62f19fd24d4d46ef6999eb244f2f33c6b9b56d7821b5722f6f23fd7ef3 keyloop.test.owner 8f66f6a3c3c1 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ❯ test/integration/log-redaction.test.ts (1 test | 1 failed) 2291ms
+   × SECRET-CANARIES scrubs actual Pino and HTTP errors at the production entry point 693ms
+stdout | test/integration/rate-limit.test.ts
+owned fixture 02bf4e7c831156251653a13fa22c5ba353d1debf19b69b382194f54b6c8730dd keyloop.test.owner 8f66f6a3c3c1 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ❯ test/integration/rate-limit.test.ts (3 tests | 1 failed | 2 skipped) 1794ms
+   ↓ AUTHENTICATED-LIMIT allows 60 across routes per tenant and subject, then resets on the next minute
+   ↓ SOURCE-LIMIT shares 30 invalid and missing requests by socket IP despite forwarded headers
+   × ROUTER-ERROR applies the IP quota and safe problem type before a route can match 210ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/log-redaction.test.ts > SECRET-CANARIES scrubs actual Pino and HTTP errors at the production entry point
+AssertionError: expected '{"level":30,"time":1795681145071,"pid…' not to contain 'T6-private-canary'
+
+- Expected
++ Received
+
+- T6-private-canary
++ {"level":30,"time":1795681145071,"pid":23957,"hostname":"MacBook-Pro-cua-MacOS.local","msg":"Server listening at http://127.0.0.1:64306"}
++ {"event":"ready","host":"127.0.0.1","port":64306}
++ {"level":30,"time":1795681145093,"pid":23957,"hostname":"MacBook-Pro-cua-MacOS.local","reqId":"d913c60a-e2a2-4f33-8ccd-02880ec3a89f","req":{"method":"GET"},"msg":"incoming request"}
++ {"level":30,"time":1795681145094,"pid":23957,"hostname":"MacBook-Pro-cua-MacOS.local","reqId":"d913c60a-e2a2-4f33-8ccd-02880ec3a89f","res":{"statusCode":401},"responseTime":1.4849169999999958,"msg":"request completed"}
++ {"level":30,"time":1795681145102,"pid":23957,"hostname":"MacBook-Pro-cua-MacOS.local","reqId":"08e7d3c1-75ca-4b7e-aea8-8a2dead764ee","req":{"method":"POST"},"msg":"incoming request"}
++ {"level":30,"time":1795681145130,"pid":23957,"hostname":"MacBook-Pro-cua-MacOS.local","reqId":"08e7d3c1-75ca-4b7e-aea8-8a2dead764ee","res":{"statusCode":500},"responseTime":27.81516700000003,"msg":"request completed"}
++ {"level":30,"time":1795681145135,"pid":23957,"hostname":"MacBook-Pro-cua-MacOS.local","reqId":"5add3b60-2276-4c94-97d5-e53ddc3888a2","req":{"method":"POST"},"msg":"incoming request"}
++ {"level":30,"time":1795681145145,"pid":23957,"hostname":"MacBook-Pro-cua-MacOS.local","reqId":"5add3b60-2276-4c94-97d5-e53ddc3888a2","res":{"statusCode":500},"responseTime":10.418375000000026,"msg":"request completed"}
++ {"level":30,"time":1795681145153,"pid":23957,"hostname":"MacBook-Pro-cua-MacOS.local","reqId":"12a2eb44-52de-42f9-b291-084130db05d9","req":{"method":"POST"},"msg":"incoming request"}
++ {"level":30,"time":1795681145163,"pid":23957,"hostname":"MacBook-Pro-cua-MacOS.local","reqId":"12a2eb44-52de-42f9-b291-084130db05d9","res":{"statusCode":500},"responseTime":9.674832999999978,"msg":"request completed"}
++ {"level":30,"time":1795681145165,"pid":23957,"hostname":"MacBook-Pro-cua-MacOS.local","reqId":"eb53f135-408f-4bb4-979d-6bc1bd0d73e5","req":{"method":"POST"},"msg":"incoming request"}
++ {"level":30,"time":1795681145165,"pid":23957,"hostname":"MacBook-Pro-cua-MacOS.local","reqId":"eb53f135-408f-4bb4-979d-6bc1bd0d73e5","res":{"statusCode":400},"responseTime":0.4837079999999787,"msg":"request completed"}
++ {"level":30,"time":1795681145168,"pid":23957,"hostname":"MacBook-Pro-cua-MacOS.local","reqId":"bacaaf40-171d-444c-a7a1-4c809c09d133","req":{"method":"GET"},"msg":"incoming request"}
++ {"type":"urn:keyloop:problem:internal_error","title":"Booking could not be completed","detail":"Booking could not be completed","status":500,"instance":"urn:keyloop:request:08e7d3c1-75ca-4b7e-aea8-8a2dead764ee","requestId":"08e7d3c1-75ca-4b7e-aea8-8a2dead764ee","code":"internal_error","alternatives":[]}{"type":"urn:keyloop:problem:internal_error","title":"Booking could not be completed","detail":"Booking could not be completed","status":500,"instance":"urn:keyloop:request:5add3b60-2276-4c94-97d5-e53ddc3888a2","requestId":"5add3b60-2276-4c94-97d5-e53ddc3888a2","code":"internal_error","alternatives":[]}{"type":"urn:keyloop:problem:internal_error","title":"Booking could not be completed","detail":"Booking could not be completed","status":500,"instance":"urn:keyloop:request:12a2eb44-52de-42f9-b291-084130db05d9","requestId":"12a2eb44-52de-42f9-b291-084130db05d9","code":"internal_error","alternatives":[]}{"type":"urn:keyloop:problem:invalid_request","title":"Invalid booking request","detail":"Invalid booking request","status":400,"instance":"urn:keyloop:request:eb53f135-408f-4bb4-979d-6bc1bd0d73e5","requestId":"eb53f135-408f-4bb4-979d-6bc1bd0d73e5","code":"invalid_request","alternatives":[]}{"error":"Bad Request","code":"FST_ERR_BAD_URL","message":"'/T6-private-canary/%zz' is not a valid url component","statusCode":400}{"type":"urn:keyloop:problem:not_found","status":404,"code":"not_found","title":"Route not found","detail":"Route not found","requestId":"bacaaf40-171d-444c-a7a1-4c809c09d133","instance":"urn:keyloop:request:bacaaf40-171d-444c-a7a1-4c809c09d133","alternatives":[]}
+
+ ❯ test/integration/log-redaction.test.ts:107:31
+    105|     errors += await missing.text();
+    106|     expect(logs).toContain('request completed');
+    107|     expect(logs + errors).not.toContain(canary);
+       |                               ^
+    108|     expect(logs + errors).not.toContain(auth.slice(7));
+    109|     expect(logs + errors).not.toMatch(/INSERT INTO|Key \(.*\)=|postgre…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  test/integration/rate-limit.test.ts > ROUTER-ERROR applies the IP quota and safe problem type before a route can match
+AssertionError: expected 'application/json' to contain 'application/problem+json'
+
+Expected: "application/problem+json"
+Received: "application/json"
+
+ ❯ test/integration/rate-limit.test.ts:60:46
+     58|   const authorized = await f.app.inject({ url, headers: { authorizatio…
+     59|   expect(authorized.statusCode).toBe(400);
+     60|   expect(authorized.headers['content-type']).toContain('application/pr…
+       |                                              ^
+     61|   expect(authorized.body).not.toContain('synthetic-canary');
+     62|   for (let i = 0; i < 30; i++) expect((await f.app.inject({ url })).st…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  test/unit/health.test.ts > app factory and liveness > T0-02 factory builds isolated instances without sockets or DB access
+AssertionError: expected 401 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 401
+
+ ❯ test/unit/health.test.ts:47:84
+     45|       expect(closedA).toBe(1);
+     46|       expect(closedB).toBe(0);
+     47|       expect((await b.inject({ method: 'GET', url: '/unregistered' }))…
+       |                                                                                    ^
+     48|     } finally {
+     49|       await a.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  3 failed | 4 skipped (7)
+   Start at  15:19:02
+   Duration  4.92s (tests 90%, import 9%, transform 1%)
+
+---
+exit status: 1

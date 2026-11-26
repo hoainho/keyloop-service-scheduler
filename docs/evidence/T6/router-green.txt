@@ -1,0 +1,37 @@
+utc: 2026-11-26T08:19:19.773Z
+cwd: <repo>
+base: 2b71abf280b7d4687c2566c3a967c4bae8d9e611
+head: 1a35042788f0d2b3524b0e714fd20c784ccff7c0 (worktree dirty: 5 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node_modules/.bin/vitest run test/integration/log-redaction.test.ts test/integration/rate-limit.test.ts test/unit/health.test.ts -t ROUTER-ERROR|SECRET-CANARIES|T0-02
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/log-redaction.test.ts
+owned fixture 94b0d6752346ce6ffb000c06f24850d50314024b84579c7c040053290524a1ef keyloop.test.owner 5c74563012c8 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ✓ test/integration/log-redaction.test.ts (1 test) 2367ms
+   ✓ SECRET-CANARIES scrubs actual Pino and HTTP errors at the production entry point 600ms
+stdout | test/integration/rate-limit.test.ts
+owned fixture 74e6a33b58989a8917628d0778712dca5f1055a1f9899a387a5cd516f2116ed1 keyloop.test.owner 5c74563012c8 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ✓ test/integration/rate-limit.test.ts (3 tests | 2 skipped) 1794ms
+ ✓ test/unit/health.test.ts (3 tests | 2 skipped) 111ms
+
+ Test Files  3 passed (3)
+      Tests  3 passed | 4 skipped (7)
+   Start at  15:19:20
+   Duration  4.95s (tests 91%, import 8%, transform 1%)
+
+---
+exit status: 0
