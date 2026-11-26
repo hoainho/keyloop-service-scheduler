@@ -31,6 +31,12 @@ Use Node 22.22.3 (`.nvmrc`); the workstation default may differ. Use a process-l
 - `buildApp()` never listens and never connects to PostgreSQL. `/healthz` never touches the database. `/readyz` uses its own max-1 pool and a 500 ms end-to-end deadline.
 - Do not add placeholder business logic ahead of its task.
 
+## Process and resource hygiene
+
+- Stop only a PID or process group you spawned and verified; never `pkill`, `killall` or a loose process match.
+- Remove Docker resources only by exact ID that carries this run's owner label (`scripts/lib/owned.mjs`); never by name or pattern, never `docker prune`, never an unlabelled or unrelated container.
+- Never overlap two verification runs in one worktree; treat a run interrupted by sleep or a network error as invalid and rerun it from a fresh invocation.
+
 ## Security and data
 
 - No secrets, tokens, real customer data or PII in the repository, logs, evidence or screenshots. Credentials in compose files and tests are artificial.

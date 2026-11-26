@@ -7,6 +7,7 @@ import { randomBytes } from 'node:crypto';
 import { PostgreSqlContainer } from '@testcontainers/postgresql';
 import pg from 'pg';
 import { describeImageMode, resolveImage } from './lib/images.mjs';
+import { listOwned, removeOwned, sweepOwned } from './lib/owned.mjs';
 import {
   boundedSetup,
   budgetFromEnv,
@@ -20,10 +21,12 @@ const PASSWORD = 'keyloop-smoke-password';
 const DB = 'keyloop';
 const OWNER_LABEL = 'keyloop.smoke.owner';
 const SETUP_LABEL = 'keyloop.smoke.setup';
+const COMPOSE_OWNER_LABEL = 'keyloop.owner';
 
 const log = (message) => process.stdout.write(`${message}\n`);
 const docker = (...args) =>
   execFileSync('docker', args, { encoding: 'utf8', timeout: 120_000 }).trim();
+const runDocker = (args) => docker(...args);
 const urlFor = (port) => `postgres://${USER}:${PASSWORD}@127.0.0.1:${port}/${DB}`;
 
 async function sql(url, text) {
@@ -45,7 +48,10 @@ async function waitReady(url, label, budget) {
 }
 
 const ownedIds = (setupId) =>
-  docker('ps', '-aq', '--filter', `label=${SETUP_LABEL}=${setupId}`).split('\n').filter(Boolean);
+  listOwned({ run: runDocker, kind: 'container', label: SETUP_LABEL, value: setupId });
+
+const removeOwnedContainer = (id, setupId) =>
+  removeOwned({ run: runDocker, kind: 'container', id, label: SETUP_LABEL, value: setupId });
 
 function startServer(databaseUrl) {
   const child = spawn(process.execPath, ['dist/server.js'], {
@@ -120,7 +126,7 @@ async function serverSmoke() {
           )
           .join('\n'),
       cleanup: async () => {
-        for (const id of ownedIds(setupId)) docker('rm', '-f', '-v', id);
+        for (const id of ownedIds(setupId)) removeOwnedContainer(id, setupId);
       },
     });
     server = startServer(url);
@@ -155,13 +161,7 @@ async function serverSmoke() {
         // already gone
       }
     }
-    for (const id of ownedIds(setupId)) {
-      try {
-        docker('rm', '-f', '-v', id);
-      } catch {
-        // already removed
-      }
-    }
+    for (const id of ownedIds(setupId)) removeOwnedContainer(id, setupId);
   }
 }
 
@@ -170,9 +170,11 @@ async function serverSmoke() {
 async function composeSmoke() {
   const resolved = resolveImage(process.env);
   log(describeImageMode(process.env));
-  const project = `keyloop-smoke-${randomBytes(4).toString('hex')}`;
+  const ownerId = randomBytes(4).toString('hex');
+  const project = `keyloop-smoke-${ownerId}`;
   const env = {
     ...process.env,
+    KEYLOOP_OWNER_LABEL: ownerId,
     KEYLOOP_DB_IMAGE: resolved.image,
     KEYLOOP_DB_BIND: '127.0.0.1:',
   };
@@ -213,10 +215,15 @@ async function composeSmoke() {
         compose(['down', '-v'], 120_000);
       },
     });
-  log(`compose project ${project}`);
+  const owned = (kind) =>
+    listOwned({ run: runDocker, kind, label: COMPOSE_OWNER_LABEL, value: ownerId });
+  log(`compose project ${project} (owner label ${COMPOSE_OWNER_LABEL}=${ownerId})`);
   try {
     const budget = createSetupBudget(budgetFromEnv(process.env));
     await startup(budget, ['up', '-d', 'db']);
+    log(
+      `owned resources: containers=${owned('container').length} volumes=${owned('volume').length} networks=${owned('network').length}`,
+    );
     let url = composeUrl(createSetupBudget());
     const version = (await sql(url, 'SHOW server_version')).rows[0].server_version;
     log(`server_version ${version}`);
@@ -236,6 +243,11 @@ async function composeSmoke() {
     } catch (error) {
       log(`cleanup warning: ${error.message.split('\n')[0]}`);
     }
+    // Exact-ID plus label check: nothing carrying this run's label may remain, and only
+    // resources carrying it are ever removed here.
+    const swept = sweepOwned({ run: runDocker, label: COMPOSE_OWNER_LABEL, value: ownerId });
+    log(`owned cleanup after down: ${JSON.stringify(swept)}`);
+    if (swept.leftovers > 0) process.exitCode = 1;
   }
 }
 

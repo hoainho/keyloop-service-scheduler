@@ -1,9 +1,12 @@
 # Local PostgreSQL 16 for development and the T0 smoke. Artificial credentials only.
 # The database port is published on loopback only. KEYLOOP_DB_IMAGE / KEYLOOP_DB_BIND exist
 # so the smoke can use an isolated project and an ephemeral host port; defaults are the
-# digest-pinned official image (tools/images.json) and 127.0.0.1:55442.
+# digest-pinned official image (tools/images.json) and 127.0.0.1:55442. Every created resource
+# carries the owner label keyloop.owner (KEYLOOP_OWNER_LABEL) so cleanup can be exact.
 services:
   db:
+    labels:
+      keyloop.owner: ${KEYLOOP_OWNER_LABEL:-keyloop-local-dev}
     image: ${KEYLOOP_DB_IMAGE:-postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d}
     environment:
       POSTGRES_USER: keyloop
@@ -21,3 +24,10 @@ services:
 
 volumes:
   db-data:
+    labels:
+      keyloop.owner: ${KEYLOOP_OWNER_LABEL:-keyloop-local-dev}
+
+networks:
+  default:
+    labels:
+      keyloop.owner: ${KEYLOOP_OWNER_LABEL:-keyloop-local-dev}

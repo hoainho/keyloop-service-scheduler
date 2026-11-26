@@ -1,0 +1,100 @@
+utc: 2026-11-26T00:18:30.087Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: 933e7520c2b4d8a6b615513a02a3258d0fb85261 (worktree dirty: 9 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node node_modules/vitest/vitest.mjs run test/unit/owned-resources.test.ts
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+ ❯ test/unit/owned-resources.test.ts (5 tests | 4 failed) 10ms
+   ❯ guarded cleanup removes only exact-ID resources carrying this run label (5)
+     × T0-OWN removes a container only when its label equals this run value 6ms
+     × T0-OWN never removes by name or pattern, on a missing label value or on an inspect failure 1ms
+     × T0-OWN volumes and networks are guarded the same way 1ms
+     × T0-OWN a sweep lists by the exact label, removes containers then volumes then networks, reports leftovers 1ms
+     ✓ T0-OWN an empty run value lists and sweeps nothing 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/unit/owned-resources.test.ts > guarded cleanup removes only exact-ID resources carrying this run label > T0-OWN removes a container only when its label equals this run value
+AssertionError: expected 'removed' to be 'skipped' // Object.is equality
+
+Expected: "skipped"
+Received: "removed"
+
+ ❯ test/unit/owned-resources.test.ts:69:7
+     67|     expect(
+     68|       removeOwned({ run: d.run, kind: 'container', id: 'bbbbbbbbbbbb',…
+     69|     ).toBe('skipped');
+       |       ^
+     70|     expect(
+     71|       removeOwned({ run: d.run, kind: 'container', id: 'cccccccccccc',…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  test/unit/owned-resources.test.ts > guarded cleanup removes only exact-ID resources carrying this run label > T0-OWN never removes by name or pattern, on a missing label value or on an inspect failure
+AssertionError: expected 'removed' to be 'skipped' // Object.is equality
+
+Expected: "skipped"
+Received: "removed"
+
+ ❯ test/unit/owned-resources.test.ts:79:93
+     77|     const d = fakeDocker([{ kind: 'container', id: 'aaaaaaaaaaaa', lab…
+     78|     for (const id of ['my-container', 'a*', '', 'AAAAAAAAAAAA', '../x'…
+     79|       expect(removeOwned({ run: d.run, kind: 'container', id, label: L…
+       |                                                                                             ^
+     80|         'skipped',
+     81|       );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  test/unit/owned-resources.test.ts > guarded cleanup removes only exact-ID resources carrying this run label > T0-OWN volumes and networks are guarded the same way
+AssertionError: expected 'removed' to be 'skipped' // Object.is equality
+
+Expected: "skipped"
+Received: "removed"
+
+ ❯ test/unit/owned-resources.test.ts:105:7
+    103|     expect(
+    104|       removeOwned({ run: d.run, kind: 'volume', id: 'vol_other', label…
+    105|     ).toBe('skipped');
+       |       ^
+    106|     expect(
+    107|       removeOwned({ run: d.run, kind: 'network', id: 'eeeeeeeeeeee', l…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  test/unit/owned-resources.test.ts > guarded cleanup removes only exact-ID resources carrying this run label > T0-OWN a sweep lists by the exact label, removes containers then volumes then networks, reports leftovers
+AssertionError: expected [] to deeply equal [ '111111111111' ]
+
+- Expected
++ Received
+
+- [
+-   "111111111111",
+- ]
++ []
+
+ ❯ test/unit/owned-resources.test.ts:123:85
+    121|       { kind: 'network', id: '444444444444', labels: {} },
+    122|     ]);
+    123|     expect(listOwned({ run: d.run, kind: 'container', label: LABEL, va…
+       |                                                                                     ^
+    124|       '111111111111',
+    125|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed (5)
+   Start at  07:18:30
+   Duration  296ms (tests 42%, import 26%, worker 21%, transform 11%)
+
+---
+exit status: 1

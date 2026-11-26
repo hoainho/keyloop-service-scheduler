@@ -1,9 +1,10 @@
-import { execFile } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { promisify } from 'node:util';
 import { PostgreSqlContainer, type StartedPostgreSqlContainer } from '@testcontainers/postgresql';
 import pg from 'pg';
 import { resolveImage } from './images.js';
+import { listOwned, removeOwned } from '../../scripts/lib/owned.mjs';
 import { boundedSetup, createSetupBudget } from '../../scripts/lib/setup-budget.mjs';
 import { TcpProxy } from './tcp-proxy.js';
 
@@ -15,6 +16,20 @@ export const DB_NAME = 'keyloop';
 export const OWNER_LABEL = 'keyloop.test.owner';
 export const SETUP_LABEL = 'keyloop.test.setup';
 export const RUN_ID = process.env.KEYLOOP_TEST_RUN_ID ?? randomBytes(6).toString('hex');
+
+/** Synchronous docker runner for the guarded-cleanup helpers (scripts/lib/owned.mjs). */
+export function dockerSync(args: string[]): string {
+  return execFileSync('docker', args, { encoding: 'utf8', timeout: 60_000 }).trim();
+}
+
+/** Removes a container only by exact ID and only when it carries this run's owner label. */
+export function removeOwnedContainer(
+  id: string,
+  label: string,
+  value: string,
+): 'removed' | 'skipped' {
+  return removeOwned({ run: dockerSync, kind: 'container', id, label, value });
+}
 
 export async function docker(...args: string[]): Promise<string> {
   const { stdout } = await exec('docker', args, { timeout: 60_000 });
@@ -113,7 +128,7 @@ export class OwnedPostgres {
       this.ids.push(newId);
       const newPort = await this.hostPort();
       if (newPort !== oldPort) return { oldPort, newPort };
-      await docker('rm', '-f', '-v', newId);
+      removeOwnedContainer(newId, OWNER_LABEL, RUN_ID);
       this.ids.pop();
     }
     throw new Error('could not obtain a different published port for the replacement database');
@@ -148,7 +163,7 @@ export class OwnedPostgres {
       this.container = undefined;
     }
     for (const id of this.ids) {
-      await docker('rm', '-f', '-v', id).catch(() => undefined);
+      removeOwnedContainer(id, OWNER_LABEL, RUN_ID);
     }
   }
 }
@@ -180,10 +195,8 @@ export async function startDatabaseWithProxy(options: StartOptions = {}): Promis
   let db: OwnedPostgres | undefined;
   let proxy: TcpProxy | undefined;
   let ready: SqlReady | undefined;
-  const owned = async (): Promise<string[]> =>
-    (await docker('ps', '-aq', '--filter', `label=${SETUP_LABEL}=${setupId}`))
-      .split('\n')
-      .filter(Boolean);
+  const owned = (): string[] =>
+    listOwned({ run: dockerSync, kind: 'container', label: SETUP_LABEL, value: setupId });
 
   await boundedSetup({
     budget,
@@ -200,7 +213,7 @@ export async function startDatabaseWithProxy(options: StartOptions = {}): Promis
     },
     diagnostics: async () => {
       const chunks: string[] = [];
-      for (const id of await owned()) {
+      for (const id of owned()) {
         const r = await exec('docker', ['logs', '--tail', '40', id], { timeout: 10_000 });
         chunks.push(`${r.stdout}${r.stderr}`);
       }
@@ -208,7 +221,7 @@ export async function startDatabaseWithProxy(options: StartOptions = {}): Promis
     },
     cleanup: async () => {
       await proxy?.close().catch(() => undefined);
-      for (const id of await owned()) await docker('rm', '-f', '-v', id).catch(() => undefined);
+      for (const id of owned()) removeOwnedContainer(id, SETUP_LABEL, setupId);
     },
   });
   if (!db || !proxy || !ready) throw new Error('setup finished without a database');

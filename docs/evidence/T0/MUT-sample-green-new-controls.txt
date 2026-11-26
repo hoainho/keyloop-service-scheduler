@@ -1,0 +1,24 @@
+utc: 2026-11-26T00:16:40.104Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: 933e7520c2b4d8a6b615513a02a3258d0fb85261 (worktree dirty: 3 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: python3 /tmp/mutants2.py new
+---
+config.ts:36 EqualityOperator: exit=1 -> KILLED | 1 failed | 15 passed (16)
+config.ts:15 StringLiteral: exit=1 -> KILLED | 1 failed | 15 passed (16)
+config.ts:46 StringLiteral: exit=1 -> KILLED | 1 failed | 15 passed (16)
+config.ts:21 ConditionalExpression: exit=1 -> KILLED | 1 failed | 15 passed (16)
+app.ts:17 ObjectLiteral: exit=1 -> KILLED | 1 failed | 15 passed (16)
+app.ts:17 ConditionalExpression: exit=1 -> KILLED | 1 failed | 15 passed (16)
+health.ts:17 BooleanLiteral: exit=1 -> KILLED | 1 failed | 15 passed (16)
+health.ts:21 ObjectLiteral: exit=1 -> KILLED | 1 failed | 15 passed (16)
+lifecycle.ts:44 ArrayDeclaration: exit=1 -> KILLED | 1 failed | 15 passed (16)
+postgres.ts:108 BlockStatement: exit=1 -> KILLED | 1 failed | 15 passed (16)
+postgres.ts:129 ArrowFunction: exit=1 -> KILLED | 2 failed | 14 passed (16)
+postgres.ts:14 OptionalChaining: exit=1 -> KILLED | 1 failed | 15 passed (16)
+postgres.ts:25 LogicalOperator: exit=1 -> KILLED | 1 failed | 15 passed (16)
+---
+exit status: 0
