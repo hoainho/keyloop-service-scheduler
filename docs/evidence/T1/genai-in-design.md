@@ -10,7 +10,7 @@ Only verified activity is recorded. Model names are as reported by each session'
 | Independent design review R1           | one direct review run, `anthropic/claude-sonnet-5-5`               | Reviewed `ce9eeb99683c062fe28611ea2a00de8d3c9a4ea8` in a scratch PostgreSQL 14.13 environment and reported 30 IDs.    |
 | Tooling spike                          | separate worker, `openai-codex/gpt-6.1-terra`                      | Private scratch only: local Mermaid render, Node 22 OpenTelemetry HTTP and `pg` spans, Playwright fallback, VHS and CloakBrowser attempts. |
 | T0 implementation                      | dispatched worker, `devin/claude-sonnet-5-5`                       | Scaffold, readiness, CI, security gates (see the T0 evidence index).                                                  |
-| T1 documentation (this task)           | dispatched worker, `devin/claude-sonnet-5-5` (session-reported)    | Wrote `docs/system-design.md`, ADRs 0002 to 0007, the three diagram sources, the checker and the render wrapper.       |
+| T1 documentation and tooling (this task) | One worker session; actual persisted providers/models: **Anthropic `claude-sonnet-5-5` and OpenAI `gpt-6.1-sol`**, not only the initial configured `devin` route | Anthropic created the initial prose, diagrams and tooling; OpenAI made real design/tooling changes and regenerated evidence. [Per-path and final-range provenance](../../ai-collaboration/T1-provenance.md) records the exact tool-call evidence and mixed artifacts. |
 
 The approving humans are Nho (architecture and policy decisions on #42) and the coordinator (Nick). No AI approved its own work.
 
