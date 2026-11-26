@@ -1,0 +1,34 @@
+utc: 2026-11-26T01:15:16.117Z
+cwd: <repo>
+base: 103d1913d986b405704fe20a5bde804b3777e985
+head: 30b0c7f0c1a8e6cc07a645fbfece6e011f0687ec (worktree dirty: 2 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node_modules/.bin/vitest run test/unit/availability.test.ts test/unit/allocation.test.ts --reporter=verbose --reporter=./test/helpers/require-executed-reporter.mjs
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+ ✓ test/unit/availability.test.ts > sorts and deduplicates opening intervals and anchors the grid separately at each opening 1ms
+ ✓ test/unit/availability.test.ts > rejects distinct overlapping, empty and reversed openings 0ms
+ ✓ test/unit/availability.test.ts > rejects non-positive or non-whole service durations even on a closed day 0ms
+ ✓ test/unit/availability.test.ts > uses elapsed minutes, includes now and exact closing, excludes a start one instant in the past 0ms
+ ✓ test/unit/availability.test.ts > cannot splice partially free resources or bridge a break to finish the service 0ms
+ ✓ test/unit/availability.test.ts > applies known vehicle occupancy to alternatives while resource-only availability includes those slots 0ms
+ ✓ test/unit/availability.test.ts > matches an exhaustive minute-grid oracle and invariants (seed 0x7a310c) 10ms
+ ✓ test/unit/allocation.test.ts > allocation within one dealership snapshot > SCARCE-SKILL-ORDER oil first = true 2ms
+ ✓ test/unit/allocation.test.ts > allocation within one dealership snapshot > SCARCE-SKILL-ORDER oil first = false 0ms
+ ✓ test/unit/allocation.test.ts > allocation within one dealership snapshot > EQUAL-SKILL-TIE counts distinct skills then compares UUIDs regardless of row order 0ms
+ ✓ test/unit/allocation.test.ts > allocation within one dealership snapshot > documents the equal-skill limit: the first oil booking can exhaust inspection capacity 0ms
+ ✓ test/unit/allocation.test.ts > allocation within one dealership snapshot > requires one qualified technician and one bay free for the entire half-open interval 0ms
+ ✓ test/unit/allocation.test.ts > allocation within one dealership snapshot > rejects an empty or reversed requested interval 0ms
+
+ Test Files  2 passed (2)
+      Tests  13 passed (13)
+   Start at  08:15:16
+   Duration  475ms (transform 37%, tests 34%, import 22%, worker 7%)
+
+---
+exit status: 0
