@@ -7,7 +7,7 @@ import {
   type Alternatives,
 } from '../../application/booking.js';
 import { prepareBooking, BookingInputError } from './booking-request.js';
-import type { bookingService } from '../booking-postgres.js';
+import type { createBooking } from '../../application/booking.js';
 
 const schema = z.strictObject({
   dealershipId: z.string(),
@@ -59,7 +59,7 @@ function problem(
 export function registerBooking(
   app: FastifyInstance,
   scope: BookingScope,
-  book: ReturnType<typeof bookingService>,
+  book: ReturnType<typeof createBooking>,
 ) {
   app.register(async (routes) => {
     routes.setErrorHandler((error, req, reply) =>

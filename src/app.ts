@@ -1,6 +1,7 @@
+import { createBooking } from './application/booking.js';
 import { randomUUID } from 'node:crypto';
-import { bookingService, type BookingOptions } from './adapters/booking-postgres.js';
-import { BookingAdmission } from './adapters/booking-admission.js';
+import { createBookingStore, type BookingOptions } from './adapters/booking-postgres.js';
+import { BookingAdmission } from './application/booking-admission.js';
 import { registerBooking } from './adapters/http/booking.js';
 import type pg from 'pg';
 import { createAvailabilityReader } from './adapters/availability-postgres.js';
@@ -39,7 +40,11 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
         : { level, serializers: { req: (req) => ({ method: req.method }) } },
   });
   if (options.booking)
-    registerBooking(app, options.booking.scope, bookingService(options.booking, writerAdmission));
+    registerBooking(
+      app,
+      options.booking.scope,
+      createBooking(createBookingStore(options.booking), writerAdmission, options.booking.nowNs),
+    );
   registerHealthRoutes(app, options.readiness);
   if (options.availability) {
     const { pool, dealershipId, nowNs } = options.availability;

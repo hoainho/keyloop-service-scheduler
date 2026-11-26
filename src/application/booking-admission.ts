@@ -1,6 +1,6 @@
-import { BookingFailure } from '../application/booking.js';
+import { BookingFailure } from './booking.js';
 
-// One gate per server. A queued request owns neither a global permit nor a database client.
+// One gate per process. A queued request owns neither a global permit nor a database client.
 export class BookingAdmission {
   private active = 0;
   private tenants = new Map<string, number>();
