@@ -1,6 +1,6 @@
 ## T1: system design, ADRs and rendered architecture (2026-11-25)
 
-Draft entry, staged here while T0 owns `docs/ai-collaboration/log.md`; its factual content moves to that log only after shared ownership is released.
+Historical staging draft: the factual T1 model/chronology entry has now been added to `docs/ai-collaboration/log.md` after the coordinator released shared ownership; that root entry is current.
 
 - **Agents / actual models:** one dispatched worker session, initially configured as `devin/claude-sonnet-5-5`, but persisted assistant/tool metadata shows substantive authorship by **Anthropic `claude-sonnet-5-5` and OpenAI `gpt-6.1-sol`**. Anthropic drafted the design, ADRs and initial tooling; OpenAI corrected design details, rewrote the renderer, authored wiring acceptance, fixed the link checker and regenerated evidence. The earlier “no fallback observed” statement was wrong. Per-path/range and generated-output lineage: [T1 provenance](../../ai-collaboration/T1-provenance.md).
 - **Intent:** turn the approved design (`746e1e3d`) into a concise `docs/system-design.md`, ADRs 0002 to 0007 and three rendered Mermaid diagrams, with red and green checks. No application code, schema or T2 DDL.

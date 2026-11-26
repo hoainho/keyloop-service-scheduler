@@ -42,6 +42,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check:bootstrap
+      - run: npm run docs:check -- T1
+      - run: node tools/delivery/check-docs.mjs --self-test T1
+      - run: node tools/delivery/check-t1-wiring.mjs
       - run: node tools/delivery/check-bootstrap.mjs --self-test all
       - run: node tools/delivery/check-boundaries.mjs --self-test
 
@@ -126,10 +129,35 @@ jobs:
           echo "commitlint range: $BASE..$HEAD"
           npm run commitlint -- --from "$BASE" --to "$HEAD" --verbose
 
+  # Delivery-only rendering, separately installed and scanned; the product lock and all inherited gates stay intact.
+  diagrams:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm ci --prefix tools/delivery
+      - run: node tools/delivery/capture.mjs reports/ci/diagrams-audit.txt -- node tools/delivery/security/audit.mjs --target tools/delivery
+      - run: node tools/delivery/capture.mjs reports/ci/diagrams-osv.txt -- node tools/delivery/security/osv.mjs --target tools/delivery
+      - run: node tools/delivery/capture.mjs reports/ci/diagrams-render.txt -- npm run diagrams:render -- T1 --out reports/diagrams
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: diagrams
+          path: |
+            reports/diagrams/
+            reports/ci/
+            reports/security/
+          if-no-files-found: warn
+
   aggregate:
     runs-on: ubuntu-24.04
     timeout-minutes: 2
-    needs: [static, docs, integration, security, commitlint]
+    needs: [static, docs, integration, security, commitlint, diagrams]
     if: ${{ always() }}
     steps:
       - env:

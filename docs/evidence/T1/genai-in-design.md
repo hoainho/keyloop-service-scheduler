@@ -9,7 +9,7 @@ Only verified activity is recorded. Model names are as reported by each session'
 | Architecture plan (T0-T9)              | planning worker, `openai-codex/gpt-6-astra`                        | Drafted the Scenario A plan and the capacity, failure-mode and scope-tier tables that this design condenses.           |
 | Independent design review R1           | one direct review run, `anthropic/claude-sonnet-5-5`               | Reviewed `ce9eeb99683c062fe28611ea2a00de8d3c9a4ea8` in a scratch PostgreSQL 14.13 environment and reported 30 IDs.    |
 | Tooling spike                          | separate worker, `openai-codex/gpt-6.1-terra`                      | Private scratch only: local Mermaid render, Node 22 OpenTelemetry HTTP and `pg` spans, Playwright fallback, VHS and CloakBrowser attempts. |
-| T0 implementation                      | dispatched worker, `devin/claude-sonnet-5-5`                       | Scaffold, readiness, CI, security gates (see the T0 evidence index).                                                  |
+| T0 implementation | Dispatched worker, actually served by `anthropic/claude-sonnet-5-5` per the corrected T0 activity log; the initial `devin` label was configuration only | Scaffold, readiness, CI, security gates; T0 owns its separate evidence and acceptance. |
 | T1 documentation and tooling (this task) | One worker session; actual persisted providers/models: **Anthropic `claude-sonnet-5-5` and OpenAI `gpt-6.1-sol`**, not only the initial configured `devin` route | Anthropic created the initial prose, diagrams and tooling; OpenAI made real design/tooling changes and regenerated evidence. [Per-path and final-range provenance](../../ai-collaboration/T1-provenance.md) records the exact tool-call evidence and mixed artifacts. |
 
 The approving humans are Nho (architecture and policy decisions on #42) and the coordinator (Nick). No AI approved its own work.
@@ -42,6 +42,7 @@ T1-AI-01 and T1-AI-02 were found by running the real tool, not by reasoning. Non
 ## What was and was not run
 
 - Inherited gate on the exact base: `npm ci && npm run verify`, 45 of 45 tests, using the labelled local alternate PostgreSQL 16.15 image with Ryuk off ([capture](baseline-verify-0f84490.txt)). This is a local diagnostic, not hosted CI.
+- Corrected parent `da17e53` was independently installed and verified in this worker's clean clone: 100/100 tests, inherited gates and smoke green ([capture](baseline-verify-da17e53.txt)), explicitly local alternate PostgreSQL 16.15/Ryuk-off. Unchanged real wiring acceptance ran red after rebase and green after shared-file edits; the current evidence index distinguishes those runs from preserved provisional-base captures.
 - T1 checks: the documentation checker with red fixtures and green real tree, the real Mermaid CLI render with one invalid and three valid diagrams; each capture is listed in the [evidence index](README.md).
 - Not run or not claimed: any application code, schema, API, auth, tracing or load behavior; Fastify or hosted OpenTelemetry tracing; VHS video; CloakBrowser. Semantic review of this T1 content is pending.
 

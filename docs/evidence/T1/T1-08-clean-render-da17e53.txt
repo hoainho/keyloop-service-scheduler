@@ -1,0 +1,21 @@
+utc: 2026-11-26T00:42:14.383Z
+cwd: <repo>
+base: da17e53de37ed05d78da09fc12c4504db1e692cc
+head: 98773f30adc47a2d6be65c4b64f78f8c421bdb23 (worktree dirty: 8 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: bash -c npm ci --prefix tools/delivery && npm run diagrams:render -- T1 --out reports/diagrams
+---
+
+added 192 packages in 25s
+
+> keyloop-service-scheduler@0.0.0 diagrams:render
+> node tools/delivery/render-diagrams.mjs T1 --out reports/diagrams
+
+rendered booking-sequence.mmd: 1568x1538, 191263 bytes
+rendered container.mmd: 1568x546, 99233 bytes
+rendered context.mmd: 1568x636, 111916 bytes
+diagrams:render T1: OK, 3 diagrams
+---
+exit status: 0

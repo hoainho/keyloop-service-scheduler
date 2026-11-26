@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Re-creates every T1 red/green capture. Usage: T1_BASE_SHA=<verified T0 base> bash docs/evidence/T1/capture-all.sh
+# Capture the current base with SHA-suffixed outputs, preserving the original provisional-base captures.
 # Host-only: local runs use KEYLOOP_LOCAL_IMAGE_MODE=alternate-pg16 and TESTCONTAINERS_RYUK_DISABLED=true (process-local, never CI).
 set -u
 : "${T1_BASE_SHA:?set T1_BASE_SHA to the T0 base commit}"
@@ -9,20 +9,18 @@ E=docs/evidence/T1
 echo "$T1_BASE_SHA" > "$E/base-sha.txt"
 # Pre-create every capture the index links to, so the link rule can resolve them while the greens run.
 for f in $(grep -o '](T1-[A-Za-z0-9-]*\.txt)' "$E/README.md" | tr -d '()]'); do touch "$E/$f"; done
-CAP=scripts/capture.mjs; [ -f tools/delivery/capture.mjs ] && CAP=tools/delivery/capture.mjs
-SEC=scripts/security; [ -d tools/delivery/security ] && SEC=tools/delivery/security
+CAP=tools/delivery/capture.mjs
+SEC=tools/delivery/security
 cap() {
-  out="$1"; shift
+  out="${1%.txt}-${T1_BASE_SHA:0:7}.txt"; shift
   node "$CAP" "$E/$out" -- "$@" > /dev/null
   status=$?; expected=0
   [[ "$out" == *-red-* ]] && expected=1
   echo "$out exit $status (expected $expected)"
   if [ "$status" -ne "$expected" ]; then failures=1; fi
 }
-check=(node tools/delivery/check-docs.mjs T1)
-render=(node tools/delivery/render-diagrams.mjs T1)
-# Once package.json carries the agreed aliases, capture through them instead of the node commands.
-if grep -q '"docs:check"' package.json; then check=(npm run docs:check -- T1); render=(npm run diagrams:render -- T1); fi
+check=(npm run docs:check -- T1)
+render=(npm run diagrams:render -- T1)
 
 # T1-01/02/03/04 real-tree red: the unchanged checker against the base commit, which has no T1 documents.
 base=$(mktemp -d)

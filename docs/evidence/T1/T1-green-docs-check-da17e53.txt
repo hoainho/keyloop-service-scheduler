@@ -1,0 +1,16 @@
+utc: 2026-11-26T00:44:17.010Z
+cwd: <repo>
+base: da17e53de37ed05d78da09fc12c4504db1e692cc
+head: 98773f30adc47a2d6be65c4b64f78f8c421bdb23 (worktree dirty: 33 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm run docs:check -- T1
+---
+
+> keyloop-service-scheduler@0.0.0 docs:check
+> node tools/delivery/check-docs.mjs T1
+
+docs:check T1: OK
+---
+exit status: 0
