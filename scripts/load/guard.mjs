@@ -1,7 +1,7 @@
 export function fixtureFlags(args, env) {
   if (
     !args.includes('--local-fixture') ||
-    args.some((arg) => !['--local-fixture', '--negative-control'].includes(arg))
+    args.some((arg) => !['--local-fixture', '--negative-control', '--warmup-only'].includes(arg))
   )
     throw new Error('Explicit local fixture required');
   if (env.API_URL || env.K6_HOSTS || env.DOCKER_HOST || env.COMPOSE_FILE || env.DOCKER_CONTEXT)

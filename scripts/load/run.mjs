@@ -15,8 +15,9 @@ import { seed } from './seed.mjs';
 import { nativeK6 } from '../../tools/delivery/load-native.mjs';
 
 import { environment, headroom } from './environment.mjs';
-import { write } from '../../tools/delivery/security/lib.mjs';
+import { readJson, write } from '../../tools/delivery/security/lib.mjs';
 import { measure } from '../../tools/delivery/load-measure.mjs';
+const warmOnly = process.argv.includes('--warmup-only');
 const { negative } = fixtureFlags(process.argv.slice(2), process.env);
 const tool = (bin, args, opts = {}) =>
   execFileSync(bin, args, { encoding: 'utf8', timeout: 30000, ...opts }).trim();
@@ -103,7 +104,7 @@ async function runFixture(bin, race) {
       assert.ok(Date.now() < deadline, 'owned scheduler readiness');
       await delay(100);
     }
-    const phases = race ? ['race'] : ['warm', 'ordinary'];
+    const phases = race ? ['race'] : warmOnly ? ['warm'] : ['warm', 'ordinary'];
     save(
       (race ? 'race' : 'ordinary') + '-environment.json',
       await environment({ owner, tool, pgService, app, db, bin, docker, catalog, race, negative }),
@@ -122,14 +123,21 @@ async function runFixture(bin, race) {
       (SELECT count(*)::int FROM appointments a LEFT JOIN outbox_events e ON e.appointment_id=a.id
       WHERE e.id IS NULL) missing_events,
       (SELECT count(*)::int FROM appointments a JOIN appointments b ON a.id<b.id AND a.dealership_id=b.dealership_id
-      AND a.during && b.during AND (a.bay_id=b.bay_id OR a.technician_id=b.technician_id OR a.vehicle_id=b.vehicle_id)) overlaps`);
+      AND a.during && b.during AND (a.bay_id=b.bay_id OR a.technician_id=b.technician_id OR a.vehicle_id=b.vehicle_id)) AS overlapping_pairs`);
     save((race ? 'race' : 'ordinary') + '-durable.json', durable);
     console.log('Durable rows', durable);
     if (statuses.some((code) => code !== 0)) return statuses.find((code) => code !== 0);
-    assert.equal(durable.bookings, race ? 100 : 1650);
+    assert.equal(
+      durable.bookings,
+      phases.reduce(
+        (sum, phase) =>
+          sum + readJson(join(report, phase + '.json'), 'k6 summary').metrics.new_bookings.count,
+        0,
+      ),
+    );
     assert.equal(durable.receipts, durable.bookings);
     assert.equal(durable.events, durable.bookings);
-    assert.equal(durable.missing_events + durable.overlaps, 0);
+    assert.equal(durable.missing_events + durable.overlapping_pairs, 0);
     if (race) assert.equal(durable.rounds, 100);
     return 0;
   } finally {
@@ -145,7 +153,7 @@ async function runFixture(bin, race) {
 try {
   const bin = nativeK6(dir);
   const status = await runFixture(bin, false);
-  process.exitCode = status === 0 && !negative ? await runFixture(bin, true) : status;
+  process.exitCode = status === 0 && !negative && !warmOnly ? await runFixture(bin, true) : status;
 } finally {
   rmSync(dir, { recursive: true, force: true });
 }

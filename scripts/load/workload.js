@@ -111,7 +111,7 @@ export function getSlots() {
   );
 }
 export function book() {
-  const i = exec.scenario.iterationInTest + (ordinary ? 150 : 0);
+  const i = exec.scenario.iterationInTest + (ordinary ? 200 : 0);
   const res = http.post(
     fixture.api + '/appointments',
     JSON.stringify(booking(fixture.firstDay, i)),
