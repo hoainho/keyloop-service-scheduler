@@ -1,3 +1,5 @@
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 import { expect, it } from 'vitest';
 import { bookingFixture, requestBody } from '../helpers/booking-fixture.js';
 import { ids } from '../helpers/schema-fixture.js';
@@ -26,3 +28,27 @@ it('N10 distinct vehicles and keys contest one pair, one committed appointment a
   ).toHaveLength(9);
   expect(await f.counts()).toEqual({ appointments: 1, events: 1, keys: 1 });
 });
+
+it('RACE-DEMO records ten live POST results on a fresh one-pair fixture', async () => {
+  await raceFleet();
+  const exec = promisify(execFile),
+    output = process.env.KEYLOOP_T4_RECORD_TO;
+  if (output) {
+    const { stdout, stderr } = await exec(
+      'python3',
+      ['tools/media/capture_terminal.py', 'docs/evidence/T4/race.tape', output],
+      { env: { ...process.env, API_URL: f.base }, timeout: 150000 },
+    );
+    console.log(stdout, stderr);
+  } else {
+    const { stdout } = await exec(process.execPath, ['scripts/demo-booking-race.mjs'], {
+      env: { ...process.env, API_URL: f.base },
+    });
+    console.log(stdout);
+    expect(stdout).toContain('201 confirmed: 1');
+    expect(stdout).toContain('409 slot_unavailable: 9');
+  }
+  const counts = await f.counts();
+  console.log('Independent SQL counts', counts);
+  expect(counts).toEqual({ appointments: 1, events: 1, keys: 1 });
+}, 180000);

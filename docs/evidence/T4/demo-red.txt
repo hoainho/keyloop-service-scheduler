@@ -1,0 +1,67 @@
+utc: 2026-11-26T06:53:44.990Z
+cwd: <repo>
+base: a99bba84f318e399648a0d27dbccabd8ebda6c48
+head: 42a66ffd52c57d7c6f2aea49089e24c5054270d9 (worktree dirty: 13 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: node_modules/.bin/vitest run test/integration/booking-race.test.ts -t RACE-DEMO
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+stdout | test/integration/booking-race.test.ts
+owned fixture 6b5d9d6f90e7261b479cb4e76674409b8637c4e1ef5ca756b6dc5058a49cafdc keyloop.test.owner 3c547f0cf2db {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+stdout | test/integration/booking-race.test.ts > RACE-DEMO records ten live POST results on a fresh one-pair fixture
+POST /appointments | 09:00 UTC | one bay and one technician
+Concurrent requests: 1
+HTTP statuses: 201
+201 confirmed: 1
+409 slot_unavailable: 0
+
+
+ ❯ test/integration/booking-race.test.ts (2 tests | 1 failed | 1 skipped) 2044ms
+   ↓ N10 distinct vehicles and keys contest one pair, one committed appointment and event
+   × RACE-DEMO records ten live POST results on a fresh one-pair fixture 408ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/booking-race.test.ts > RACE-DEMO records ten live POST results on a fresh one-pair fixture
+AssertionError: expected 'POST /appointments | 09:00 UTC | one …' to contain '409 slot_unavailable: 9'
+
+- Expected
++ Received
+
+- 409 slot_unavailable: 9
++ POST /appointments | 09:00 UTC | one bay and one technician
++ Concurrent requests: 1
++ HTTP statuses: 201
++ 201 confirmed: 1
++ 409 slot_unavailable: 0
++
+
+ ❯ test/integration/booking-race.test.ts:49:20
+     47|     console.log(stdout);
+     48|     expect(stdout).toContain('201 confirmed: 1');
+     49|     expect(stdout).toContain('409 slot_unavailable: 9');
+       |                    ^
+     50|   }
+     51|   const counts = await f.counts();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+   Start at  13:53:45
+   Duration  2.57s (tests 89%, import 9%, transform 1%)
+
+owned cleanup (label keyloop.test.owner=3c547f0cf2db): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 1
