@@ -1,0 +1,52 @@
+utc: 2026-11-26T05:13:09.640Z
+cwd: <repo>
+base: 93ffefcfcc2117e0461c9815cec45f069ad77e5b
+head: 93ffefcfcc2117e0461c9815cec45f069ad77e5b (worktree dirty: 5 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm run test:unit -- test/unit/preload-images.test.ts -t T0-19
+---
+
+> keyloop-service-scheduler@0.0.0 test:unit
+> vitest run test/unit test/unit/preload-images.test.ts -t T0-19
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+ ✓ test/unit/preload-images.test.ts (12 tests) 4058ms
+   ✓ T0-19 offline preload (12)
+     ✓ builds and verifies postgres with original config ID and ordered rootfs 751ms
+     ✓ builds and verifies ryuk with original config ID and ordered rootfs 1068ms
+     ✓ rejects corrupted layer bytes before publishing 303ms
+     ✓ enforces the real project pins and fixed image selectors 350ms
+ ↓ test/unit/capture.test.ts (5 tests | 5 skipped)
+ ↓ test/unit/images.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/boundaries.test.ts (10 tests | 10 skipped)
+ ↓ test/unit/compose-lifecycle.test.ts (4 tests | 4 skipped)
+ ↓ test/unit/compose-teardown.test.ts (1 test | 1 skipped)
+ ↓ test/unit/config.test.ts (2 tests | 2 skipped)
+ ↓ test/unit/eslint-scope.test.ts (5 tests | 5 skipped)
+ ↓ test/unit/exceptions.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/gh-expr.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/health.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/mutation-controls.test.ts (16 tests | 16 skipped)
+ ↓ test/unit/nonempty.test.ts (1 test | 1 skipped)
+ ↓ test/unit/owned-resources.test.ts (6 tests | 6 skipped)
+ ↓ test/unit/readiness.test.ts (9 tests | 9 skipped)
+ ↓ test/unit/safe-path.test.ts (11 tests | 11 skipped)
+ ↓ test/unit/scanner-classification.test.ts (5 tests | 5 skipped)
+ ↓ test/unit/setup-budget.test.ts (9 tests | 9 skipped)
+ ↓ test/unit/shutdown.test.ts (3 tests | 3 skipped)
+
+ Test Files  1 passed | 18 skipped (19)
+      Tests  12 passed | 99 skipped (111)
+   Start at  12:13:10
+   Duration  7.77s (tests 80%, import 16%, transform 4%, worker 1%)
+
+    Isolate  19 workers spawned · ~101ms startup each (spawn + environment, per file)
+             at least ~1.82s faster with isolate: false — reuses workers across files instead of one per file
+
+---
+exit status: 0
