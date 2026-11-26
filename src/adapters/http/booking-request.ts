@@ -1,3 +1,4 @@
+import type { FastifyRequest } from 'fastify';
 import { createHash } from 'node:crypto';
 
 import type { BookingInput, BookingScope, PreparedBooking } from '../../application/booking.js';
@@ -16,12 +17,12 @@ const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const wholeMinute =
   /^(\d{4}-\d{2}-\d{2})t(?:[01]\d|2[0-3]):[0-5]\d:00(?:\.0+|)(?:z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/i;
 
-function canonicalId(value: string): string {
+export function canonicalId(value: string): string {
   if (!uuid.test(value)) throw new BookingInputError('invalid_request');
   return value.toLowerCase();
 }
 
-function utcMinute(value: string): string {
+export function utcMinute(value: string): string {
   const date = wholeMinute.exec(value)?.[1];
   if (!date) throw new BookingInputError('invalid_request');
 
@@ -35,22 +36,25 @@ function utcMinute(value: string): string {
   return utc;
 }
 
-/** Called after strict body/header parsing and trusted scope resolution, before checkout. */
-export function prepareBooking(
-  input: BookingInput,
-  trusted: BookingScope,
-  key: string,
-): PreparedBooking {
+export function requestKey(req: FastifyRequest): string {
+  const key = req.headers['idempotency-key'];
+  const keys = req.raw.rawHeaders.filter(
+    (name, i) => i % 2 === 0 && name.toLowerCase() === 'idempotency-key',
+  );
+  if (typeof key !== 'string' || keys.length !== 1) throw new BookingInputError('invalid_request');
+  return key;
+}
+export function validateKey(key: string) {
   if (key.length < 1 || key.length > 128 || /[^ -~]/.test(key)) {
     throw new BookingInputError('invalid_request');
   }
-  const body: BookingInput = {
-    customerId: canonicalId(input.customerId),
-    vehicleId: canonicalId(input.vehicleId),
-    dealershipId: canonicalId(input.dealershipId),
-    serviceTypeId: canonicalId(input.serviceTypeId),
-    startAt: utcMinute(input.startAt),
-  };
+}
+
+export function fingerprint(fields: readonly (string | number)[]) {
+  return createHash('sha256').update(JSON.stringify(fields)).digest('hex');
+}
+
+export function trustedScope(trusted: BookingScope, requested?: string): BookingScope {
   if (
     !uuid.test(trusted.dealershipId) ||
     typeof trusted.subjectId !== 'string' ||
@@ -59,10 +63,29 @@ export function prepareBooking(
     throw new Error('Invalid trusted booking scope');
   }
   const dealershipId = trusted.dealershipId.toLowerCase();
-  if (body.dealershipId !== dealershipId) throw new BookingInputError('tenant_mismatch');
+  if (requested !== undefined && requested !== dealershipId)
+    throw new BookingInputError('tenant_mismatch');
 
+  return { dealershipId, subjectId: trusted.subjectId };
+}
+
+/** Called after strict body/header parsing and trusted scope resolution, before checkout. */
+export function prepareBooking(
+  input: BookingInput,
+  trusted: BookingScope,
+  key: string,
+): PreparedBooking {
+  validateKey(key);
+  const body: BookingInput = {
+    customerId: canonicalId(input.customerId),
+    vehicleId: canonicalId(input.vehicleId),
+    dealershipId: canonicalId(input.dealershipId),
+    serviceTypeId: canonicalId(input.serviceTypeId),
+    startAt: utcMinute(input.startAt),
+  };
+  const { dealershipId } = trustedScope(trusted, body.dealershipId);
   const operation = 'book' as const;
-  const content = JSON.stringify([
+  const digest = fingerprint([
     operation,
     body.customerId,
     body.vehicleId,
@@ -73,6 +96,6 @@ export function prepareBooking(
   return {
     body,
     namespace: { dealershipId, subjectId: trusted.subjectId, operation, key },
-    fingerprint: createHash('sha256').update(content).digest('hex'),
+    fingerprint: digest,
   };
 }

@@ -60,7 +60,7 @@ async function cli(command: string, flags: string[] = [], url = f.url) {
   });
 }
 const flags = (command: string) => [
-  ...(command === 'down' ? ['--steps', '2'] : []),
+  ...(command === 'down' ? ['--steps', '3'] : []),
   '--disposable',
   '--expected-database',
   f.db,
@@ -82,6 +82,7 @@ const catalog = [
 ];
 const all = [
   ...catalog,
+  'appointment_revisions',
   'appointments',
   'idempotency_keys',
   'outbox_events',
@@ -143,6 +144,16 @@ it('MIGRATION-CYCLE', async () => {
         .update(await readFile('migrations/0002-idempotency.down.sql'))
         .digest('hex'),
     },
+    {
+      id: 3,
+      name: '0003-appointment-revisions',
+      up_sha256: createHash('sha256')
+        .update(await readFile('migrations/0003-appointment-revisions.up.sql'))
+        .digest('hex'),
+      down_sha256: createHash('sha256')
+        .update(await readFile('migrations/0003-appointment-revisions.down.sql'))
+        .digest('hex'),
+    },
   ]);
   await cli('seed', flags('seed'));
   await cli('seed', flags('seed'));
@@ -175,7 +186,7 @@ it('MIGRATION-ROLLBACK up preserves prior committed steps', async () => {
   const directory = await copyMigrations();
   await pair(
     directory,
-    '0003-fault',
+    '0004-fault',
     'CREATE TABLE public.probe (n integer CONSTRAINT probe_ck CHECK(n>0)); INSERT INTO public.probe VALUES(1); INSERT INTO public.probe VALUES(0);',
     'DROP TABLE public.probe;',
   );
@@ -184,19 +195,19 @@ it('MIGRATION-ROLLBACK up preserves prior committed steps', async () => {
     constraint: 'probe_ck',
   });
   expect(await tables()).toEqual(all);
-  expect((await ledger()).map((r) => r.id)).toEqual([1, 2]);
+  expect((await ledger()).map((r) => r.id)).toEqual([1, 2, 3]);
 });
 it('MIGRATION-ROLLBACK down preserves the failed step after reverting its successor', async () => {
   const directory = await copyMigrations();
   await pair(
     directory,
-    '0003-index',
+    '0004-index',
     'CREATE INDEX second_idx ON public.dealerships(name);',
     'DROP INDEX public.second_idx; CREATE TEMP TABLE fault(n integer CONSTRAINT probe_ck CHECK(n>0)); INSERT INTO fault VALUES(0);',
   );
   await pair(
     directory,
-    '0004-index',
+    '0005-index',
     'CREATE INDEX third_idx ON public.vehicles(reference);',
     'DROP INDEX public.third_idx;',
   );
@@ -207,7 +218,7 @@ it('MIGRATION-ROLLBACK down preserves the failed step after reverting its succes
     code: '23514',
     constraint: 'probe_ck',
   });
-  expect((await ledger()).map((r) => r.id)).toEqual([1, 2, 3]);
+  expect((await ledger()).map((r) => r.id)).toEqual([1, 2, 3, 4]);
   expect(await snapshot(catalog)).toEqual(before);
   expect(
     (
@@ -220,11 +231,11 @@ it('MIGRATION-ROLLBACK down preserves the failed step after reverting its succes
 it('MIGRATION-CHECKSUM rejects missing or out-of-order files and noncontiguous ledger', async () => {
   const directory = await copyMigrations();
   await run('up', { directory });
-  await pair(directory, '0004-gap', 'SELECT 1;', 'SELECT 1;');
+  await pair(directory, '0005-gap', 'SELECT 1;', 'SELECT 1;');
   await expect(run('up', { directory })).rejects.toThrow('MIGRATION_ORDER');
-  await pair(directory, '0003-index', 'SELECT 1;', 'SELECT 1;');
+  await pair(directory, '0004-index', 'SELECT 1;', 'SELECT 1;');
   await run('up', { directory });
-  await f.c.query('DELETE FROM schema_migrations WHERE id=3');
+  await f.c.query('DELETE FROM schema_migrations WHERE id=4');
   await expect(run('up', { directory })).rejects.toThrow('MIGRATION_ORDER');
 });
 it('SCHEMA-RUNNER-INDEPENDENT', async () => {
@@ -270,7 +281,7 @@ it('MIGRATION-LOCK second runner waits on the first and rereads the ledger', asy
   const directory = await copyMigrations();
   await pair(
     directory,
-    '0003-index',
+    '0004-index',
     'CREATE INDEX once_only_idx ON public.bays(label);',
     'DROP INDEX public.once_only_idx;',
   );
@@ -299,7 +310,7 @@ it('MIGRATION-LOCK second runner waits on the first and rereads the ledger', asy
     expect(await first).toBeNull();
     if (second) expect(await second).toBeNull();
   }
-  expect(await ledger()).toHaveLength(3);
+  expect(await ledger()).toHaveLength(4);
   expect(
     (
       await f.c.query(
@@ -367,7 +378,7 @@ for (const cmd of ['down', 'seed']) {
         env: { ...process.env, DATABASE_URL: f.url, NODE_ENV: 'production' },
       }),
     ).rejects.toMatchObject({ stderr: expect.stringContaining('DB_PRODUCTION_REFUSED') });
-    expect(await ledger()).toHaveLength(2);
+    expect(await ledger()).toHaveLength(3);
   });
 }
 async function demoAppointment() {
@@ -473,7 +484,7 @@ it('MIGRATION-DOWN-SAFETY concurrent writer commits a cancelled booking before d
     await writer.query('COMMIT');
   }
   expect(await pending).toMatchObject({ message: expect.stringContaining('DB_BUSINESS_ROWS') });
-  expect(await ledger()).toHaveLength(2);
+  expect(await ledger()).toHaveLength(3);
   expect((await f.c.query('SELECT id FROM appointments')).rows).toEqual([{ id: row.id }]);
 });
 it.each(['seed', 'down'])(
@@ -534,7 +545,7 @@ it('MIGRATION-DOWN-SAFETY refuses unknown tables and earlier dirty domain tables
   for (const cmd of ['seed', 'down', 'up'])
     await expect(run(cmd)).rejects.toThrow('DB_UNEXPECTED_TABLES');
   expect(await tables()).toEqual(before);
-  expect(await ledger()).toHaveLength(2);
+  expect(await ledger()).toHaveLength(3);
 });
 it('SEED-IDEMPOTENT holds catalog writers out of the comparison and preserves the exact demo', async () => {
   await run('up');
@@ -559,10 +570,10 @@ it('SEED-IDEMPOTENT holds catalog writers out of the comparison and preserves th
 it('MIGRATION-ROLLBACK restores successful DDL when the ledger write fails', async () => {
   const directory = await copyMigrations();
   await run('up', { directory });
-  await f.c.query('ALTER TABLE schema_migrations ADD CONSTRAINT injected_id_ck CHECK(id<=2)');
+  await f.c.query('ALTER TABLE schema_migrations ADD CONSTRAINT injected_id_ck CHECK(id<=3)');
   await pair(
     directory,
-    '0003-probe',
+    '0004-probe',
     'CREATE TABLE public.probe(n integer); INSERT INTO public.probe VALUES(1);',
     'DROP TABLE public.probe;',
   );
@@ -571,7 +582,7 @@ it('MIGRATION-ROLLBACK restores successful DDL when the ledger write fails', asy
     constraint: 'injected_id_ck',
   });
   expect(await tables()).toEqual(all);
-  expect((await ledger()).map((r) => r.id)).toEqual([1, 2]);
+  expect((await ledger()).map((r) => r.id)).toEqual([1, 2, 3]);
 });
 it('MIGRATION-DOWN-SAFETY reports every populated business relation and preserves both rows', async () => {
   await run('up');
@@ -580,7 +591,9 @@ it('MIGRATION-DOWN-SAFETY reports every populated business relation and preserve
   await insert(f.c, 'appointments', a);
   await insert(f.c, 'outbox_events', { ...envelope(a.id), dealership_id: a.dealership_id });
   const before = await snapshot(all);
-  await expect(run('down')).rejects.toThrow('DB_BUSINESS_ROWS: appointments,outbox_events');
+  await expect(run('down')).rejects.toThrow(
+    'DB_BUSINESS_ROWS: appointments,outbox_events,appointment_revisions',
+  );
   expect(await snapshot(all)).toEqual(before);
 });
 it.each(['seed', 'down'])(

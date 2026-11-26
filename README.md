@@ -4,7 +4,7 @@
 
 **What it is:** a backend REST service (Keyloop Scenario A) that books a vehicle service appointment when a bay and a qualified technician are free for the whole service duration. PostgreSQL persists the appointment and its confirmation event together.
 
-**Available now.** The Fastify scaffold serves health and database readiness. The availability endpoint returns feasible service slots. The [schema and ERD](docs/design/T2.md) cover persisted appointments, resource exclusions and outbox events. Use the migration CLI below to initialize storage. Booking accepts a scoped idempotency key and returns a replayable confirmation. Authentication and rescheduling are planned for later tasks.
+**Available now.** The Fastify scaffold serves health and database readiness. The availability endpoint returns feasible service slots. The [schema and ERD](docs/design/T2.md) cover persisted appointments, resource exclusions and outbox events. Use the migration CLI below to initialize storage. Booking accepts a scoped idempotency key and returns a replayable confirmation. The appointment API supports scoped reads, cancellation and atomic rescheduling. T6 supplies authentication.
 
 **Run it** (Node 22.22.3, Docker, `make`):
 
@@ -57,6 +57,12 @@ curl -i 'http://127.0.0.1:3000/appointments' \
 ```
 
 A committed booking returns 201, an appointment ID and a Location. Within 24 hours an equivalent request with the same scoped key replays that response. A changed request under that key returns 409. Capacity or vehicle conflicts can include up to three advisory alternatives. The maintenance job runs at startup and hourly. With `DATABASE_URL` set, run `npm run maintenance:prune-idempotency` for an additional bounded batch. [Watch the ten-vehicle race](docs/evidence/T4/race.mp4)
+
+## Read, cancel or reschedule an appointment
+
+Follow the booking Location with GET to see the current status, version, resource IDs and interval. `GET /appointments` lists the fixture dealership’s appointments in start-time and ID order. Send an empty POST to the Location plus `/cancel` to release the resources. A repeated cancel returns the original cancellation timestamp.
+
+To move a confirmed appointment, POST to the Location plus `/reschedule` with an `Idempotency-Key` and JSON fields `dealershipId`, `startAt` and `expectedVersion`. Use the version from GET. The move keeps the appointment ID, customer, vehicle and original service version. A successful replay returns the stored receipt even after another change. [Lifecycle recordings and tests](docs/evidence/T5/README.md)
 
 ## Health and readiness
 

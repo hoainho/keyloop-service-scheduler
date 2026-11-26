@@ -1,0 +1,451 @@
+utc: 2026-11-26T07:38:03.685Z
+cwd: <repo>
+base: 63708ca0e3883c9b65316990c1d312525179b93a
+head: 63708ca0e3883c9b65316990c1d312525179b93a (worktree dirty: 7 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node_modules/.bin/vitest run test/integration/appointment-lifecycle.test.ts test/integration/reschedule.test.ts test/integration/appointment-revisions.test.ts test/integration/lifecycle-demo.test.ts
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/reschedule.test.ts
+owned fixture 1cab2eeea61b173633e4e66fbdd635ff54349e7d7d94dbad204978cec27ab021 keyloop.test.owner 61c60316dea8 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ❯ test/integration/reschedule.test.ts (9 tests | 9 failed) 8804ms
+   × MOVE-REPLAY scopes source and target before key lookup and replays normalized payload before checking version 224ms
+   × DISTINCT-KEY-RACE same expectedVersion admits precisely one move and one resulting snapshot 243ms
+   × ORIGINAL-DURATION-AND-LINEAGE keeps 60 after a later 90-minute catalog version 146ms
+   × COMMITTED-SINGLE-INTERVAL commit samples an independent session at a real writer barrier 1609ms
+   × COMMITTED-SINGLE-INTERVAL external conflict samples an independent session at a real writer barrier 1519ms
+   × COMMITTED-SINGLE-INTERVAL crash samples an independent session at a real writer barrier 1598ms
+   × MOVE-LOCK-TIMEOUT leaves the original interval and rolls back the reservation 143ms
+   × MOVE-FAILED-RECEIPT rolls back the updated interval, revision, event and key 146ms
+   × MOVE-RC-AND-LOCK-ORDER reserves the key then locks dealership before the scoped appointment 1367ms
+stdout | test/integration/appointment-lifecycle.test.ts
+owned fixture 1108b6126e22c20bf56c76a3ffe207b5eb1bd638277b8d20c35e945e7226db65 keyloop.test.owner 61c60316dea8 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ❯ test/integration/appointment-lifecycle.test.ts (4 tests | 4 failed) 2115ms
+   × SCOPED-READ-LIST returns the assigned resources and hides foreign IDs on every operation 208ms
+   × CANCEL-REBOOK retains the first timestamp and frees the slot with a single resulting revision and event 133ms
+   × RESCHEDULE-CANCEL-RACE permits only serial histories 150ms
+   × LIFECYCLE-REQUEST rejects an explicit foreign tenant and invalid move inputs before reserving a key 143ms
+stdout | test/integration/appointment-revisions.test.ts
+owned fixture a788b8e79c2d7afd8b45c705579d6eee07f17fcd1ee48c3c13ca80f7dba17004 keyloop.test.owner 61c60316dea8 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ❯ test/integration/appointment-revisions.test.ts (2 tests | 2 failed) 1844ms
+   × REVISION-BACKFILL migrates a real existing Confirmed v1 snapshot; rejects wrong and missing revision tuples by name 134ms
+   × REVISION-BACKFILL refuses an unreconstructible historical confirmation 108ms
+stdout | test/integration/lifecycle-demo.test.ts
+owned fixture 912c4b02b18c75f9dd05267308932c90acf1f2de2a4b2faba7114cc16e05a2c3 keyloop.test.owner 61c60316dea8 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ❯ test/integration/lifecycle-demo.test.ts (2 tests | 2 failed) 2144ms
+   × LIFECYCLE-DEMO records live cancel and verifies committed cardinality 250ms
+   × LIFECYCLE-DEMO records live reschedule and verifies committed cardinality 293ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/appointment-lifecycle.test.ts > SCOPED-READ-LIST returns the assigned resources and hides foreign IDs on every operation
+AssertionError: expected { status: 404, …(2) } to match object { status: 200, body: { …(9) } }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "body": {
+-     "appointmentId": "9553c500-b875-4d43-b9f1-874fecc29af0",
+-     "bayId": "b1100000-0000-0000-0000-000000000011",
+-     "customerId": "c1100000-0000-0000-0000-000000000011",
+-     "dealershipId": "d1000000-0000-0000-0000-000000000001",
+-     "serviceTypeId": "51600000-0000-0000-0000-000000000060",
+-     "status": "confirmed",
+-     "technicianId": Any<String>,
+-     "vehicleId": "e1100000-0000-0000-0000-000000000011",
+-     "version": 1,
++     "error": "Not Found",
++     "message": "Route GET:/appointments/9553c500-b875-4d43-b9f1-874fecc29af0 not found",
++     "statusCode": 404,
+    },
+-   "status": 200,
++   "status": 404,
+  }
+
+ ❯ test/integration/appointment-lifecycle.test.ts:19:15
+     17|   });
+     18|   const get = await call('/' + id);
+     19|   expect(get).toMatchObject({
+       |               ^
+     20|     status: 200,
+     21|     body: {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯
+
+ FAIL  test/integration/appointment-lifecycle.test.ts > CANCEL-REBOOK retains the first timestamp and frees the slot with a single resulting revision and event
+AssertionError: expected { status: 404, …(2) } to match object { status: 200, body: { …(4) } }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "body": {
+-     "appointmentId": "205433c5-5d6a-4e54-a21b-f382de362379",
+-     "cancelledAt": Any<String>,
+-     "status": "cancelled",
+-     "version": 2,
++     "error": "Not Found",
++     "message": "Route POST:/appointments/205433c5-5d6a-4e54-a21b-f382de362379/cancel not found",
++     "statusCode": 404,
+    },
+-   "status": 200,
++   "status": 404,
+  }
+
+ ❯ test/integration/appointment-lifecycle.test.ts:59:17
+     57|   f.setNow(stamp('11:00'));
+     58|   const first = await cancel(id);
+     59|   expect(first).toMatchObject({
+       |                 ^
+     60|     status: 200,
+     61|     body: { appointmentId: id, status: 'cancelled', version: 2, cancel…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯
+
+ FAIL  test/integration/appointment-lifecycle.test.ts > RESCHEDULE-CANCEL-RACE permits only serial histories
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ test/integration/appointment-lifecycle.test.ts:79:31
+     77|   const id = await booked();
+     78|   const [movement, cancellation] = await Promise.all([move(id, '10:00'…
+     79|   expect(cancellation.status).toBe(200);
+       |                               ^
+     80|   const moved = movement.status === 200;
+     81|   expect([200, 422]).toContain(movement.status);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯
+
+ FAIL  test/integration/appointment-lifecycle.test.ts > LIFECYCLE-REQUEST rejects an explicit foreign tenant and invalid move inputs before reserving a key
+AssertionError: expected { status: 404, …(2) } to match object { status: 400, …(1) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "body": {
+-     "code": "invalid_request",
++     "error": "Not Found",
++     "message": "Route POST:/appointments/b5d04577-9c39-4fed-a405-48c4968b1069/reschedule not found",
++     "statusCode": 404,
+    },
+-   "status": 400,
++   "status": 404,
+  }
+
+ ❯ test/integration/appointment-lifecycle.test.ts:104:49
+    102|     [{ ...input, startAt: '2026-12-01T10:00:01Z' }, 'key'],
+    103|   ] as const) {
+    104|     expect(await call(path, 'POST', body, key)).toMatchObject({
+       |                                                 ^
+    105|       status: 400,
+    106|       body: { code: 'invalid_request' },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯
+
+ FAIL  test/integration/appointment-revisions.test.ts > REVISION-BACKFILL migrates a real existing Confirmed v1 snapshot; rejects wrong and missing revision tuples by name
+AssertionError: expected null to be 'appointment_revisions' // Object.is equality
+
+- Expected:
+"appointment_revisions"
+
++ Received:
+null
+
+ ❯ test/integration/appointment-revisions.test.ts:18:5
+     16|     (await db.c.query("SELECT to_regclass('public.appointment_revision…
+     17|       .relation,
+     18|   ).toBe('appointment_revisions');
+       |     ^
+     19|   const snapshot = (
+     20|     await db.c.query('SELECT * FROM appointment_revisions WHERE appoin…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯
+
+ FAIL  test/integration/appointment-revisions.test.ts > REVISION-BACKFILL refuses an unreconstructible historical confirmation
+AssertionError: SQL unexpectedly accepted the write: expected null to be truthy
+
+- Expected:
+true
+
++ Received:
+null
+
+ ❯ rejected test/helpers/schema-fixture.ts:120:57
+    118|     (e: pg.DatabaseError) => e,
+    119|   );
+    120|   expect(result, 'SQL unexpectedly accepted the write').toBeTruthy();
+       |                                                         ^
+    121|   expect(result?.code).toBe(code);
+    122|   if (names.length) expect(names).toContain(result?.constraint);
+ ❯ test/integration/appointment-revisions.test.ts:78:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯
+
+ FAIL  test/integration/lifecycle-demo.test.ts > LIFECYCLE-DEMO records live cancel and verifies committed cardinality
+Error: Command failed: ~/.nvm/versions/node/v22.22.3/bin/node scripts/demo-lifecycle.mjs cancel
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+404 !== 200
+
+    at request (file://<repo>/scripts/demo-lifecycle.mjs:23:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async show (file://<repo>/scripts/demo-lifecycle.mjs:29:19)
+    at async file://<repo>/scripts/demo-lifecycle.mjs:36:1 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 404,
+  expected: 200,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.22.3
+
+ ❯ request scripts/demo-lifecycle.mjs:23:10
+ ❯ show scripts/demo-lifecycle.mjs:29:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯
+
+ FAIL  test/integration/lifecycle-demo.test.ts > LIFECYCLE-DEMO records live reschedule and verifies committed cardinality
+Error: Command failed: ~/.nvm/versions/node/v22.22.3/bin/node scripts/demo-lifecycle.mjs reschedule
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+404 !== 200
+
+    at request (file://<repo>/scripts/demo-lifecycle.mjs:23:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async show (file://<repo>/scripts/demo-lifecycle.mjs:29:19)
+    at async file://<repo>/scripts/demo-lifecycle.mjs:36:1 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 404,
+  expected: 200,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.22.3
+
+ ❯ request scripts/demo-lifecycle.mjs:23:10
+ ❯ show scripts/demo-lifecycle.mjs:29:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯
+
+ FAIL  test/integration/reschedule.test.ts > MOVE-REPLAY scopes source and target before key lookup and replays normalized payload before checking version
+AssertionError: expected { status: 404, …(2) } to match object { status: 200, body: { …(1) } }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "body": {
+-     "appointmentId": "3776919a-869b-48f8-9fce-85803a0fddbb",
++     "error": "Not Found",
++     "message": "Route POST:/appointments/3776919a-869b-48f8-9fce-85803a0fddbb/reschedule not found",
++     "statusCode": 404,
+    },
+-   "status": 200,
++   "status": 404,
+  }
+
+ ❯ test/integration/reschedule.test.ts:9:17
+      7|   const id = await booked();
+      8|   const first = await move(id, '09:30');
+      9|   expect(first).toMatchObject({ status: 200, body: { appointmentId: id…
+       |                 ^
+     10|   expect(await move(id, '10:00', 2, 'next')).toMatchObject({ status: 2…
+     11|   const path = '/' + id + '/reschedule';
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/15]⎯
+
+ FAIL  test/integration/reschedule.test.ts > DISTINCT-KEY-RACE same expectedVersion admits precisely one move and one resulting snapshot
+AssertionError: expected [ 404, 404 ] to deeply equal [ 200, 409 ]
+
+- Expected
++ Received
+
+  [
+-   200,
+-   409,
++   404,
++   404,
+  ]
+
+ ❯ test/integration/reschedule.test.ts:38:46
+     36|   const id = await booked();
+     37|   const result = await Promise.all([move(id, '10:00', 1, 'first'), mov…
+     38|   expect(result.map((r) => r.status).sort()).toEqual([200, 409]);
+       |                                              ^
+     39|   expect(result.find((r) => r.status === 409)?.body.code).toBe('versio…
+     40|   expect((await history(id)).map((r) => [r.version, r.event_type])).to…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/15]⎯
+
+ FAIL  test/integration/reschedule.test.ts > ORIGINAL-DURATION-AND-LINEAGE keeps 60 after a later 90-minute catalog version
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ test/integration/reschedule.test.ts:57:44
+     55|     [service, ids.S60],
+     56|   );
+     57|   expect((await move(id, '09:30')).status).toBe(200);
+       |                                            ^
+     58|   const current = await call('/' + id);
+     59|   expect(current.body).toMatchObject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/15]⎯
+
+ FAIL  test/integration/reschedule.test.ts > COMMITTED-SINGLE-INTERVAL commit samples an independent session at a real writer barrier
+ FAIL  test/integration/reschedule.test.ts > COMMITTED-SINGLE-INTERVAL external conflict samples an independent session at a real writer barrier
+ FAIL  test/integration/reschedule.test.ts > COMMITTED-SINGLE-INTERVAL crash samples an independent session at a real writer barrier
+AssertionError: expected undefined to be type of 'number'
+
+Expected: "number"
+Received: "undefined"
+
+ ❯ test/integration/reschedule.test.ts:116:66
+    114|           )
+    115|         ).rows[0]?.pid;
+    116|       await expect.poll(waiter, { timeout: 1350, interval: 10 }).toBeT…
+       |                                                                  ^
+    117|       await observe('09:00');
+    118|       if (outcome === 'crash')
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ test/integration/reschedule.test.ts:116:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/15]⎯
+
+ FAIL  test/integration/reschedule.test.ts > MOVE-LOCK-TIMEOUT leaves the original interval and rolls back the reservation
+AssertionError: expected { status: 404, …(2) } to match object { status: 503, …(1) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "body": {
+-     "code": "dependency_unavailable",
++     "error": "Not Found",
++     "message": "Route POST:/appointments/b77ad752-6d9e-46f9-af2d-61d75b620b10/reschedule not found",
++     "statusCode": 404,
+    },
+-   "status": 503,
++   "status": 404,
+  }
+
+ ❯ test/integration/reschedule.test.ts:179:37
+    177|   try {
+    178|     await f.db.c.query('SELECT id FROM appointments WHERE id=$1 FOR UP…
+    179|     expect(await move(id, '11:00')).toMatchObject({
+       |                                     ^
+    180|       status: 503,
+    181|       body: { code: 'dependency_unavailable' },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/15]⎯
+
+ FAIL  test/integration/reschedule.test.ts > MOVE-FAILED-RECEIPT rolls back the updated interval, revision, event and key
+AssertionError: expected { status: 404, …(2) } to match object { status: 500, …(1) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "body": {
+-     "code": "internal_error",
++     "error": "Not Found",
++     "message": "Route POST:/appointments/44cc1069-e583-4d6e-85a7-1b22b5bcdfa7/reschedule not found",
++     "statusCode": 404,
+    },
+-   "status": 500,
++   "status": 404,
+  }
+
+ ❯ test/integration/reschedule.test.ts:199:35
+    197|     "ALTER TABLE idempotency_keys ADD CONSTRAINT fail_move_receipt CHE…
+    198|   );
+    199|   expect(await move(id, '10:00')).toMatchObject({ status: 500, body: {…
+       |                                   ^
+    200|   expect((await call('/' + id)).body).toMatchObject({
+    201|     startAt: new Date(stamp('09:00')).toISOString(),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/15]⎯
+
+ FAIL  test/integration/reschedule.test.ts > MOVE-RC-AND-LOCK-ORDER reserves the key then locks dealership before the scoped appointment
+AssertionError: expected undefined to match object { query: StringMatching{…} }
+
+- Expected:
+{
+  "query": StringMatching /for (?:no key )?update/i,
+}
+
++ Received:
+undefined
+
+ ❯ test/integration/reschedule.test.ts:233:8
+    231|     await expect
+    232|       .poll(() => waiting(holderPid), { timeout: 1200, interval: 10 })
+    233|       .toMatchObject({ query: expect.stringMatching(/for (?:no key )?u…
+       |        ^
+    234|     const writer = (await waiting(holderPid))!.pid;
+    235|     cancelling = cancel(id);
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ test/integration/reschedule.test.ts:231:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/15]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  17 failed (17)
+   Start at  14:38:04
+   Duration  16.20s (tests 95%, import 5%)
+
+---
+exit status: 1

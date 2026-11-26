@@ -1,0 +1,68 @@
+utc: 2026-11-26T07:42:35.623Z
+cwd: <repo>
+base: 63708ca0e3883c9b65316990c1d312525179b93a
+head: 63708ca0e3883c9b65316990c1d312525179b93a (worktree dirty: 20 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node_modules/.bin/vitest run test/integration/reschedule.test.ts -t MOVE-FUTURE-START
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/reschedule.test.ts
+owned fixture 014493496e86adc2054d82f55d6acb808449f9947a425a4d88f8809901734f04 keyloop.test.owner 452227649efb {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ❯ test/integration/reschedule.test.ts (10 tests | 1 failed | 9 skipped) 2083ms
+   ↓ MOVE-REPLAY scopes source and target before key lookup and replays normalized payload before checking version
+   ↓ DISTINCT-KEY-RACE same expectedVersion admits precisely one move and one resulting snapshot
+   ↓ ORIGINAL-DURATION-AND-LINEAGE keeps 60 after a later 90-minute catalog version
+   ↓ COMMITTED-SINGLE-INTERVAL commit samples an independent session at a real writer barrier
+   ↓ COMMITTED-SINGLE-INTERVAL external conflict samples an independent session at a real writer barrier
+   ↓ COMMITTED-SINGLE-INTERVAL crash samples an independent session at a real writer barrier
+   ↓ MOVE-LOCK-TIMEOUT leaves the original interval and rolls back the reservation
+   ↓ MOVE-FAILED-RECEIPT rolls back the updated interval, revision, event and key
+   ↓ MOVE-RC-AND-LOCK-ORDER reserves the key then locks dealership before the scoped appointment
+   × MOVE-FUTURE-START rejects the clock boundary and leaves the old interval reserved 251ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/reschedule.test.ts > MOVE-FUTURE-START rejects the clock boundary and leaves the old interval reserved
+AssertionError: expected { status: 200, …(2) } to match object { status: 422, …(1) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "body": {
+-     "code": "past_start",
++     "appointmentId": "a90ad85a-3d73-4d46-9ad9-56f95790cb50",
++     "version": 2,
+    },
+-   "status": 422,
++   "status": 200,
+  }
+
+ ❯ test/integration/reschedule.test.ts:253:35
+    251|   const id = await booked();
+    252|   f.setNow(stamp('10:00'));
+    253|   expect(await move(id, '10:00')).toMatchObject({ status: 422, body: {…
+       |                                   ^
+    254|   expect((await call('/' + id)).body).toMatchObject({
+    255|     version: 1,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (10)
+   Start at  14:42:36
+   Duration  2.71s (tests 88%, import 10%, transform 2%)
+
+---
+exit status: 1

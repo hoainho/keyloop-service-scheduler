@@ -1,3 +1,5 @@
+import { createLifecycle } from './application/lifecycle.js';
+import { createLifecycleStore } from './adapters/lifecycle-postgres.js';
 import { createBooking } from './application/booking.js';
 import { randomUUID } from 'node:crypto';
 import { createBookingStore, type BookingOptions } from './adapters/booking-postgres.js';
@@ -45,6 +47,11 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
       options.booking.scope,
       createBooking(
         createBookingStore(options.booking, ianaCalendar),
+        writerAdmission,
+        options.booking.nowNs,
+      ),
+      createLifecycle(
+        createLifecycleStore(options.booking.pool, ianaCalendar),
         writerAdmission,
         options.booking.nowNs,
       ),

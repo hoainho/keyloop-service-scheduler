@@ -1,0 +1,28 @@
+utc: 2026-11-26T07:42:47.999Z
+cwd: <repo>
+base: 63708ca0e3883c9b65316990c1d312525179b93a
+head: 63708ca0e3883c9b65316990c1d312525179b93a (worktree dirty: 20 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node_modules/.bin/vitest run test/integration/reschedule.test.ts -t MOVE-FUTURE-START
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/reschedule.test.ts
+owned fixture 2a931a83ab7601a9be476a75916660e0dc025f4ca54ddf18a8c366cc61f9fcfb keyloop.test.owner 4d43948a8516 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ✓ test/integration/reschedule.test.ts (10 tests | 9 skipped) 1782ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 9 skipped (10)
+   Start at  14:42:48
+   Duration  2.19s (tests 89%, import 9%, transform 2%)
+
+---
+exit status: 0

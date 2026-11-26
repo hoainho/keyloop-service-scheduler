@@ -1,0 +1,29 @@
+utc: 2026-11-26T07:40:55.322Z
+cwd: <repo>
+base: 63708ca0e3883c9b65316990c1d312525179b93a
+head: 63708ca0e3883c9b65316990c1d312525179b93a (worktree dirty: 20 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node_modules/.bin/vitest run test/integration/migrations.test.ts -t MIGRATION-CYCLE
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/migrations.test.ts
+owned fixture 3f3dd1016216d8340989a0a31422f19ef688894b96a3e95dc318bb547e5388be keyloop.test.owner ba90dbd7de9b {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ✓ test/integration/migrations.test.ts (60 tests | 59 skipped) 2450ms
+   ✓ MIGRATION-CYCLE 626ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 59 skipped (60)
+   Start at  14:40:55
+   Duration  2.81s (tests 94%, import 5%, transform 1%)
+
+---
+exit status: 0
