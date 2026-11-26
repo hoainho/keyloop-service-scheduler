@@ -166,11 +166,26 @@ describe('readiness against real PostgreSQL', () => {
 
     // query-stall: an idle established connection exists, then the path stalls.
     // connect-stall: no connection exists (all severed), so acquisition itself stalls.
+    let unstalledAt = performance.now();
+    proxy.unstall();
     for (const variant of ['query-stall', 'connect-stall'] as const) {
       for (let i = 0; i < 3; i += 1) {
-        proxy.unstall();
         if (variant === 'query-stall') {
-          expect((await get('/readyz')).status).toBe(200);
+          // A new connection after a timed-out query shares its probe's 500 ms deadline.
+          const deadline = unstalledAt + 10_000;
+          const recovered = await eventually(
+            () => get('/readyz'),
+            (res) => {
+              expect(performance.now()).toBeLessThanOrEqual(deadline);
+              if (res.status === 200) return true;
+              expect(res.status).toBe(503);
+              expect(res.body).toBe('{"status":"not_ready"}');
+              return false;
+            },
+            deadline - performance.now(),
+          );
+          expect(recovered.status).toBe(200);
+          expect(recovered.body).toBe('{"status":"ready"}');
           expect(readinessPool.idleCount).toBe(1);
         } else {
           proxy.severAll();
@@ -186,6 +201,7 @@ describe('readiness against real PostgreSQL', () => {
         expect(res.status, `${variant} #${i}`).toBe(503);
         expect(res.ms, `${variant} #${i}`).toBeLessThanOrEqual(1_500);
         expect(readinessPool.waitingCount).toBe(0);
+        unstalledAt = performance.now();
         proxy.unstall();
       }
     }
