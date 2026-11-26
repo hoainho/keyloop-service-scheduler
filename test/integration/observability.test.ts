@@ -28,7 +28,7 @@ it('T7-LOG correlates accepted and rejected requests and excludes private fields
     for (const path of ['/appointments?private=secret-query', '/private-path/%zz']) {
       const rejected = await fetch(s.url + path, { headers: { 'x-request-id': 'x'.repeat(500) } });
       expect(rejected.status).toBe(401);
-      const rejectedId = (await rejected.json()).requestId;
+      const rejectedId = ((await rejected.json()) as { requestId: string }).requestId;
       expect(rejectedId).toMatch(/^[a-f0-9-]{36}$/);
       expect(rejected.headers.get('x-request-id')).toBe(rejectedId);
       await expect.poll(s.logs).toContain(rejectedId);

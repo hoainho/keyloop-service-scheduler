@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import {
+  chmodSync,
   mkdtempSync,
   copyFileSync,
   readFileSync,
@@ -23,6 +24,8 @@ function promtool(image, dir, args) {
     'create',
     '--label',
     'keyloop.owner=' + owner,
+    '--tmpfs',
+    '/prometheus',
     '--network',
     'none',
     '--entrypoint',
@@ -41,10 +44,28 @@ function promtool(image, dir, args) {
     assert.equal(run.status, 0, 'promtool rejected ' + args.join(' '));
     assert.equal(docker(['inspect', '-f', '{{.State.ExitCode}}', id]), '0');
   } finally {
-    removeOwned({ run: docker, kind: 'container', id, label: 'keyloop.owner', value: owner });
+    assert.equal(
+      removeOwned({ run: docker, kind: 'container', id, label: 'keyloop.owner', value: owner }),
+      'removed',
+    );
   }
 }
 
+if (process.argv[2] === '--self-test') {
+  for (const [fixture, diagnostic] of [
+    ['malformed-alert', /KeyloopHighErrorRate.*could not parse expression/],
+    ['inert-alert', /alertname: KeyloopHighErrorRate[\s\S]*got:\[\]/],
+  ]) {
+    const result = spawnSync(process.execPath, [process.argv[1], '--fixture', fixture], {
+      encoding: 'utf8',
+      timeout: 120000,
+    });
+    assert.equal(result.status, 1);
+    assert.match(result.stdout + result.stderr, diagnostic);
+    console.log(fixture + ' rejected by promtool with expected diagnostic');
+  }
+  process.exit(0);
+}
 const services = yaml('compose.yaml').services;
 for (const service of ['scheduler', 'prometheus', 'jaeger', 'grafana']) {
   const s = new Map(Object.entries(services)).get(service);
@@ -86,6 +107,7 @@ for (const term of [
 assert.ok(existsSync(folder + '/alerts.yml'), 'missing alert rules');
 const scratch = mkdtempSync(join(tmpdir(), 'keyloop-promtool-'));
 try {
+  chmodSync(scratch, 0o755); // The pinned promtool image runs as nobody on Linux.
   const rules = yaml(folder + '/alerts.yml');
   const fixture = process.argv[3];
   if (fixture) {
