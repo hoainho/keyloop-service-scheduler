@@ -5,7 +5,7 @@ export const unavailable = () => new BookingFailure('dependency_unavailable');
 export async function transaction<T>(
   pool: pg.Pool,
   deadline: number,
-  mode: 'write' | 'read',
+  mode: 'write' | 'read' | 'maintenance',
   work: (c: pg.PoolClient) => Promise<T>,
 ): Promise<T> {
   const remaining = () => Math.ceil(deadline - performance.now());
@@ -30,7 +30,7 @@ export async function transaction<T>(
     client = c;
     c.on('error', disconnected);
     await c.query(
-      mode === 'write'
+      mode !== 'read'
         ? 'BEGIN ISOLATION LEVEL READ COMMITTED'
         : 'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY',
     );
@@ -65,7 +65,8 @@ export async function transaction<T>(
     clearTimeout(timer!);
     if (client) {
       client.off('error', disconnected!);
-      client.release(!reusable);
+      // Hourly maintenance has no follow-up request to reuse its idle session.
+      client.release(!reusable || mode === 'maintenance');
     }
   }
 }

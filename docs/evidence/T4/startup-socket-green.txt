@@ -1,0 +1,26 @@
+utc: 2026-11-26T06:58:18.487Z
+cwd: <repo>
+base: a99bba84f318e399648a0d27dbccabd8ebda6c48
+head: 90c3a26341019a06baac0bd68f1da7655b1c52ae (worktree dirty: 4 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: node_modules/.bin/vitest run test/integration/lifecycle.test.ts -t serves health/readiness
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+ ✓ test/integration/lifecycle.test.ts (3 tests | 2 skipped) 2963ms
+   ✓ real executable lifecycle (3)
+     ✓ T0-07 serves health/readiness on a PORT=0 address and drains both pools within 5 s 338ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 2 skipped (3)
+   Start at  13:58:18
+   Duration  3.33s (tests 95%, import 5%)
+
+owned cleanup (label keyloop.test.owner=a6a65e3ddd27): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 0

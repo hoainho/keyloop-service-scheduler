@@ -1,0 +1,50 @@
+utc: 2026-11-26T06:57:58.048Z
+cwd: <repo>
+base: a99bba84f318e399648a0d27dbccabd8ebda6c48
+head: 90c3a26341019a06baac0bd68f1da7655b1c52ae (worktree clean)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: node_modules/.bin/vitest run test/integration/lifecycle.test.ts -t serves health/readiness
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+ ❯ test/integration/lifecycle.test.ts (3 tests | 1 failed | 2 skipped) 2722ms
+   ❯ real executable lifecycle (3)
+     ↓ T0-07 refuses to start without DATABASE_URL and never prints a ready message
+     × T0-07 serves health/readiness on a PORT=0 address and drains both pools within 5 s 222ms
+     ↓ T0-07 an unfinished in-flight request never makes the process outlive the 5 s drain bound
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/lifecycle.test.ts > real executable lifecycle > T0-07 serves health/readiness on a PORT=0 address and drains both pools within 5 s
+AssertionError: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ test/integration/lifecycle.test.ts:127:33
+    125|     expect(ready).toEqual({ status: 200, body: '{"status":"ready"}' });
+    126|     expect(await db.sessionCount(SERVER_READINESS_APP)).toBe(1);
+    127|     expect(proxy.activeSockets).toBe(1);
+       |                                 ^
+    128|
+    129|     const signalledAt = Date.now();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 skipped (3)
+   Start at  13:57:58
+   Duration  3.07s (tests 95%, import 5%)
+
+owned cleanup (label keyloop.test.owner=074f9621f7e5): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 1

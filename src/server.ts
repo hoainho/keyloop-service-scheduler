@@ -48,14 +48,16 @@ async function main(): Promise<void> {
     },
   });
 
-  const stopMaintenance = startKeyMaintenance(async () => {
+  const maintainKeys = async () => {
     try {
       const { removed, stale } = await pruneKeys(applicationPool);
       if (stale || removed) emit({ event: 'idempotency_prune', removed, stale });
     } catch {
       emit({ event: 'idempotency_prune_unavailable' });
     }
-  });
+  };
+  const initialMaintenance = maintainKeys();
+  const stopMaintenance = startKeyMaintenance(maintainKeys, initialMaintenance);
   const shutdown = createShutdown({
     timeoutMs: DRAIN_DEADLINE_MS,
     steps: [
@@ -80,6 +82,8 @@ async function main(): Promise<void> {
   process.once('SIGTERM', onSignal);
 
   await app.listen({ host: config.host, port: config.port });
+  // Accept probes during the bounded startup sweep, then advertise the initialized listener.
+  await initialMaintenance;
   const address = app.server.address();
   if (address === null || typeof address === 'string') throw new Error('unexpected listen address');
   emit({ event: 'ready', host: address.address, port: address.port });
