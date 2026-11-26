@@ -1,0 +1,1206 @@
+utc: 2026-11-26T07:47:28.861Z
+cwd: <repo>
+base: 63708ca0e3883c9b65316990c1d312525179b93a
+head: c9cf423188c8577de65f518bdd686081a7e0ed22 (worktree clean)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: sh -c npm ci && npm run verify
+---
+
+added 394 packages in 4s
+
+> keyloop-service-scheduler@0.0.0 verify
+> npm run lint && npm run format:check && npm run typecheck && npm test && npm run build && npm run check:bootstrap && npm run check:boundaries && npm run docs:check -- T1 && npm run docs:check -- T2 && node tools/delivery/check-t1-wiring.mjs && npm run security && npm run smoke:t0
+
+
+> keyloop-service-scheduler@0.0.0 lint
+> eslint . --max-warnings=0
+
+
+> keyloop-service-scheduler@0.0.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> keyloop-service-scheduler@0.0.0 typecheck
+> tsc --noEmit -p tsconfig.json
+
+
+> keyloop-service-scheduler@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/migrations.test.ts
+owned fixture de7fc7936fe71f1d85e08895b8898eec2bf00e2f9c4c6e2fc83b9ff3c15caeaa keyloop.test.owner 136fafacef4d {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+stdout | test/integration/migrations.test.ts > MIGRATION-CHECKSUM up
+observed runner failure policy  MIGRATION_CHECKSUM_MISMATCH; applied migration IDs: [1,2,3]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-CHECKSUM down
+observed runner failure policy  MIGRATION_CHECKSUM_MISMATCH; applied migration IDs: [1,2,3]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-ROLLBACK up preserves prior committed steps
+observed runner failure 23514 probe_ck new row for relation "probe" violates check constraint "probe_ck"; applied migration IDs: [1,2,3]
+
+(node:34099) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | test/integration/migrations.test.ts > MIGRATION-ROLLBACK down preserves the failed step after reverting its successor
+observed runner failure 23514 probe_ck new row for relation "fault" violates check constraint "probe_ck"; applied migration IDs: [1,2,3,4]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-CHECKSUM rejects missing or out-of-order files and noncontiguous ledger
+observed runner failure policy  MIGRATION_ORDER: missing migration or pair; applied migration IDs: [1,2,3]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-CHECKSUM rejects missing or out-of-order files and noncontiguous ledger
+observed runner failure policy  MIGRATION_ORDER: unexpected ledger or missing file; applied migration IDs: [1,2,3,5]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK second runner waits on the first and rereads the ledger
+runner wait [ { pid: 288, wait_event: 'relation', blockers: [ 287 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK second runner waits on the first and rereads the ledger
+runner wait [ { pid: 289, wait_event: 'advisory', blockers: [ 288 ] } ]
+
+stdout | test/integration/migrations.test.ts > SEED-REFUSAL partial
+observed runner failure policy  DB_CATALOG_MISMATCH; applied migration IDs: [1,2,3]
+
+stdout | test/integration/migrations.test.ts > SEED-REFUSAL partial
+observed runner failure policy  DB_CATALOG_MISMATCH; applied migration IDs: [1,2,3]
+
+stdout | test/integration/migrations.test.ts > SEED-REFUSAL extra
+observed runner failure policy  DB_CATALOG_MISMATCH; applied migration IDs: [1,2,3]
+
+stdout | test/integration/migrations.test.ts > SEED-REFUSAL extra
+observed runner failure policy  DB_CATALOG_MISMATCH; applied migration IDs: [1,2,3]
+
+stdout | test/integration/migrations.test.ts > SEED-REFUSAL duration
+observed runner failure policy  DB_CATALOG_MISMATCH; applied migration IDs: [1,2,3]
+
+stdout | test/integration/migrations.test.ts > SEED-REFUSAL duration
+observed runner failure policy  DB_CATALOG_MISMATCH; applied migration IDs: [1,2,3]
+
+stdout | test/integration/migrations.test.ts > SEED-REFUSAL owner
+observed runner failure policy  DB_CATALOG_MISMATCH; applied migration IDs: [1,2,3]
+
+stdout | test/integration/migrations.test.ts > SEED-REFUSAL owner
+observed runner failure policy  DB_CATALOG_MISMATCH; applied migration IDs: [1,2,3]
+
+stdout | test/integration/migrations.test.ts > SEED-REFUSAL zone
+observed runner failure policy  DB_CATALOG_MISMATCH; applied migration IDs: [1,2,3]
+
+stdout | test/integration/migrations.test.ts > SEED-REFUSAL zone
+observed runner failure policy  DB_CATALOG_MISMATCH; applied migration IDs: [1,2,3]
+
+stdout | test/integration/migrations.test.ts > SEED-ROLLBACK after parent insert
+observed runner failure 23514 injected_ck new row for relation "technicians" violates check constraint "injected_ck"; applied migration IDs: [1,2,3]
+
+stdout | test/integration/migrations.test.ts > APPOINTMENT-OUTBOX-ROLLBACK
+SQL rejection 23503 outbox_appointment_fk
+
+stdout | test/integration/migrations.test.ts > MIGRATION-DOWN-SAFETY concurrent writer commits a cancelled booking before down inspects
+runner wait [ { pid: 488, wait_event: 'relation', blockers: [ 487 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-DOWN-SAFETY concurrent writer commits a cancelled booking before down inspects
+observed runner failure policy  DB_BUSINESS_ROWS: appointments,appointment_revisions; applied migration IDs: [1,2,3]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK seed locks lexical prefix and times out cleanly
+runner wait [ { pid: 499, wait_event: 'relation', blockers: [ 497 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK seed locks lexical prefix and times out cleanly
+observed wait {"pid":500,"state":"active","wait_event_type":"Lock","wait_event":"relation","blockers":[499]}
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK seed locks lexical prefix and times out cleanly
+observed runner failure 55P03  canceling statement due to lock timeout; applied migration IDs: [1,2,3]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK down locks lexical prefix and times out cleanly
+runner wait [ { pid: 632, wait_event: 'relation', blockers: [ 631 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK down locks lexical prefix and times out cleanly
+observed runner failure 55P03  canceling statement due to lock timeout; applied migration IDs: [1,2,3]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-DOWN-SAFETY refuses unknown tables and earlier dirty domain tables
+observed runner failure policy  DB_UNEXPECTED_TABLES
+
+stdout | test/integration/migrations.test.ts > MIGRATION-DOWN-SAFETY refuses unknown tables and earlier dirty domain tables
+observed runner failure policy  DB_UNEXPECTED_TABLES; applied migration IDs: [1,2,3]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-DOWN-SAFETY refuses unknown tables and earlier dirty domain tables
+observed runner failure policy  DB_UNEXPECTED_TABLES; applied migration IDs: [1,2,3]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-DOWN-SAFETY refuses unknown tables and earlier dirty domain tables
+observed runner failure policy  DB_UNEXPECTED_TABLES; applied migration IDs: [1,2,3]
+
+stdout | test/integration/migrations.test.ts > SEED-IDEMPOTENT holds catalog writers out of the comparison and preserves the exact demo
+runner wait [ { pid: 776, wait_event: 'relation', blockers: [ 775 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-ROLLBACK restores successful DDL when the ledger write fails
+observed runner failure 23514 injected_id_ck new row for relation "schema_migrations" violates check constraint "injected_id_ck"; applied migration IDs: [1,2,3]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-DOWN-SAFETY reports every populated business relation and preserves both rows
+observed runner failure policy  DB_BUSINESS_ROWS: appointments,outbox_events,appointment_revisions; applied migration IDs: [1,2,3]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-OWNERSHIP-MARKER-MISMATCH rechecks after advisory wait for seed
+runner wait [ { pid: 802, wait_event: 'advisory', blockers: [ 801 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-OWNERSHIP-MARKER-MISMATCH rechecks after advisory wait for seed
+observed runner failure policy  DB_OWNER_MARKER_MISMATCH; applied migration IDs: [1,2,3]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-OWNERSHIP-MARKER-MISMATCH rechecks after advisory wait for down
+runner wait [ { pid: 812, wait_event: 'advisory', blockers: [ 811 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-OWNERSHIP-MARKER-MISMATCH rechecks after advisory wait for down
+observed runner failure policy  DB_OWNER_MARKER_MISMATCH; applied migration IDs: [1,2,3]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-CHECKSUM rejects missing applied pair before SQL
+observed runner failure policy  MIGRATION_ORDER: missing migration or pair; applied migration IDs: [1,2,3]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-CHECKSUM rejects incomplete pair before SQL
+observed runner failure policy  MIGRATION_ORDER: missing migration or pair; applied migration IDs: [1,2,3]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-CHECKSUM rejects duplicate ordinal before SQL
+observed runner failure policy  MIGRATION_ORDER: duplicate id or direction; applied migration IDs: [1,2,3]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-DOWN-SAFETY protects registered later business relation idempotency_keys
+observed runner failure policy  DB_BUSINESS_ROWS: idempotency_keys; applied migration IDs: [1,2,3]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-DOWN-SAFETY protects registered later business relation appointment_revisions
+observed runner failure policy  DB_BUSINESS_ROWS: appointment_revisions; applied migration IDs: [1,2,3]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at bays
+runner wait [ { pid: 868, wait_event: 'relation', blockers: [ 867 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at bays
+granted lexical prefix bays []
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at customers
+runner wait [ { pid: 880, wait_event: 'relation', blockers: [ 879 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at customers
+granted lexical prefix customers [ 'bays' ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at dealerships
+runner wait [ { pid: 892, wait_event: 'relation', blockers: [ 891 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at dealerships
+granted lexical prefix dealerships [ 'bays', 'customers' ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at service_types
+runner wait [ { pid: 904, wait_event: 'relation', blockers: [ 903 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at service_types
+granted lexical prefix service_types [ 'bays', 'customers', 'dealerships' ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at technician_skills
+runner wait [ { pid: 914, wait_event: 'relation', blockers: [ 912 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at technician_skills
+granted lexical prefix technician_skills [ 'bays', 'customers', 'dealerships', 'service_types' ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at technicians
+runner wait [ { pid: 928, wait_event: 'relation', blockers: [ 927 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at technicians
+granted lexical prefix technicians [
+  'bays',
+  'customers',
+  'dealerships',
+  'service_types',
+  'technician_skills'
+]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at vehicles
+runner wait [ { pid: 940, wait_event: 'relation', blockers: [ 939 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at vehicles
+granted lexical prefix vehicles [
+  'bays',
+  'customers',
+  'dealerships',
+  'service_types',
+  'technician_skills',
+  'technicians'
+]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at appointment_revisions
+runner wait [ { pid: 951, wait_event: 'relation', blockers: [ 944 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at appointment_revisions
+granted lexical prefix appointment_revisions []
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at appointments
+runner wait [ { pid: 957, wait_event: 'relation', blockers: [ 956 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at appointments
+granted lexical prefix appointments [ 'appointment_revisions' ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at bays
+runner wait [ { pid: 969, wait_event: 'relation', blockers: [ 968 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at bays
+granted lexical prefix bays [ 'appointment_revisions', 'appointments' ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at customers
+runner wait [ { pid: 981, wait_event: 'relation', blockers: [ 980 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at customers
+granted lexical prefix customers [ 'appointment_revisions', 'appointments', 'bays' ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at dealerships
+runner wait [ { pid: 993, wait_event: 'relation', blockers: [ 992 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at dealerships
+granted lexical prefix dealerships [ 'appointment_revisions', 'appointments', 'bays', 'customers' ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at idempotency_keys
+runner wait [ { pid: 1006, wait_event: 'relation', blockers: [ 1005 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at idempotency_keys
+granted lexical prefix idempotency_keys [
+  'appointment_revisions',
+  'appointments',
+  'bays',
+  'customers',
+  'dealerships'
+]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at outbox_events
+runner wait [ { pid: 1018, wait_event: 'relation', blockers: [ 1017 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at outbox_events
+granted lexical prefix outbox_events [
+  'appointment_revisions',
+  'appointments',
+  'bays',
+  'customers',
+  'dealerships',
+  'idempotency_keys'
+]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at service_types
+runner wait [ { pid: 1030, wait_event: 'relation', blockers: [ 1029 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at service_types
+granted lexical prefix service_types [
+  'appointment_revisions',
+  'appointments',
+  'bays',
+  'customers',
+  'dealerships',
+  'idempotency_keys',
+  'outbox_events'
+]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at technician_skills
+runner wait [ { pid: 1042, wait_event: 'relation', blockers: [ 1041 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at technician_skills
+granted lexical prefix technician_skills [
+  'appointment_revisions',
+  'appointments',
+  'bays',
+  'customers',
+  'dealerships',
+  'idempotency_keys',
+  'outbox_events',
+  'service_types'
+]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at technicians
+runner wait [ { pid: 1054, wait_event: 'relation', blockers: [ 1053 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at technicians
+granted lexical prefix technicians [
+  'appointment_revisions',
+  'appointments',
+  'bays',
+  'customers',
+  'dealerships',
+  'idempotency_keys',
+  'outbox_events',
+  'service_types',
+  'technician_skills'
+]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at vehicles
+runner wait [ { pid: 1066, wait_event: 'relation', blockers: [ 1065 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at vehicles
+granted lexical prefix vehicles [
+  'appointment_revisions',
+  'appointments',
+  'bays',
+  'customers',
+  'dealerships',
+  'idempotency_keys',
+  'outbox_events',
+  'service_types',
+  'technician_skills',
+  'technicians'
+]
+
+ ✓ test/integration/migrations.test.ts (60 tests) 26699ms
+   ✓ MIGRATION-CYCLE 636ms
+   ✓ SCHEMA-RUNNER-INDEPENDENT 318ms
+   ✓ MIGRATION-OWNERSHIP-MARKER-MISMATCH seed keyloop.test.owner=unrelated 322ms
+   ✓ SEED-REFUSAL duration 350ms
+   ✓ MIGRATION-LOCK seed locks lexical prefix and times out cleanly 5225ms
+   ✓ MIGRATION-LOCK down locks lexical prefix and times out cleanly 5227ms
+   ✓ MIGRATION-LOCK lexical prefix seed stops at bays 329ms
+   ✓ MIGRATION-LOCK lexical prefix seed stops at customers 315ms
+   ✓ MIGRATION-LOCK lexical prefix seed stops at technician_skills 319ms
+   ✓ MIGRATION-LOCK lexical prefix seed stops at technicians 320ms
+   ✓ MIGRATION-LOCK lexical prefix down stops at customers 325ms
+   ✓ MIGRATION-LOCK lexical prefix down stops at outbox_events 335ms
+   ✓ MIGRATION-LOCK lexical prefix down stops at technician_skills 351ms
+   ✓ MIGRATION-LOCK lexical prefix down stops at vehicles 341ms
+stdout | test/integration/availability.test.ts
+owned fixture 313f0a830160593b49754e44f9e75ca5e620a0b32b690397204897d82b6c0fa6 keyloop.test.owner 136fafacef4d {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+stdout | test/integration/availability.test.ts > AVAILABILITY-SNAPSHOT returns one catalog and occupancy generation across a committed writer
+observed occupancy lock { reader: 230, writer: 229 }
+
+stdout | test/integration/availability.test.ts > AVAILABILITY-DEMO presents the actual open oil grid, occupied inspection technician and closed Saturday
+GET /dealerships/d1000000-0000-0000-0000-000000000001/availability
+serviceTypeId=51600000-0000-0000-0000-000000000060&date=2026-12-01
+HTTP 200
+Europe/London | 8 slots
+Earliest: 2026-12-01T09:00:00Z to 2026-12-01T10:00:00Z
+
+stdout | test/integration/availability.test.ts > AVAILABILITY-DEMO presents the actual open oil grid, occupied inspection technician and closed Saturday
+GET /dealerships/d1000000-0000-0000-0000-000000000001/availability
+serviceTypeId=51300000-0000-0000-0000-000000000030&date=2026-12-01
+HTTP 200
+Europe/London | 14 slots
+Earliest: 2026-12-01T10:00:00Z to 2026-12-01T10:30:00Z
+
+stdout | test/integration/availability.test.ts > AVAILABILITY-DEMO presents the actual open oil grid, occupied inspection technician and closed Saturday
+GET /dealerships/d1000000-0000-0000-0000-000000000001/availability
+serviceTypeId=51600000-0000-0000-0000-000000000060&date=2026-12-05
+HTTP 200
+Europe/London | 0 slots
+Closed day
+
+ ✓ test/integration/availability.test.ts (14 tests) 8637ms
+   ✓ AVAILABILITY-ERROR handles invalid stored configuration and bounded database waits with a clean retry 3657ms
+   ✓ AVAILABILITY-POOL bounds checkout and removes the waiter when all ten sessions are held 1152ms
+   ✓ AVAILABILITY-DEMO presents the actual open oil grid, occupied inspection technician and closed Saturday 375ms
+stdout | test/integration/reschedule.test.ts
+owned fixture c99e344a3465c0f0a584e649dcc655d66b40c79007270c1ff7089eb4a9decb3a keyloop.test.owner 136fafacef4d {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ✓ test/integration/reschedule.test.ts (10 tests) 6134ms
+   ✓ COMMITTED-SINGLE-INTERVAL commit samples an independent session at a real writer barrier 307ms
+   ✓ COMMITTED-SINGLE-INTERVAL external conflict samples an independent session at a real writer barrier 309ms
+   ✓ MOVE-LOCK-TIMEOUT leaves the original interval and rolls back the reservation 2260ms
+   ✓ MOVE-RC-AND-LOCK-ORDER reserves the key then locks dealership before the scoped appointment 304ms
+ ✓ test/unit/calendar.test.ts (17 tests) 129ms
+setup: SQL ready through stable endpoint after 1 attempt(s), 9 ms: {"value":1,"version":"PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit"} image=postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d mode=official
+ ✓ test/integration/readiness.pg.test.ts (5 tests) 8864ms
+   ✓ readiness against real PostgreSQL (5)
+     ✓ T0-05 outage gives 503 not_ready with health 200; the same endpoint recovers within 10 s 406ms
+     ✓ T0-05 forced upstream-port rotation: the raw old port cannot recover, the stable proxy does 2564ms
+     ✓ T0-06 stalled DB fails readiness within 1,500 ms without leaking waiters, sockets or sessions 3384ms
+     ✓ T0-06 holding all 10 application clients cannot fail readiness of a healthy database 664ms
+ ✓ test/unit/compose-lifecycle.test.ts (4 tests) 2824ms
+   ✓ Compose stop/start act on the verified service container by exact ID (4)
+     ✓ T0-OWN the successful path stops and starts the resolved service container ID, verified immediately before each 839ms
+     ✓ T0-OWN a mismatch service container fails closed: no stop or start is issued 659ms
+     ✓ T0-OWN a ambiguous service container fails closed: no stop or start is issued 664ms
+     ✓ T0-OWN a absent service container fails closed: no stop or start is issued 661ms
+ ✓ test/unit/mutation-controls.test.ts (16 tests) 44ms
+stdout | test/integration/tenant-fks.test.ts
+owned fixture b4326057bf4b4814abe4dd80a551b2325ea9e6ecbab38e792ccdd0c211b8a3de keyloop.test.owner 136fafacef4d {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+stdout | test/integration/tenant-fks.test.ts > DEALERSHIP-FK bays
+SQL rejection 23503 bays_dealership_fk
+
+stdout | test/integration/tenant-fks.test.ts > DEALERSHIP-FK technicians
+SQL rejection 23503 technicians_dealership_fk
+
+stdout | test/integration/tenant-fks.test.ts > DEALERSHIP-FK customers
+SQL rejection 23503 customers_dealership_fk
+
+stdout | test/integration/tenant-fks.test.ts > DEALERSHIP-FK service_types
+SQL rejection 23503 service_types_dealership_fk
+
+stdout | test/integration/tenant-fks.test.ts > DEALERSHIP-FK vehicles
+SQL rejection 23503 vehicles_dealership_fk
+
+stdout | test/integration/tenant-fks.test.ts > TENANT-FK vehicles undefined {"customer_id":"c2100000-0000-0000-0000-000000000021"} ["vehicles_customer_fk"]
+SQL rejection 23503 vehicles_customer_fk
+
+stdout | test/integration/tenant-fks.test.ts > TENANT-FK technician_skills undefined {"technician_id":"a2100000-0000-0000-0000-000000000021"} ["skills_technician_fk"]
+SQL rejection 23503 skills_technician_fk
+
+stdout | test/integration/tenant-fks.test.ts > TENANT-FK technician_skills undefined {"service_type_id":"52600000-0000-0000-0000-000000000260"} ["skills_service_fk"]
+SQL rejection 23503 skills_service_fk
+
+stdout | test/integration/tenant-fks.test.ts > TENANT-FK appointments undefined {"vehicle_id":"e2100000-0000-0000-0000-000000000021"} ["appt_vehicle_owner_fk"]
+SQL rejection 23503 appt_vehicle_owner_fk
+
+stdout | test/integration/tenant-fks.test.ts > TENANT-FK appointments undefined {"customer_id":"c1200000-0000-0000-0000-000000000012"} ["appt_vehicle_owner_fk"]
+SQL rejection 23503 appt_vehicle_owner_fk
+
+stdout | test/integration/tenant-fks.test.ts > TENANT-FK appointments undefined {"bay_id":"b2100000-0000-0000-0000-000000000021"} ["appt_bay_fk"]
+SQL rejection 23503 appt_bay_fk
+
+stdout | test/integration/tenant-fks.test.ts > TENANT-FK appointments undefined {"technician_id":"a1300000-0000-0000-0000-000000000013"} ["appt_skill_fk"]
+SQL rejection 23503 appt_skill_fk
+
+stdout | test/integration/tenant-fks.test.ts > TENANT-FK appointments undefined {"customer_id":"c2100000-0000-0000-0000-000000000021"} ["appt_customer_fk","appt_vehicle_owner_fk"]
+SQL rejection 23503 appt_customer_fk
+
+stdout | test/integration/tenant-fks.test.ts > TENANT-FK appointments undefined {"technician_id":"a2100000-0000-0000-0000-000000000021"} ["appt_technician_fk","appt_skill_fk"]
+SQL rejection 23503 appt_technician_fk
+
+stdout | test/integration/tenant-fks.test.ts > TENANT-FK appointments undefined {"service_type_id":"52600000-0000-0000-0000-000000000260"} ["appt_service_duration_fk","appt_skill_fk"]
+SQL rejection 23503 appt_service_duration_fk
+
+stdout | test/integration/tenant-fks.test.ts > TENANT-FK update and parent history
+SQL rejection 23503 appt_skill_fk
+
+stdout | test/integration/tenant-fks.test.ts > TENANT-FK update and parent history
+SQL rejection 23503 appt_skill_fk
+
+stdout | test/integration/tenant-fks.test.ts > TENANT-FK update and parent history
+SQL rejection 23503 appt_vehicle_owner_fk
+
+stdout | test/integration/tenant-fks.test.ts > TENANT-FK update and parent history
+SQL rejection 23503 outbox_appointment_fk
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL bays.id
+rejected column 23502 bays id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL bays.dealership_id
+rejected column 23502 bays dealership_id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL bays.label
+rejected column 23502 bays label
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL technicians.id
+rejected column 23502 technicians id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL technicians.dealership_id
+rejected column 23502 technicians dealership_id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL technicians.label
+rejected column 23502 technicians label
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL customers.id
+rejected column 23502 customers id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL customers.dealership_id
+rejected column 23502 customers dealership_id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL customers.reference
+rejected column 23502 customers reference
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL service_types.id
+rejected column 23502 service_types id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL service_types.dealership_id
+rejected column 23502 service_types dealership_id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL service_types.name
+rejected column 23502 service_types name
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL service_types.minutes
+rejected column 23502 service_types minutes
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL vehicles.id
+rejected column 23502 vehicles id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL vehicles.dealership_id
+rejected column 23502 vehicles dealership_id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL vehicles.customer_id
+rejected column 23502 vehicles customer_id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL vehicles.reference
+rejected column 23502 vehicles reference
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL dealerships.id
+rejected column 23502 dealerships id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL dealerships.name
+rejected column 23502 dealerships name
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL dealerships.timezone
+rejected column 23502 dealerships timezone
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL dealerships.weekly_opening_hours
+rejected column 23502 dealerships weekly_opening_hours
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL technician_skills.dealership_id
+rejected column 23502 technician_skills dealership_id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL technician_skills.technician_id
+rejected column 23502 technician_skills technician_id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL technician_skills.service_type_id
+rejected column 23502 technician_skills service_type_id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL appointments.id
+rejected column 23502 appointments id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL appointments.dealership_id
+rejected column 23502 appointments dealership_id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL appointments.customer_id
+rejected column 23502 appointments customer_id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL appointments.vehicle_id
+rejected column 23502 appointments vehicle_id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL appointments.service_type_id
+rejected column 23502 appointments service_type_id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL appointments.technician_id
+rejected column 23502 appointments technician_id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL appointments.bay_id
+rejected column 23502 appointments bay_id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL appointments.duration_minutes
+rejected column 23502 appointments duration_minutes
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL appointments.start_at
+rejected column 23502 appointments start_at
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL appointments.end_at
+rejected column 23502 appointments end_at
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL appointments.status
+rejected column 23502 appointments status
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL appointments.version
+rejected column 23502 appointments version
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL appointments.created_at
+rejected column 23502 appointments created_at
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL outbox_events.id
+rejected column 23502 outbox_events id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL outbox_events.dealership_id
+rejected column 23502 outbox_events dealership_id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL outbox_events.appointment_id
+rejected column 23502 outbox_events appointment_id
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL outbox_events.appointment_version
+rejected column 23502 outbox_events appointment_version
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL outbox_events.event_type
+rejected column 23502 outbox_events event_type
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL outbox_events.schema_version
+rejected column 23502 outbox_events schema_version
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL outbox_events.occurred_at
+rejected column 23502 outbox_events occurred_at
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL outbox_events.payload
+rejected column 23502 outbox_events payload
+
+stdout | test/integration/tenant-fks.test.ts > REQUIRED-NULL outbox_events.request_id
+rejected column 23502 outbox_events request_id
+
+stdout | test/integration/tenant-fks.test.ts > OUTBOX-SCHEMA
+SQL rejection 23505 outbox_event_key_uq
+
+stdout | test/integration/tenant-fks.test.ts > OUTBOX-SCHEMA
+SQL rejection 23514 outbox_payload_ck
+
+stdout | test/integration/tenant-fks.test.ts > OUTBOX-SCHEMA
+SQL rejection 23514 outbox_payload_ck
+
+stdout | test/integration/tenant-fks.test.ts > OUTBOX-SCHEMA
+SQL rejection 23514 outbox_payload_ck
+
+stdout | test/integration/tenant-fks.test.ts > OUTBOX-SCHEMA
+SQL rejection 23514 outbox_type_version_ck
+
+stdout | test/integration/tenant-fks.test.ts > OUTBOX-SCHEMA
+SQL rejection 23514 outbox_type_version_ck
+
+stdout | test/integration/tenant-fks.test.ts > OUTBOX-SCHEMA
+SQL rejection 23514 outbox_type_version_ck
+
+stdout | test/integration/tenant-fks.test.ts > OUTBOX-SCHEMA
+SQL rejection 23514 outbox_type_ck
+
+stdout | test/integration/tenant-fks.test.ts > OUTBOX-SCHEMA
+SQL rejection 23514 outbox_schema_ck
+
+stdout | test/integration/tenant-fks.test.ts > OUTBOX-SCHEMA
+SQL rejection 23514 outbox_finite_ck
+
+stdout | test/integration/tenant-fks.test.ts > OUTBOX-SCHEMA
+SQL rejection 23514 outbox_traceparent_ck
+
+stdout | test/integration/tenant-fks.test.ts > OUTBOX-SCHEMA
+SQL rejection 23514 outbox_traceparent_ck
+
+stdout | test/integration/tenant-fks.test.ts > OUTBOX-SCHEMA
+SQL rejection 23514 outbox_traceparent_ck
+
+ ✓ test/integration/tenant-fks.test.ts (64 tests) 8692ms
+stdout | test/integration/duration.test.ts
+owned fixture 24f9e05746db1f187a8b3aa6e678d0ef635bd0fd1a4456fd44a0666b238c5ec4 keyloop.test.owner 136fafacef4d {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+stdout | test/integration/duration.test.ts > DURATION-SHORT
+SQL rejection 23514 appt_duration_exact_ck
+
+stdout | test/integration/duration.test.ts > DURATION-FORGED
+SQL rejection 23503 appt_service_duration_fk
+
+stdout | test/integration/duration.test.ts > DURATION-NULL
+rejected column 23502 appointments duration_minutes
+
+stdout | test/integration/duration.test.ts > DURATION-POSITIVE
+SQL rejection 23514 service_types_minutes_ck
+
+stdout | test/integration/duration.test.ts > DURATION-POSITIVE
+SQL rejection 23514 service_types_minutes_ck
+
+stdout | test/integration/duration.test.ts > DURATION-POSITIVE
+SQL rejection 23514 appt_duration_positive_ck
+
+stdout | test/integration/duration.test.ts > DURATION-BOUNDS
+SQL rejection 23514 service_types_minutes_ck
+
+stdout | test/integration/duration.test.ts > DURATION-BOUNDS
+SQL rejection 23514 service_types_minutes_ck
+
+stdout | test/integration/duration.test.ts > DURATION-BOUNDS
+SQL rejection 23514 service_types_minutes_ck
+
+stdout | test/integration/duration.test.ts > DURATION-BOUNDS
+SQL rejection 23514 service_types_minutes_ck
+
+stdout | test/integration/duration.test.ts > DURATION-BOUNDS
+SQL rejection 23514 service_types_minutes_ck
+
+stdout | test/integration/duration.test.ts > DURATION-BOUNDS
+SQL rejection 23514 service_types_minutes_ck
+
+stdout | test/integration/duration.test.ts > DURATION-BOUNDS
+SQL rejection 23514 service_types_minutes_ck
+
+stdout | test/integration/duration.test.ts > DURATION-BOUNDS
+SQL rejection 23514 service_types_minutes_ck
+
+stdout | test/integration/duration.test.ts > DURATION-VERSION
+SQL rejection 23503 appt_service_duration_fk
+
+stdout | test/integration/duration.test.ts > DURATION-UNUSED-CORRECTION
+SQL rejection 23503 appt_service_duration_fk
+
+stdout | test/integration/duration.test.ts > DURING-DIRECT-WRITE
+SQL rejection 428C9 
+
+stdout | test/integration/duration.test.ts > DURING-DIRECT-WRITE
+SQL rejection 428C9 
+
+stdout | test/integration/duration.test.ts > DURING-DIRECT-WRITE
+SQL rejection 428C9 
+
+stdout | test/integration/duration.test.ts > APPT-FINITE
+SQL rejection 23514 appt_finite_ck
+
+stdout | test/integration/duration.test.ts > APPT-FINITE
+SQL rejection 23514 appt_finite_ck
+
+stdout | test/integration/duration.test.ts > APPT-FINITE
+SQL rejection 23514 appt_finite_ck
+
+stdout | test/integration/duration.test.ts > APPT-FINITE
+SQL rejection 23514 appt_finite_ck
+
+stdout | test/integration/duration.test.ts > APPT-INTERVAL
+SQL rejection 22000 
+
+stdout | test/integration/duration.test.ts > APPT-INTERVAL
+SQL rejection 23514 appt_duration_exact_ck
+
+stdout | test/integration/duration.test.ts > APPT-STATUS
+SQL rejection 23514 appt_cancelled_state_ck
+
+stdout | test/integration/duration.test.ts > APPT-STATUS
+SQL rejection 23514 appt_cancelled_state_ck
+
+stdout | test/integration/duration.test.ts > APPT-STATUS
+SQL rejection 23514 appt_cancelled_state_ck
+
+stdout | test/integration/duration.test.ts > APPT-STATUS
+SQL rejection 23514 appt_version_ck
+
+ ✓ test/integration/duration.test.ts (14 tests) 3198ms
+stdout | test/integration/booking-failures.test.ts
+owned fixture 94da5a06fdff97218c3538c8c3ae9f724561dc4540729f5c1a9b1a450042b6a6 keyloop.test.owner 136fafacef4d {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ✓ test/integration/booking-failures.test.ts (9 tests) 10857ms
+   ✓ same-key waiter becomes creator after the first outbox write rolls back 302ms
+   ✓ exhausted alternative snapshot returns bounded 503, then the next request recovers 1308ms
+   ✓ a saturated pool returns 503 with no key or event 1243ms
+   ✓ the 4s mutation deadline spans multiple statements and discards outstanding work 5402ms
+ ✓ test/unit/readiness.test.ts (9 tests) 8ms
+ ✓ test/unit/owned-resources.test.ts (6 tests) 3ms
+ ✓ test/unit/setup-budget.test.ts (9 tests) 41ms
+ ✓ test/unit/safe-path.test.ts (11 tests) 414ms
+   ✓ evidence and report writers stay inside their owned root (11)
+     ✓ T0-F3 the fixture generator only writes inside its own output directory 353ms
+ ✓ test/unit/availability.test.ts (7 tests) 12ms
+ ✓ test/integration/lifecycle.test.ts (3 tests) 7897ms
+   ✓ real executable lifecycle (3)
+     ✓ T0-07 an unfinished in-flight request never makes the process outlive the 5 s drain bound 5353ms
+ ✓ test/unit/booking-request.test.ts (8 tests) 5ms
+ ✓ test/unit/boundaries.test.ts (10 tests) 144ms
+ ✓ test/unit/scanner-classification.test.ts (5 tests) 3ms
+ ✓ test/unit/allocation.test.ts (7 tests) 3ms
+stdout | test/integration/appointment-lifecycle.test.ts
+owned fixture 42c4209e9f7379f5296602b7c295839f66209f540dbd7a9d28370c9b75d12a6f keyloop.test.owner 136fafacef4d {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ✓ test/integration/appointment-lifecycle.test.ts (4 tests) 2421ms
+ ✓ test/unit/compose-teardown.test.ts (1 test) 1826ms
+   ✓ Compose teardown is guarded per resource and never a blanket down (1)
+     ✓ T0-OWN failure cleanup removes only exact-ID resources whose inspected label matches, never runs compose down 1825ms
+ownership: observed labels on c4957f6770b4: keyloop.test.owner=136fafacef4d keyloop.test.setup=351bca35de
+Error: No such object: d1593207ed90d46cd97106db9e49bf91641585ca32e05382fb8967bdaa66a0b5
+ownership: sweep after dispose {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+compose project keyloop-smoke-99d6f8e8 (owner label keyloop.owner=99d6f8e8)
+owned resources: containers=1 volumes=1 networks=1
+owned cleanup (guarded, per resource): {"containers":1,"volumes":1,"networks":1,"skipped":0,"leftovers":0}
+ ✓ test/integration/ownership.test.ts (3 tests) 7248ms
+   ✓ Keyloop-created resources carry an owner label and are cleaned by exact ID plus label (3)
+     ✓ T0-OWN the database container carries the per-run owner and setup labels 1638ms
+     ✓ T0-OWN cleanup removes the owned container and leaves labelled-differently and unlabelled decoys alone 2426ms
+     ✓ T0-OWN the Compose smoke labels container, volume and network and leaves none behind 3184ms
+ ✓ test/integration/last-attempt.test.ts (4 tests) 1123ms
+   ✓ the final SQL attempt respects the shared absolute deadline (4)
+     ✓ T0-F1 setup fails at the deadline, then diagnostics and cleanup run in their own time 556ms
+stdout | test/integration/constraints.test.ts
+owned fixture bfccf4f8b9fc2c4ff15a7b2e1486351430e8a92cbf6632dc32f888c9f6344f63 keyloop.test.owner 136fafacef4d {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+stdout | test/integration/constraints.test.ts > BAY-OVERLAP equal
+SQL rejection 23P01 appt_bay_no_overlap
+
+stdout | test/integration/constraints.test.ts > BAY-OVERLAP partial
+SQL rejection 23P01 appt_bay_no_overlap
+
+stdout | test/integration/constraints.test.ts > BAY-OVERLAP contained
+SQL rejection 23P01 appt_bay_no_overlap
+
+stdout | test/integration/constraints.test.ts > BAY-OVERLAP containing
+SQL rejection 23P01 appt_bay_no_overlap
+
+stdout | test/integration/constraints.test.ts > BAY-OVERLAP move
+SQL rejection 23P01 appt_bay_no_overlap
+
+stdout | test/integration/constraints.test.ts > BAY-OVERLAP restore cancelled
+SQL rejection 23P01 appt_bay_no_overlap
+
+stdout | test/integration/constraints.test.ts > BAY-OVERLAP immediate
+SQL rejection 23P01 appt_bay_no_overlap
+
+stdout | test/integration/constraints.test.ts > TECH-OVERLAP equal
+SQL rejection 23P01 appt_technician_no_overlap
+
+stdout | test/integration/constraints.test.ts > TECH-OVERLAP partial
+SQL rejection 23P01 appt_technician_no_overlap
+
+stdout | test/integration/constraints.test.ts > TECH-OVERLAP contained
+SQL rejection 23P01 appt_technician_no_overlap
+
+stdout | test/integration/constraints.test.ts > TECH-OVERLAP containing
+SQL rejection 23P01 appt_technician_no_overlap
+
+stdout | test/integration/constraints.test.ts > TECH-OVERLAP move
+SQL rejection 23P01 appt_technician_no_overlap
+
+stdout | test/integration/constraints.test.ts > TECH-OVERLAP restore cancelled
+SQL rejection 23P01 appt_technician_no_overlap
+
+stdout | test/integration/constraints.test.ts > TECH-OVERLAP immediate
+SQL rejection 23P01 appt_technician_no_overlap
+
+stdout | test/integration/constraints.test.ts > EXACT-DUPLICATE-ALLOCATION
+SQL rejection 23P01 appt_bay_no_overlap
+
+stdout | test/integration/constraints.test.ts > EXCLUSION-WAIT-COMMIT bay
+observed wait {"pid":310,"state":"active","wait_event_type":"Lock","wait_event":"transactionid","blockers":[303]}
+
+stdout | test/integration/constraints.test.ts > EXCLUSION-WAIT-ROLLBACK bay
+observed wait {"pid":314,"state":"active","wait_event_type":"Lock","wait_event":"transactionid","blockers":[313]}
+
+stdout | test/integration/constraints.test.ts > EXCLUSION-WAIT-COMMIT technician
+observed wait {"pid":325,"state":"active","wait_event_type":"Lock","wait_event":"transactionid","blockers":[324]}
+
+stdout | test/integration/constraints.test.ts > EXCLUSION-WAIT-ROLLBACK technician
+observed wait {"pid":328,"state":"active","wait_event_type":"Lock","wait_event":"transactionid","blockers":[327]}
+
+stdout | test/integration/constraints.test.ts > EXCLUSION-WAIT-COMMIT vehicle
+observed wait {"pid":338,"state":"active","wait_event_type":"Lock","wait_event":"transactionid","blockers":[337]}
+
+stdout | test/integration/constraints.test.ts > EXCLUSION-WAIT-ROLLBACK vehicle
+observed wait {"pid":348,"state":"active","wait_event_type":"Lock","wait_event":"transactionid","blockers":[347]}
+
+stdout | test/integration/constraints.test.ts > SQL-ENTRY-POINTS INSERT SELECT
+SQL rejection 23514 appt_duration_exact_ck
+
+stdout | test/integration/constraints.test.ts > SQL-ENTRY-POINTS INSERT SELECT
+SQL rejection 23P01 appt_bay_no_overlap
+
+stdout | test/integration/constraints.test.ts > SQL-ENTRY-POINTS COPY
+SQL rejection 23514 appt_duration_exact_ck
+
+stdout | test/integration/constraints.test.ts > SQL-ENTRY-POINTS COPY
+SQL rejection 23P01 appt_bay_no_overlap
+
+ ✓ test/integration/constraints.test.ts (30 tests) 6549ms
+stdout | test/integration/booking-ordering.test.ts
+owned fixture 94df0f814599bc2d6e2407b0b4e58b049223f53bbadeb2bfd99ad328e86c621e keyloop.test.owner 136fafacef4d {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ✓ test/integration/booking-ordering.test.ts (2 tests) 2173ms
+stdout | test/integration/booking-restart.test.ts
+owned fixture 4e42c64140b85bada676838fb60f8e4c4036816c65b2cb4ea6289e68549432c7 keyloop.test.owner 136fafacef4d {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ✓ test/integration/booking-restart.test.ts (1 test) 2379ms
+   ✓ replays the stored response in a new process after the first client disconnected before commit 752ms
+stdout | test/integration/contention.test.ts
+owned fixture c706adcaec601814aa22ac768a7350e55f1d0f219d10a4ff5a6cb0170c5b0035 keyloop.test.owner 136fafacef4d {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ✓ test/integration/contention.test.ts (2 tests) 4499ms
+   ✓ bounded tenant admission, reader and other tenant progress, timeout with no checkout held by queued requests 2492ms
+   ✓ six process-wide writers across trusted tenants, twenty queued without clients 389ms
+ ✓ test/integration/startup-budget.test.ts (3 tests) 12057ms
+   ✓ bounded real PostgreSQL setup (3)
+     ✓ T0-SETUP a healthy setup finishes inside one budget through the final endpoint 1504ms
+     ✓ T0-SETUP a stalled setup fails inside the budget, logs safely and removes its own container 8437ms
+     ✓ T0-SETUP Compose smoke applies the same budget at command level and removes its project 2115ms
+ ✓ test/unit/capture.test.ts (5 tests) 810ms
+stdout | test/integration/booking.test.ts
+owned fixture c08ec607de21b32f4bbb254656dce7b671f93fb5eb8ccba05f0d1e12252f8cbb keyloop.test.owner 136fafacef4d {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ✓ test/integration/booking.test.ts (5 tests) 2476ms
+ ✓ test/unit/health.test.ts (3 tests) 135ms
+stdout | test/integration/appointment-revisions.test.ts
+owned fixture d260daad6f0f9ddbfb18279c8f264e10309e074d4a974480f5b10d43bced8c1e keyloop.test.owner 136fafacef4d {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+stdout | test/integration/appointment-revisions.test.ts > REVISION-BACKFILL migrates a real existing Confirmed v1 snapshot; rejects wrong and missing revision tuples by name
+SQL rejection 23503 outbox_revision_fk
+
+stdout | test/integration/appointment-revisions.test.ts > REVISION-BACKFILL migrates a real existing Confirmed v1 snapshot; rejects wrong and missing revision tuples by name
+SQL rejection 23503 outbox_revision_fk
+
+stdout | test/integration/appointment-revisions.test.ts > REVISION-BACKFILL migrates a real existing Confirmed v1 snapshot; rejects wrong and missing revision tuples by name
+SQL rejection 23503 outbox_revision_fk
+
+stdout | test/integration/appointment-revisions.test.ts > REVISION-BACKFILL migrates a real existing Confirmed v1 snapshot; rejects wrong and missing revision tuples by name
+SQL rejection 23503 outbox_revision_fk
+
+stdout | test/integration/appointment-revisions.test.ts > REVISION-BACKFILL refuses an unreconstructible historical confirmation
+SQL rejection 23503 outbox_revision_fk
+
+ ✓ test/integration/appointment-revisions.test.ts (2 tests) 1876ms
+stdout | test/integration/conflict-alternatives.test.ts
+owned fixture cb83761ec27dcaa38f75db2cce555e7a10d38e420a2c36f9f27b3b5dd1345679 keyloop.test.owner 136fafacef4d {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ✓ test/integration/conflict-alternatives.test.ts (1 test) 1830ms
+ ✓ test/unit/eslint-scope.test.ts (5 tests) 382ms
+   ✓ filesystem rule scope (Nho #42 2026-11-25) (5)
+     ✓ T0-F3 lint (eslint.config.mjs): src/** negative control - the rule still fires, without exception 335ms
+ ✓ test/unit/exceptions.test.ts (3 tests) 2ms
+stdout | test/integration/booking-race.test.ts
+owned fixture d7e20465f7ba62132d3444bab7da24135bc452bf9912f6d031bbcf1fc14d37f6 keyloop.test.owner 136fafacef4d {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+stdout | test/integration/booking-race.test.ts > RACE-DEMO records ten live POST results on a fresh one-pair fixture
+POST /appointments | 09:00 UTC | one bay and one technician
+Concurrent requests: 10
+HTTP statuses: 201  409  409  409  409  409  409  409  409  409
+201 confirmed: 1
+409 slot_unavailable: 9
+
+
+stdout | test/integration/booking-race.test.ts > RACE-DEMO records ten live POST results on a fresh one-pair fixture
+Independent SQL counts { appointments: 1, events: 1, keys: 1 }
+
+ ✓ test/integration/booking-race.test.ts (2 tests) 2402ms
+   ✓ N10 distinct vehicles and keys contest one pair, one committed appointment and event 406ms
+   ✓ RACE-DEMO records ten live POST results on a fresh one-pair fixture 376ms
+stdout | test/integration/outbox.test.ts
+owned fixture 1c5dff8e5666cfcf59965f7ff52ad073f9ffba8a7eaace8b5e1d02db2c31bd95 keyloop.test.owner 136fafacef4d {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ✓ test/integration/outbox.test.ts (2 tests) 1951ms
+ ✓ test/unit/shutdown.test.ts (3 tests) 4ms
+ ✓ test/unit/gh-expr.test.ts (3 tests) 2ms
+stdout | test/integration/lifecycle-demo.test.ts
+owned fixture 9c4d617421995cfce1b89d6a43d69d1b80819bca31b03d6f0b392038d2bf242b keyloop.test.owner 136fafacef4d {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+stdout | test/integration/lifecycle-demo.test.ts > LIFECYCLE-DEMO records live cancel and verifies committed cardinality
+POST /appointments 201
+GET /appointments/b2203a5f-d7fd-42e2-b04c-560a24919f58 200
+confirmed v1 2026-12-01T09:00:00.000Z 2026-12-01T10:00:00.000Z
+POST /appointments/b2203a5f-d7fd-42e2-b04c-560a24919f58/cancel 200
+POST /appointments/b2203a5f-d7fd-42e2-b04c-560a24919f58/cancel 200
+GET /appointments/b2203a5f-d7fd-42e2-b04c-560a24919f58 200
+cancelled v2 2026-12-01T09:00:00.000Z 2026-12-01T10:00:00.000Z
+POST /appointments 201
+Rebooked 0308d5da-a93a-40f5-b19c-66e359794ab7
+
+
+stdout | test/integration/lifecycle-demo.test.ts > LIFECYCLE-DEMO records live cancel and verifies committed cardinality
+Committed revision snapshots [
+  {
+    version: 1,
+    status: 'confirmed',
+    start_at: 2026-12-01T09:00:00.000Z,
+    end_at: 2026-12-01T10:00:00.000Z
+  },
+  {
+    version: 1,
+    status: 'confirmed',
+    start_at: 2026-12-01T09:00:00.000Z,
+    end_at: 2026-12-01T10:00:00.000Z
+  },
+  {
+    version: 2,
+    status: 'cancelled',
+    start_at: 2026-12-01T09:00:00.000Z,
+    end_at: 2026-12-01T10:00:00.000Z
+  }
+]
+
+stdout | test/integration/lifecycle-demo.test.ts > LIFECYCLE-DEMO records live reschedule and verifies committed cardinality
+POST /appointments 201
+GET /appointments/3930ae15-0ecf-4bea-806e-b4789cabbc45 200
+confirmed v1 2026-12-01T09:00:00.000Z 2026-12-01T10:00:00.000Z
+POST /appointments/3930ae15-0ecf-4bea-806e-b4789cabbc45/reschedule 200
+POST /appointments/3930ae15-0ecf-4bea-806e-b4789cabbc45/reschedule 200
+GET /appointments/3930ae15-0ecf-4bea-806e-b4789cabbc45 200
+confirmed v2 2026-12-01T11:00:00.000Z 2026-12-01T12:00:00.000Z
+Move replay returned the original receipt
+
+
+stdout | test/integration/lifecycle-demo.test.ts > LIFECYCLE-DEMO records live reschedule and verifies committed cardinality
+Committed revision snapshots [
+  {
+    version: 1,
+    status: 'confirmed',
+    start_at: 2026-12-01T09:00:00.000Z,
+    end_at: 2026-12-01T10:00:00.000Z
+  },
+  {
+    version: 2,
+    status: 'confirmed',
+    start_at: 2026-12-01T11:00:00.000Z,
+    end_at: 2026-12-01T12:00:00.000Z
+  }
+]
+
+ ✓ test/integration/lifecycle-demo.test.ts (2 tests) 2273ms
+   ✓ LIFECYCLE-DEMO records live cancel and verifies committed cardinality 397ms
+   ✓ LIFECYCLE-DEMO records live reschedule and verifies committed cardinality 354ms
+ ✓ test/unit/images.test.ts (3 tests) 2ms
+stdout | test/integration/idempotency.test.ts
+owned fixture bb8d712adbd0b39b0009918717956c422a1c75b73b2d249013bd70a68649ef81 keyloop.test.owner 136fafacef4d {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ✓ test/integration/idempotency.test.ts (2 tests) 1969ms
+stdout | test/integration/booking-maintenance.test.ts
+owned fixture 39c9a0a5c777df194adb9be701ba0d591b0d537b71baff0fcb36cbc73a3ec991 keyloop.test.owner 136fafacef4d {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ✓ test/integration/booking-maintenance.test.ts (1 test) 1786ms
+ ✓ test/unit/config.test.ts (2 tests) 2ms
+stdout | test/integration/idempotency-retention.test.ts
+owned fixture ae0348ec00dfe349bdb0f3bd933eaa408d66aab9b4e57c417a8156f284c5ae44 keyloop.test.owner 136fafacef4d {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ✓ test/integration/idempotency-retention.test.ts (1 test) 1802ms
+stdout | test/integration/booking-allocation.test.ts
+owned fixture d8ec879cc560fd5a797f40ee59f5c30b352ece1cdea602ad6971750b1bba3324 keyloop.test.owner 136fafacef4d {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ✓ test/integration/booking-allocation.test.ts (2 tests) 1936ms
+ ✓ test/unit/booking-maintenance.test.ts (1 test) 3ms
+stdout | test/integration/booking-vehicle.test.ts
+owned fixture 5a4f26ea78324a0c9f8898c3522ca50d94945ba5d0a4b194a7d406a3b0eb03f0 keyloop.test.owner 136fafacef4d {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ✓ test/integration/booking-vehicle.test.ts (1 test) 1843ms
+ ✓ test/unit/booking-admission.test.ts (1 test) 1ms
+ ✓ test/unit/nonempty.test.ts (1 test) 364ms
+   ✓ empty selections are failures (1)
+     ✓ T0-10 a -t filter that matches nothing exits nonzero 363ms
+stdout | test/integration/vehicle-constraints.test.ts
+owned fixture 73efb05813d330a9d24ca7fc6e7a39b98e6a2e9aaa432a6dfbc13dd55d312dd0 keyloop.test.owner 136fafacef4d {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+stdout | test/integration/vehicle-constraints.test.ts > VEHICLE-OVERLAP equal
+SQL rejection 23P01 appt_vehicle_no_overlap
+
+stdout | test/integration/vehicle-constraints.test.ts > VEHICLE-OVERLAP partial
+SQL rejection 23P01 appt_vehicle_no_overlap
+
+stdout | test/integration/vehicle-constraints.test.ts > VEHICLE-OVERLAP contained
+SQL rejection 23P01 appt_vehicle_no_overlap
+
+stdout | test/integration/vehicle-constraints.test.ts > VEHICLE-OVERLAP containing
+SQL rejection 23P01 appt_vehicle_no_overlap
+
+stdout | test/integration/vehicle-constraints.test.ts > VEHICLE-OVERLAP move
+SQL rejection 23P01 appt_vehicle_no_overlap
+
+stdout | test/integration/vehicle-constraints.test.ts > VEHICLE-OVERLAP restore cancelled
+SQL rejection 23P01 appt_vehicle_no_overlap
+
+stdout | test/integration/vehicle-constraints.test.ts > VEHICLE-OVERLAP immediate
+SQL rejection 23P01 appt_vehicle_no_overlap
+
+ ✓ test/integration/vehicle-constraints.test.ts (10 tests) 2825ms
+
+ Test Files  52 passed (52)
+      Tests  399 passed (399)
+   Start at  14:47:37
+   Duration  160.72s (tests 96%, import 3%)
+
+
+> keyloop-service-scheduler@0.0.0 build
+> tsc -p tsconfig.build.json
+
+
+> keyloop-service-scheduler@0.0.0 check:bootstrap
+> node tools/delivery/check-bootstrap.mjs all
+
+check-bootstrap runtime: OK
+check-bootstrap agents: OK
+check-bootstrap compose: OK
+check-bootstrap tooling: OK
+check-bootstrap commits: OK
+check-bootstrap semgrep: OK
+check-bootstrap exceptions: OK
+check-bootstrap security-rules: OK
+check-bootstrap codeql: OK
+check-bootstrap security-adr: OK
+check-bootstrap preload-plan: OK
+check-bootstrap delivery: OK
+
+> keyloop-service-scheduler@0.0.0 check:boundaries
+> node tools/delivery/check-boundaries.mjs
+
+check-boundaries src: OK
+
+> keyloop-service-scheduler@0.0.0 docs:check
+> node tools/delivery/check-docs.mjs T1
+
+docs:check T1: OK
+
+> keyloop-service-scheduler@0.0.0 docs:check
+> node tools/delivery/check-docs.mjs T2
+
+docs:check T2: OK
+T1 wiring: OK
+
+> keyloop-service-scheduler@0.0.0 security
+> npm run security:semgrep && npm run security:audit && npm run security:osv && npm run security:eslint
+
+
+> keyloop-service-scheduler@0.0.0 security:semgrep
+> node tools/delivery/security/semgrep.mjs
+
+semgrep: clean with semgrep 1.187.0, packs p/typescript, p/nodejs, p/owasp-top-ten
+
+> keyloop-service-scheduler@0.0.0 security:audit
+> node tools/delivery/security/audit.mjs
+
+npm-audit: clean at --audit-level=high --include=dev (0 excepted); raw status 0
+
+> keyloop-service-scheduler@0.0.0 security:osv
+> node tools/delivery/security/osv.mjs
+
+osv: clean (0 excepted); raw status 0
+
+> keyloop-service-scheduler@0.0.0 security:eslint
+> node tools/delivery/security/eslint.mjs
+
+eslint-security: clean (all reviewed rules at error, --max-warnings=0)
+
+> keyloop-service-scheduler@0.0.0 smoke:t0
+> node scripts/smoke-t0.mjs
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+database: SQL ready after 1 attempt(s), 14 ms: {"value":1,"version":"PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit"}
+server listening on 127.0.0.1:53441 (PORT=0, learned from the ready message)
+GET /healthz -> 200 {"status":"ok"}
+GET /readyz  -> 200 {"status":"ready"}
+server exited code=0 signal=null after 3 ms
+smoke:t0 OK
+---
+exit status: 0
