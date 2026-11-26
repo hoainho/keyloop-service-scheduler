@@ -30,10 +30,20 @@ The manual entrypoint and media checks had [five failing assertions](native-tool
 
 The [synthetic tooling receipt](native-tool-probe.txt) records the native header, echo command, full decode, measured duration, byte count and MP4 SHA-256. The scratch tape SHA-256 was `408cb7642bfac76dbf7b5c6c8f32b8b506a2264338a98e1f6962a86889246662`. A separate ffprobe frame count read 70 frames. The live availability recording remains due after T2 integration.
 
+## Dealership calendar and generated properties
+
+The local branch continues from `973f6004439e5513a1653f0b5ea7bdf90623b58d`. Its [fresh preflight](calendar-preflight.txt) passed 99 unit tests, types, build and boundaries. Separately, a clean scratch checkout of accepted T0 `93ffefcfcc2117e0461c9815cec45f069ad77e5b` passed the [same scoped checks](calendar-accepted-t0.txt) after a fresh install. An earlier scratch archive lacked Git metadata, and a subsequent capture-root override changed the outside-root test's setup. The recorded checkout run used the repository's default capture root.
+
+Production uses `@js-temporal/polyfill@0.5.1` on Node 22.22.3. Generated tests use the dev dependency `fast-check@4.10.3`, the latest stable version old enough for the repository's seven-day minimum at this checkpoint. The lockfile adds these packages, `jsbi@4.3.2` and `pure-rand@8.4.2`. The application owns the calendar port. Its adapter validates all seven catalog weekdays, maps local day bounds to UTC independently, rejects ambiguous or nonexistent configured endpoints (including 1440), and formats exact instants as UTC. Dates with a skipped midnight use their first actual instant as the day start. A wholly skipped requested date is invalid.
+
+London fixtures cover 23- and 25-hour days. Lord Howe fixtures cover 23.5- and 24.5-hour days. Fast-check seed `42047` exercises invalid boundaries in each gap and fold. Seed `314159` compares valid endpoints against independently specified offsets. Seed `470042` compares the complete slot grid to a minute-by-minute feasibility oracle with generated occupied bays and technicians, including unqualified technicians. Seed `20260407` tests adjacent busy intervals and an injected clock one nanosecond past a grid start.
+
+Run `node_modules/.bin/vitest run test/unit/calendar.test.ts --reporter=verbose --reporter=./test/helpers/require-executed-reporter.mjs`. The red adapter returned zero day bounds, empty openings and an empty UTC string. All 17 tests failed before implementation. A test-only type annotation was corrected after the initial green. Both [final red](calendar-red.txt) and [final green](calendar-green.txt) used the identical corrected file, SHA-256 `e4ee639bd84820025a974aef8316fd7dade14abda65980503e8f22e219de60ae`. The implementation commit is `ba99d5d49a0e278550b69b7c75cf89362ba11dd3`. [Scoped checkpoint output](calendar-checkpoint.txt)
+
 ## Coordinated T2 integration
 
 - Verify guarded T0 and the eventual T2 head, run and record the full inherited baseline, then rebase the local core onto that T2 head.
-- Add the real Temporal/IANA adapter and application port. Exercise London and Lord Howe gaps, folds, short and long days, elapsed durations and UTC round trips. Integrate seeded fast-check tests and ADR 0005 evidence. `npm ls fast-check --all` returned an empty tree on this T0 base.
+- Connect the snapshot use case to the calendar port and link the rebased DST/property evidence from ADR 0005.
 - Implement and exercise the advisory GET and PostgreSQL repeatable-read, read-only snapshot barrier. Run unit and integration suites, the full verification gate and the measured Stryker pilot.
 - Exercise the live API demo script and record and decode its bounded availability clip with the native capture tool. Publish one T3 PR after the coordinated transition.
 
