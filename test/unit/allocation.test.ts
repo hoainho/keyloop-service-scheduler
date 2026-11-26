@@ -113,3 +113,9 @@ describe('allocation within one dealership snapshot', () => {
     }
   });
 });
+
+it('SCARCE-SKILL-CATALOG replaces a free generalist seen before a free specialist', () => {
+  const resources = fleet(['oil', 'inspection'], ['oil']);
+  const generalistFirst = { ...resources, technicians: [...resources.technicians].reverse() };
+  expect(allocatePair(generalistFirst, 'oil', oil)).toEqual({ bayId: bay1, technicianId: b });
+});

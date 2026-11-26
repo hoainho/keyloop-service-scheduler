@@ -1,9 +1,12 @@
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import { buildApp } from '../../src/app.js';
 import { createApplicationPool } from '../../src/adapters/postgres.js';
 import { book, ids, stamp, suite } from '../helpers/schema-fixture.js';
 
 const f = suite();
+type Offers = { timeZone: string; slots: { startAt: string; endAt: string }[] };
 const date = '2026-12-01';
 const route = (day = date, service = ids.S60, dealer = ids.D1) =>
   '/dealerships/' + dealer + '/availability?serviceTypeId=' + service + '&date=' + day;
@@ -35,7 +38,7 @@ const get = (path = route()) => fetch(base + path, { headers: { 'x-dealership-id
 async function body(path = route()) {
   const response = await get(path);
   expect(response.status).toBe(200);
-  return response.json();
+  return response.json() as Promise<Offers>;
 }
 async function hours(weekday: string, open: number, close: number, zone = 'Europe/London') {
   await f.c.query(
@@ -113,7 +116,7 @@ async function problem(path: string, status: number) {
   const response = await get(path);
   expect(response.status).toBe(status);
   expect(response.headers.get('content-type')).toMatch(/^application\/problem\+json/);
-  const doc = await response.json();
+  const doc = (await response.json()) as Record<string, unknown>;
   expect(doc).toEqual({
     type: expect.any(String),
     title: expect.any(String),
@@ -147,6 +150,23 @@ it('AVAILABILITY-SCOPE rejects malformed inputs, denies tenant overrides and hid
   });
 });
 
+async function lockedReader(reader: number, settled: () => boolean) {
+  const limit = performance.now() + 3500;
+  let blocked = false;
+  while (!settled() && performance.now() < limit) {
+    const locks = await f.c.query(
+      'SELECT pg_backend_pid() = ANY(pg_blocking_pids($1)) AS blocked',
+      [reader],
+    );
+    if (locks.rows[0].blocked) {
+      blocked = true;
+      break;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 10));
+  }
+  expect(blocked, 'reader reached the occupancy barrier on its own backend').toBe(true);
+}
+
 it('AVAILABILITY-SNAPSHOT returns one catalog and occupancy generation across a committed writer', async () => {
   await hours('tue', 540, 720);
   await oneTechnician();
@@ -161,27 +181,14 @@ it('AVAILABILITY-SNAPSHOT returns one catalog and occupancy generation across a 
     reply = get().finally(() => {
       settled = true;
     });
-    const limit = performance.now() + 3500;
-    let blocked = false;
-    while (!settled && performance.now() < limit) {
-      const locks = await f.c.query(
-        'SELECT pg_backend_pid() = ANY(pg_blocking_pids($1)) AS blocked',
-        [reader],
-      );
-      if (locks.rows[0].blocked) {
-        blocked = true;
-        break;
-      }
-      await new Promise((resolve) => setTimeout(resolve, 10));
-    }
-    expect(blocked, 'reader reached the occupancy barrier on its own backend').toBe(true);
+    await lockedReader(reader, () => settled);
     console.log('observed occupancy lock', { reader, writer });
     await hours('tue', 660, 720);
     await book(f.c);
     await f.c.query('COMMIT');
     const first = await reply;
     expect(first.status).toBe(200);
-    expect((await first.json()).slots).toEqual(slots(9, 10, 11));
+    expect(((await first.json()) as Offers).slots).toEqual(slots(9, 10, 11));
     expect((await body()).slots).toEqual(slots(11));
   } finally {
     await f.c.query('ROLLBACK');
@@ -229,4 +236,74 @@ it('AVAILABILITY-POOL bounds checkout and removes the waiter when all ten sessio
     for (const client of held) client.release();
   }
   expect((await body()).slots).toHaveLength(8);
+});
+
+it('AVAILABILITY-INTERNAL conceals unexpected SQL faults with a sanitized 500', async () => {
+  await f.c.query(`ALTER TABLE service_types RENAME TO services_data;
+    CREATE VIEW service_types AS SELECT id, dealership_id, minutes/(minutes-minutes) AS minutes FROM services_data`);
+  await problem(route(), 500);
+});
+it('AVAILABILITY-DEMO presents the actual open oil grid, occupied inspection technician and closed Saturday', async () => {
+  await f.c.query('DELETE FROM technician_skills WHERE service_type_id=$1 AND technician_id<>$2', [
+    ids.S30,
+    ids.T11,
+  ]);
+  await book(f.c);
+  const exec = promisify(execFile);
+  for (const [scenario, count, first] of [
+    ['oil', 8, stamp('09:00')],
+    ['inspection', 14, stamp('10:00')],
+    ['saturday', 0, 'Closed day'],
+  ] as const) {
+    const { stdout } = await exec(process.execPath, ['scripts/demo-availability.mjs', scenario], {
+      env: { ...process.env, API_URL: base },
+    });
+    expect(stdout).toContain('HTTP 200');
+    expect(stdout).toContain(count + ' slots');
+    expect(stdout).toContain(first);
+    console.log(stdout.trim());
+  }
+  const output = process.env.KEYLOOP_T3_RECORD_TO;
+  if (output) {
+    const { stdout, stderr } = await exec(
+      'python3',
+      ['tools/media/capture_terminal.py', 'docs/evidence/T3/availability.tape', output],
+      { env: { ...process.env, API_URL: base }, timeout: 150_000 },
+    );
+    console.log(stdout, stderr);
+  }
+}, 180_000);
+
+it('AVAILABILITY-DISCONNECT returns 503 after the checked-out reader loses its database connection', async () => {
+  const reader = Number((await pool.query('SELECT pg_backend_pid() AS pid')).rows[0].pid);
+  await f.c.query('BEGIN');
+  let pending: Promise<Response> | undefined;
+  try {
+    await f.c.query('LOCK TABLE appointments IN ACCESS EXCLUSIVE MODE');
+    let done = false;
+    pending = get().finally(() => {
+      done = true;
+    });
+    await lockedReader(reader, () => done);
+    expect(
+      (await f.c.query('SELECT pg_terminate_backend($1) AS terminated', [reader])).rows,
+    ).toEqual([{ terminated: true }]);
+    expect((await pending).status).toBe(503);
+  } finally {
+    await f.c.query('ROLLBACK');
+    await pending;
+  }
+  expect((await body()).slots).toHaveLength(8);
+});
+
+it('AVAILABILITY-TENANT reads only local confirmed occupancy when another dealership books the same instant', async () => {
+  await book(f.c, {
+    dealership_id: ids.D2,
+    customer_id: ids.C21,
+    vehicle_id: ids.V21,
+    service_type_id: ids.S260,
+    technician_id: ids.T21,
+    bay_id: ids.B21,
+  });
+  expect((await body()).slots).toEqual(slots(9, 10, 11, 12, 13, 14, 15, 16));
 });
