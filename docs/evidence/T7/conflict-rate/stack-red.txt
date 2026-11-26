@@ -1,0 +1,38 @@
+utc: 2026-11-26T08:55:09.257Z
+cwd: <repo>
+base: 20b91cbed4173eafb1b12b05ce6ee11d81861553
+head: 20b91cbed4173eafb1b12b05ce6ee11d81861553 (worktree dirty: 4 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm run observability:check
+---
+
+> keyloop-service-scheduler@0.0.0 observability:check
+> node tools/delivery/check-observability.mjs
+
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: dashboard must use the tested booking fraction
++ actual - expected
+
++ 'keyloop_booking_conflicts_total'
+- 'sum(rate(keyloop_booking_conflicts_total[1m])) / (sum(rate(keyloop_booking_requests_total[1m])) > 0)'
+
+    at file://<repo>/tools/delivery/check-observability.mjs:103:8
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'keyloop_booking_conflicts_total',
+  expected: 'sum(rate(keyloop_booking_conflicts_total[1m])) / (sum(rate(keyloop_booking_requests_total[1m])) > 0)',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.22.3
+---
+exit status: 1

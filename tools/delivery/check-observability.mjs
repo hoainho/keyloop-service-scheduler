@@ -94,6 +94,17 @@ assert.ok(
     (ds) => ds.uid === 'keyloop-prometheus' && ds.url === 'http://prometheus:9090',
   ),
 );
+const conflictPanel = dashboard.panels.find((p) =>
+  p.targets.some((t) => t.expr.includes('keyloop_booking_conflicts_total')),
+);
+const fractionFixture = yaml(folder + '/alert-tests.yml').tests.find((t) =>
+  t.name.startsWith('Booking fraction'),
+);
+assert.equal(
+  conflictPanel?.targets[0].expr,
+  fractionFixture.promql_expr_test[0].expr,
+  'dashboard must use the tested booking fraction',
+);
 const expressions = dashboard.panels.flatMap((p) => p.targets.map((t) => t.expr)).join('\n');
 for (const term of [
   'keyloop_http_requests_total',

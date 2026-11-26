@@ -107,3 +107,26 @@ it('T7-METRICS observes committed creation, replay, conflict and durable backlog
     await s.close();
   }
 });
+
+it('T7-CONFLICT-RATE counts completed booking posts and excludes reads of the same route', async () => {
+  const app = await server(f.db.url);
+  const scrape = async () =>
+    (await fetch('http://127.0.0.1:' + app.ready.metricsPort + '/metrics')).text();
+  try {
+    expect(
+      (await fetch(app.url + '/appointments', { headers: { authorization: bearer() } })).status,
+    ).toBe(200);
+    for (const [key, status, posts, conflicts] of [
+      ['create', 201, 1, 0],
+      ['create', 201, 2, 0],
+      ['conflict', 409, 3, 1],
+    ] as const) {
+      expect((await f.post(future, key, app.url)).status).toBe(status);
+      const samples = (await scrape()).split('\n');
+      expect(samples).toContain('keyloop_booking_requests_total ' + posts);
+      expect(samples).toContain('keyloop_booking_conflicts_total ' + conflicts);
+    }
+  } finally {
+    await app.close();
+  }
+});
