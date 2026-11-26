@@ -1,0 +1,32 @@
+# T4 booking integration checklist
+
+This early slice accepts the five string fields of an already-parsed booking and a single string key. `prepareBooking` accepts trusted dealership and subject as a separate argument. The returned body has lowercase UUIDs and a UTC whole-minute start in four-digit RFC3339 format. The namespace returns the canonical trusted dealership, exact subject, operation `book` and verbatim key as four separate values. The SHA-256 hex digest covers the UTF-8 JSON array `["book", customerId, vehicleId, dealershipId, serviceTypeId, startAt]` in that order. Booking creates a new object and has no expected version. A future reschedule needs its own operation, source appointment ID and expected version in addition to its canonical fields.
+
+## Local evidence
+
+- [Inherited preflight](inherited-green.txt) ran on clean T0 `93ffefc` with Node 22.22.3 and the labelled alternate PG16 mode.
+- [Request red](request-red.txt) exercised a callable pass-through that returned the original fields and trusted scope and hashed the raw JSON object. Seven of eight tests failed on UUIDs, instants, keys, digest and scope.
+- [Field and tenant control](field-and-tenant-control-red.txt) removed the vehicle from the digest and bypassed the tenant equality check. Three tests failed, including the distinct-payload test that passed against raw JSON.
+- [Request green](request-green.txt) ran the same command with both controls restored. All eight tests passed. Test file SHA-256 throughout was `c4523444cf40f38ca2b1e8e06ed52a331355c5c1ccb36cc8ff1e31215037c051`.
+- [Full verification](verify.txt) passed all 125 tests in 24 files, build, boundary and security checks, and the T0 smoke on the local alternate PG16 image with Ryuk off.
+
+## Pending transport cases
+
+T0 has no direct Zod dependency. After rebasing on verified T3, connect its actual strict transport parser and problem mapper. Run these through the real route, with a checkout counter for all 400/403 cases.
+
+- Accept exactly customerId, vehicleId, dealershipId, serviceTypeId and startAt. Reject absent fields, non-string values, null, arrays, malformed JSON and every extra property, including tenant, subject, operation, key, bayId, technicianId, expectedVersion and appointmentId. Reject unknown fields even when all required fields are valid.
+- Require a single Idempotency-Key header. Test missing, repeated and non-string keys at the transport boundary. A single key may contain any printable ASCII character, including a comma. Distinguish duplicated headers before HTTP coalescing. Verify the parsed key against the 1–128 character bounds.
+- Supply scope from the trusted fixture, later the verified JWT. A requested dealership mismatch gives 403 before admission, checkout or replay. Malformed input gives 400. Map the typed error codes to the T3 problem response and assert safe detail, instance and requestId. Exercise invalid UUID, invalid calendar date, offset-free input and sub-minute input with zero checkouts.
+
+## Pending real PostgreSQL and HTTP evidence
+
+- [ ] Run the approved T2 migrations on PG16. Add the T4 key table through a new migration. Key by all four namespace columns. On a single client begin explicit READ COMMITTED, confirm tenant existence, reserve the key and resolve a racing committed row in a subsequent statement. An RR role default plus in-transaction `SHOW transaction_isolation` must still yield RC.
+- [ ] Replay the original 201, Location and body before scheduling/time rechecks. Race ten equal requests for one appointment/event, change the hash for a 409 with empty alternatives, isolate subjects/tenants, and test a waiting creator after rollback. Reconnect after lost response. Replay lasts 24 h from creation, including after appointment changes. Test expired replacement before the tenant lock, bounded pruning with SKIP LOCKED (500 rows/batch, 2 s/run), and retention of active keys.
+- [ ] Acquire the dealership mutex with `FOR NO KEY UPDATE` before reading authoritative occupancy. Use two clients, deterministic barriers and `pg_blocking_pids` to show the waiter sees the first commit with zero internal exclusion retries. Run the RC, mutex-removal and pre-lock occupancy controls. Prove an FK KEY SHARE insert progresses while the mutex is held and the FOR UPDATE control blocks.
+- [ ] Recheck scoped catalog/ownership, injected time, hours, skills and whole-duration vehicle/resource occupancy after the lock. Vehicle conflict takes precedence. Use the T3 allocator for the lowest free bay UUID and least-flexible eligible tech, then tech UUID. Exercise scarce-skill allocation in both request orders and distinguish vehicle overlap from exhausted pairs.
+- [ ] In one transaction persist appointment, one version-1 AppointmentConfirmed and scoped response. With an uppercase ID factory, assert exactly the returned canonical appointmentId in the v1 payload. Observe committed rows from a separate connection, force a failure between writes, and verify rollback of all three. Protect each bay, tech and vehicle exclusion against a direct SQL writer.
+- [ ] Retry the entire transaction for external 23P01 or 40P01, at most three attempts within the 4 s mutation budget. Prove an external writer causes a fresh occupancy read after rollback. Admission/acquisition/lock timeout, unexpected 40001 or exhausted infrastructure budget gives 503. A ten-writer one-pair race with distinct keys/vehicles gives one 201 and nine slot conflicts.
+- [ ] After capacity/vehicle rollback take a fresh read-only REPEATABLE READ snapshot. Change occupancy between rollback and scan. Return at most three nonoverlapping duration-grid alternatives across at most seven local dates, filtering known vehicle occupancy, with asOf/searchThrough. Completed empty scan returns an empty list. Failed/expired 1 s alternative scan returns 503.
+- [ ] Exercise tenant then global admission before checkout (two writers per dealership, six globally, twenty queued process-wide, FIFO per tenant). Prove queued writers hold zero clients, another tenant and readers make progress, permits release on errors, overflow gives 503 with Retry-After, and lock timeout is capped at 2 s and by remaining budget. Keep readiness on its isolated pool.
+
+Sources in Git are the T4 transaction/error contract at `746e1e3`, the approved T2 schema at `45cbf2d` and the existing pure allocator at `973f600`. The checks above require the integrated successor. The only PostgreSQL checks exercised on this base are inherited T0 checks.
