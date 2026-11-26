@@ -1,0 +1,21 @@
+utc: 2026-11-26T09:49:01.596Z
+cwd: <repo>
+base: 3592142e62ad8ad1572f44f1b4b1c4dc4704b81d
+head: 8fbec796e01537db06bc7dcc036ce5f8038f7ea6 (worktree dirty: 16 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm run security:osv -- --target tools/mutation
+---
+
+> keyloop-service-scheduler@0.0.0 security:osv
+> node tools/delivery/security/osv.mjs --target tools/mutation
+
+FINDING advisory=GHSA-g3hv-75wg-m249 aliases=CVE-2026-118764 package=minimatch@10.2.6
+FINDING advisory=GHSA-4mjr-xmp4-gh2g aliases=CVE-2026-82417 package=qs@6.15.1
+FINDING advisory=GHSA-6pq8-jhm2-2vcw aliases=CVE-2026-110816 package=qs@6.15.1
+FINDING advisory=GHSA-q8mj-m7cp-5q26 aliases=CVE-2026-8723 package=qs@6.15.1
+FINDING advisory=GHSA-x5fp-wj9c-mxmx aliases=CVE-2026-82562 package=qs@6.15.1
+FINDINGS (osv): 5 unexcepted vulnerability(ies); raw report reports/security/osv.fixture.json
+---
+exit status: 1

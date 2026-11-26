@@ -1,0 +1,34 @@
+utc: 2026-11-26T09:48:05.528Z
+cwd: <repo>
+base: 3592142e62ad8ad1572f44f1b4b1c4dc4704b81d
+head: 8fbec796e01537db06bc7dcc036ce5f8038f7ea6 (worktree dirty: 16 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm run mutation:check
+---
+
+> keyloop-service-scheduler@0.0.0 mutation:check
+> node tools/delivery/domain-mutation.mjs check
+
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: unacceptable mutant status Timeout
+    at checkReport (file://<repo>/tools/delivery/domain-report.mjs:26:14)
+    at file://<repo>/tools/delivery/domain-mutation.mjs:31:3
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.22.3
+---
+exit status: 1

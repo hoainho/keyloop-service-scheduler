@@ -36,7 +36,9 @@
     "db:seed": "node scripts/db.mjs seed",
     "observability:check": "node tools/delivery/check-observability.mjs",
     "load:local": "node scripts/load/run.mjs",
-    "mutation:sql": "node tools/delivery/sql-controls.mjs"
+    "mutation:sql": "node tools/delivery/sql-controls.mjs",
+    "test:mutation": "node tools/delivery/domain-mutation.mjs run",
+    "mutation:check": "node tools/delivery/domain-mutation.mjs check"
   },
   "license": "UNLICENSED",
   "dependencies": {

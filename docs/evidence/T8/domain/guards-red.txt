@@ -1,0 +1,48 @@
+utc: 2026-11-26T09:49:58.714Z
+cwd: <repo>
+base: 3592142e62ad8ad1572f44f1b4b1c4dc4704b81d
+head: 8fbec796e01537db06bc7dcc036ce5f8038f7ea6 (worktree dirty: 18 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node_modules/.bin/vitest run test/unit/domain-report.test.ts
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+ ❯ test/unit/domain-report.test.ts (4 tests | 1 failed) 6ms
+   ✓ DOMAIN refuses a missing domain file even when all reported mutants died 3ms
+   ✓ DOMAIN refuses a run with a timed-out mutant 0ms
+   ✓ DOMAIN refuses empty mutation results even with matching source text 0ms
+   × DOMAIN rejects a truncated HTML artifact containing the report name 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/unit/domain-report.test.ts > DOMAIN rejects a truncated HTML artifact containing the report name
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ test/unit/domain-report.test.ts:39:39
+     37|     writeFileSync(join(dir,'mutation.html'),'<html><mutation-test-repo…
+     38|     writeFileSync(join(dir,'mutation.json'),'{}');
+     39|     expect(()=>readDomainReport(dir)).toThrow(/HTML report/);
+       |                                       ^
+     40|   } finally { rmSync(dir,{recursive:true,force:true}); }
+     41| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  16:49:59
+   Duration  361ms (transform 46%, tests 24%, import 21%, worker 8%)
+
+---
+exit status: 1

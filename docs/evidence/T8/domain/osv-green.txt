@@ -1,0 +1,16 @@
+utc: 2026-11-26T09:49:30.315Z
+cwd: <repo>
+base: 3592142e62ad8ad1572f44f1b4b1c4dc4704b81d
+head: 8fbec796e01537db06bc7dcc036ce5f8038f7ea6 (worktree dirty: 18 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm run security:osv -- --target tools/mutation
+---
+
+> keyloop-service-scheduler@0.0.0 security:osv
+> node tools/delivery/security/osv.mjs --target tools/mutation
+
+osv: clean (0 excepted); raw status 0
+---
+exit status: 0
