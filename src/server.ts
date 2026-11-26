@@ -13,7 +13,8 @@ import {
 import { ConfigError, loadConfig } from './config.js';
 import { createShutdown } from './lifecycle.js';
 
-const DRAIN_DEADLINE_MS = 5_000;
+// Leave half a second for process exit within the external five-second deadline.
+const MAX_DRAIN_MS = 4500;
 
 function emit(record: Record<string, unknown>): void {
   process.stdout.write(`${JSON.stringify(record)}\n`);
@@ -21,8 +22,12 @@ function emit(record: Record<string, unknown>): void {
 
 async function main(): Promise<void> {
   let config;
+  let graceMs;
   try {
     config = loadConfig(process.env);
+    graceMs = Number(process.env.SHUTDOWN_GRACE_MS ?? MAX_DRAIN_MS);
+    if (!Number.isInteger(graceMs) || graceMs <= 0 || graceMs > MAX_DRAIN_MS)
+      throw new ConfigError('SHUTDOWN_GRACE_MS must be an integer between 1 and 4500');
   } catch (error) {
     const message = error instanceof ConfigError ? error.message : 'invalid configuration';
     process.stderr.write(`configuration error: ${message}\n`);
@@ -65,9 +70,18 @@ async function main(): Promise<void> {
   const initialMaintenance = maintainKeys();
   const stopMaintenance = startKeyMaintenance(maintainKeys, initialMaintenance);
   const shutdown = createShutdown({
-    timeoutMs: DRAIN_DEADLINE_MS,
+    timeoutMs: graceMs,
     steps: [
-      { name: 'http', run: () => app.close() },
+      {
+        name: 'http',
+        run: () => {
+          // Node closes idle sockets at close() entry. An active reply may finish later.
+          // Retire its keep-alive socket promptly after the response has flushed.
+          app.server.keepAliveTimeout = 1;
+          app.server.keepAliveTimeoutBuffer = 0;
+          return app.close();
+        },
+      },
       ...(manager ? [{ name: 'management', run: () => manager.close() }] : []),
       { name: 'idempotency_maintenance', run: stopMaintenance },
       { name: 'pools', run: () => Promise.all([applicationPool.end(), readinessPool.end()]) },

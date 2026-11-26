@@ -23,3 +23,9 @@ The 300-second ordinary phase returned 6,000 availability successes and 1,501 ne
 Removing technician qualifications caused 1,501 booking conflicts and zero successes. Both the 30-second and 300-second phases exited 99 with identical thresholds. The first run also found a reserved SQL alias in the reconciliation query. [Corrected negative](LOAD-red.txt) · [First attempt](LOAD-first-attempt.txt)
 
 The [SQL omission controls](sql/) killed all ten approved omissions at the intended assertion and passed the identical tests after restoration. These real PostgreSQL results are separate from the pending domain mutation score.
+
+## PostgreSQL outage and SIGTERM
+
+The [initial run](resilience-initial.txt) passed outage/recovery but both drains exceeded five seconds. The next test revision preserved the original timing and durable assertions and recorded the blocked statement age, HTTP status, shutdown step and returned appointment identity. With this revision the [unchanged T7 server](DRAIN-red.txt) returned 201 on release but waited on the HTTP close step until 5,013 ms. The lock was released at 63 ms, within the transaction's two-second SQL lock budget. The expiry control returned 503 when the database lock timed out before the old process deadline.
+
+Closing connections that become idle after the final response and reserving 500 ms for process exit changes only the shutdown path. The process defaults to a 4,500 ms internal grace period. A positive integer `SHUTDOWN_GRACE_MS` can shorten it. Under a 750 ms grace, release returned 201 and exited 0 at 64 ms with one matching appointment, receipt and event. Expiry exited 1 at 769 ms with zero durable rows. Both processes exited and their application database sessions disappeared. Outage and recovery passed again. [Same test on the repaired server](DRAIN-green.txt)
