@@ -88,3 +88,5 @@ KEYLOOP_T3_RECORD_TO="$private_directory/availability.mp4" \
 ```
 
 The MP4 contains 418 H.264 frames at 1280×740, spans 16.72 seconds and occupies 202,377 bytes. The owner tool decoded all video frames before publication. MP4 SHA-256 `16cc14c6aa9fd62fbc0fbe1763f113e30b6d4f98f67dc16772a46c3170d416bb`. Tape SHA-256 `4aad5b3458a55bb2fb2a97a60b5d8db8caa1b595f0d2d8458cd3814b317ef1f4`.
+
+The first full diagnostic run exhausted the inherited vehicle-constraints fixture’s 60-second startup budget, with zero owned resources left. A clean retry passed 338 tests and the build, then the inherited bootstrap checker rejected the reviewer introduction. The README now identifies the scaffold and planned booking work. [Bootstrap red](reviewer-path-red.txt) · [Unchanged checker green](reviewer-path-green.txt). The draft PR records the full clean exact-head rerun.

@@ -4,7 +4,7 @@
 
 **What it is:** a backend REST service (Keyloop Scenario A) that will book a vehicle service appointment only when a bay _and_ a qualified technician are free for the whole service duration, and will persist the booking in PostgreSQL.
 
-**Available now.** Fastify serves health, database readiness and advisory service availability. The [schema and ERD](docs/design/T2.md) cover persisted appointments, resource exclusions and outbox events. Use the migration CLI below to initialize storage. Booking is scheduled for T4.
+**Available now.** The Fastify scaffold serves health and database readiness. The availability endpoint returns feasible service slots. The [schema and ERD](docs/design/T2.md) cover persisted appointments, resource exclusions and outbox events. Use the migration CLI below to initialize storage. Booking is planned for T4.
 
 **Run it** (Node 22.22.3, Docker, `make`):
 
