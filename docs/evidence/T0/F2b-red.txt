@@ -1,0 +1,59 @@
+utc: 2026-11-26T01:28:06.440Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: 46326be74e72027c0d1eddce3503e0fc11585251 (worktree dirty: 2 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npx vitest run test/unit/boundaries.test.ts -t T0-F2b
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+ ❯ test/unit/boundaries.test.ts (10 tests | 1 failed | 8 skipped) 40ms
+   ❯ domain must stay independent of process and environment (10)
+     ↓ T0-11 rejects direct process.env (positive control)
+     ↓ T0-11 rejects globalThis.process.env
+     ↓ T0-11 rejects computed process['env']
+     ↓ T0-11 rejects destructured process
+     ↓ T0-11 keeps accepting healthy lookalikes and the valid layout
+     ↓ T0-F2 accepts a lexically bound name process: parameter, local, catch, destructured
+     ↓ T0-F2 still rejects ambient use beside a shadowing function and all ambient bypasses
+     × T0-F2b treats TypeScript ambient declarations as nonbinding at runtime 31ms
+     ✓ T0-F2b still accepts true runtime bindings beside an ambient declaration of another name 7ms
+     ↓ T0-11 registers every bypass as a named self-test control
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/unit/boundaries.test.ts > domain must stay independent of process and environment > T0-F2b treats TypeScript ambient declarations as nonbinding at runtime
+AssertionError: declare const process: { env: Record<string, string> };
+export const x = process.env.TZ;
+: expected [] to deeply equal [ StringMatching{…} ]
+
+- Expected
++ Received
+
+- [
+-   StringMatching /probe\.ts:\d+: domain must not touch process\/environment/,
+- ]
++ []
+
+ ❯ test/unit/boundaries.test.ts:98:53
+     96|     ];
+     97|     for (const source of ambient) {
+     98|       expect(errorsFor(domainOnly(source)), source).toEqual([
+       |                                                     ^
+     99|         expect.stringMatching(/probe\.ts:\d+: domain must not touch pr…
+    100|       ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 8 skipped (10)
+   Start at  08:28:07
+   Duration  648ms (import 66%, transform 19%, tests 15%, worker 1%)
+
+---
+exit status: 1

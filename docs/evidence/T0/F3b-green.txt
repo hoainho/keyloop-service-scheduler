@@ -1,0 +1,24 @@
+utc: 2026-11-26T01:14:26.711Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: 445c75588fd44e1bcc9b21185df31a11c4be3629 (worktree dirty: 4 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npx vitest run test/unit/safe-path.test.ts -t T0-F3
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+ ✓ test/unit/safe-path.test.ts (11 tests) 485ms
+   ✓ evidence and report writers stay inside their owned root (11)
+     ✓ T0-F3 the fixture generator only writes inside its own output directory 416ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  08:14:27
+   Duration  712ms (tests 96%, transform 2%, import 2%, worker 1%)
+
+---
+exit status: 0

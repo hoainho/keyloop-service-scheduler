@@ -91,14 +91,53 @@ function isPropertyName(node) {
   );
 }
 
+/** The name being declared (`declare const process`) is not a read of the global. */
+function isAmbientDeclarationName(node) {
+  const parent = node.parent;
+  return (
+    (ts.isVariableDeclaration(parent) ||
+      ts.isFunctionDeclaration(parent) ||
+      ts.isModuleDeclaration(parent) ||
+      ts.isClassDeclaration(parent) ||
+      ts.isEnumDeclaration(parent)) &&
+    parent.name === node &&
+    (parent.flags & ts.NodeFlags.Ambient) !== 0
+  );
+}
+
 /**
- * Any reference to process, globalThis or global is forbidden in the domain, which also
- * covers `globalThis.process.env`, `process['env']` and `const { env } = process`.
+ * A name bound by the file itself (parameter, local, catch, destructured) is not the ambient
+ * global. A TypeScript ambient declaration (`declare const process`, `declare global`, ...) is
+ * compile-time only: it supplies no runtime value, so it does not count as a binding.
  */
-function processUse(sourceFile) {
+function isLexicallyBound(checker, node) {
+  const symbol = ts.isShorthandPropertyAssignment(node.parent)
+    ? checker.getShorthandAssignmentValueSymbol(node.parent)
+    : checker.getSymbolAtLocation(node);
+  return (
+    symbol?.declarations?.some(
+      (declaration) =>
+        !declaration.getSourceFile().isDeclarationFile &&
+        (declaration.flags & ts.NodeFlags.Ambient) === 0,
+    ) === true
+  );
+}
+
+/**
+ * Any ambient reference to process, globalThis or global is forbidden in the domain, which also
+ * covers `globalThis.process.env`, `process['env']` and `const { env } = process`. References to
+ * a name the file binds itself (for example a parameter called process) are not ambient.
+ */
+function processUse(sourceFile, checker) {
   const hits = new Set();
   const visit = (node) => {
-    if (ts.isIdentifier(node) && ENVIRONMENT_GLOBALS.has(node.text) && !isPropertyName(node)) {
+    if (
+      ts.isIdentifier(node) &&
+      ENVIRONMENT_GLOBALS.has(node.text) &&
+      !isPropertyName(node) &&
+      !isAmbientDeclarationName(node) &&
+      !isLexicallyBound(checker, node)
+    ) {
       hits.add(sourceFile.getLineAndCharacterOfPosition(node.getStart()).line + 1);
     }
     ts.forEachChild(node, visit);
@@ -133,17 +172,16 @@ export function check(root) {
   }
   const files = walk(join(root, 'src'));
   if (files.length === 0) errors.push('no source files found under src/');
+  const program = ts.createProgram(files, { ...options, noEmit: true, noLib: true, types: [] });
+  const checker = program.getTypeChecker();
   for (const file of files) {
     const rel = relative(root, file);
     const from = layerOf(rel);
-    const source = ts.createSourceFile(
-      file,
-      readFileSync(file, 'utf8'),
-      ts.ScriptTarget.Latest,
-      true,
-    );
+    const source =
+      program.getSourceFile(file) ??
+      ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true);
     if (from === 'domain') {
-      for (const line of processUse(source))
+      for (const line of processUse(source, checker))
         errors.push(`${rel}:${line}: domain must not touch process/environment`);
     }
     for (const imp of importsOf(source)) {

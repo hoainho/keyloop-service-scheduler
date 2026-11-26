@@ -1,0 +1,44 @@
+utc: 2026-11-26T01:17:12.786Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: cb8e6667e4d7ae7bfad6d7f30a957870aa81f9be (worktree dirty: 4 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npx vitest run test/unit/owned-resources.test.ts
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+ ❯ test/unit/owned-resources.test.ts (6 tests | 1 failed) 5ms
+   ❯ guarded cleanup removes only exact-ID resources carrying this run label (6)
+     ✓ T0-OWN removes a container only when its label equals this run value 1ms
+     ✓ T0-OWN never removes by name or pattern, on a missing label value or on an inspect failure 1ms
+     ✓ T0-OWN volumes and networks are guarded the same way 0ms
+     ✓ T0-OWN a sweep lists by the exact label, removes containers then volumes then networks, reports leftovers 1ms
+     ✓ T0-OWN an empty run value lists and sweeps nothing 0ms
+     × T0-OWN verifiedOwned returns only listed IDs whose own inspected label equals this run value 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/unit/owned-resources.test.ts > guarded cleanup removes only exact-ID resources carrying this run label > T0-OWN verifiedOwned returns only listed IDs whose own inspected label equals this run value
+TypeError: verifiedOwned is not a function
+ ❯ test/unit/owned-resources.test.ts:161:12
+    159|     const listing: DockerRun = (args) =>
+    160|       args.some((a) => a.startsWith('label=')) ? '111111111111\n222222…
+    161|     expect(verifiedOwned({ run: listing, kind: 'container', label: LAB…
+       |            ^
+    162|       '111111111111',
+    163|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  08:17:13
+   Duration  298ms (transform 48%, import 30%, tests 15%, worker 6%)
+
+---
+exit status: 1

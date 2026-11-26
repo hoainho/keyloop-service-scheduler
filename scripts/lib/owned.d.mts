@@ -9,6 +9,7 @@ export interface OwnedArgs {
 }
 export function removeOwned(args: OwnedArgs): 'removed' | 'skipped';
 export function listOwned(args: Omit<OwnedArgs, 'id'>): string[];
+export function verifiedOwned(args: Omit<OwnedArgs, 'id'>): string[];
 export function sweepOwned(args: { run: DockerRun; label: string; value: string }): {
   containers: number;
   volumes: number;

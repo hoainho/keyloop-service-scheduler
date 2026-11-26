@@ -78,7 +78,11 @@ export async function boundedSetup({
       'setup budget exhausted during startup',
     );
     if (budget.remaining() <= 0) throw new Error('setup budget exhausted before SQL readiness');
-    await waitReady(handle, { totalMs: budget.remaining() });
+    await withDeadline(
+      Promise.resolve().then(() => waitReady(handle, { totalMs: budget.remaining() })),
+      budget.remaining(),
+      'setup budget exhausted during SQL readiness',
+    );
     return handle;
   } catch (error) {
     let message = error instanceof Error ? error.message : String(error);

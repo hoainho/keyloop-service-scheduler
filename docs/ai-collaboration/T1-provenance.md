@@ -221,8 +221,8 @@ For this batch **C** denotes OpenAI `gpt-6.2-astra`, confirmed by the session me
 - `docs/adr/0005-calendar-and-nonoverlapping-slots.md` — A 1–4, 6–22, 24–40 · O 23 · C 5.
 - `docs/adr/0006-reschedule-versioning.md` — A 1–4, 6–19, 23, 25–35 · C 5, 20–22, 24.
 - `docs/adr/0007-observability-and-capacity.md` — A 1–4, 6–33 · C 5, 34.
-- `docs/ai-collaboration/log.md` — O 56–64 · C 65–66 · inherited 1–55.
-- `docs/evidence/T1/README.md` — A 1–2, 4, 6–11, 14–18, 28, 30–32, 34 · O 3, 12, 19–27, 29, 33 · C 5, 13, 35–43.
+- `docs/ai-collaboration/log.md` — O 68–76 · C 77–79 · inherited T0 1–67.
+- `docs/evidence/T1/README.md` — A 1–2, 4, 6–11, 14–18, 28, 30–32, 34 · O 12, 19–27, 29 · C 3, 5, 13, 33, 35–49.
 - `docs/evidence/T1/capture-all.sh` — A 1, 3, 5, 15–16, 34–35, 37–55, 58, 60–63 · O 2, 13–14, 17–19, 24–25, 31–33, 66 · C 4, 6–12, 20–23, 26–30, 36, 56–57, 59, 64–65.
 - `docs/evidence/T1/correction-controls-green.txt` — C 1–53.
 - `docs/evidence/T1/correction-controls-red.txt` — C 1–50.
@@ -234,3 +234,14 @@ For this batch **C** denotes OpenAI `gpt-6.2-astra`, confirmed by the session me
 - `docs/ai-collaboration/T1-provenance.md` — C 3, 27, 29, 209 and 211–236. O authored the other baseline lines.
 
 All corrections and their captures route to the independent Claude reviewer for the OpenAI delta. Mixed artifacts retain both prior review scopes. Independent acceptance of the corrected batch and coordinator verification of stack integration remain open.
+
+## Integration against released T0
+
+Diff the integration head against its released second parent `93ffefcfcc2117e0461c9815cec45f069ad77e5b`. The first parent is corrective checkpoint `2d888fc379e17da19b0421c0f0cd2c1150d296db`. The T1 delta spans 81 paths: the original 75, four corrective controls/captures, and two integration captures. T0-only implementation, tests and evidence are inherited from the second parent. The corrective overlay above gives current inclusive ranges, with the following integration details.
+
+- The T0 AI log prefix is byte-identical to the released T0 log. Its first 67 lines and the shifted T1 ranges are identified above.
+- C corrected the integration evidence index and the one-line on-disk fallback in `tools/delivery/check-docs.mjs` at line 144. The new real-link check covers a required capture outside the preloaded T1 directory.
+- `docs/evidence/T1/integration-links-red-46326be.txt` lines 1–17 and `docs/evidence/T1/integration-links-green-46326be.txt` lines 1–27 are C-invoked outputs. They carry the first-parent SHA and dirty merge-state header. The exact integrated full-run records are external.
+- C updated this map's AI-log and index rows and originally authored lines 237–245. The model and independent-review routing follow the corrective overlay.
+
+The resumed integration used OpenAI Codex `gpt-6.2-astra`, session `01a2163c-b1b1-71a3-8488-70f579ab7012` (turn metadata). This session updated lines 240 and 245–247 of this map, added line 80 of the shared AI log and lines 50–51 of the T1 evidence index. The checker and its earlier captures were carried from local checkpoint `31c0c28` unchanged. The new second parent supplies the T0 boundary-checker and Compose lifecycle fixes.

@@ -1,6 +1,6 @@
 # T1 evidence index
 
-System design, ADRs 0002–0007 and rendered architecture. Current parent: corrected green T0 `da17e53de37ed05d78da09fc12c4504db1e692cc` ([base-sha.txt](base-sha.txt)); original provisional base `0f84490` and its completed captures remain preserved. Branch `keyloop/t1-design`, one draft PR into `keyloop/t0-bootstrap`. Design approval `746e1e3` is not implementation acceptance; this worker does not self-approve T0.
+System design, ADRs 0002–0007 and rendered architecture. The integration base is released T0 `46326be74e72027c0d1eddce3503e0fc11585251`. The archived SHA-suffixed captures identify their original base `da17e53` in [base-sha.txt](base-sha.txt). Earlier captures identify provisional base `0f84490`. Branch `keyloop/t1-design`, one draft PR into `keyloop/t0-bootstrap`. Design approval `746e1e3` is not implementation acceptance; this worker does not self-approve T0.
 
 Current captures use `node tools/delivery/capture.mjs <file> -- <command>` with timestamp, base/head, versions, image mode, command and real exit status. Older captures retain the historical `scripts/capture.mjs` path. `local alternate image, Ryuk off` is a host-only diagnostic, never hosted authority. In a disposable checkout containing the indexed evidence, reproduce the SHA-suffixed set with `T1_BASE_SHA=da17e53de37ed05d78da09fc12c4504db1e692cc bash docs/evidence/T1/capture-all.sh`.
 
@@ -30,7 +30,7 @@ Other evidence: original [45/45 inherited baseline](baseline-verify-0f84490.txt)
 
 ## Notes a reviewer should know
 
-- **Order of work.** Prose-before-validator is the one Nho-approved disclosed deviation: archived-base and controlled-omission evidence is retrospective, not original TDD. Real shared wiring was tested red before actual call-site edits and unchanged green afterward. Current-base captures use distinct SHA-suffixed files; completed provisional-base evidence was not overwritten or re-labelled.
+- **Order of work.** Prose-before-validator is the one Nho-approved disclosed deviation: archived-base and controlled-omission evidence is retrospective, not original TDD. Real shared wiring was tested red before actual call-site edits and unchanged green afterward. The da17e53 captures use distinct SHA-suffixed files; completed provisional-base evidence was not overwritten or re-labelled.
 - **Not claimed.** No application, schema, API, auth, tracing or load behavior is implemented or tested by T1. The scratch spike did not prove Fastify or hosted tracing. T0 acceptance and the hosted result for this pull request are recorded in the pull request, not here.
 
 ## Corrective review of 9de0712
@@ -41,3 +41,11 @@ Both independent reviewers verified the exact clean head `9de071269192bd421bd9a9
 - **Embeds, paths and usage (4, 7, 9).** Removing the booking image’s leading `!` leaves an ordinary link and now fails its diagram rule. A missing fixture ID exits 2. The same controls run the normal docs and three-PNG render commands in a Git checkout with a space in its name. They use the installed pinned child CLI.
 - **Semantic check (1, 5, 6, 8).** Compared ADRs 0002–0007 and SDD sections 1, 6, 8 and 10 with the architecture at `746e1e3` (lines 60–61, 134–141, 157–163 of the plan). The upstream decisions are approved and these six ADRs are proposed. Authorized scope precedes replay. An identical reschedule replays 200 before version validation. A changed hash returns 409 with empty alternatives immediately. Other confirmed vehicle intervals block allocation and alternatives. Only scheduling conflicts trigger a fresh snapshot after rollback, bounded to one second with 503 on expiry. The unit clock asserts 500 ms. The stalled-database integration asserts at most 1,500 ms.
 - **Scope.** This batch changes T1 delivery tooling, prose and evidence. It leaves the archived captures and the original prose-first chronology intact. The corrective code requires targeted independent review. Coordinator verification of stack integration remains open.
+
+## Integration with guarded T0 teardown
+
+T1 checkpoint `2d888fc379e17da19b0421c0f0cd2c1150d296db` passed clean scoped verification, including both npm installs, all ten documentation controls, wiring, three real PNG renders, lint and formatting. The coordinator then released `46326be` for integration. Its [local T0 verification](../T0/final-verify-batch.txt) and [hosted run](https://github.com/hoainho/keyloop-service-scheduler/actions/runs/45735018865) cover the T0 base. The exact integrated head and its full local and hosted verification results are reported externally to the coordinator for PR #2.
+
+Linking the released T0 capture exposed a false empty-file report for targets outside the T1 evidence directory. The checker now reads the target on disk when the in-memory document set lacks its contents. The [real-link failure](integration-links-red-46326be.txt) and [same command passing](integration-links-green-46326be.txt) were captured during merge preparation.
+
+Nho superseded the provisional T0 parent with `93ffefcfcc2117e0461c9815cec45f069ad77e5b` after its [hosted CI passed](https://github.com/hoainho/keyloop-service-scheduler/actions/runs/45736731147). The 46326be captures above document the earlier checker fix. The revised integration retains the correction commit and takes the released T0 as its second parent. PR #2 tracks the new verification and targeted review.

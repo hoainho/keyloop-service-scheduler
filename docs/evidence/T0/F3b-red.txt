@@ -1,0 +1,87 @@
+utc: 2026-11-26T01:14:18.439Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: 445c75588fd44e1bcc9b21185df31a11c4be3629 (worktree dirty: 2 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npx vitest run test/unit/safe-path.test.ts -t T0-F3
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+ ❯ test/unit/safe-path.test.ts (11 tests | 3 failed) 717ms
+   ❯ evidence and report writers stay inside their owned root (11)
+     ✓ T0-F3 accepts a valid path inside the root, existing or not 3ms
+     ✓ T0-F3 rejects ../ escapes, absolute outside paths and prefix look-alikes 1ms
+     ✓ T0-F3 rejects writes that would escape through an existing parent symlink 1ms
+     × T0-F3 fails closed on a dangling terminal symlink, even one pointing outside 3ms
+     × T0-F3 fails closed on a dangling parent symlink and on an unresolvable symlink loop 1ms
+     × T0-F3 the capture writer refuses a dangling symlink output without writing through it 242ms
+     ✓ T0-F3 resolves a symlinked root alias and accepts any one of several roots 1ms
+     ✓ T0-F3 the default root is the repository: reports/ is accepted, the parent is not 0ms
+     ✓ T0-F3 the capture writer refuses an output path outside the repository 31ms
+     ✓ T0-F3 the scanner report writer refuses a path outside the repository 1ms
+     ✓ T0-F3 the fixture generator only writes inside its own output directory 432ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/unit/safe-path.test.ts > evidence and report writers stay inside their owned root > T0-F3 fails closed on a dangling terminal symlink, even one pointing outside
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ test/unit/safe-path.test.ts:52:67
+     50|     const target = join(outside, 'not-yet-created.txt');
+     51|     symlinkSync(target, join(root, 'dangling.txt'));
+     52|     expect(() => insideRoots(join(root, 'dangling.txt'), [root])).toTh…
+       |                                                                   ^
+     53|     expect(existsSync(target)).toBe(false);
+     54|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  test/unit/safe-path.test.ts > evidence and report writers stay inside their owned root > T0-F3 fails closed on a dangling parent symlink and on an unresolvable symlink loop
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ test/unit/safe-path.test.ts:60:80
+     58|     const outside = scratch();
+     59|     symlinkSync(join(outside, 'missing-dir'), join(root, 'parent'));
+     60|     expect(() => insideRoots(join(root, 'parent', 'new', 'file.txt'), …
+       |                                                                                ^
+     61|       /symlink|ambiguous/,
+     62|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  test/unit/safe-path.test.ts > evidence and report writers stay inside their owned root > T0-F3 the capture writer refuses a dangling symlink output without writing through it
+AssertionError: expected +0 not to be +0 // Object.is equality
+ ❯ test/unit/safe-path.test.ts:83:28
+     81|         { encoding: 'utf8' },
+     82|       );
+     83|       expect(r.status).not.toBe(0);
+       |                            ^
+     84|       expect(`${r.stdout}${r.stderr}`).toMatch(/symlink|ambiguous/);
+     85|       expect(existsSync(target)).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 8 passed (11)
+   Start at  08:14:18
+   Duration  950ms (tests 97%, transform 2%, import 1%)
+
+---
+exit status: 1

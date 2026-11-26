@@ -141,7 +141,7 @@ function validate(files) {
       } else if (
         rel === 'docs/evidence/T1/README.md' &&
         target.endsWith('.txt') &&
-        !files.get(target)?.toString().trim()
+        !(text(target) ?? readFileSync(join(ROOT, target), 'utf8')).trim()
       ) {
         errors.push(`T1-EVIDENCE: ${rel} links to empty ${target}`);
       }

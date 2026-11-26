@@ -1,0 +1,17 @@
+utc: 2026-11-26T01:23:50.875Z
+cwd: <repo>
+base: 46326be74e72027c0d1eddce3503e0fc11585251
+head: 2d888fc379e17da19b0421c0f0cd2c1150d296db (worktree dirty: 29 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: bash -ec npm run docs:check -- T1 && node tools/delivery/check-docs.mjs --self-test T1 && node tools/delivery/check-t1-wiring.mjs
+---
+
+> keyloop-service-scheduler@0.0.0 docs:check
+> node tools/delivery/check-docs.mjs T1
+
+docs:check T1: FAILED
+  - T1-EVIDENCE: docs/evidence/T1/README.md links to empty docs/evidence/T0/final-verify-batch.txt
+---
+exit status: 1

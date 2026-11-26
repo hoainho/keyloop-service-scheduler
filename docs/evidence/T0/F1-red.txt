@@ -1,0 +1,79 @@
+utc: 2026-11-26T01:16:05.976Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: 4aed5df228cfb2c89a9b3a67e5d455109c4ca6ac (worktree dirty: 4 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npx vitest run test/integration/last-attempt.test.ts
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+ ❯ test/integration/last-attempt.test.ts (4 tests | 4 failed) 6979ms
+   ❯ the final SQL attempt respects the shared absolute deadline (4)
+     × T0-F1 a partial last attempt ends at the remaining time, not a full 500 ms, and closes its client 613ms
+     × T0-F1 backoff never sleeps past the deadline when less than 100 ms remains 505ms
+     × T0-F1 setup fails at the deadline, then diagnostics and cleanup run in their own time 857ms
+     × T0-F1 a waitReady that ignores its own deadline is still cut off by the budget 5004ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/last-attempt.test.ts > the final SQL attempt respects the shared absolute deadline > T0-F1 a partial last attempt ends at the remaining time, not a full 500 ms, and closes its client
+AssertionError: expected 607 to be less than or equal to 270
+ ❯ test/integration/last-attempt.test.ts:38:21
+     36|     await expect(waitForSql(stalled.url, { totalMs: remaining })).reje…
+     37|     const elapsed = Date.now() - begun;
+     38|     expect(elapsed).toBeLessThanOrEqual(remaining + TOLERANCE_MS);
+       |                     ^
+     39|     await new Promise((resolve) => setTimeout(resolve, 100));
+     40|     expect(stalled.closedConnections()).toBeGreaterThanOrEqual(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  test/integration/last-attempt.test.ts > the final SQL attempt respects the shared absolute deadline > T0-F1 backoff never sleeps past the deadline when less than 100 ms remains
+AssertionError: expected 503 to be less than or equal to 280
+ ❯ test/integration/last-attempt.test.ts:50:32
+     48|       waitForSql(stalled.url, { totalMs: 130, attemptMs: 100, backoffM…
+     49|     ).rejects.toThrow(/not SQL-ready/);
+     50|     expect(Date.now() - begun).toBeLessThanOrEqual(130 + TOLERANCE_MS);
+       |                                ^
+     51|   });
+     52|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  test/integration/last-attempt.test.ts > the final SQL attempt respects the shared absolute deadline > T0-F1 setup fails at the deadline, then diagnostics and cleanup run in their own time
+AssertionError: expected 605 to be less than or equal to 450
+ ❯ test/integration/last-attempt.test.ts:77:38
+     75|       }),
+     76|     ).rejects.toThrow(/setup budget exhausted|not SQL-ready/);
+     77|     expect(cleanupStartedAt - begun).toBeLessThanOrEqual(total + TOLER…
+       |                                      ^
+     78|     expect(cleanupFinishedAt - cleanupStartedAt).toBeGreaterThanOrEqua…
+     79|     expect(logs.join('\n')).toContain('db log line');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  test/integration/last-attempt.test.ts > the final SQL attempt respects the shared absolute deadline > T0-F1 a waitReady that ignores its own deadline is still cut off by the budget
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/integration/last-attempt.test.ts:82:3
+     80|   });
+     81|
+     82|   it('T0-F1 a waitReady that ignores its own deadline is still cut off…
+       |   ^
+     83|     const budget = createSetupBudget(200);
+     84|     const begun = Date.now();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  08:16:06
+   Duration  7.21s (tests 100%)
+
+---
+exit status: 1
