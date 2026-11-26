@@ -51,3 +51,20 @@ it('201 persists links and accepts an off-grid whole minute', async () => {
     },
   ]);
 });
+
+it('uses the dealership local date and elapsed UTC duration across a half-hour DST change', async () => {
+  f.setNow('2024-10-04T00:00:00Z');
+  await f.db.c.query(
+    `UPDATE dealerships SET timezone='Australia/Lord_Howe',
+    weekly_opening_hours=jsonb_set(weekly_opening_hours,'{sun}','[[60,240]]') WHERE id=$1`,
+    [ids.D1],
+  );
+  const r = await f.post({ ...requestBody, startAt: '2024-10-05T14:45:00Z' });
+  expect(r.status).toBe(201);
+  expect((await f.db.c.query('SELECT start_at,end_at FROM appointments')).rows).toEqual([
+    {
+      start_at: new Date('2024-10-05T14:45:00Z'),
+      end_at: new Date('2024-10-05T15:45:00Z'),
+    },
+  ]);
+});

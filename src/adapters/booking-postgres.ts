@@ -1,6 +1,5 @@
 import { randomUUID } from 'node:crypto';
 import pg from 'pg';
-import { Temporal } from '@js-temporal/polyfill';
 import {
   ConcurrentScheduleWrite,
   type BookingStore,
@@ -11,8 +10,7 @@ import {
   type BookingScope,
 } from '../application/booking.js';
 import { availableSlots } from '../domain/availability.js';
-import { InvalidLocalDate } from '../application/ports/calendar.js';
-import { ianaCalendar } from './calendar/iana-calendar.js';
+import { InvalidLocalDate, type DealershipCalendar } from '../application/ports/calendar.js';
 import { readDay } from './availability-postgres.js';
 import { transaction, unavailable } from './booking-transaction.js';
 
@@ -55,6 +53,7 @@ function commands(
   c: pg.PoolClient,
   request: PreparedBooking,
   options: BookingOptions,
+  calendar: DealershipCalendar,
   requestId: string,
 ): BookingTransaction {
   const { body, namespace } = request;
@@ -86,16 +85,16 @@ function commands(
       );
       if (!vehicle) throw new BookingFailure('object_not_found');
       if (vehicle.customer_id !== body.customerId) throw new BookingFailure('invalid_owner');
-      const instant = Temporal.Instant.from(body.startAt);
-      const date = instant.toZonedDateTimeISO(timeZone).toPlainDate().toString();
+      const startNs = BigInt(Date.parse(body.startAt)) * 1_000_000n;
+      const date = calendar.localDateAt(startNs, timeZone);
       const snapshot = await readDay(
         c,
-        ianaCalendar,
+        calendar,
         { dealershipId: tenant, serviceTypeId: body.serviceTypeId, date },
         body.vehicleId,
       );
       if (!snapshot) throw new BookingFailure('object_not_found');
-      return { snapshot, startNs: instant.epochNanoseconds };
+      return { snapshot, startNs };
     },
     async insert(slot, duration) {
       const {
@@ -114,7 +113,7 @@ function commands(
           slot.bayId,
           duration,
           body.startAt,
-          ianaCalendar.formatUtc(slot.endNs),
+          calendar.formatUtc(slot.endNs),
         ],
       );
       return row!.id;
@@ -135,53 +134,60 @@ function commands(
   };
 }
 
-async function alternatives(c: pg.PoolClient, { body }: PreparedBooking, nowNs: bigint) {
+async function alternatives(
+  c: pg.PoolClient,
+  calendar: DealershipCalendar,
+  { body }: PreparedBooking,
+  nowNs: bigint,
+) {
   const {
     rows: [dealer],
   } = await c.query<{ timezone: string }>('SELECT timezone FROM public.dealerships WHERE id=$1', [
     body.dealershipId,
   ]);
   if (!dealer) throw unavailable();
-  const start = Temporal.Instant.from(body.startAt);
-  let date = start.toZonedDateTimeISO(dealer.timezone).toPlainDate();
+  const startNs = BigInt(Date.parse(body.startAt)) * 1_000_000n;
   const slots: { startAt: string; endAt: string }[] = [];
-  let searchThrough = date.toString();
-  for (let day = 0; day < 7 && slots.length < 3; day++, date = date.add({ days: 1 })) {
-    searchThrough = date.toString();
+  let searchThrough = calendar.localDateAt(startNs, dealer.timezone);
+  for (let day = 0; day < 7 && slots.length < 3; day++) {
+    searchThrough = calendar.localDateAt(startNs, dealer.timezone, day);
     try {
       const snapshot = await readDay(
         c,
-        ianaCalendar,
+        calendar,
         { dealershipId: body.dealershipId, serviceTypeId: body.serviceTypeId, date: searchThrough },
         body.vehicleId,
       );
       if (!snapshot) throw unavailable();
       for (const slot of availableSlots({
         ...snapshot,
-        nowNs: nowNs > start.epochNanoseconds ? nowNs : start.epochNanoseconds,
+        nowNs: nowNs > startNs ? nowNs : startNs,
       }).slice(0, 3 - slots.length)) {
         slots.push({
-          startAt: ianaCalendar.formatUtc(slot.startNs),
-          endAt: ianaCalendar.formatUtc(slot.endNs),
+          startAt: calendar.formatUtc(slot.startNs),
+          endAt: calendar.formatUtc(slot.endNs),
         });
       }
     } catch (error) {
       if (!(error instanceof InvalidLocalDate)) throw error;
     }
   }
-  return { alternatives: slots, asOf: ianaCalendar.formatUtc(nowNs), searchThrough };
+  return { alternatives: slots, asOf: calendar.formatUtc(nowNs), searchThrough };
 }
 const exclusions = new Set([
   'appt_bay_no_overlap',
   'appt_technician_no_overlap',
   'appt_vehicle_no_overlap',
 ]);
-export function createBookingStore(options: BookingOptions): BookingStore {
+export function createBookingStore(
+  options: BookingOptions,
+  calendar: DealershipCalendar,
+): BookingStore {
   return {
     async write(request, requestId, deadline, work) {
       try {
         return await transaction(options.pool, deadline, 'write', (client) =>
-          work(commands(client, request, options, requestId)),
+          work(commands(client, request, options, calendar, requestId)),
         );
       } catch (error) {
         if (
@@ -195,7 +201,7 @@ export function createBookingStore(options: BookingOptions): BookingStore {
     },
     alternatives(request, nowNs, deadline) {
       return transaction(options.pool, deadline, 'read', (client) =>
-        alternatives(client, request, nowNs),
+        alternatives(client, calendar, request, nowNs),
       ).catch(() => {
         throw unavailable();
       });

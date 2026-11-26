@@ -43,7 +43,11 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
     registerBooking(
       app,
       options.booking.scope,
-      createBooking(createBookingStore(options.booking), writerAdmission, options.booking.nowNs),
+      createBooking(
+        createBookingStore(options.booking, ianaCalendar),
+        writerAdmission,
+        options.booking.nowNs,
+      ),
     );
   registerHealthRoutes(app, options.readiness);
   if (options.availability) {

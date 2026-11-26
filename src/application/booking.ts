@@ -62,7 +62,7 @@ export interface Receipt {
   response: { appointmentId: string };
   location: string;
 }
-type Schedule = Awaited<ReturnType<typeof chooseBooking>>;
+type Schedule = ReturnType<typeof chooseBooking>;
 export interface BookingTransaction {
   verifyDealer(): Promise<void>;
   reserve(): Promise<Receipt | undefined>;
