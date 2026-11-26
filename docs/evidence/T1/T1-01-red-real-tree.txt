@@ -1,0 +1,43 @@
+utc: 2026-11-25T15:20:41.846Z
+cwd: <repo>
+base: 0f844903146705dd1d5d5e51d82d64b3f41dbaed
+head: 5166e70c5e872a9d5cee35d5723e082b7793bc0d (worktree dirty: 5 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: bash -c cd '<tmp>/tmp.vkLSnrjKFu' && node tools/delivery/check-docs.mjs T1
+---
+docs:check T1: FAILED
+  - T1-DESIGN: docs/system-design.md is missing
+  - T1-PROBLEM: no "## ... business problem ..." section in docs/system-design.md
+  - T1-WHY-REST: no "## ... why rest ..." section in docs/system-design.md
+  - T1-COMPONENTS: no "## ... component roles ..." section in docs/system-design.md
+  - T1-DATA-FLOW: no "## ... data flow ..." section in docs/system-design.md
+  - T1-TECH: no "## ... justified technologies ..." section in docs/system-design.md
+  - T1-NFR-SLO: no "## ... non-functional ..." section in docs/system-design.md
+  - T1-CAPACITY: no "## ... capacity assumptions ..." section in docs/system-design.md
+  - T1-CONSISTENCY: no "## ... consistency and failure ..." section in docs/system-design.md
+  - T1-TENANCY: no "## ... tenancy ..." section in docs/system-design.md
+  - T1-ASSUMPTIONS: no "## ... business assumptions ..." section in docs/system-design.md
+  - T1-SCALE-DMS: no "## ... scale and dms ..." section in docs/system-design.md
+  - T1-TIERS: no "## ... scope tiers ..." section in docs/system-design.md
+  - T1-DECISIONS: no "## ... decision index ..." section in docs/system-design.md
+  - T1-ADR-0002: docs/adr/0002-layering-and-postgres-authority.md is missing
+  - T1-ADR-0003: docs/adr/0003-tenant-and-privacy-boundary.md is missing
+  - T1-ADR-0004: docs/adr/0004-transaction-idempotency-outbox.md is missing
+  - T1-ADR-0005: docs/adr/0005-calendar-and-nonoverlapping-slots.md is missing
+  - T1-ADR-0006: docs/adr/0006-reschedule-versioning.md is missing
+  - T1-ADR-0007: docs/adr/0007-observability-and-capacity.md is missing
+  - T1-DIAGRAM-context: context.mmd missing or not a flowchart
+  - T1-DIAGRAM-context: docs/system-design.md does not embed context.png
+  - T1-DIAGRAM-context: context.png missing or not a PNG
+  - T1-DIAGRAM-container: container.mmd missing or not a flowchart
+  - T1-DIAGRAM-container: docs/system-design.md does not embed container.png
+  - T1-DIAGRAM-container: container.png missing or not a PNG
+  - T1-DIAGRAM-booking-sequence: booking-sequence.mmd missing or not a sequenceDiagram
+  - T1-DIAGRAM-booking-sequence: docs/system-design.md does not embed booking-sequence.png
+  - T1-DIAGRAM-booking-sequence: booking-sequence.png missing or not a PNG
+  - T1-EVIDENCE: docs/evidence/T1/README.md is missing
+  - T1-EVIDENCE: docs/evidence/T1/genai-in-design.md is missing
+---
+exit status: 1

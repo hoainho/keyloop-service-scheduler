@@ -1,0 +1,19 @@
+utc: 2026-11-26T00:44:06.988Z
+cwd: <repo>
+base: da17e53de37ed05d78da09fc12c4504db1e692cc
+head: 98773f30adc47a2d6be65c4b64f78f8c421bdb23 (worktree dirty: 30 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm run diagrams:render -- T1 --fixture unterminated-label
+---
+
+> keyloop-service-scheduler@0.0.0 diagrams:render
+> node tools/delivery/render-diagrams.mjs T1 --fixture unterminated-label
+
+rendered booking-sequence.mmd: 1568x1538, 191470 bytes
+rendered container.mmd: 1568x546, 99230 bytes
+FAILED context.mmd: Error: Parse error on line 22: | ...oken["unterminated | ---------------------^ | Expecting 'SQE', 'DOUBLECIRCLEEND', 'PE', '-)', 'STADIUMEND', 'SUBROUTINEEND', 'PIPE', 'CYLINDEREND', 'DIAMOND_STOP', 'TAGEND', 'TRAPEND', 'INVTRAPEND', 'UNICODE_TEXT', 'TEXT', 'TAGSTART', got '1' | Parser.parseError (https://mermaid-cli-intercept.invalid<repo>/tools/delivery/node_modules/mermaid/dist/chunks/mermaid.esm/chunk-ROCK7MPB.mjs:1636:21) | Parser.parse (https://mermaid-cli-intercept.invalid<repo>/tools/delivery/node_modules/mermaid/dist/chunks/mermaid.esm/chunk-ROCK7MPB.mjs:1708:16)
+diagrams:render T1 --fixture unterminated-label: FAILED
+---
+exit status: 1

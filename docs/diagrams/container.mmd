@@ -1,0 +1,23 @@
+flowchart LR
+    advisor(["Person: Service advisor<br/>REST client stub"])
+
+    subgraph scheduler["System boundary: Service scheduler"]
+        api["Container: Scheduler API<br/>Node 22, strict TypeScript, Fastify 5<br/>HTTP adapters, application use cases, pure UTC domain<br/>stateless replicas, calendar and pg adapters"]
+        pg[("Container: PostgreSQL 16<br/>authoritative appointments and catalog<br/>tenant FKs, three overlap exclusions<br/>idempotency keys and pending outbox")]
+        api -- "SQL: app pool max 10;<br/>isolated readiness pool max 1" --> pg
+    end
+
+    telemetry["External system: Telemetry backends<br/>optional OTLP, Prometheus, Jaeger, Grafana"]
+    dms["Future external system: DMS<br/>publisher and connector not built"]
+
+    advisor -- "HTTP JSON" --> api
+    api -- "OTLP traces" --> telemetry
+    telemetry -- "scrape app:9090" --> api
+    pg -. "pending rows only;<br/>future publisher would deliver events" .-> dms
+
+    classDef person fill:#08427b,color:#fff,stroke:#052e56
+    classDef container fill:#438dd5,color:#fff,stroke:#2e6295
+    classDef ext fill:#999,color:#fff,stroke:#666
+    class advisor person
+    class api,pg container
+    class telemetry,dms ext

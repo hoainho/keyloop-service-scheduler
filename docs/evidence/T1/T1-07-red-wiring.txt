@@ -1,0 +1,28 @@
+utc: 2026-11-25T15:16:05.825Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: bff050022488b68a5b443bb65831fb42db2d834e (worktree dirty: 9 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node tools/delivery/check-t1-wiring.mjs
+---
+T1 wiring: FAILED
+  - T1-07-SCRIPTS: docs:check must invoke the delivery checker
+  - T1-07-SCRIPTS: diagrams:render must invoke the pinned render wrapper
+  - T1-07-VERIFY: verify must include T1 docs acceptance
+  - T1-07-DOCS-CI: docs job missing npm run docs:check -- T1
+  - T1-07-DOCS-CI: docs job missing node tools/delivery/check-docs.mjs --self-test T1
+  - T1-07-BOUNDED: diagrams job needs a timeout <= 6 minutes
+  - T1-07-RENDER-CI: diagrams job missing npm ci
+  - T1-07-RENDER-CI: diagrams job missing npm ci --prefix tools/delivery
+  - T1-07-RENDER-CI: diagrams job missing security/audit.mjs --target tools/delivery
+  - T1-07-RENDER-CI: diagrams job missing security/osv.mjs --target tools/delivery
+  - T1-07-RENDER-CI: diagrams job missing npm run diagrams:render -- T1 --out reports/diagrams
+  - T1-07-AGGREGATE: aggregate must require diagrams success
+  - T1-07-REVIEWER-LINK: reviewer path must link the completed design
+  - T1-07-README-COMMANDS: README needs both normal T1 entry points
+  - T1-07-REVIEWER-LINK: delivery-only tooling stays explicitly skippable
+  - T1-07-AI-LOG: append the actual T1 collaboration entry
+---
+exit status: 1

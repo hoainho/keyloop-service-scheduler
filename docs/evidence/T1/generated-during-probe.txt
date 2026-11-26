@@ -1,0 +1,37 @@
+utc: 2026-11-25T15:22:27.733Z
+cwd: <repo>
+base: 0f844903146705dd1d5d5e51d82d64b3f41dbaed
+head: 39ffe4d6bb2bcdd44d18ee6be43848de6715978a (worktree dirty: 1 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: bash docs/evidence/T1/generated-during-probe.sh
+---
+Owned Docker ID: 0bdc2d56d8ef3a5a09447711c538fc95b6b0801d9bc45fee4587c839968fb2ff; keyloop.task=T1; keyloop.run=keyloop-t1-probe-57019
+                                                              version                                                               
+------------------------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+(1 row)
+
+CREATE EXTENSION
+CREATE TABLE
+INSERT 0 1
+ERROR:  23P01: conflicting key value violates exclusion constraint "bay_no_overlap"
+DETAIL:  Key (bay, during)=(1, ["2026-12-01 09:30:00+00","2026-12-01 10:30:00+00")) conflicts with existing key (bay, during)=(1, ["2026-12-01 09:00:00+00","2026-12-01 10:00:00+00")).
+SCHEMA NAME:  public
+TABLE NAME:  t
+CONSTRAINT NAME:  bay_no_overlap
+LOCATION:  check_exclusion_or_unique_constraint, execIndexing.c:874
+INSERT 0 1
+ERROR:  428C9: cannot insert a non-DEFAULT value into column "during"
+DETAIL:  Column "during" is a generated column.
+LOCATION:  rewriteTargetListIU, rewriteHandler.c:976
+ id | bay |                       during                        
+----+-----+-----------------------------------------------------
+  1 |   1 | ["2026-12-01 09:00:00+00","2026-12-01 10:00:00+00")
+  3 |   1 | ["2026-12-01 10:00:00+00","2026-12-01 11:00:00+00")
+(2 rows)
+
+---
+exit status: 0

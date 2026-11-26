@@ -1,0 +1,53 @@
+utc: 2026-11-26T01:17:57.126Z
+cwd: <repo>
+base: 9de071269192bd421bd9a95e38c127648d4ecc97
+head: 9de071269192bd421bd9a95e38c127648d4ecc97 (worktree dirty: 15 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: bash docs/evidence/T1/correction-controls.sh
+---
+exit 128: capture not-a-keyloop-commit
+PASS test 128 -ne 0
+PASS cmp -s <tmp>/tmp.veajdVsABa/base-before docs/evidence/T1/base-sha.txt
+PASS test ! -e <tmp>/tmp.veajdVsABa/calls
+PASS test ! -e docs/evidence/T1/T1-08-clean-render-da17e53.txt
+exit 47: capture da17e53de37ed05d78da09fc12c4504db1e692cc
+PASS test 47 -ne 0
+PASS cmp -s <tmp>/tmp.veajdVsABa/base-before docs/evidence/T1/base-sha.txt
+PASS test ! -e <tmp>/tmp.veajdVsABa/calls
+PASS test ! -e docs/evidence/T1/T1-08-clean-render-da17e53.txt
+exit 1: capture da17e53de37ed05d78da09fc12c4504db1e692cc
+PASS test ! -e docs/evidence/T1/T1-08-clean-render-da17e53.txt
+exit 1: node tools/delivery/check-docs.mjs T1
+PASS test 1 -eq 1
+PASS grep -q T1-LINK:.*missing docs/evidence/T1/T1-08-clean-render-da17e53.txt <tmp>/tmp.veajdVsABa/output
+exit 1: node tools/delivery/check-docs.mjs T1
+PASS test 1 -eq 1
+PASS grep -q T1-.*empty docs/evidence/T1/T1-08-clean-render-da17e53.txt <tmp>/tmp.veajdVsABa/output
+exit 1: node tools/delivery/check-docs.mjs T1
+PASS test 1 -eq 1
+PASS grep -q T1-DIAGRAM-booking-sequence:.*does not embed <tmp>/tmp.veajdVsABa/output
+exit 2: node tools/delivery/check-docs.mjs T1 --fixture
+PASS test 2 -eq 2
+PASS grep -q ^usage: <tmp>/tmp.veajdVsABa/output
+exit 2: node tools/delivery/render-diagrams.mjs T1 --fixture
+PASS test 2 -eq 2
+PASS grep -q ^usage: <tmp>/tmp.veajdVsABa/output
+exit 0: npm run docs:check -- T1
+PASS test 0 -eq 0
+exit 0: npm run diagrams:render -- T1 --out reports/diagrams
+
+> keyloop-service-scheduler@0.0.0 diagrams:render
+> node tools/delivery/render-diagrams.mjs T1 --out reports/diagrams
+
+rendered booking-sequence.mmd: 1568x1494, 228197 bytes
+rendered container.mmd: 1568x546, 103788 bytes
+rendered context.mmd: 1568x636, 117689 bytes
+diagrams:render T1: OK, 3 diagrams
+PASS test 0 -eq 0
+PASS test -s reports/diagrams/booking-sequence.png
+PASS test -s reports/diagrams/container.png
+PASS test -s reports/diagrams/context.png
+---
+exit status: 0

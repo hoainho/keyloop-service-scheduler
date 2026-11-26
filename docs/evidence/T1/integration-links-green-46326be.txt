@@ -1,0 +1,27 @@
+utc: 2026-11-26T01:24:01.563Z
+cwd: <repo>
+base: 46326be74e72027c0d1eddce3503e0fc11585251
+head: 2d888fc379e17da19b0421c0f0cd2c1150d296db (worktree dirty: 31 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: bash -ec npm run docs:check -- T1 && node tools/delivery/check-docs.mjs --self-test T1 && node tools/delivery/check-t1-wiring.mjs
+---
+
+> keyloop-service-scheduler@0.0.0 docs:check
+> node tools/delivery/check-docs.mjs T1
+
+docs:check T1: OK
+self-test --fixture missing-capacity: 1 error(s), expected T1-CAPACITY PASS
+self-test --fixture missing-tenancy-scope: 1 error(s), expected T1-TENANCY PASS
+self-test --fixture capacity-without-arithmetic: 1 error(s), expected T1-CAPACITY PASS
+self-test --fixture missing-adr: 1 error(s), expected T1-ADR-0006 PASS
+self-test --fixture adr-without-consequences: 1 error(s), expected T1-ADR-0004 PASS
+self-test --fixture adr0005-without-tie-fixture: 1 error(s), expected T1-ADR-0005 PASS
+self-test --fixture adr0002-without-vehicle-constraint: 1 error(s), expected T1-ADR-0002 PASS
+self-test --fixture missing-diagram-png: 1 error(s), expected T1-DIAGRAM-container PASS
+self-test --fixture diagram-not-embedded: 1 error(s), expected T1-DIAGRAM-booking-sequence PASS
+self-test --fixture broken-link: 1 error(s), expected T1-LINK PASS
+T1 wiring: OK
+---
+exit status: 0

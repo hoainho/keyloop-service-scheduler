@@ -1,0 +1,21 @@
+utc: 2026-11-26T00:44:17.447Z
+cwd: <repo>
+base: da17e53de37ed05d78da09fc12c4504db1e692cc
+head: 98773f30adc47a2d6be65c4b64f78f8c421bdb23 (worktree dirty: 33 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node tools/delivery/check-docs.mjs --self-test T1
+---
+self-test --fixture missing-capacity: 1 error(s), expected T1-CAPACITY PASS
+self-test --fixture missing-tenancy-scope: 1 error(s), expected T1-TENANCY PASS
+self-test --fixture capacity-without-arithmetic: 1 error(s), expected T1-CAPACITY PASS
+self-test --fixture missing-adr: 1 error(s), expected T1-ADR-0006 PASS
+self-test --fixture adr-without-consequences: 1 error(s), expected T1-ADR-0004 PASS
+self-test --fixture adr0005-without-tie-fixture: 1 error(s), expected T1-ADR-0005 PASS
+self-test --fixture adr0002-without-vehicle-constraint: 1 error(s), expected T1-ADR-0002 PASS
+self-test --fixture missing-diagram-png: 1 error(s), expected T1-DIAGRAM-container PASS
+self-test --fixture diagram-not-embedded: 2 error(s), expected T1-DIAGRAM-booking-sequence PASS
+self-test --fixture broken-link: 1 error(s), expected T1-LINK PASS
+---
+exit status: 0

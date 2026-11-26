@@ -1,0 +1,15 @@
+utc: 2026-11-25T15:20:51.274Z
+cwd: <repo>
+base: 0f844903146705dd1d5d5e51d82d64b3f41dbaed
+head: 5166e70c5e872a9d5cee35d5723e082b7793bc0d (worktree dirty: 17 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node tools/delivery/render-diagrams.mjs T1
+---
+rendered booking-sequence.mmd: 1568x1538, 191263 bytes
+rendered container.mmd: 1568x546, 99231 bytes
+rendered context.mmd: 1568x636, 111905 bytes
+diagrams:render T1: OK, 3 diagrams
+---
+exit status: 0

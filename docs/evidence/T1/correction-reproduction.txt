@@ -1,0 +1,31 @@
+utc: 2026-11-26T01:18:05.727Z
+cwd: <repo>
+base: 9de071269192bd421bd9a95e38c127648d4ecc97
+head: 9de071269192bd421bd9a95e38c127648d4ecc97 (worktree dirty: 15 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: bash docs/evidence/T1/capture-all.sh
+---
+T1-01-red-real-tree-da17e53.txt exit 1 (expected 1)
+T1-01-red-missing-capacity-da17e53.txt exit 1 (expected 1)
+T1-01-red-missing-tenancy-scope-da17e53.txt exit 1 (expected 1)
+T1-01-red-capacity-without-arithmetic-da17e53.txt exit 1 (expected 1)
+T1-02-red-missing-adr-da17e53.txt exit 1 (expected 1)
+T1-02-red-adr-without-consequences-da17e53.txt exit 1 (expected 1)
+T1-02-red-adr0005-without-tie-fixture-da17e53.txt exit 1 (expected 1)
+T1-02-red-adr0002-without-vehicle-constraint-da17e53.txt exit 1 (expected 1)
+FAILED context.mmd: Error: Parse error on line 22: | ...oken["unterminated | ---------------------^ | Expecting 'SQE', 'DOUBLECIRCLEEND', 'PE', '-)', 'STADIUMEND', 'SUBROUTINEEND', 'PIPE', 'CYLINDEREND', 'DIAMOND_STOP', 'TAGEND', 'TRAPEND', 'INVTRAPEND', 'UNICODE_TEXT', 'TEXT', 'TAGSTART', got '1' | Parser.parseError (https://mermaid-cli-intercept.invalid<repo>/tools/delivery/node_modules/mermaid/dist/chunks/mermaid.esm/chunk-ROCK7MPB.mjs:1636:21) | Parser.parse (https://mermaid-cli-intercept.invalid<repo>/tools/delivery/node_modules/mermaid/dist/chunks/mermaid.esm/chunk-ROCK7MPB.mjs:1708:16)
+T1-03-red-invalid-mermaid-da17e53.txt exit 1 (expected 1)
+T1-03-red-missing-diagram-png-da17e53.txt exit 1 (expected 1)
+T1-03-red-diagram-not-embedded-da17e53.txt exit 1 (expected 1)
+T1-04-red-broken-link-da17e53.txt exit 1 (expected 1)
+T1-03-green-render-da17e53.txt exit 0 (expected 0)
+T1-06-red-audit-spike-pin-da17e53.txt exit 1 (expected 1)
+T1-06-red-osv-spike-pin-da17e53.txt exit 1 (expected 1)
+T1-06-green-audit-da17e53.txt exit 0 (expected 0)
+T1-06-green-osv-da17e53.txt exit 0 (expected 0)
+T1-05-self-test-da17e53.txt exit 0 (expected 0)
+T1-green-docs-check-da17e53.txt exit 0 (expected 0)
+---
+exit status: 0

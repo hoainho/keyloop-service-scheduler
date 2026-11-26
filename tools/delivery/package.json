@@ -1,0 +1,12 @@
+{
+  "name": "keyloop-delivery-tools",
+  "private": true,
+  "description": "Delivery-only tooling (diagram rendering). Reviewers can skip this directory; the product never imports it.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "@mermaid-js/mermaid-cli": "12.2.0"
+  }
+}
