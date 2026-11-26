@@ -78,7 +78,7 @@ To reproduce in a new private scratch directory, copy `src/domain/{allocation,av
 
 ## Reproduce the live clip
 
-The test clock is 2026-12-01T08:00:00Z. The owned Tuesday fixture has three bays, a 60-minute oil service and a 30-minute inspection service. Its only inspection-qualified technician has a confirmed appointment from 09:00 to 10:00. The clip queries the real Fastify endpoint for both services and a closed Saturday. It reads the displayed counts and earliest times from the HTTP responses. The integration test checks all three before rendering on request. [Demo red](demo-red.txt) · [Demo green](demo-green.txt) · [Tape](availability.tape) · [Live recording](availability.mp4) · [HTTP and decode receipt](live-availability.txt)
+The test clock is 2026-12-01T08:00:00Z. The owned Tuesday fixture has three bays, a 60-minute oil service and a 30-minute inspection service. Its only inspection-qualified technician has a confirmed appointment from 09:00 to 10:00. The clip queries the real Fastify endpoint for both services and a closed Saturday. It reads the displayed counts and earliest times from the HTTP responses. The integration test checks all three before rendering on request. [Demo red](demo-red.txt) · [Demo green](demo-green.txt) · [Tape](availability.tape) · [Live recording](availability.mp4) · [HTTP and decode receipt](live-private-capture.txt)
 
 Prepare the [native macOS VHS v0.12.1 kit](../../../tools/media/README.md), set `KEYLOOP_VHS_DIR` to its absolute path, and select an unused MP4 path in an existing private directory. Hosted runs exercise the HTTP demo. Rendering runs on the owner's Mac.
 
@@ -87,6 +87,8 @@ KEYLOOP_T3_RECORD_TO="$private_directory/availability.mp4" \
   node_modules/.bin/vitest run test/integration/availability.test.ts -t AVAILABILITY-DEMO
 ```
 
-The MP4 contains 418 H.264 frames at 1280×740, spans 16.72 seconds and occupies 202,377 bytes. The owner tool decoded all video frames before publication. MP4 SHA-256 `16cc14c6aa9fd62fbc0fbe1763f113e30b6d4f98f67dc16772a46c3170d416bb`. Tape SHA-256 `4aad5b3458a55bb2fb2a97a60b5d8db8caa1b595f0d2d8458cd3814b317ef1f4`.
+The MP4 contains 410 H.264 frames at 1280×740, spans 16.40 seconds and occupies 202,398 bytes. The owner tool decoded all video frames before publication. MP4 SHA-256 `3890aab54d962527221d4f81940e09284a0be0d5d90b1e09b4831053b5f9a099`. Tape SHA-256 `4aad5b3458a55bb2fb2a97a60b5d8db8caa1b595f0d2d8458cd3814b317ef1f4`.
 
 The first full diagnostic run exhausted the inherited vehicle-constraints fixture’s 60-second startup budget, with zero owned resources left. A clean retry passed 338 tests and the build, then the inherited bootstrap checker rejected the reviewer introduction. The README now identifies the scaffold and planned booking work. [Bootstrap red](reviewer-path-red.txt) · [Unchanged checker green](reviewer-path-green.txt). The draft PR records the full clean exact-head rerun.
+
+The integrated scanner flagged the VHS executable originally selected through an environment path. The capture script now stages VHS and ttyd into private files, verifies the staged bytes and executes those files. The new owner test and the scanner both failed before the change and passed afterward. The clip above was freshly recorded with the corrected tool. [Owner test red](private-renderer-red.txt) · [Six owner checks green](private-renderer-green.txt) · [Semgrep red](native-scan-red.txt) · [Semgrep green](native-scan-green.txt) · [Earlier recording receipt](live-availability.txt).

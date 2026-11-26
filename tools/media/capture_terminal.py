@@ -42,13 +42,6 @@ def capture(tape, output):
     if not os.environ.get("KEYLOOP_VHS_DIR"):
         raise ValueError("set KEYLOOP_VHS_DIR to the prepared directory in tools/media/README.md")
     kit = Path(os.environ["KEYLOOP_VHS_DIR"]).resolve(strict=True)
-    for name, digest in [
-        ("vhs", "e0a58e181bda922dd0461079017bbedfd4da71ae8d49a2cee140b4eb75a7d37e"),
-        ("ttyd", "17c0bf24ed4d7185f478736f9c9ab936bd02e3f9fcf2405a1f14c60014d4da02"),
-    ]:
-        binary = kit / "bin" / name
-        if not os.access(binary, os.X_OK) or fingerprint(binary) != digest:
-            raise ValueError(f"missing or incorrect {name} in KEYLOOP_VHS_DIR/bin (see owner recipe)")
     if not (kit / "lib/libwebsockets-evlib_uv.dylib").is_file():
         raise ValueError("restore the libwebsockets evlib_uv plugin in KEYLOOP_VHS_DIR/lib")
     for name in ("ffmpeg", "ffprobe"):
@@ -65,23 +58,36 @@ def capture(tape, output):
         work = Path(tmp).resolve()
         for directory in ("profile", "tmp", "config", "cache"):
             (work / directory).mkdir()
+        # Verify the private copies used for this invocation, including the ttyd shim's target.
+        private_bin = work / "bin"
+        private_bin.mkdir()
+        for name, digest in [
+            ("vhs", "e0a58e181bda922dd0461079017bbedfd4da71ae8d49a2cee140b4eb75a7d37e"),
+            ("ttyd", "17c0bf24ed4d7185f478736f9c9ab936bd02e3f9fcf2405a1f14c60014d4da02"),
+        ]:
+            binary = private_bin / name
+            shutil.copyfile(kit / "bin" / name, binary)
+            if fingerprint(binary) != digest:
+                raise ValueError(f"incorrect {name} in KEYLOOP_VHS_DIR/bin (see owner recipe)")
+            binary.chmod(0o700)
         shim = work / "ttyd"
         shim.write_text('#!/bin/sh\nexport DYLD_LIBRARY_PATH="$KEYLOOP_VHS_DIR/lib"\n'
                         'export LD_LIBRARY_PATH="$KEYLOOP_VHS_DIR/lib"\n'
-                        'exec "$KEYLOOP_VHS_DIR/bin/ttyd" "$@"\n')
+                        'exec "$KEYLOOP_CAPTURE_BIN/ttyd" "$@"\n')
         shim.chmod(0o700)
         env = {
             "PATH": f"{work}:{os.environ['PATH']}", "KEYLOOP_VHS_DIR": str(kit),
             "HOME": str(work / "profile"), "TMPDIR": str(work / "tmp"),
             "XDG_CONFIG_HOME": str(work / "config"), "XDG_CACHE_HOME": str(work / "cache"),
             "LANG": "en_US.UTF-8", "TERM": "xterm-256color",
+            "KEYLOOP_CAPTURE_BIN": str(private_bin),
             "KEYLOOP_PROJECT_ROOT": str(Path(__file__).resolve().parents[2]),
         }
         if "API_URL" in os.environ:
             env["API_URL"] = os.environ["API_URL"]
         print("native macOS VHS v0.12.1", flush=True)
         subprocess.run([shim, "--version"], env=env, cwd=work, check=True)
-        subprocess.run([kit / "bin/vhs", "-o", "capture.mp4", tape], env=env, cwd=work, check=True)
+        subprocess.run([private_bin / "vhs", "-o", "capture.mp4", tape], env=env, cwd=work, check=True)
         clip = work / "capture.mp4"
         seconds, size, stream = check_clip(clip)
         digest = fingerprint(clip)

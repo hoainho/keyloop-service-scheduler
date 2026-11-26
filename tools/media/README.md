@@ -10,7 +10,7 @@ Set `KEYLOOP_VHS_DIR` to the absolute path of the prepared kit below. From the c
 python3 tools/media/capture_terminal.py path/to/demo.tape path/to/availability.mp4
 ```
 
-Omit `Output` from the tape. The tool supplies the MP4 filename and runs VHS in a private working directory with a fresh profile and cache. Tape commands can use `$KEYLOOP_PROJECT_ROOT` to find versioned demo scripts and `$API_URL` for an explicitly supplied local fixture endpoint. Use artificial data. The tool returns the VHS exit status on render failure. It publishes the requested file after ffprobe measures a positive duration of at most 120 seconds, its size is at most 8,000,000 bytes, and FFmpeg decodes the entire video stream. The receipt includes the clip SHA-256.
+Omit `Output` from the tape. The tool supplies the MP4 filename and runs VHS in a private working directory with a fresh profile and cache. It copies VHS and ttyd into that directory, checks the copies against the pinned SHA-256 digests, sets owner-only executable permissions and launches those copies. Tape commands can use `$KEYLOOP_PROJECT_ROOT` to find versioned demo scripts and `$API_URL` for an explicitly supplied local fixture endpoint. Use artificial data. The tool returns the VHS exit status on render failure. It publishes the requested file after ffprobe measures a positive duration of at most 120 seconds, its size is at most 8,000,000 bytes, and FFmpeg decodes the entire video stream. The receipt includes the clip SHA-256.
 
 ## Prepare the kit once
 

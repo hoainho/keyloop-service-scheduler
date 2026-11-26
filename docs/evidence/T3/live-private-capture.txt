@@ -1,0 +1,98 @@
+utc: 2026-11-26T06:09:54.708Z
+cwd: <repo>
+base: 5966c12f7fc52ae6aff808e1d3097f55b0acbc47
+head: 655b03a1ea0afce69734a4e2cf04981ada3da7e3 (worktree dirty: 8 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: node_modules/.bin/vitest run test/integration/availability.test.ts --reporter=verbose --reporter=./test/helpers/require-executed-reporter.mjs -t AVAILABILITY-DEMO
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+stdout | test/integration/availability.test.ts
+owned fixture 81088288988e17157a245c42853af9011c0b6ede88aac296dcbe6ac7d1ba9617 keyloop.test.owner 3461f766c595 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ ↓ test/integration/availability.test.ts > AVAILABILITY-GET serves a complete grid with exact injected-now boundary and confirmed microsecond occupancy
+ ↓ test/integration/availability.test.ts > AVAILABILITY-CAPACITY requires both a qualified free technician and a free bay
+ ↓ test/integration/availability.test.ts > AVAILABILITY-ZONE returns elapsed slots across the Lord Howe half-hour gap
+ ↓ test/integration/availability.test.ts > AVAILABILITY-PORT rejects malformed canonical resource IDs and nonpositive occupancy from the storage boundary
+ ↓ test/integration/availability.test.ts > AVAILABILITY-SCOPE rejects malformed inputs, denies tenant overrides and hides foreign objects
+ ↓ test/integration/availability.test.ts > AVAILABILITY-SNAPSHOT returns one catalog and occupancy generation across a committed writer
+ ↓ test/integration/availability.test.ts > AVAILABILITY-READONLY runs catalog reads in an explicitly read-only transaction
+ ↓ test/integration/availability.test.ts > AVAILABILITY-ERROR handles invalid stored configuration and bounded database waits with a clean retry
+ ↓ test/integration/availability.test.ts > AVAILABILITY-DATE rejects a dealership-local date skipped by its time zone
+ ↓ test/integration/availability.test.ts > AVAILABILITY-POOL bounds checkout and removes the waiter when all ten sessions are held
+ ↓ test/integration/availability.test.ts > AVAILABILITY-INTERNAL conceals unexpected SQL faults with a sanitized 500
+stdout | test/integration/availability.test.ts > AVAILABILITY-DEMO presents the actual open oil grid, occupied inspection technician and closed Saturday
+GET /dealerships/d1000000-0000-0000-0000-000000000001/availability
+serviceTypeId=51600000-0000-0000-0000-000000000060&date=2026-12-01
+HTTP 200
+Europe/London | 8 slots
+Earliest: 2026-12-01T09:00:00Z to 2026-12-01T10:00:00Z
+
+stdout | test/integration/availability.test.ts > AVAILABILITY-DEMO presents the actual open oil grid, occupied inspection technician and closed Saturday
+GET /dealerships/d1000000-0000-0000-0000-000000000001/availability
+serviceTypeId=51300000-0000-0000-0000-000000000030&date=2026-12-01
+HTTP 200
+Europe/London | 14 slots
+Earliest: 2026-12-01T10:00:00Z to 2026-12-01T10:30:00Z
+
+stdout | test/integration/availability.test.ts > AVAILABILITY-DEMO presents the actual open oil grid, occupied inspection technician and closed Saturday
+GET /dealerships/d1000000-0000-0000-0000-000000000001/availability
+serviceTypeId=51600000-0000-0000-0000-000000000060&date=2026-12-05
+HTTP 200
+Europe/London | 0 slots
+Closed day
+
+stdout | test/integration/availability.test.ts > AVAILABILITY-DEMO presents the actual open oil grid, occupied inspection technician and closed Saturday
+native macOS VHS v0.12.1
+ttyd version 1.7.7-unknown
+Set Shell bash
+Set Width 1280
+Set Height 740
+Set FontSize 21
+Set TypingSpeed 35ms
+Set WaitTimeout 15s
+Hide 
+Type cd "$KEYLOOP_PROJECT_ROOT" && export PS1="$ " && clear
+Enter 1
+Sleep 500ms
+Show 
+Type # Tuesday at Demo workshop: the inspection technician is booked 09:00-10:00.
+Enter 1
+Type node scripts/demo-availability.mjs oil
+Enter 1
+Wait Screen 2026-12-01T09:00:00Z to 2026-12-01T10:00:00Z
+Sleep 3s
+Type node scripts/demo-availability.mjs inspection
+Enter 1
+Wait Screen 2026-12-01T10:00:00Z to 2026-12-01T10:30:00Z
+Sleep 3s
+Type node scripts/demo-availability.mjs saturday
+Enter 1
+Wait Screen Closed day
+Sleep 3s
+full decode passed: h264 1280x740, 16.400000 seconds, 202398 bytes, sha256 3890aab54d962527221d4f81940e09284a0be0d5d90b1e09b4831053b5f9a099
+ File: <repo>/docs/evidence/T3/availability.tape
+Creating capture.mp4...
+Host your GIF on vhs.charm.sh: vhs publish <file>.gif
+
+
+ ✓ test/integration/availability.test.ts > AVAILABILITY-DEMO presents the actual open oil grid, occupied inspection technician and closed Saturday 28045ms
+ ↓ test/integration/availability.test.ts > AVAILABILITY-DISCONNECT returns 503 after the checked-out reader loses its database connection
+ ↓ test/integration/availability.test.ts > AVAILABILITY-TENANT reads only local confirmed occupancy when another dealership books the same instant
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 13 skipped (14)
+   Start at  13:09:55
+   Duration  32.73s (tests 99%, import 1%)
+
+owned cleanup (label keyloop.test.owner=3461f766c595): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 0
