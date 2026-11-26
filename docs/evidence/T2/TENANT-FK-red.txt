@@ -1,0 +1,374 @@
+utc: 2026-11-26T01:14:33.120Z
+cwd: <repo>
+base: 9de071269192bd421bd9a95e38c127648d4ecc97
+head: 9de071269192bd421bd9a95e38c127648d4ecc97 (worktree dirty: 11 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: npm run test:integration -- test/integration/tenant-fks.test.ts -t TENANT-FK
+---
+
+> keyloop-service-scheduler@0.0.0 test:integration
+> vitest run test/integration test/integration/tenant-fks.test.ts -t TENANT-FK
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+ ↓ test/integration/migrations.test.ts (34 tests | 34 skipped)
+stdout | test/integration/tenant-fks.test.ts
+owned fixture e2acfc6792d6ebe3010d08d403dce748164ea8784d6d5f21d37130d0f7a24489 keyloop.test.owner keyloop-t2-48a1aae2-ff77-4adf-85db-cef6e73cea32 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ ❯ test/integration/tenant-fks.test.ts (64 tests | 12 failed | 52 skipped) 2699ms
+   ↓ DEALERSHIP-FK bays
+   ↓ DEALERSHIP-FK technicians
+   ↓ DEALERSHIP-FK customers
+   ↓ DEALERSHIP-FK service_types
+   ↓ DEALERSHIP-FK vehicles
+   × TENANT-FK vehicles undefined {"customer_id":"c2100000-0000-0000-0000-000000000021"} ["vehicles_customer_fk"] 90ms
+   × TENANT-FK technician_skills undefined {"technician_id":"a2100000-0000-0000-0000-000000000021"} ["skills_technician_fk"] 61ms
+   × TENANT-FK technician_skills undefined {"service_type_id":"52600000-0000-0000-0000-000000000260"} ["skills_service_fk"] 59ms
+   × TENANT-FK appointments undefined {"vehicle_id":"e2100000-0000-0000-0000-000000000021"} ["appt_vehicle_owner_fk"] 61ms
+   × TENANT-FK appointments undefined {"customer_id":"c1200000-0000-0000-0000-000000000012"} ["appt_vehicle_owner_fk"] 60ms
+   × TENANT-FK appointments undefined {"bay_id":"b2100000-0000-0000-0000-000000000021"} ["appt_bay_fk"] 63ms
+   × TENANT-FK appointments undefined {"technician_id":"a1300000-0000-0000-0000-000000000013"} ["appt_skill_fk"] 158ms
+   × TENANT-FK appointments undefined {"customer_id":"c2100000-0000-0000-0000-000000000021"} ["appt_customer_fk","appt_vehicle_owner_fk"] 68ms
+   × TENANT-FK appointments undefined {"technician_id":"a2100000-0000-0000-0000-000000000021"} ["appt_technician_fk","appt_skill_fk"] 179ms
+   × TENANT-FK appointments undefined {"service_type_id":"52600000-0000-0000-0000-000000000260"} ["appt_service_duration_fk","appt_skill_fk"] 60ms
+   × TENANT-FK update and parent history 54ms
+   × TENANT-FK catalog matches all immediate RESTRICT tuple definitions 64ms
+   ↓ REQUIRED-NULL bays.id
+   ↓ REQUIRED-NULL bays.dealership_id
+   ↓ REQUIRED-NULL bays.label
+   ↓ REQUIRED-NULL technicians.id
+   ↓ REQUIRED-NULL technicians.dealership_id
+   ↓ REQUIRED-NULL technicians.label
+   ↓ REQUIRED-NULL customers.id
+   ↓ REQUIRED-NULL customers.dealership_id
+   ↓ REQUIRED-NULL customers.reference
+   ↓ REQUIRED-NULL service_types.id
+   ↓ REQUIRED-NULL service_types.dealership_id
+   ↓ REQUIRED-NULL service_types.name
+   ↓ REQUIRED-NULL service_types.minutes
+   ↓ REQUIRED-NULL vehicles.id
+   ↓ REQUIRED-NULL vehicles.dealership_id
+   ↓ REQUIRED-NULL vehicles.customer_id
+   ↓ REQUIRED-NULL vehicles.reference
+   ↓ REQUIRED-NULL dealerships.id
+   ↓ REQUIRED-NULL dealerships.name
+   ↓ REQUIRED-NULL dealerships.timezone
+   ↓ REQUIRED-NULL dealerships.weekly_opening_hours
+   ↓ REQUIRED-NULL technician_skills.dealership_id
+   ↓ REQUIRED-NULL technician_skills.technician_id
+   ↓ REQUIRED-NULL technician_skills.service_type_id
+   ↓ REQUIRED-NULL appointments.id
+   ↓ REQUIRED-NULL appointments.dealership_id
+   ↓ REQUIRED-NULL appointments.customer_id
+   ↓ REQUIRED-NULL appointments.vehicle_id
+   ↓ REQUIRED-NULL appointments.service_type_id
+   ↓ REQUIRED-NULL appointments.technician_id
+   ↓ REQUIRED-NULL appointments.bay_id
+   ↓ REQUIRED-NULL appointments.duration_minutes
+   ↓ REQUIRED-NULL appointments.start_at
+   ↓ REQUIRED-NULL appointments.end_at
+   ↓ REQUIRED-NULL appointments.status
+   ↓ REQUIRED-NULL appointments.version
+   ↓ REQUIRED-NULL appointments.created_at
+   ↓ REQUIRED-NULL outbox_events.id
+   ↓ REQUIRED-NULL outbox_events.dealership_id
+   ↓ REQUIRED-NULL outbox_events.appointment_id
+   ↓ REQUIRED-NULL outbox_events.appointment_version
+   ↓ REQUIRED-NULL outbox_events.event_type
+   ↓ REQUIRED-NULL outbox_events.schema_version
+   ↓ REQUIRED-NULL outbox_events.occurred_at
+   ↓ REQUIRED-NULL outbox_events.payload
+   ↓ REQUIRED-NULL outbox_events.request_id
+   ↓ OUTBOX-SCHEMA
+ ↓ test/integration/startup-budget.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/readiness.pg.test.ts (5 tests | 5 skipped)
+ ↓ test/integration/ownership.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/lifecycle.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/constraints.test.ts (30 tests | 30 skipped)
+ ↓ test/integration/duration.test.ts (14 tests | 14 skipped)
+ ↓ test/integration/vehicle-constraints.test.ts (10 tests | 10 skipped)
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/tenant-fks.test.ts > TENANT-FK vehicles undefined {"customer_id":"c2100000-0000-0000-0000-000000000021"} ["vehicles_customer_fk"]
+ FAIL  test/integration/tenant-fks.test.ts > TENANT-FK technician_skills undefined {"technician_id":"a2100000-0000-0000-0000-000000000021"} ["skills_technician_fk"]
+ FAIL  test/integration/tenant-fks.test.ts > TENANT-FK technician_skills undefined {"service_type_id":"52600000-0000-0000-0000-000000000260"} ["skills_service_fk"]
+ FAIL  test/integration/tenant-fks.test.ts > TENANT-FK appointments undefined {"vehicle_id":"e2100000-0000-0000-0000-000000000021"} ["appt_vehicle_owner_fk"]
+ FAIL  test/integration/tenant-fks.test.ts > TENANT-FK appointments undefined {"customer_id":"c1200000-0000-0000-0000-000000000012"} ["appt_vehicle_owner_fk"]
+ FAIL  test/integration/tenant-fks.test.ts > TENANT-FK appointments undefined {"bay_id":"b2100000-0000-0000-0000-000000000021"} ["appt_bay_fk"]
+ FAIL  test/integration/tenant-fks.test.ts > TENANT-FK appointments undefined {"technician_id":"a1300000-0000-0000-0000-000000000013"} ["appt_skill_fk"]
+ FAIL  test/integration/tenant-fks.test.ts > TENANT-FK appointments undefined {"customer_id":"c2100000-0000-0000-0000-000000000021"} ["appt_customer_fk","appt_vehicle_owner_fk"]
+ FAIL  test/integration/tenant-fks.test.ts > TENANT-FK appointments undefined {"technician_id":"a2100000-0000-0000-0000-000000000021"} ["appt_technician_fk","appt_skill_fk"]
+ FAIL  test/integration/tenant-fks.test.ts > TENANT-FK appointments undefined {"service_type_id":"52600000-0000-0000-0000-000000000260"} ["appt_service_duration_fk","appt_skill_fk"]
+AssertionError: SQL unexpectedly accepted the write: expected null to be truthy
+
+- Expected:
+true
+
++ Received:
+null
+
+ ❯ rejected test/helpers/schema-fixture.ts:115:57
+    113|     (e: pg.DatabaseError) => e,
+    114|   );
+    115|   expect(result, 'SQL unexpectedly accepted the write').toBeTruthy();
+       |                                                         ^
+    116|   expect(result?.code).toBe(code);
+    117|   if (names.length) expect(names).toContain(result?.constraint);
+ ❯ test/integration/tenant-fks.test.ts:60:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  test/integration/tenant-fks.test.ts > TENANT-FK update and parent history
+AssertionError: SQL unexpectedly accepted the write: expected null to be truthy
+
+- Expected:
+true
+
++ Received:
+null
+
+ ❯ rejected test/helpers/schema-fixture.ts:115:57
+    113|     (e: pg.DatabaseError) => e,
+    114|   );
+    115|   expect(result, 'SQL unexpectedly accepted the write').toBeTruthy();
+       |                                                         ^
+    116|   expect(result?.code).toBe(code);
+    117|   if (names.length) expect(names).toContain(result?.constraint);
+ ❯ test/integration/tenant-fks.test.ts:67:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  test/integration/tenant-fks.test.ts > TENANT-FK catalog matches all immediate RESTRICT tuple definitions
+AssertionError: expected [] to deeply equal [ …(18) ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "child": "appointments",
+-     "cols": "dealership_id,bay_id",
+-     "condeferrable": false,
+-     "conname": "appt_bay_fk",
+-     "del": "r",
+-     "match": "s",
+-     "parent": "bays",
+-     "refs": "dealership_id,id",
+-     "upd": "r",
+-   },
+-   {
+-     "child": "appointments",
+-     "cols": "dealership_id,customer_id",
+-     "condeferrable": false,
+-     "conname": "appt_customer_fk",
+-     "del": "r",
+-     "match": "s",
+-     "parent": "customers",
+-     "refs": "dealership_id,id",
+-     "upd": "r",
+-   },
+-   {
+-     "child": "appointments",
+-     "cols": "dealership_id",
+-     "condeferrable": false,
+-     "conname": "appt_dealership_fk",
+-     "del": "r",
+-     "match": "s",
+-     "parent": "dealerships",
+-     "refs": "id",
+-     "upd": "r",
+-   },
+-   {
+-     "child": "appointments",
+-     "cols": "dealership_id,service_type_id,duration_minutes",
+-     "condeferrable": false,
+-     "conname": "appt_service_duration_fk",
+-     "del": "r",
+-     "match": "s",
+-     "parent": "service_types",
+-     "refs": "dealership_id,id,minutes",
+-     "upd": "r",
+-   },
+-   {
+-     "child": "appointments",
+-     "cols": "dealership_id,technician_id,service_type_id",
+-     "condeferrable": false,
+-     "conname": "appt_skill_fk",
+-     "del": "r",
+-     "match": "s",
+-     "parent": "technician_skills",
+-     "refs": "dealership_id,technician_id,service_type_id",
+-     "upd": "r",
+-   },
+-   {
+-     "child": "appointments",
+-     "cols": "dealership_id,technician_id",
+-     "condeferrable": false,
+-     "conname": "appt_technician_fk",
+-     "del": "r",
+-     "match": "s",
+-     "parent": "technicians",
+-     "refs": "dealership_id,id",
+-     "upd": "r",
+-   },
+-   {
+-     "child": "appointments",
+-     "cols": "dealership_id,vehicle_id,customer_id",
+-     "condeferrable": false,
+-     "conname": "appt_vehicle_owner_fk",
+-     "del": "r",
+-     "match": "s",
+-     "parent": "vehicles",
+-     "refs": "dealership_id,id,customer_id",
+-     "upd": "r",
+-   },
+-   {
+-     "child": "bays",
+-     "cols": "dealership_id",
+-     "condeferrable": false,
+-     "conname": "bays_dealership_fk",
+-     "del": "r",
+-     "match": "s",
+-     "parent": "dealerships",
+-     "refs": "id",
+-     "upd": "r",
+-   },
+-   {
+-     "child": "customers",
+-     "cols": "dealership_id",
+-     "condeferrable": false,
+-     "conname": "customers_dealership_fk",
+-     "del": "r",
+-     "match": "s",
+-     "parent": "dealerships",
+-     "refs": "id",
+-     "upd": "r",
+-   },
+-   {
+-     "child": "outbox_events",
+-     "cols": "dealership_id,appointment_id",
+-     "condeferrable": false,
+-     "conname": "outbox_appointment_fk",
+-     "del": "r",
+-     "match": "s",
+-     "parent": "appointments",
+-     "refs": "dealership_id,id",
+-     "upd": "r",
+-   },
+-   {
+-     "child": "outbox_events",
+-     "cols": "dealership_id",
+-     "condeferrable": false,
+-     "conname": "outbox_dealership_fk",
+-     "del": "r",
+-     "match": "s",
+-     "parent": "dealerships",
+-     "refs": "id",
+-     "upd": "r",
+-   },
+-   {
+-     "child": "service_types",
+-     "cols": "dealership_id",
+-     "condeferrable": false,
+-     "conname": "service_types_dealership_fk",
+-     "del": "r",
+-     "match": "s",
+-     "parent": "dealerships",
+-     "refs": "id",
+-     "upd": "r",
+-   },
+-   {
+-     "child": "technician_skills",
+-     "cols": "dealership_id",
+-     "condeferrable": false,
+-     "conname": "skills_dealership_fk",
+-     "del": "r",
+-     "match": "s",
+-     "parent": "dealerships",
+-     "refs": "id",
+-     "upd": "r",
+-   },
+-   {
+-     "child": "technician_skills",
+-     "cols": "dealership_id,service_type_id",
+-     "condeferrable": false,
+-     "conname": "skills_service_fk",
+-     "del": "r",
+-     "match": "s",
+-     "parent": "service_types",
+-     "refs": "dealership_id,id",
+-     "upd": "r",
+-   },
+-   {
+-     "child": "technician_skills",
+-     "cols": "dealership_id,technician_id",
+-     "condeferrable": false,
+-     "conname": "skills_technician_fk",
+-     "del": "r",
+-     "match": "s",
+-     "parent": "technicians",
+-     "refs": "dealership_id,id",
+-     "upd": "r",
+-   },
+-   {
+-     "child": "technicians",
+-     "cols": "dealership_id",
+-     "condeferrable": false,
+-     "conname": "technicians_dealership_fk",
+-     "del": "r",
+-     "match": "s",
+-     "parent": "dealerships",
+-     "refs": "id",
+-     "upd": "r",
+-   },
+-   {
+-     "child": "vehicles",
+-     "cols": "dealership_id,customer_id",
+-     "condeferrable": false,
+-     "conname": "vehicles_customer_fk",
+-     "del": "r",
+-     "match": "s",
+-     "parent": "customers",
+-     "refs": "dealership_id,id",
+-     "upd": "r",
+-   },
+-   {
+-     "child": "vehicles",
+-     "cols": "dealership_id",
+-     "condeferrable": false,
+-     "conname": "vehicles_dealership_fk",
+-     "del": "r",
+-     "match": "s",
+-     "parent": "dealerships",
+-     "refs": "id",
+-     "upd": "r",
+-   },
+- ]
++ []
+
+ ❯ test/integration/tenant-fks.test.ts:127:16
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 8 skipped (9)
+      Tests  12 failed | 154 skipped (166)
+   Start at  08:14:33
+   Duration  4.96s (tests 65%, import 33%, transform 1%)
+
+    Isolate  9 workers spawned · ~59ms startup each (spawn + environment, per file)
+             at least ~469ms faster with isolate: false — reuses workers across files instead of one per file
+
+owned cleanup (label keyloop.test.owner=keyloop-t2-48a1aae2-ff77-4adf-85db-cef6e73cea32): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 1

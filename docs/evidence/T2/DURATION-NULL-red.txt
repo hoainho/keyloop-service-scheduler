@@ -1,0 +1,347 @@
+utc: 2026-11-26T01:08:20.952Z
+cwd: <repo>
+base: 9de071269192bd421bd9a95e38c127648d4ecc97
+head: 9de071269192bd421bd9a95e38c127648d4ecc97 (worktree dirty: 4 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: npm run test:integration -- test/integration/duration.test.ts -t DURATION-NULL
+---
+
+> keyloop-service-scheduler@0.0.0 test:integration
+> vitest run test/integration test/integration/duration.test.ts -t DURATION-NULL
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+stdout | test/integration/duration.test.ts
+owned fixture c150b25276e1cce522763605cf6ed67ea727fbd05a84742f2813edfa88c665c8 keyloop.test.owner keyloop-t2-9f10ee2a-ae9c-4ab6-abfa-790c7bf05a42 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ ❯ test/integration/duration.test.ts (14 tests | 1 failed | 13 skipped) 2618ms
+   ↓ DURATION-VALID
+   ↓ DURATION-SHORT
+   ↓ DURATION-FORGED
+   × DURATION-NULL 249ms
+   ↓ DURATION-POSITIVE
+   ↓ DURATION-BOUNDS
+   ↓ DURATION-VERSION
+   ↓ DURATION-UNUSED-CORRECTION
+   ↓ DURATION-ELAPSED
+   ↓ DURING-DIRECT-WRITE
+   ↓ DURING-GENERATED
+   ↓ APPT-FINITE
+   ↓ APPT-INTERVAL
+   ↓ APPT-STATUS
+ ↓ test/integration/startup-budget.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/readiness.pg.test.ts (5 tests | 5 skipped)
+ ↓ test/integration/ownership.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/lifecycle.test.ts (3 tests | 3 skipped)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/duration.test.ts > DURATION-NULL
+AssertionError: promise resolved "Result{ command: 'INSERT', …(9) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ Result {
++   "RowCtor": null,
++   "_parsers": [
++     [Function noParse],
++     [Function noParse],
++     [Function noParse],
++     [Function noParse],
++     [Function noParse],
++     [Function noParse],
++     [Function noParse],
++     [Function parseInteger],
++     [Function parseDate],
++     [Function parseDate],
++     [Function noParse],
++     [Function noParse],
++     [Function parseInteger],
++     [Function parseDate],
++     [Function parseDate],
++   ],
++   "_prebuiltEmptyResultObject": {
++     "bay_id": null,
++     "cancelled_at": null,
++     "created_at": null,
++     "customer_id": null,
++     "dealership_id": null,
++     "duration_minutes": null,
++     "during": null,
++     "end_at": null,
++     "id": null,
++     "service_type_id": null,
++     "start_at": null,
++     "status": null,
++     "technician_id": null,
++     "vehicle_id": null,
++     "version": null,
++   },
++   "_types": TypeOverrides {
++     "_types": {
++       "arrayParser": {
++         "create": [Function create],
++       },
++       "builtins": {
++         "ABSTIME": 702,
++         "ACLITEM": 1033,
++         "BIT": 1560,
++         "BOOL": 16,
++         "BPCHAR": 1042,
++         "BYTEA": 17,
++         "CHAR": 18,
++         "CID": 29,
++         "CIDR": 650,
++         "CIRCLE": 718,
++         "DATE": 1082,
++         "FLOAT4": 700,
++         "FLOAT8": 701,
++         "GTSVECTOR": 3642,
++         "INET": 869,
++         "INT2": 21,
++         "INT4": 23,
++         "INT8": 20,
++         "INTERVAL": 1186,
++         "JSON": 114,
++         "JSONB": 3802,
++         "MACADDR": 829,
++         "MACADDR8": 774,
++         "MONEY": 790,
++         "NUMERIC": 1700,
++         "OID": 26,
++         "PATH": 602,
++         "PG_DEPENDENCIES": 3402,
++         "PG_LSN": 3220,
++         "PG_NDISTINCT": 3361,
++         "PG_NODE_TREE": 194,
++         "POLYGON": 604,
++         "REFCURSOR": 1790,
++         "REGCLASS": 2205,
++         "REGCONFIG": 3734,
++         "REGDICTIONARY": 3769,
++         "REGNAMESPACE": 4089,
++         "REGOPER": 2203,
++         "REGOPERATOR": 2204,
++         "REGPROC": 24,
++         "REGPROCEDURE": 2202,
++         "REGROLE": 4096,
++         "REGTYPE": 2206,
++         "RELTIME": 703,
++         "SMGR": 210,
++         "TEXT": 25,
++         "TID": 27,
++         "TIME": 1083,
++         "TIMESTAMP": 1114,
++         "TIMESTAMPTZ": 1184,
++         "TIMETZ": 1266,
++         "TINTERVAL": 704,
++         "TSQUERY": 3615,
++         "TSVECTOR": 3614,
++         "TXID_SNAPSHOT": 2970,
++         "UUID": 2950,
++         "VARBIT": 1562,
++         "VARCHAR": 1043,
++         "XID": 28,
++         "XML": 142,
++       },
++       "getTypeParser": [Function getTypeParser],
++       "setTypeParser": [Function setTypeParser],
++     },
++     "binary": {},
++     "text": {},
++   },
++   "command": "INSERT",
++   "fields": [
++     Field {
++       "columnID": 1,
++       "dataTypeID": 2950,
++       "dataTypeModifier": -1,
++       "dataTypeSize": 16,
++       "format": "text",
++       "name": "id",
++       "tableID": 17069,
++     },
++     Field {
++       "columnID": 2,
++       "dataTypeID": 2950,
++       "dataTypeModifier": -1,
++       "dataTypeSize": 16,
++       "format": "text",
++       "name": "dealership_id",
++       "tableID": 17069,
++     },
++     Field {
++       "columnID": 3,
++       "dataTypeID": 2950,
++       "dataTypeModifier": -1,
++       "dataTypeSize": 16,
++       "format": "text",
++       "name": "customer_id",
++       "tableID": 17069,
++     },
++     Field {
++       "columnID": 4,
++       "dataTypeID": 2950,
++       "dataTypeModifier": -1,
++       "dataTypeSize": 16,
++       "format": "text",
++       "name": "vehicle_id",
++       "tableID": 17069,
++     },
++     Field {
++       "columnID": 5,
++       "dataTypeID": 2950,
++       "dataTypeModifier": -1,
++       "dataTypeSize": 16,
++       "format": "text",
++       "name": "service_type_id",
++       "tableID": 17069,
++     },
++     Field {
++       "columnID": 6,
++       "dataTypeID": 2950,
++       "dataTypeModifier": -1,
++       "dataTypeSize": 16,
++       "format": "text",
++       "name": "technician_id",
++       "tableID": 17069,
++     },
++     Field {
++       "columnID": 7,
++       "dataTypeID": 2950,
++       "dataTypeModifier": -1,
++       "dataTypeSize": 16,
++       "format": "text",
++       "name": "bay_id",
++       "tableID": 17069,
++     },
++     Field {
++       "columnID": 8,
++       "dataTypeID": 23,
++       "dataTypeModifier": -1,
++       "dataTypeSize": 4,
++       "format": "text",
++       "name": "duration_minutes",
++       "tableID": 17069,
++     },
++     Field {
++       "columnID": 9,
++       "dataTypeID": 1184,
++       "dataTypeModifier": -1,
++       "dataTypeSize": 8,
++       "format": "text",
++       "name": "start_at",
++       "tableID": 17069,
++     },
++     Field {
++       "columnID": 10,
++       "dataTypeID": 1184,
++       "dataTypeModifier": -1,
++       "dataTypeSize": 8,
++       "format": "text",
++       "name": "end_at",
++       "tableID": 17069,
++     },
++     Field {
++       "columnID": 11,
++       "dataTypeID": 3910,
++       "dataTypeModifier": -1,
++       "dataTypeSize": -1,
++       "format": "text",
++       "name": "during",
++       "tableID": 17069,
++     },
++     Field {
++       "columnID": 12,
++       "dataTypeID": 25,
++       "dataTypeModifier": -1,
++       "dataTypeSize": -1,
++       "format": "text",
++       "name": "status",
++       "tableID": 17069,
++     },
++     Field {
++       "columnID": 13,
++       "dataTypeID": 23,
++       "dataTypeModifier": -1,
++       "dataTypeSize": 4,
++       "format": "text",
++       "name": "version",
++       "tableID": 17069,
++     },
++     Field {
++       "columnID": 14,
++       "dataTypeID": 1184,
++       "dataTypeModifier": -1,
++       "dataTypeSize": 8,
++       "format": "text",
++       "name": "created_at",
++       "tableID": 17069,
++     },
++     Field {
++       "columnID": 15,
++       "dataTypeID": 1184,
++       "dataTypeModifier": -1,
++       "dataTypeSize": 8,
++       "format": "text",
++       "name": "cancelled_at",
++       "tableID": 17069,
++     },
++   ],
++   "oid": 0,
++   "rowAsArray": false,
++   "rowCount": 1,
++   "rows": [
++     {
++       "bay_id": "b1100000-0000-0000-0000-000000000011",
++       "cancelled_at": null,
++       "created_at": 2026-12-01T08:00:00.000Z,
++       "customer_id": "c1100000-0000-0000-0000-000000000011",
++       "dealership_id": "d1000000-0000-0000-0000-000000000001",
++       "duration_minutes": null,
++       "during": null,
++       "end_at": 2026-12-01T10:00:00.000Z,
++       "id": "2ed87591-78b2-413b-b9b8-eb5c8b5531bc",
++       "service_type_id": "51600000-0000-0000-0000-000000000060",
++       "start_at": 2026-12-01T09:00:00.000Z,
++       "status": "confirmed",
++       "technician_id": "a1100000-0000-0000-0000-000000000011",
++       "vehicle_id": "e1100000-0000-0000-0000-000000000011",
++       "version": 1,
++     },
++   ],
+  }
+
+ ❯ test/integration/duration.test.ts:43:54
+     41| });
+     42| it('DURATION-NULL', async () => {
+     43|   await expect(book(f.c, { duration_minutes: null })).rejects.toMatchO…
+       |                                                      ^
+     44|     code: '23502',
+     45|     table: 'appointments',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 skipped (5)
+      Tests  1 failed | 27 skipped (28)
+   Start at  08:08:21
+   Duration  4.32s (tests 70%, import 29%, transform 1%)
+
+    Isolate  5 workers spawned · ~77ms startup each (spawn + environment, per file)
+             at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+
+owned cleanup (label keyloop.test.owner=keyloop-t2-9f10ee2a-ae9c-4ab6-abfa-790c7bf05a42): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 1

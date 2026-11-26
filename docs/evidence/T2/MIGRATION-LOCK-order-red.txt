@@ -1,0 +1,667 @@
+utc: 2026-11-26T01:22:05.582Z
+cwd: <repo>
+base: 9de071269192bd421bd9a95e38c127648d4ecc97
+head: 9de071269192bd421bd9a95e38c127648d4ecc97 (worktree dirty: 83 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: npm run test:integration -- test/integration/migrations.test.ts -t MIGRATION-LOCK lexical prefix
+---
+
+> keyloop-service-scheduler@0.0.0 test:integration
+> vitest run test/integration test/integration/migrations.test.ts -t MIGRATION-LOCK lexical prefix
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+ ↓ test/integration/startup-budget.test.ts (3 tests | 3 skipped)
+stdout | test/integration/migrations.test.ts
+owned fixture ac23a5a1b8b67abe07e69d45b7f1d51e13e9de2c488160808e1fe315b8903d17 keyloop.test.owner keyloop-t2-df07cb8b-2d5f-4ca8-87b8-ddd4f2bcf527 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at bays
+runner wait [ { pid: 191, wait_event: 'relation', blockers: [ 190 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at bays
+granted lexical prefix bays [
+  'customers',
+  'dealerships',
+  'service_types',
+  'technician_skills',
+  'technicians',
+  'vehicles'
+]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at customers
+runner wait [ { pid: 204, wait_event: 'relation', blockers: [ 203 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at customers
+granted lexical prefix customers [
+  'dealerships',
+  'service_types',
+  'technician_skills',
+  'technicians',
+  'vehicles'
+]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at dealerships
+runner wait [ { pid: 209, wait_event: 'relation', blockers: [ 208 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at dealerships
+granted lexical prefix dealerships [ 'service_types', 'technician_skills', 'technicians', 'vehicles' ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at service_types
+runner wait [ { pid: 223, wait_event: 'relation', blockers: [ 222 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at service_types
+granted lexical prefix service_types [ 'technician_skills', 'technicians', 'vehicles' ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at technician_skills
+runner wait [ { pid: 236, wait_event: 'relation', blockers: [ 235 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at technician_skills
+granted lexical prefix technician_skills [ 'technicians', 'vehicles' ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at technicians
+runner wait [ { pid: 249, wait_event: 'relation', blockers: [ 248 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at technicians
+granted lexical prefix technicians [ 'vehicles' ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at vehicles
+runner wait [ { pid: 261, wait_event: 'relation', blockers: [ 260 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at vehicles
+granted lexical prefix vehicles []
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at appointments
+runner wait [ { pid: 266, wait_event: 'relation', blockers: [ 265 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at appointments
+granted lexical prefix appointments [
+  'bays',
+  'customers',
+  'dealerships',
+  'outbox_events',
+  'service_types',
+  'technician_skills',
+  'technicians',
+  'vehicles'
+]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at bays
+runner wait [ { pid: 278, wait_event: 'relation', blockers: [ 277 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at bays
+granted lexical prefix bays [
+  'customers',
+  'dealerships',
+  'outbox_events',
+  'service_types',
+  'technician_skills',
+  'technicians',
+  'vehicles'
+]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at customers
+runner wait [ { pid: 291, wait_event: 'relation', blockers: [ 290 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at customers
+granted lexical prefix customers [
+  'dealerships',
+  'outbox_events',
+  'service_types',
+  'technician_skills',
+  'technicians',
+  'vehicles'
+]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at dealerships
+runner wait [ { pid: 304, wait_event: 'relation', blockers: [ 303 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at dealerships
+granted lexical prefix dealerships [
+  'outbox_events',
+  'service_types',
+  'technician_skills',
+  'technicians',
+  'vehicles'
+]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at outbox_events
+runner wait [ { pid: 317, wait_event: 'relation', blockers: [ 316 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at outbox_events
+granted lexical prefix outbox_events [ 'service_types', 'technician_skills', 'technicians', 'vehicles' ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at service_types
+runner wait [ { pid: 330, wait_event: 'relation', blockers: [ 329 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at service_types
+granted lexical prefix service_types [ 'technician_skills', 'technicians', 'vehicles' ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at technician_skills
+runner wait [ { pid: 343, wait_event: 'relation', blockers: [ 342 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at technician_skills
+granted lexical prefix technician_skills [ 'technicians', 'vehicles' ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at technicians
+runner wait [ { pid: 356, wait_event: 'relation', blockers: [ 355 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at technicians
+granted lexical prefix technicians [ 'vehicles' ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at vehicles
+runner wait [ { pid: 370, wait_event: 'relation', blockers: [ 369 ] } ]
+
+stdout | test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at vehicles
+granted lexical prefix vehicles []
+
+ ❯ test/integration/migrations.test.ts (58 tests | 16 failed | 42 skipped) 5958ms
+   ↓ MIGRATION-CYCLE
+   ↓ MIGRATION-CHECKSUM up
+   ↓ MIGRATION-CHECKSUM down
+   ↓ MIGRATION-ROLLBACK up preserves prior committed steps
+   ↓ MIGRATION-ROLLBACK down preserves the failed step after reverting its successor
+   ↓ MIGRATION-CHECKSUM rejects missing or out-of-order files and noncontiguous ledger
+   ↓ SCHEMA-RUNNER-INDEPENDENT
+   ↓ MIGRATION-LOCK second runner waits on the first and rereads the ledger
+   ↓ MIGRATION-OWNERSHIP-DATABASE down 
+   ↓ MIGRATION-OWNERSHIP-MARKER-MISSING down 
+   ↓ MIGRATION-OWNERSHIP-MARKER-MISMATCH down keyloop.test.owner=unrelated
+   ↓ MIGRATION-OWNERSHIP-MARKER-MISMATCH down malformed
+   ↓ MIGRATION-OWNERSHIP-LOOPBACK down
+   ↓ MIGRATION-DOWN-SAFETY requires flags and refuses production for down
+   ↓ MIGRATION-OWNERSHIP-DATABASE seed 
+   ↓ MIGRATION-OWNERSHIP-MARKER-MISSING seed 
+   ↓ MIGRATION-OWNERSHIP-MARKER-MISMATCH seed keyloop.test.owner=unrelated
+   ↓ MIGRATION-OWNERSHIP-MARKER-MISMATCH seed malformed
+   ↓ MIGRATION-OWNERSHIP-LOOPBACK seed
+   ↓ MIGRATION-DOWN-SAFETY requires flags and refuses production for seed
+   ↓ SEED-IDEMPOTENT
+   ↓ SEED-REFUSAL partial
+   ↓ SEED-REFUSAL extra
+   ↓ SEED-REFUSAL duration
+   ↓ SEED-REFUSAL owner
+   ↓ SEED-REFUSAL zone
+   ↓ SEED-ROLLBACK after parent insert
+   ↓ APPOINTMENT-OUTBOX-ROLLBACK
+   ↓ MIGRATION-DOWN-SAFETY concurrent writer commits a cancelled booking before down inspects
+   ↓ MIGRATION-LOCK seed locks lexical prefix and times out cleanly
+   ↓ MIGRATION-LOCK down locks lexical prefix and times out cleanly
+   ↓ MIGRATION-DOWN-SAFETY refuses unknown tables and earlier dirty domain tables
+   ↓ SEED-IDEMPOTENT holds catalog writers out of the comparison and preserves the exact demo
+   ↓ MIGRATION-ROLLBACK restores successful DDL when the ledger write fails
+   ↓ MIGRATION-DOWN-SAFETY reports every populated business relation and preserves both rows
+   ↓ MIGRATION-OWNERSHIP-MARKER-MISMATCH rechecks after advisory wait for seed
+   ↓ MIGRATION-OWNERSHIP-MARKER-MISMATCH rechecks after advisory wait for down
+   ↓ MIGRATION-CHECKSUM rejects missing applied pair before SQL
+   ↓ MIGRATION-CHECKSUM rejects incomplete pair before SQL
+   ↓ MIGRATION-CHECKSUM rejects duplicate ordinal before SQL
+   ↓ MIGRATION-DOWN-SAFETY protects registered later business relation idempotency_keys
+   ↓ MIGRATION-DOWN-SAFETY protects registered later business relation appointment_revisions
+   × MIGRATION-LOCK lexical prefix seed stops at bays 274ms
+   × MIGRATION-LOCK lexical prefix seed stops at customers 211ms
+   × MIGRATION-LOCK lexical prefix seed stops at dealerships 197ms
+   × MIGRATION-LOCK lexical prefix seed stops at service_types 331ms
+   × MIGRATION-LOCK lexical prefix seed stops at technician_skills 302ms
+   × MIGRATION-LOCK lexical prefix seed stops at technicians 200ms
+   × MIGRATION-LOCK lexical prefix seed stops at vehicles 205ms
+   × MIGRATION-LOCK lexical prefix down stops at appointments 308ms
+   × MIGRATION-LOCK lexical prefix down stops at bays 305ms
+   × MIGRATION-LOCK lexical prefix down stops at customers 225ms
+   × MIGRATION-LOCK lexical prefix down stops at dealerships 207ms
+   × MIGRATION-LOCK lexical prefix down stops at outbox_events 319ms
+   × MIGRATION-LOCK lexical prefix down stops at service_types 314ms
+   × MIGRATION-LOCK lexical prefix down stops at technician_skills 327ms
+   × MIGRATION-LOCK lexical prefix down stops at technicians 307ms
+   × MIGRATION-LOCK lexical prefix down stops at vehicles 223ms
+ ↓ test/integration/readiness.pg.test.ts (5 tests | 5 skipped)
+ ↓ test/integration/ownership.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/tenant-fks.test.ts (64 tests | 64 skipped)
+ ↓ test/integration/lifecycle.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/constraints.test.ts (30 tests | 30 skipped)
+ ↓ test/integration/duration.test.ts (14 tests | 14 skipped)
+ ↓ test/integration/vehicle-constraints.test.ts (10 tests | 10 skipped)
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 16 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at bays
+AssertionError: expected [ 'customers', 'dealerships', …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "customers",
++   "dealerships",
++   "service_types",
++   "technician_skills",
++   "technicians",
++   "vehicles",
++ ]
+
+ ❯ test/integration/migrations.test.ts:665:22
+    663|       );
+    664|       console.log('granted lexical prefix', table, actual);
+    665|       expect(actual).toEqual(ordered.slice(0, ordered.indexOf(table)));
+       |                      ^
+    666|     } finally {
+    667|       await holder.query('ROLLBACK');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/16]⎯
+
+ FAIL  test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at customers
+AssertionError: expected [ Array(5) ] to deeply equal [ 'bays' ]
+
+- Expected
++ Received
+
+  [
+-   "bays",
++   "dealerships",
++   "service_types",
++   "technician_skills",
++   "technicians",
++   "vehicles",
+  ]
+
+ ❯ test/integration/migrations.test.ts:665:22
+    663|       );
+    664|       console.log('granted lexical prefix', table, actual);
+    665|       expect(actual).toEqual(ordered.slice(0, ordered.indexOf(table)));
+       |                      ^
+    666|     } finally {
+    667|       await holder.query('ROLLBACK');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/16]⎯
+
+ FAIL  test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at dealerships
+AssertionError: expected [ 'service_types', …(3) ] to deeply equal [ 'bays', 'customers' ]
+
+- Expected
++ Received
+
+  [
+-   "bays",
+-   "customers",
++   "service_types",
++   "technician_skills",
++   "technicians",
++   "vehicles",
+  ]
+
+ ❯ test/integration/migrations.test.ts:665:22
+    663|       );
+    664|       console.log('granted lexical prefix', table, actual);
+    665|       expect(actual).toEqual(ordered.slice(0, ordered.indexOf(table)));
+       |                      ^
+    666|     } finally {
+    667|       await holder.query('ROLLBACK');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/16]⎯
+
+ FAIL  test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at service_types
+AssertionError: expected [ 'technician_skills', …(2) ] to deeply equal [ 'bays', 'customers', 'dealerships' ]
+
+- Expected
++ Received
+
+  [
+-   "bays",
+-   "customers",
+-   "dealerships",
++   "technician_skills",
++   "technicians",
++   "vehicles",
+  ]
+
+ ❯ test/integration/migrations.test.ts:665:22
+    663|       );
+    664|       console.log('granted lexical prefix', table, actual);
+    665|       expect(actual).toEqual(ordered.slice(0, ordered.indexOf(table)));
+       |                      ^
+    666|     } finally {
+    667|       await holder.query('ROLLBACK');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/16]⎯
+
+ FAIL  test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at technician_skills
+AssertionError: expected [ 'technicians', 'vehicles' ] to deeply equal [ 'bays', 'customers', …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "bays",
+-   "customers",
+-   "dealerships",
+-   "service_types",
++   "technicians",
++   "vehicles",
+  ]
+
+ ❯ test/integration/migrations.test.ts:665:22
+    663|       );
+    664|       console.log('granted lexical prefix', table, actual);
+    665|       expect(actual).toEqual(ordered.slice(0, ordered.indexOf(table)));
+       |                      ^
+    666|     } finally {
+    667|       await holder.query('ROLLBACK');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/16]⎯
+
+ FAIL  test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at technicians
+AssertionError: expected [ 'vehicles' ] to deeply equal [ 'bays', 'customers', …(3) ]
+
+- Expected
++ Received
+
+  [
+-   "bays",
+-   "customers",
+-   "dealerships",
+-   "service_types",
+-   "technician_skills",
++   "vehicles",
+  ]
+
+ ❯ test/integration/migrations.test.ts:665:22
+    663|       );
+    664|       console.log('granted lexical prefix', table, actual);
+    665|       expect(actual).toEqual(ordered.slice(0, ordered.indexOf(table)));
+       |                      ^
+    666|     } finally {
+    667|       await holder.query('ROLLBACK');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/16]⎯
+
+ FAIL  test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix seed stops at vehicles
+AssertionError: expected [] to deeply equal [ 'bays', 'customers', …(4) ]
+
+- Expected
++ Received
+
+- [
+-   "bays",
+-   "customers",
+-   "dealerships",
+-   "service_types",
+-   "technician_skills",
+-   "technicians",
+- ]
++ []
+
+ ❯ test/integration/migrations.test.ts:665:22
+    663|       );
+    664|       console.log('granted lexical prefix', table, actual);
+    665|       expect(actual).toEqual(ordered.slice(0, ordered.indexOf(table)));
+       |                      ^
+    666|     } finally {
+    667|       await holder.query('ROLLBACK');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/16]⎯
+
+ FAIL  test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at appointments
+AssertionError: expected [ 'bays', 'customers', …(6) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "bays",
++   "customers",
++   "dealerships",
++   "outbox_events",
++   "service_types",
++   "technician_skills",
++   "technicians",
++   "vehicles",
++ ]
+
+ ❯ test/integration/migrations.test.ts:665:22
+    663|       );
+    664|       console.log('granted lexical prefix', table, actual);
+    665|       expect(actual).toEqual(ordered.slice(0, ordered.indexOf(table)));
+       |                      ^
+    666|     } finally {
+    667|       await holder.query('ROLLBACK');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/16]⎯
+
+ FAIL  test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at bays
+AssertionError: expected [ 'customers', 'dealerships', …(5) ] to deeply equal [ 'appointments' ]
+
+- Expected
++ Received
+
+  [
+-   "appointments",
++   "customers",
++   "dealerships",
++   "outbox_events",
++   "service_types",
++   "technician_skills",
++   "technicians",
++   "vehicles",
+  ]
+
+ ❯ test/integration/migrations.test.ts:665:22
+    663|       );
+    664|       console.log('granted lexical prefix', table, actual);
+    665|       expect(actual).toEqual(ordered.slice(0, ordered.indexOf(table)));
+       |                      ^
+    666|     } finally {
+    667|       await holder.query('ROLLBACK');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/16]⎯
+
+ FAIL  test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at customers
+AssertionError: expected [ Array(6) ] to deeply equal [ 'appointments', 'bays' ]
+
+- Expected
++ Received
+
+  [
+-   "appointments",
+-   "bays",
++   "dealerships",
++   "outbox_events",
++   "service_types",
++   "technician_skills",
++   "technicians",
++   "vehicles",
+  ]
+
+ ❯ test/integration/migrations.test.ts:665:22
+    663|       );
+    664|       console.log('granted lexical prefix', table, actual);
+    665|       expect(actual).toEqual(ordered.slice(0, ordered.indexOf(table)));
+       |                      ^
+    666|     } finally {
+    667|       await holder.query('ROLLBACK');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/16]⎯
+
+ FAIL  test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at dealerships
+AssertionError: expected [ 'outbox_events', …(4) ] to deeply equal [ 'appointments', 'bays', 'customers' ]
+
+- Expected
++ Received
+
+  [
+-   "appointments",
+-   "bays",
+-   "customers",
++   "outbox_events",
++   "service_types",
++   "technician_skills",
++   "technicians",
++   "vehicles",
+  ]
+
+ ❯ test/integration/migrations.test.ts:665:22
+    663|       );
+    664|       console.log('granted lexical prefix', table, actual);
+    665|       expect(actual).toEqual(ordered.slice(0, ordered.indexOf(table)));
+       |                      ^
+    666|     } finally {
+    667|       await holder.query('ROLLBACK');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/16]⎯
+
+ FAIL  test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at outbox_events
+AssertionError: expected [ 'service_types', …(3) ] to deeply equal [ 'appointments', 'bays', …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "appointments",
+-   "bays",
+-   "customers",
+-   "dealerships",
++   "service_types",
++   "technician_skills",
++   "technicians",
++   "vehicles",
+  ]
+
+ ❯ test/integration/migrations.test.ts:665:22
+    663|       );
+    664|       console.log('granted lexical prefix', table, actual);
+    665|       expect(actual).toEqual(ordered.slice(0, ordered.indexOf(table)));
+       |                      ^
+    666|     } finally {
+    667|       await holder.query('ROLLBACK');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/16]⎯
+
+ FAIL  test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at service_types
+AssertionError: expected [ 'technician_skills', …(2) ] to deeply equal [ 'appointments', 'bays', …(3) ]
+
+- Expected
++ Received
+
+  [
+-   "appointments",
+-   "bays",
+-   "customers",
+-   "dealerships",
+-   "outbox_events",
++   "technician_skills",
++   "technicians",
++   "vehicles",
+  ]
+
+ ❯ test/integration/migrations.test.ts:665:22
+    663|       );
+    664|       console.log('granted lexical prefix', table, actual);
+    665|       expect(actual).toEqual(ordered.slice(0, ordered.indexOf(table)));
+       |                      ^
+    666|     } finally {
+    667|       await holder.query('ROLLBACK');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/16]⎯
+
+ FAIL  test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at technician_skills
+AssertionError: expected [ 'technicians', 'vehicles' ] to deeply equal [ 'appointments', 'bays', …(4) ]
+
+- Expected
++ Received
+
+  [
+-   "appointments",
+-   "bays",
+-   "customers",
+-   "dealerships",
+-   "outbox_events",
+-   "service_types",
++   "technicians",
++   "vehicles",
+  ]
+
+ ❯ test/integration/migrations.test.ts:665:22
+    663|       );
+    664|       console.log('granted lexical prefix', table, actual);
+    665|       expect(actual).toEqual(ordered.slice(0, ordered.indexOf(table)));
+       |                      ^
+    666|     } finally {
+    667|       await holder.query('ROLLBACK');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/16]⎯
+
+ FAIL  test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at technicians
+AssertionError: expected [ 'vehicles' ] to deeply equal [ 'appointments', 'bays', …(5) ]
+
+- Expected
++ Received
+
+  [
+-   "appointments",
+-   "bays",
+-   "customers",
+-   "dealerships",
+-   "outbox_events",
+-   "service_types",
+-   "technician_skills",
++   "vehicles",
+  ]
+
+ ❯ test/integration/migrations.test.ts:665:22
+    663|       );
+    664|       console.log('granted lexical prefix', table, actual);
+    665|       expect(actual).toEqual(ordered.slice(0, ordered.indexOf(table)));
+       |                      ^
+    666|     } finally {
+    667|       await holder.query('ROLLBACK');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/16]⎯
+
+ FAIL  test/integration/migrations.test.ts > MIGRATION-LOCK lexical prefix down stops at vehicles
+AssertionError: expected [] to deeply equal [ 'appointments', 'bays', …(6) ]
+
+- Expected
++ Received
+
+- [
+-   "appointments",
+-   "bays",
+-   "customers",
+-   "dealerships",
+-   "outbox_events",
+-   "service_types",
+-   "technician_skills",
+-   "technicians",
+- ]
++ []
+
+ ❯ test/integration/migrations.test.ts:665:22
+    663|       );
+    664|       console.log('granted lexical prefix', table, actual);
+    665|       expect(actual).toEqual(ordered.slice(0, ordered.indexOf(table)));
+       |                      ^
+    666|     } finally {
+    667|       await holder.query('ROLLBACK');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/16]⎯
+
+
+ Test Files  1 failed | 8 skipped (9)
+      Tests  16 failed | 174 skipped (190)
+   Start at  08:22:05
+   Duration  8.05s (tests 81%, import 18%, transform 1%)
+
+    Isolate  9 workers spawned · ~57ms startup each (spawn + environment, per file)
+             at least ~453ms faster with isolate: false — reuses workers across files instead of one per file
+
+owned cleanup (label keyloop.test.owner=keyloop-t2-df07cb8b-2d5f-4ca8-87b8-ddd4f2bcf527): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 1

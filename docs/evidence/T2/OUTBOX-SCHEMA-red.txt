@@ -1,0 +1,131 @@
+utc: 2026-11-26T01:10:31.578Z
+cwd: <repo>
+base: 9de071269192bd421bd9a95e38c127648d4ecc97
+head: 9de071269192bd421bd9a95e38c127648d4ecc97 (worktree dirty: 7 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: npm run test:integration -- test/integration/tenant-fks.test.ts -t OUTBOX-SCHEMA
+---
+
+> keyloop-service-scheduler@0.0.0 test:integration
+> vitest run test/integration test/integration/tenant-fks.test.ts -t OUTBOX-SCHEMA
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+ ↓ test/integration/constraints.test.ts (30 tests | 30 skipped)
+ ↓ test/integration/duration.test.ts (14 tests | 14 skipped)
+stdout | test/integration/tenant-fks.test.ts
+owned fixture a5c19ce2988149c379c541f669188beb7a6452f1ad36ddd0d51abdf63beed7d5 keyloop.test.owner keyloop-t2-a5993ad0-7ba7-43c4-af33-ec594bbd122a {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ ❯ test/integration/tenant-fks.test.ts (64 tests | 1 failed | 63 skipped) 1885ms
+   ↓ DEALERSHIP-FK bays
+   ↓ DEALERSHIP-FK technicians
+   ↓ DEALERSHIP-FK customers
+   ↓ DEALERSHIP-FK service_types
+   ↓ DEALERSHIP-FK vehicles
+   ↓ TENANT-FK vehicles undefined {"customer_id":"c2100000-0000-0000-0000-000000000021"} ["vehicles_customer_fk"]
+   ↓ TENANT-FK technician_skills undefined {"technician_id":"a2100000-0000-0000-0000-000000000021"} ["skills_technician_fk"]
+   ↓ TENANT-FK technician_skills undefined {"service_type_id":"52600000-0000-0000-0000-000000000260"} ["skills_service_fk"]
+   ↓ TENANT-FK appointments undefined {"vehicle_id":"e2100000-0000-0000-0000-000000000021"} ["appt_vehicle_owner_fk"]
+   ↓ TENANT-FK appointments undefined {"customer_id":"c1200000-0000-0000-0000-000000000012"} ["appt_vehicle_owner_fk"]
+   ↓ TENANT-FK appointments undefined {"bay_id":"b2100000-0000-0000-0000-000000000021"} ["appt_bay_fk"]
+   ↓ TENANT-FK appointments undefined {"technician_id":"a1300000-0000-0000-0000-000000000013"} ["appt_skill_fk"]
+   ↓ TENANT-FK appointments undefined {"customer_id":"c2100000-0000-0000-0000-000000000021"} ["appt_customer_fk","appt_vehicle_owner_fk"]
+   ↓ TENANT-FK appointments undefined {"technician_id":"a2100000-0000-0000-0000-000000000021"} ["appt_technician_fk","appt_skill_fk"]
+   ↓ TENANT-FK appointments undefined {"service_type_id":"52600000-0000-0000-0000-000000000260"} ["appt_service_duration_fk","appt_skill_fk"]
+   ↓ TENANT-FK update and parent history
+   ↓ TENANT-FK catalog matches all immediate RESTRICT tuple definitions
+   ↓ REQUIRED-NULL bays.id
+   ↓ REQUIRED-NULL bays.dealership_id
+   ↓ REQUIRED-NULL bays.label
+   ↓ REQUIRED-NULL technicians.id
+   ↓ REQUIRED-NULL technicians.dealership_id
+   ↓ REQUIRED-NULL technicians.label
+   ↓ REQUIRED-NULL customers.id
+   ↓ REQUIRED-NULL customers.dealership_id
+   ↓ REQUIRED-NULL customers.reference
+   ↓ REQUIRED-NULL service_types.id
+   ↓ REQUIRED-NULL service_types.dealership_id
+   ↓ REQUIRED-NULL service_types.name
+   ↓ REQUIRED-NULL service_types.minutes
+   ↓ REQUIRED-NULL vehicles.id
+   ↓ REQUIRED-NULL vehicles.dealership_id
+   ↓ REQUIRED-NULL vehicles.customer_id
+   ↓ REQUIRED-NULL vehicles.reference
+   ↓ REQUIRED-NULL dealerships.id
+   ↓ REQUIRED-NULL dealerships.name
+   ↓ REQUIRED-NULL dealerships.timezone
+   ↓ REQUIRED-NULL dealerships.weekly_opening_hours
+   ↓ REQUIRED-NULL technician_skills.dealership_id
+   ↓ REQUIRED-NULL technician_skills.technician_id
+   ↓ REQUIRED-NULL technician_skills.service_type_id
+   ↓ REQUIRED-NULL appointments.id
+   ↓ REQUIRED-NULL appointments.dealership_id
+   ↓ REQUIRED-NULL appointments.customer_id
+   ↓ REQUIRED-NULL appointments.vehicle_id
+   ↓ REQUIRED-NULL appointments.service_type_id
+   ↓ REQUIRED-NULL appointments.technician_id
+   ↓ REQUIRED-NULL appointments.bay_id
+   ↓ REQUIRED-NULL appointments.duration_minutes
+   ↓ REQUIRED-NULL appointments.start_at
+   ↓ REQUIRED-NULL appointments.end_at
+   ↓ REQUIRED-NULL appointments.status
+   ↓ REQUIRED-NULL appointments.version
+   ↓ REQUIRED-NULL appointments.created_at
+   ↓ REQUIRED-NULL outbox_events.id
+   ↓ REQUIRED-NULL outbox_events.dealership_id
+   ↓ REQUIRED-NULL outbox_events.appointment_id
+   ↓ REQUIRED-NULL outbox_events.appointment_version
+   ↓ REQUIRED-NULL outbox_events.event_type
+   ↓ REQUIRED-NULL outbox_events.schema_version
+   ↓ REQUIRED-NULL outbox_events.occurred_at
+   ↓ REQUIRED-NULL outbox_events.payload
+   ↓ REQUIRED-NULL outbox_events.request_id
+   × OUTBOX-SCHEMA 199ms
+ ↓ test/integration/vehicle-constraints.test.ts (10 tests | 10 skipped)
+ ↓ test/integration/startup-budget.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/readiness.pg.test.ts (5 tests | 5 skipped)
+ ↓ test/integration/ownership.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/lifecycle.test.ts (3 tests | 3 skipped)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/tenant-fks.test.ts > OUTBOX-SCHEMA
+AssertionError: SQL unexpectedly accepted the write: expected null to be truthy
+
+- Expected:
+true
+
++ Received:
+null
+
+ ❯ rejected test/helpers/schema-fixture.ts:115:57
+    113|     (e: pg.DatabaseError) => e,
+    114|   );
+    115|   expect(result, 'SQL unexpectedly accepted the write').toBeTruthy();
+       |                                                         ^
+    116|   expect(result?.code).toBe(code);
+    117|   if (names.length) expect(names).toContain(result?.constraint);
+ ❯ test/integration/tenant-fks.test.ts:177:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 7 skipped (8)
+      Tests  1 failed | 131 skipped (132)
+   Start at  08:10:32
+   Duration  3.76s (tests 60%, import 38%, transform 1%)
+
+    Isolate  8 workers spawned · ~59ms startup each (spawn + environment, per file)
+             at least ~411ms faster with isolate: false — reuses workers across files instead of one per file
+
+owned cleanup (label keyloop.test.owner=keyloop-t2-a5993ad0-7ba7-43c4-af33-ec594bbd122a): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 1

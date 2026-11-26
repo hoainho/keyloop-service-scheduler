@@ -1,0 +1,160 @@
+utc: 2026-11-26T01:09:35.752Z
+cwd: <repo>
+base: 9de071269192bd421bd9a95e38c127648d4ecc97
+head: 9de071269192bd421bd9a95e38c127648d4ecc97 (worktree dirty: 7 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: npm run test:integration -- test/integration/constraints.test.ts -t TECH-OVERLAP
+---
+
+> keyloop-service-scheduler@0.0.0 test:integration
+> vitest run test/integration test/integration/constraints.test.ts -t TECH-OVERLAP
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+stdout | test/integration/constraints.test.ts
+owned fixture 90cc619622f35b57e6c24dae3de8225aead70957a9c43886ad38276d9b200ad2 keyloop.test.owner keyloop-t2-82c0a4b2-af4b-4c99-85ed-15e0860d9e2c {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ ❯ test/integration/constraints.test.ts (30 tests | 7 failed | 20 skipped) 3108ms
+   ↓ BAY-OVERLAP equal
+   ↓ BAY-OVERLAP partial
+   ↓ BAY-OVERLAP contained
+   ↓ BAY-OVERLAP containing
+   ↓ BAY-OVERLAP adjacent
+   ↓ BAY-OVERLAP cancel candidate
+   ↓ BAY-OVERLAP cancel first
+   ↓ BAY-OVERLAP move
+   ↓ BAY-OVERLAP restore cancelled
+   ↓ BAY-OVERLAP immediate
+   × TECH-OVERLAP equal 183ms
+   × TECH-OVERLAP partial 101ms
+   × TECH-OVERLAP contained 106ms
+   × TECH-OVERLAP containing 100ms
+   ✓ TECH-OVERLAP adjacent 100ms
+   ✓ TECH-OVERLAP cancel candidate 93ms
+   ✓ TECH-OVERLAP cancel first 95ms
+   × TECH-OVERLAP move 75ms
+   × TECH-OVERLAP restore cancelled 65ms
+   × TECH-OVERLAP immediate 75ms
+   ↓ EXACT-DUPLICATE-ALLOCATION
+   ↓ DISTINCT-RESOURCES
+   ↓ EXCLUSION-WAIT-COMMIT bay
+   ↓ EXCLUSION-WAIT-ROLLBACK bay
+   ↓ EXCLUSION-WAIT-COMMIT technician
+   ↓ EXCLUSION-WAIT-ROLLBACK technician
+   ↓ EXCLUSION-WAIT-COMMIT vehicle
+   ↓ EXCLUSION-WAIT-ROLLBACK vehicle
+   ↓ SQL-ENTRY-POINTS INSERT SELECT
+   ↓ SQL-ENTRY-POINTS COPY
+ ↓ test/integration/duration.test.ts (14 tests | 14 skipped)
+ ↓ test/integration/startup-budget.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/readiness.pg.test.ts (5 tests | 5 skipped)
+ ↓ test/integration/ownership.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/lifecycle.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/tenant-fks.test.ts (64 tests | 64 skipped)
+ ↓ test/integration/vehicle-constraints.test.ts (10 tests | 10 skipped)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/constraints.test.ts > TECH-OVERLAP equal
+ FAIL  test/integration/constraints.test.ts > TECH-OVERLAP partial
+ FAIL  test/integration/constraints.test.ts > TECH-OVERLAP contained
+ FAIL  test/integration/constraints.test.ts > TECH-OVERLAP containing
+AssertionError: SQL unexpectedly accepted the write: expected null to be truthy
+
+- Expected:
+true
+
++ Received:
+null
+
+ ❯ rejected test/helpers/schema-fixture.ts:115:57
+    113|     (e: pg.DatabaseError) => e,
+    114|   );
+    115|   expect(result, 'SQL unexpectedly accepted the write').toBeTruthy();
+       |                                                         ^
+    116|   expect(result?.code).toBe(code);
+    117|   if (names.length) expect(names).toContain(result?.constraint);
+ ❯ overlap test/helpers/schema-fixture.ts:275:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  test/integration/constraints.test.ts > TECH-OVERLAP move
+AssertionError: SQL unexpectedly accepted the write: expected null to be truthy
+
+- Expected:
+true
+
++ Received:
+null
+
+ ❯ rejected test/helpers/schema-fixture.ts:115:57
+    113|     (e: pg.DatabaseError) => e,
+    114|   );
+    115|   expect(result, 'SQL unexpectedly accepted the write').toBeTruthy();
+       |                                                         ^
+    116|   expect(result?.code).toBe(code);
+    117|   if (names.length) expect(names).toContain(result?.constraint);
+ ❯ overlap test/helpers/schema-fixture.ts:225:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  test/integration/constraints.test.ts > TECH-OVERLAP restore cancelled
+AssertionError: SQL unexpectedly accepted the write: expected null to be truthy
+
+- Expected:
+true
+
++ Received:
+null
+
+ ❯ rejected test/helpers/schema-fixture.ts:115:57
+    113|     (e: pg.DatabaseError) => e,
+    114|   );
+    115|   expect(result, 'SQL unexpectedly accepted the write').toBeTruthy();
+       |                                                         ^
+    116|   expect(result?.code).toBe(code);
+    117|   if (names.length) expect(names).toContain(result?.constraint);
+ ❯ overlap test/helpers/schema-fixture.ts:215:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  test/integration/constraints.test.ts > TECH-OVERLAP immediate
+AssertionError: SQL unexpectedly accepted the write: expected null to be truthy
+
+- Expected:
+true
+
++ Received:
+null
+
+ ❯ rejected test/helpers/schema-fixture.ts:115:57
+    113|     (e: pg.DatabaseError) => e,
+    114|   );
+    115|   expect(result, 'SQL unexpectedly accepted the write').toBeTruthy();
+       |                                                         ^
+    116|   expect(result?.code).toBe(code);
+    117|   if (names.length) expect(names).toContain(result?.constraint);
+ ❯ overlap test/helpers/schema-fixture.ts:244:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed | 7 skipped (8)
+      Tests  7 failed | 3 passed | 122 skipped (132)
+   Start at  08:09:36
+   Duration  5.18s (tests 70%, import 29%)
+
+    Isolate  8 workers spawned · ~64ms startup each (spawn + environment, per file)
+             at least ~447ms faster with isolate: false — reuses workers across files instead of one per file
+
+owned cleanup (label keyloop.test.owner=keyloop-t2-82c0a4b2-af4b-4c99-85ed-15e0860d9e2c): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 1

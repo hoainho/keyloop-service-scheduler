@@ -2,7 +2,7 @@
 
 ## 1. Status and how to read this
 
-**Design document.** Only the T0 scaffold exists in code (Fastify shell, `/healthz`, database-backed `/readyz`, CI, security gates). Everything below the T0 line is **design**: nothing here claims that availability, booking, schema, auth or observability code exists. Each decision names the ADR that owns it and the later task that must prove it.
+**Implementation status.** The Fastify service exposes health and database readiness. T2 provides the PostgreSQL schema, standalone migrations and artificial demo seed. Availability, booking, authorization and telemetry remain planned. Each decision below names its owning ADR and verification task.
 
 The upstream architecture was approved by Nho at commit `746e1e3dfe74b89bfd11414c97fd35739145ee57` after an independent semantic review (30 review IDs, all closed at design level on that commit). ADRs 0002–0007 are proposed in this T1 review. T0 itself is a provisional green base in independent review.
 
@@ -29,6 +29,8 @@ In scope as design: availability search, atomic booking, cancel, atomic reschedu
 
 ## 4. Architecture diagrams
 
+The [scheduler schema and ERD](design/T2.md) document the tenant references, resource exclusions and outbox storage.
+
 Mermaid sources live in [`docs/diagrams/`](diagrams/); PNGs are rendered by the pinned Mermaid CLI (`npm run diagrams:render -- T1`) and committed. Mermaid's native `C4Context` renderer overlapped labels in a local trial, so the C4 views use `flowchart` with C4 conventions (person, system, container, external). The diagrams are checked by rendering, not by eye alone.
 
 ### 4.1 C4 level 1: system context
@@ -51,14 +53,14 @@ Source: [`booking-sequence.mmd`](diagrams/booking-sequence.mmd)
 
 ## 5. Component roles
 
-| Component                        | Role                                                                                                                | Owning ADR | Present today                                      |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ---------- | -------------------------------------------------- |
-| Adapters (`src/adapters/`)       | HTTP routes, input validation, trusted tenant, error mapping, `pg`, IANA calendar, telemetry. All I/O lives here.   | 0002       | `http/health.ts`, `postgres.ts` (T0)               |
-| Application (`src/application/`) | Use cases, ports, admission, transaction order, idempotency, outbox enqueue. Imports no concrete adapter.           | 0002, 0004 | `ports/readiness.ts` (T0)                          |
-| Domain (`src/domain/`)           | Pure slot-grid and allocation logic over normalized UTC intervals, durations, skills and an explicit clock instant. | 0002, 0005 | empty by design; no placeholder logic              |
-| `app.ts` / `server.ts`           | `buildApp()` composes and never listens or connects; `server.ts` owns lifecycle and bounded shutdown.               | 0002       | yes (T0)                                           |
-| PostgreSQL 16                    | Final authority for tenant links, overlap exclusion, duration, idempotency keys and outbox rows.                    | 0002, 0003 | container and readiness probe only (T0), no schema |
-| Management listener (`:9090`)    | Metrics and health on a private network, never a tenant endpoint.                                                   | 0007       | not built                                          |
+| Component                        | Role                                                                                                                | Owning ADR | Present today                            |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ---------- | ---------------------------------------- |
+| Adapters (`src/adapters/`)       | HTTP routes, input validation, trusted tenant, error mapping, `pg`, IANA calendar, telemetry. All I/O lives here.   | 0002       | `http/health.ts`, `postgres.ts` (T0)     |
+| Application (`src/application/`) | Use cases, ports, admission, transaction order, idempotency, outbox enqueue. Imports no concrete adapter.           | 0002, 0004 | `ports/readiness.ts` (T0)                |
+| Domain (`src/domain/`)           | Pure slot-grid and allocation logic over normalized UTC intervals, durations, skills and an explicit clock instant. | 0002, 0005 | empty by design; no placeholder logic    |
+| `app.ts` / `server.ts`           | `buildApp()` composes and never listens or connects; `server.ts` owns lifecycle and bounded shutdown.               | 0002       | yes (T0)                                 |
+| PostgreSQL 16                    | Final authority for tenant links, overlap exclusion, duration, idempotency keys and outbox rows.                    | 0002, 0003 | T0 readiness; T2 schema, runner and seed |
+| Management listener (`:9090`)    | Metrics and health on a private network, never a tenant endpoint.                                                   | 0007       | not built                                |
 
 Dependency direction is `adapters -> application -> domain`; `npm run check:boundaries` verifies resolved imports and the domain imports nothing with I/O.
 
@@ -88,7 +90,7 @@ These are **proposals, not measurements.** No SLO below has been measured on run
 
 | NFR               | Candidate target                                                                                                                                                                           | Measurement today                                          | Planned evidence                        |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------- | --------------------------------------- |
-| Correctness       | Zero double-booked bay, technician or vehicle across processes                                                                                                                             | none (no schema yet)                                       | T2 SQL, T4 HTTP races                   |
+| Correctness       | Zero double-booked bay, technician or vehicle across processes                                                                                                                             | T2 SQL exclusion and competing-transaction tests           | T2 SQL, T4 HTTP races                   |
 | Availability SLI  | 99.9% successful eligible requests over 30 days. Dependency 5xx and rate-limited legitimate requests count as failures; invalid-auth and expected business 409 are outside the denominator | none                                                       | T7 metrics                              |
 | Latency           | Ordinary routes p95 < 300 ms, p99 < 750 ms; fresh-alternative searches in their own bucket                                                                                                 | none                                                       | T8 local k6 run, local environment only |
 | Readiness         | `/readyz` answers within 500 ms end to end, independent of application pool saturation                                                                                                     | Exact 500 ms on fake clock. Stalled DB asserts ≤ 1,500 ms. | T0 evidence                             |

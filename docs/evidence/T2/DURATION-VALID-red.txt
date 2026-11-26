@@ -1,0 +1,85 @@
+utc: 2026-11-26T01:08:05.176Z
+cwd: <repo>
+base: 9de071269192bd421bd9a95e38c127648d4ecc97
+head: 9de071269192bd421bd9a95e38c127648d4ecc97 (worktree dirty: 4 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: npm run test:integration -- test/integration/duration.test.ts -t DURATION-VALID
+---
+
+> keyloop-service-scheduler@0.0.0 test:integration
+> vitest run test/integration test/integration/duration.test.ts -t DURATION-VALID
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+ ↓ test/integration/readiness.pg.test.ts (5 tests | 5 skipped)
+stdout | test/integration/duration.test.ts
+owned fixture e995e734720894ba40e4bb43a70fc44cd3ff413e485bf595cb8c2c7a13795d21 keyloop.test.owner keyloop-t2-fd84e7b5-13a4-4f67-ba3c-555267bedabc {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ ❯ test/integration/duration.test.ts (14 tests | 1 failed | 13 skipped) 2671ms
+   × DURATION-VALID 267ms
+   ↓ DURATION-SHORT
+   ↓ DURATION-FORGED
+   ↓ DURATION-NULL
+   ↓ DURATION-POSITIVE
+   ↓ DURATION-BOUNDS
+   ↓ DURATION-VERSION
+   ↓ DURATION-UNUSED-CORRECTION
+   ↓ DURATION-ELAPSED
+   ↓ DURING-DIRECT-WRITE
+   ↓ DURING-GENERATED
+   ↓ APPT-FINITE
+   ↓ APPT-INTERVAL
+   ↓ APPT-STATUS
+ ↓ test/integration/startup-budget.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/ownership.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/lifecycle.test.ts (3 tests | 3 skipped)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/duration.test.ts > DURATION-VALID
+AssertionError: expected [ { exact: null, …(3) } ] to deeply equal [ { exact: true, …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "duration_minutes": 60,
+      "end_at": 2026-12-01T10:00:00.000Z,
+-     "exact": true,
++     "exact": null,
+      "start_at": 2026-12-01T09:00:00.000Z,
+    },
+  ]
+
+ ❯ verifyRange test/integration/duration.test.ts:10:16
+      8|     [id],
+      9|   );
+     10|   expect(rows).toEqual([
+       |                ^
+     11|     { exact: true, start_at: new Date(start), end_at: new Date(end), d…
+     12|   ]);
+ ❯ test/integration/duration.test.ts:30:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 skipped (5)
+      Tests  1 failed | 27 skipped (28)
+   Start at  08:08:05
+   Duration  4.50s (tests 70%, import 27%, transform 2%)
+
+    Isolate  5 workers spawned · ~74ms startup each (spawn + environment, per file)
+             at least ~295ms faster with isolate: false — reuses workers across files instead of one per file
+
+owned cleanup (label keyloop.test.owner=keyloop-t2-fd84e7b5-13a4-4f67-ba3c-555267bedabc): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 1

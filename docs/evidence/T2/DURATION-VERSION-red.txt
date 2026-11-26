@@ -1,0 +1,78 @@
+utc: 2026-11-26T01:08:31.990Z
+cwd: <repo>
+base: 9de071269192bd421bd9a95e38c127648d4ecc97
+head: 9de071269192bd421bd9a95e38c127648d4ecc97 (worktree dirty: 4 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: npm run test:integration -- test/integration/duration.test.ts -t DURATION-VERSION
+---
+
+> keyloop-service-scheduler@0.0.0 test:integration
+> vitest run test/integration test/integration/duration.test.ts -t DURATION-VERSION
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+stdout | test/integration/duration.test.ts
+owned fixture f9ff4bf11c7cb5d5a39c0070fc3b1486389a31d97efaece3af25367f74fb1b68 keyloop.test.owner keyloop-t2-e9c2a7f7-06c2-4566-9224-62050ef2f401 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ ❯ test/integration/duration.test.ts (14 tests | 1 failed | 13 skipped) 3103ms
+   ↓ DURATION-VALID
+   ↓ DURATION-SHORT
+   ↓ DURATION-FORGED
+   ↓ DURATION-NULL
+   ↓ DURATION-POSITIVE
+   ↓ DURATION-BOUNDS
+   × DURATION-VERSION 176ms
+   ↓ DURATION-UNUSED-CORRECTION
+   ↓ DURATION-ELAPSED
+   ↓ DURING-DIRECT-WRITE
+   ↓ DURING-GENERATED
+   ↓ APPT-FINITE
+   ↓ APPT-INTERVAL
+   ↓ APPT-STATUS
+ ↓ test/integration/startup-budget.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/readiness.pg.test.ts (5 tests | 5 skipped)
+ ↓ test/integration/ownership.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/lifecycle.test.ts (3 tests | 3 skipped)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/duration.test.ts > DURATION-VERSION
+AssertionError: SQL unexpectedly accepted the write: expected null to be truthy
+
+- Expected:
+true
+
++ Received:
+null
+
+ ❯ rejected test/helpers/schema-fixture.ts:115:57
+    113|     (e: pg.DatabaseError) => e,
+    114|   );
+    115|   expect(result, 'SQL unexpectedly accepted the write').toBeTruthy();
+       |                                                         ^
+    116|   expect(result?.code).toBe(code);
+    117|   if (names.length) expect(names).toContain(result?.constraint);
+ ❯ test/integration/duration.test.ts:101:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 skipped (5)
+      Tests  1 failed | 27 skipped (28)
+   Start at  08:08:32
+   Duration  4.82s (tests 74%, import 25%, transform 1%)
+
+    Isolate  5 workers spawned · ~81ms startup each (spawn + environment, per file)
+             at least ~325ms faster with isolate: false — reuses workers across files instead of one per file
+
+owned cleanup (label keyloop.test.owner=keyloop-t2-e9c2a7f7-06c2-4566-9224-62050ef2f401): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 1

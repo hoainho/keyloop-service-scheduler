@@ -26,6 +26,8 @@ Scheduling correctness is a cross-row invariant: one bay, one technician and one
 - **Full-duration invariant.** `duration_minutes NOT NULL`; `service_types` exposes `UNIQUE (dealership_id, id, minutes)`; `appt_service_duration_fk` ties the appointment's snapshot to that tuple (`ON UPDATE RESTRICT`); `appt_duration_exact_ck` requires `end_at = start_at + duration_minutes * interval '1 minute'`. The database, not HTTP arithmetic, guarantees a bay and technician are held for the whole service.
 - `during` is a **generated stored** `tstzrange(start_at, end_at, '[)')`, so no writer can supply a range that disagrees with the instants. Named negative `DURING-DIRECT-WRITE`: inserting an explicit `during` must fail with SQLSTATE 428C9. A scratch probe on PostgreSQL 16.15 (alternate image) showed a generated stored column working under a GiST exclusion and rejecting a direct write; it is not the T2 schema ([probe](../evidence/T1/generated-during-probe.txt)).
 
+Service durations are bounded to 1–1440 minutes. Once any appointment references the service, changing its minutes requires a new service UUID. A skills-only or unused service may be corrected. See the [T2 schema](../design/T2.md).
+
 ## Consequences
 
 - Tests need a real PostgreSQL; constraint names are the test contract and each negative asserts the exact SQLSTATE and constraint, not any rejection.
@@ -36,4 +38,4 @@ Scheduling correctness is a cross-row invariant: one bay, one technician and one
 ## Where to verify
 
 - Today: `npm run check:boundaries` (T0 evidence has its red and green captures).
-- T2 (named, not yet written): `constraints.test.ts` `BAY-OVERLAP`, `TECH-OVERLAP`, `EXCLUSION-WAIT-COMMIT`, `EXCLUSION-WAIT-ROLLBACK`; `vehicle-constraints.test.ts` `VEHICLE-OVERLAP` (23P01, `appt_vehicle_no_overlap`); `duration.test.ts` `DURATION-SHORT` (23514), `DURATION-FORGED` (23503); `tenant-fks.test.ts` (23503, 23502); `DURING-DIRECT-WRITE`.
+- T2: `constraints.test.ts` `BAY-OVERLAP`, `TECH-OVERLAP`, `EXCLUSION-WAIT-COMMIT`, `EXCLUSION-WAIT-ROLLBACK`; `vehicle-constraints.test.ts` `VEHICLE-OVERLAP` (23P01, `appt_vehicle_no_overlap`); `duration.test.ts` `DURATION-SHORT` (23514), `DURATION-FORGED` (23503); `tenant-fks.test.ts` (23503, 23502); `DURING-DIRECT-WRITE`.
