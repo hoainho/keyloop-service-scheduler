@@ -1,0 +1,152 @@
+{
+    "metrics": {
+        "http_req_receiving": {
+            "avg": 0.02604599999999988,
+            "max": 0.174,
+            "p(95)": 0.043,
+            "p(99)": 0.067
+        },
+        "http_req_sending": {
+            "p(95)": 0.027,
+            "p(99)": 0.07402999999999997,
+            "avg": 0.010332999999999964,
+            "max": 0.35
+        },
+        "vus": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        },
+        "status_409": {
+            "rate": 510.5951326667987,
+            "count": 900
+        },
+        "slot_conflicts": {
+            "count": 900,
+            "rate": 510.5951326667987,
+            "thresholds": {
+                "count==900": false
+            }
+        },
+        "http_req_connecting": {
+            "p(95)": 0,
+            "p(99)": 0.0018699999999983407,
+            "avg": 0.002774,
+            "max": 0.311
+        },
+        "throttles": {
+            "count": 0,
+            "rate": 0,
+            "thresholds": {
+                "count==0": false
+            }
+        },
+        "http_req_failed": {
+            "passes": 900,
+            "fails": 100,
+            "value": 0.9
+        },
+        "checks": {
+            "passes": 100,
+            "fails": 0,
+            "thresholds": {
+                "rate==1": false
+            },
+            "value": 1
+        },
+        "new_bookings": {
+            "count": 100,
+            "rate": 56.73279251853319,
+            "thresholds": {
+                "count==100": false
+            }
+        },
+        "server_errors": {
+            "passes": 0,
+            "fails": 1000,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "vus_max": {
+            "min": 1,
+            "max": 1,
+            "value": 1
+        },
+        "http_req_duration": {
+            "avg": 11.422068000000001,
+            "max": 100.878,
+            "p(95)": 18.083149999999982,
+            "p(99)": 27.909899999999727
+        },
+        "iterations": {
+            "rate": 56.73279251853319,
+            "count": 100
+        },
+        "http_reqs": {
+            "count": 1000,
+            "rate": 567.3279251853319,
+            "thresholds": {
+                "count==1000": false
+            }
+        },
+        "http_req_blocked": {
+            "avg": 0.01574600000000003,
+            "max": 0.518,
+            "p(95)": 0.0870999999999999,
+            "p(99)": 0.21094999999999914
+        },
+        "http_req_waiting": {
+            "avg": 11.385689000000005,
+            "max": 100.783,
+            "p(95)": 18.056899999999985,
+            "p(99)": 27.88101999999973
+        },
+        "data_sent": {
+            "count": 1020790,
+            "rate": 579122.672749935
+        },
+        "http_req_duration{expected_response:true}": {
+            "p(99)": 9.140489999999957,
+            "avg": 4.989940000000001,
+            "max": 58.392,
+            "p(95)": 5.997299999999999
+        },
+        "data_received": {
+            "count": 754508,
+            "rate": 428053.4581757344
+        },
+        "iteration_duration": {
+            "p(95)": 23.742597599999996,
+            "p(99)": 29.240737829999933,
+            "avg": 17.613369179999996,
+            "max": 102.173625
+        },
+        "status_201": {
+            "count": 100,
+            "rate": 56.73279251853319
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "max": 0,
+            "p(95)": 0,
+            "p(99)": 0
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "one creation and nine slot conflicts per round": {
+                "fails": 0,
+                "name": "one creation and nine slot conflicts per round",
+                "path": "::one creation and nine slot conflicts per round",
+                "id": "b40e42f516342adb1bca4e56d8263bac",
+                "passes": 100
+            }
+        }
+    }
+}

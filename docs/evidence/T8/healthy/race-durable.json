@@ -1,0 +1,8 @@
+{
+  "bookings": 100,
+  "events": 100,
+  "receipts": 100,
+  "rounds": 100,
+  "missing_events": 0,
+  "overlapping_pairs": 0
+}

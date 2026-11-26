@@ -1,0 +1,174 @@
+{
+    "metrics": {
+        "http_req_receiving": {
+            "avg": 0.09511984021304917,
+            "max": 0.325,
+            "p(95)": 0.156,
+            "p(99)": 0.19849999999999998
+        },
+        "get_ok": {
+            "count": 601,
+            "rate": 20.028112004533753,
+            "thresholds": {
+                "count>=600": false
+            }
+        },
+        "http_req_duration": {
+            "p(99)": 29.375,
+            "avg": 13.210191744340888,
+            "max": 59.678,
+            "p(95)": 24.773,
+            "thresholds": {
+                "p(95)<300": false,
+                "p(99)<750": false
+            }
+        },
+        "server_errors": {
+            "passes": 0,
+            "fails": 751,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "vus_max": {
+            "value": 50,
+            "min": 50,
+            "max": 50
+        },
+        "data_received": {
+            "count": 853634,
+            "rate": 28447.05052059595
+        },
+        "throttles": {
+            "count": 0,
+            "rate": 0,
+            "thresholds": {
+                "count==0": false
+            }
+        },
+        "new_bookings": {
+            "count": 150,
+            "rate": 4.998696839733881,
+            "thresholds": {
+                "count>=150": false
+            }
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "max": 0,
+            "p(95)": 0,
+            "p(99)": 0
+        },
+        "iteration_duration": {
+            "p(95)": 25.400916499999997,
+            "p(99)": 29.942875,
+            "avg": 13.761593464713703,
+            "max": 60.769209
+        },
+        "dropped_iterations": {
+            "count": 0,
+            "rate": 0,
+            "thresholds": {
+                "count==0": false
+            }
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 751,
+            "value": 0
+        },
+        "vus": {
+            "value": 0,
+            "min": 0,
+            "max": 0
+        },
+        "http_req_blocked": {
+            "avg": 0.03646870838881512,
+            "max": 0.81,
+            "p(95)": 0.2534999999999999,
+            "p(99)": 0.4905
+        },
+        "data_sent": {
+            "count": 637365,
+            "rate": 21239.962741713236
+        },
+        "status_201": {
+            "count": 150,
+            "rate": 4.998696839733881
+        },
+        "checks": {
+            "passes": 751,
+            "fails": 0,
+            "thresholds": {
+                "rate==1": false
+            },
+            "value": 1
+        },
+        "slot_conflicts": {
+            "rate": 0,
+            "count": 0,
+            "thresholds": {
+                "count==0": false
+            }
+        },
+        "http_req_connecting": {
+            "max": 0.715,
+            "p(95)": 0.208,
+            "p(99)": 0.392,
+            "avg": 0.02191877496671105
+        },
+        "status_200": {
+            "rate": 20.028112004533753,
+            "count": 601
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 13.210191744340888,
+            "max": 59.678,
+            "p(95)": 24.773,
+            "p(99)": 29.375
+        },
+        "http_reqs": {
+            "count": 751,
+            "rate": 25.026808844267634
+        },
+        "iterations": {
+            "count": 751,
+            "rate": 25.026808844267634
+        },
+        "http_req_sending": {
+            "avg": 0.034424766977363463,
+            "max": 0.129,
+            "p(95)": 0.057,
+            "p(99)": 0.081
+        },
+        "http_req_waiting": {
+            "p(95)": 24.619999999999997,
+            "p(99)": 29.261499999999998,
+            "avg": 13.080647137150464,
+            "max": 59.594
+        }
+    },
+    "root_group": {
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "availability returns slots": {
+                "fails": 0,
+                "name": "availability returns slots",
+                "path": "::availability returns slots",
+                "id": "ab782ce34b1bf5f28e69ce3006f375f9",
+                "passes": 601
+            },
+            "new appointment created": {
+                "fails": 0,
+                "name": "new appointment created",
+                "path": "::new appointment created",
+                "id": "a1989aa2fc2e9654ea8b0b8ca79966cf",
+                "passes": 150
+            }
+        },
+        "name": "",
+        "path": ""
+    }
+}

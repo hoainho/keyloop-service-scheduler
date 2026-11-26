@@ -33,3 +33,7 @@ A scheduler must say whether it is healthy, whether it is close to its limits, a
 ## Where to verify
 
 The [T7 evidence index](../evidence/T7/README.md) links the real-process tests, promtool controls, screenshots and playback. The [operator guide](../../observability/README.md) specifies listeners, signals, thresholds and reproduction commands. T0 readiness tests still cover the separate pool and 500 ms deadline. T8 owns the local load and resilience runs.
+
+## T8 local measurement
+
+The 300-second ordinary phase returned 6,000 availability successes and 1,501 new bookings. HTTP latency was 21.44 ms at p95 and 25.82 ms at p99. There were zero 429s, 5xx responses, slot conflicts or dropped iterations. Including warmup, PostgreSQL held 1,651 appointments, receipts and confirmed events, with zero overlapping pairs. In a separate one-pair fixture, 100 rounds produced 100 bookings and 900 conflicts out of 1,000 requests. The measured system used Node 22.22.3, PostgreSQL 16.16 and native k6 2.4.0 on an Apple M4 Pro with 48 GiB host memory and four Docker CPUs. Metrics were enabled and trace export disabled. The 30-day availability SLO remains a proposal. [Measurements and environment](../evidence/T8/README.md)
