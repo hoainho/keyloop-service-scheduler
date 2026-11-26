@@ -1,0 +1,29 @@
+utc: 2026-11-26T08:11:28.170Z
+cwd: <repo>
+base: 2b71abf280b7d4687c2566c3a967c4bae8d9e611
+head: 07aac5c332d51c3662222202ad06c8337d5e322c (worktree dirty: 30 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node_modules/.bin/vitest run test/integration/tenant-auth.test.ts -t JWT-TEMPORAL
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/tenant-auth.test.ts
+owned fixture ee9e29b4a3dffbdf4d721462a4422c40786ceb029b026210726762ae5299403c keyloop.test.owner e959f12db062 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ✓ test/integration/tenant-auth.test.ts (4 tests | 3 skipped) 2136ms
+   ✓ JWT-TEMPORAL requires both NumericDate claims and accepts the bearer scheme case-insensitively 343ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 3 skipped (4)
+   Start at  15:11:28
+   Duration  2.73s (tests 88%, import 10%, transform 2%)
+
+---
+exit status: 0

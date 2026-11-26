@@ -1,3 +1,4 @@
+import { jwtEnv, bearer } from '../helpers/jwt-fixture.js';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { request } from 'node:http';
@@ -11,6 +12,7 @@ async function withServer(work: (url: string, pid: number) => Promise<void>) {
   const server = spawn(process.execPath, ['--import', 'tsx', 'src/server.ts'], {
     env: {
       PATH: process.env.PATH,
+      ...jwtEnv,
       DATABASE_URL: f.db.url,
       PORT: '0',
       HOST: '127.0.0.1',
@@ -52,7 +54,11 @@ it('replays the stored response in a new process after the first client disconne
     firstPid = pid;
     const req = request(url + '/appointments', {
       method: 'POST',
-      headers: { 'content-type': 'application/json', 'idempotency-key': key },
+      headers: {
+        authorization: bearer(),
+        'content-type': 'application/json',
+        'idempotency-key': key,
+      },
     });
     const reset = once(req, 'error');
     req.end(JSON.stringify(body));

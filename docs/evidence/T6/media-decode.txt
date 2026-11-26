@@ -1,0 +1,17 @@
+utc: 2026-11-26T08:14:49.277Z
+cwd: <repo>
+base: 2b71abf280b7d4687c2566c3a967c4bae8d9e611
+head: 07aac5c332d51c3662222202ad06c8337d5e322c (worktree dirty: 47 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: sh -ec for clip in docs/evidence/T6/*.webm; do echo "$clip"; ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height -of compact "$clip"; ffmpeg -nostdin -v error -i "$clip" -f null -; done
+---
+docs/evidence/T6/swagger.webm
+stream|codec_name=vp8|width=1200|height=820
+format|duration=1.120000|size=127780
+docs/evidence/T6/tenant-isolation.webm
+stream|codec_name=vp8|width=1100|height=540
+format|duration=2.400000|size=104109
+---
+exit status: 0

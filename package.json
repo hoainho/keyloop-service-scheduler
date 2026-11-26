@@ -28,7 +28,7 @@
     "security:osv": "node tools/delivery/security/osv.mjs",
     "security:eslint": "node tools/delivery/security/eslint.mjs",
     "security": "npm run security:semgrep && npm run security:audit && npm run security:osv && npm run security:eslint",
-    "verify": "npm run lint && npm run format:check && npm run typecheck && npm test && npm run build && npm run check:bootstrap && npm run check:boundaries && npm run docs:check -- T1 && npm run docs:check -- T2 && node tools/delivery/check-t1-wiring.mjs && npm run security && npm run smoke:t0",
+    "verify": "npm run lint && npm run format:check && npm run typecheck && npm test && npm run build && npm run check:bootstrap && npm run check:boundaries && npm run docs:check -- T1 && npm run docs:check -- T2 && npm run docs:check -- T6 && node tools/delivery/check-t1-wiring.mjs && npm run security && npm run smoke:t0",
     "commitlint": "commitlint",
     "maintenance:prune-idempotency": "tsx scripts/prune-idempotency.ts",
     "db:up": "node scripts/db.mjs up",
@@ -37,8 +37,11 @@
   },
   "license": "UNLICENSED",
   "dependencies": {
+    "@fastify/swagger": "9.9.5",
+    "@fastify/swagger-ui": "6.1.5",
     "@js-temporal/polyfill": "0.5.1",
     "fastify": "5.12.8",
+    "jose": "6.2.18",
     "pg": "8.23.1",
     "zod": "4.6.7"
   },
@@ -49,6 +52,7 @@
     "@testcontainers/postgresql": "12.2.2",
     "@types/node": "22.20.7",
     "@types/pg": "8.23.1",
+    "ajv": "8.20.0",
     "eslint": "10.15.0",
     "eslint-plugin-security": "4.2.1",
     "fast-check": "4.10.3",

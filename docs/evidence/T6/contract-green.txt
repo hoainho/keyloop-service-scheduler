@@ -1,0 +1,51 @@
+utc: 2026-11-26T08:09:57.687Z
+cwd: <repo>
+base: 2b71abf280b7d4687c2566c3a967c4bae8d9e611
+head: 07aac5c332d51c3662222202ad06c8337d5e322c (worktree dirty: 23 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node_modules/.bin/vitest run test/integration/api-contract.test.ts test/integration/tenant-auth.test.ts test/integration/rate-limit.test.ts test/integration/log-redaction.test.ts
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/tenant-auth.test.ts
+owned fixture fc2df6b27a6a1157408ef9de92ae34fc650c564f4c7f8b4ba5844f5c82993ef7 keyloop.test.owner a86e4d5d6142 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ✓ test/integration/tenant-auth.test.ts (3 tests) 2479ms
+stdout | test/integration/rate-limit.test.ts
+owned fixture 9518765173bb58ef1e8a1a5cca311991a07db1ed79fe63b7273f61861f0c26a5 keyloop.test.owner a86e4d5d6142 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ✓ test/integration/rate-limit.test.ts (2 tests) 2143ms
+   ✓ AUTHENTICATED-LIMIT allows 60 across routes per tenant and subject, then resets on the next minute 489ms
+stdout | test/integration/log-redaction.test.ts
+owned fixture bfd4949a67d8d82df0ede89a1ef2e9a87efe1302d33676516e67bec7e9d9bf12 keyloop.test.owner a86e4d5d6142 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ✓ test/integration/log-redaction.test.ts (1 test) 2485ms
+   ✓ SECRET-CANARIES scrubs actual Pino and HTTP errors at the production entry point 903ms
+stdout | test/integration/api-contract.test.ts
+owned fixture 3e6763fd6f800624b1254d50319599f88a8402787535049e088742910207e97d keyloop.test.owner a86e4d5d6142 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ✓ test/integration/api-contract.test.ts (1 test) 1890ms
+
+ Test Files  4 passed (4)
+      Tests  7 passed (7)
+   Start at  15:09:57
+   Duration  10.22s (tests 91%, import 8%, transform 1%)
+
+---
+exit status: 0

@@ -114,3 +114,22 @@ it('SUBJECT-SCOPE isolates booking receipts within a dealership and checks forei
     { version: 1 },
   ]);
 });
+
+it('JWT-TEMPORAL requires both NumericDate claims and accepts the bearer scheme case-insensitively', async () => {
+  expect((await list(bearer({ nbf: undefined }))).statusCode).toBe(401);
+  expect((await list(bearer().replace('Bearer ', 'bearer '))).statusCode).toBe(200);
+});
+
+it('SCOPE-FIRST returns 403 for an explicit foreign dealership before idempotency or SQL', async () => {
+  const headers = { authorization: bearer() };
+  for (const [url, payload] of [
+    ['/appointments', { ...requestBody, dealershipId: ids.D2 }],
+    [
+      '/appointments/' + randomUUID() + '/reschedule',
+      { dealershipId: ids.D2, expectedVersion: 1, startAt: stamp('12:00') },
+    ],
+  ] as const) {
+    expect((await f.app.inject({ url, method: 'POST', headers, payload })).statusCode).toBe(403);
+  }
+  expect(f.pool.totalCount).toBe(0);
+});

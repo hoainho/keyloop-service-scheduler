@@ -11,3 +11,15 @@ The inherited T5 input was `2b71abf280b7d4687c2566c3a967c4bae8d9e611`. The Node 
 | SERIALIZED-CONTRACT | Validate actual wire bodies against operations from the served Swagger document |
 | SECRET-CANARIES | Capture actual process logs and serialized parser, database and routing failures |
 | CLIENT | Missing-client fixture, runnable curl examples and real Swagger browser capture |
+
+The named HTTP criteria ran against the official PG16.16 image with default Ryuk. All seven initial cases failed on the T5 source and passed after implementation. The scope test observed 403 before reading the idempotency key. The temporal case checks a missing not-before claim and the case-insensitive bearer scheme. The probe case checks the public liveness and readiness schemas. The T5 malformed fixture-context test now supplies a signed malformed claim and expects the T6-required 401, retaining its zero-checkout assertion.
+
+- [HTTP red](contract-red.txt) and [green](contract-green.txt)
+- [Scope precedence red](scope-red.txt) and [green](scope-green.txt)
+- [Temporal red](temporal-red.txt) and [green](temporal-green.txt)
+- [Probe contract red](probe-red.txt) and [green](probe-green.txt)
+- [Client files red](client-red.txt) and [green](client-green.txt)
+
+The local client created an appointment, replayed it, received conflict alternatives, moved the same ID and cancelled version 3. Chromium 141.0.7390.37 rendered Swagger UI and executed the list operation against the live server. A separate browser context read the appointment under its owning dealership and received a scoped 404 for the same URI after switching verified tenants. Authentication headers were supplied on requests to the owned origin only. [Walkthrough and browser assertions](swagger-client.txt) · [Swagger overview](swagger.png) · [Serialized response](swagger-response.png) · [Swagger recording](swagger.webm) · [Tenant isolation recording](tenant-isolation.webm) · [Decode receipts](media-decode.txt)
+
+Scoped NanoBrain session search returned historical design-review excerpts. The project-name query, buildApp symbol lookup and src/app.ts impact request each returned workspace not found. Implementation used the plan at 746e1e3, ADRs 0003/0004/0006 and the actual T5 adapters.

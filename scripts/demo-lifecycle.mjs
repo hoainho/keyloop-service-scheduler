@@ -1,5 +1,13 @@
 import assert from 'node:assert/strict';
 const base = process.env.API_URL;
+const origin = new URL(base);
+assert.ok(
+  origin.protocol === 'http:' &&
+    origin.hostname === '127.0.0.1' &&
+    origin.port &&
+    !origin.username &&
+    !origin.password,
+);
 const scenario = process.argv[2];
 assert.ok(scenario === 'cancel' || scenario === 'reschedule', 'select cancel or reschedule');
 const booking = {
@@ -12,7 +20,9 @@ const booking = {
 async function request(path, method, status, body, key) {
   const r = await fetch(new URL(path, base), {
     method,
+    redirect: 'error',
     headers: {
+      authorization: process.env.DEMO_AUTHORIZATION,
       ...(body ? { 'content-type': 'application/json' } : {}),
       ...(key ? { 'idempotency-key': key } : {}),
     },

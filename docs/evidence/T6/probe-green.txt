@@ -1,0 +1,28 @@
+utc: 2026-11-26T08:13:27.345Z
+cwd: <repo>
+base: 2b71abf280b7d4687c2566c3a967c4bae8d9e611
+head: 07aac5c332d51c3662222202ad06c8337d5e322c (worktree dirty: 42 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node_modules/.bin/vitest run test/integration/api-contract.test.ts -t PROBE-CONTRACT
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/api-contract.test.ts
+owned fixture 4171fe6934c322c77612786c3be3f1a73654e17377088d69e64943554f350e01 keyloop.test.owner 65dc90a2cc40 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ✓ test/integration/api-contract.test.ts (2 tests | 1 skipped) 2064ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 1 skipped (2)
+   Start at  15:13:27
+   Duration  2.47s (tests 90%, import 8%, transform 2%)
+
+---
+exit status: 0

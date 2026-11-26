@@ -4,7 +4,7 @@
 
 **What it is:** a backend REST service (Keyloop Scenario A) that books a vehicle service appointment when a bay and a qualified technician are free for the whole service duration. PostgreSQL persists the appointment and its confirmation event together.
 
-**Available now.** The Fastify scaffold serves health and database readiness. The availability endpoint returns feasible service slots. The [schema and ERD](docs/design/T2.md) cover persisted appointments, resource exclusions and outbox events. Use the migration CLI below to initialize storage. Booking accepts a scoped idempotency key and returns a replayable confirmation. The appointment API supports scoped reads, cancellation and atomic rescheduling. Authentication is planned for T6.
+**Available now.** The Fastify scaffold serves health and database readiness. The availability endpoint returns feasible service slots. The [schema and ERD](docs/design/T2.md) cover persisted appointments, resource exclusions and outbox events. Use the migration CLI below to initialize storage. Booking accepts a scoped idempotency key and returns a replayable confirmation. The appointment API supports scoped reads, cancellation and atomic rescheduling. Business routes require a verified tenant JWT. Run the [five-minute client walkthrough](docs/api/curl-examples.md) to exercise the API in a fresh fixture or open Swagger UI. Private management metrics are planned for T7.
 
 **Run it** (Node 22.22.3, Docker, `make`):
 

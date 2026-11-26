@@ -74,7 +74,8 @@ function load() {
   if (task === 'T2' && existsSync(join(ROOT, T2_DESIGN)))
     files.set(T2_DESIGN, readFileSync(join(ROOT, T2_DESIGN)));
   if (task === 'T6') {
-    for (const file of clients) if (existsSync(join(ROOT, file))) files.set(file, readFileSync(join(ROOT, file)));
+    for (const file of clients)
+      if (existsSync(join(ROOT, file))) files.set(file, readFileSync(join(ROOT, file)));
   }
   return files;
 }
@@ -105,7 +106,10 @@ function embeddedDiagrams(design) {
 }
 
 function validate(files) {
-  if (task === 'T6') return clients.filter((file) => !files.get(file)?.toString('utf8').trim()).map((file) => 'T6-CLIENT: missing or empty ' + file);
+  if (task === 'T6')
+    return clients
+      .filter((file) => !files.get(file)?.toString('utf8').trim())
+      .map((file) => 'T6-CLIENT: missing or empty ' + file);
   const errors = [];
   const text = (rel) => files.get(rel)?.toString('utf8') ?? null;
   const design = text(D) ?? '';
@@ -182,7 +186,15 @@ function validate(files) {
 const args = process.argv.slice(2);
 const [first, second, third] = args;
 const task = first === '--self-test' ? second : first;
-const FIXTURES = new Map(rows(task === 'T6' ? 'missing-client | T6-CLIENT | requests.http' : task === 'T2' ? T2_FIXTURES : FIXTURE_SPEC).map((r) => [r[0], r]));
+const FIXTURES = new Map(
+  rows(
+    task === 'T6'
+      ? 'missing-client | T6-CLIENT | requests.http'
+      : task === 'T2'
+        ? T2_FIXTURES
+        : FIXTURE_SPEC,
+  ).map((r) => [r[0], r]),
+);
 function check(id) {
   const files = load();
   const [, , file, from, to] = FIXTURES.get(id) ?? [];

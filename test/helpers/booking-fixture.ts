@@ -1,3 +1,4 @@
+import { bearer, jwtConfig } from './jwt-fixture.js';
 import { randomUUID } from 'node:crypto';
 import { afterEach, beforeEach } from 'vitest';
 import { buildApp } from '../../src/app.js';
@@ -17,16 +18,23 @@ export function bookingFixture() {
   let pool: ReturnType<typeof createApplicationPool>, now: bigint;
   const apps: ReturnType<typeof buildApp>[] = [];
   let base: string;
+  const credentials = new Map<string, string>();
+  const authorization = (origin = base) => credentials.get(origin) ?? bearer();
   async function listen(dealershipId = ids.D1, subjectId = 'synthetic-subject') {
     const booking = {
       pool,
-      scope: { dealershipId, subjectId },
       nowNs: () => now,
       appointmentId: () => randomUUID().toUpperCase(),
     };
-    const app = buildApp({ readiness: { check: async () => true }, booking });
+    const app = buildApp({
+      readiness: { check: async () => true },
+      authentication: jwtConfig,
+      booking,
+    });
     apps.push(app);
-    return app.listen({ host: '127.0.0.1', port: 0 });
+    const origin = await app.listen({ host: '127.0.0.1', port: 0 });
+    credentials.set(origin, bearer({ dealershipId, sub: subjectId }));
+    return origin;
   }
   beforeEach(async () => {
     for (const m of (await loadFiles()).slice(1)) await db.c.query(m.up);
@@ -42,6 +50,7 @@ export function bookingFixture() {
     const res = await fetch(origin + '/appointments', {
       method: 'POST',
       headers: {
+        authorization: authorization(origin),
         'content-type': 'application/json',
         ...(key === null ? {} : { 'idempotency-key': key }),
       },
@@ -69,6 +78,7 @@ export function bookingFixture() {
   return {
     db,
     listen,
+    authorization,
     post,
     counts,
     get base() {

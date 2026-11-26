@@ -82,3 +82,28 @@ it('SERIALIZED-CONTRACT validates observed status, media type and body against t
     'text/html',
   );
 });
+
+it('PROBE-CONTRACT publishes the exact public liveness and both readiness representations', async () => {
+  const spec = (
+    await f.app.inject({ url: '/docs/json', headers: { authorization: bearer() } })
+  ).json();
+  for (const [path, status, label] of [
+    ['/healthz', '200', 'ok'],
+    ['/readyz', '200', 'ready'],
+    ['/readyz', '503', 'not_ready'],
+  ] as const) {
+    const op = (
+      new Map(Object.entries(spec.paths)).get(path) as {
+        get: { security: string[]; responses: object };
+      }
+    ).get;
+    expect(op.security).toEqual([]);
+    const representation = Object.entries(op.responses).find(([code]) => code === status)?.[1] as {
+      content?: Record<string, { schema: object }>;
+    };
+    expect(representation?.content?.['application/json']?.schema).toMatchObject({
+      required: ['status'],
+      properties: { status: { enum: [label] } },
+    });
+  }
+});

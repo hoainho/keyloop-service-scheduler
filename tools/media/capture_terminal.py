@@ -85,6 +85,8 @@ def capture(tape, output):
         }
         if "API_URL" in os.environ:
             env["API_URL"] = os.environ["API_URL"]
+        if "DEMO_AUTHORIZATION" in os.environ:
+            env["DEMO_AUTHORIZATION"] = os.environ["DEMO_AUTHORIZATION"]
         print("native macOS VHS v0.12.1", flush=True)
         subprocess.run([shim, "--version"], env=env, cwd=work, check=True)
         subprocess.run([private_bin / "vhs", "-o", "capture.mp4", tape], env=env, cwd=work, check=True)
