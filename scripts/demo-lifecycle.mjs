@@ -9,7 +9,7 @@ assert.ok(
     !origin.password,
 );
 const scenario = process.argv[2];
-assert.ok(scenario === 'cancel' || scenario === 'reschedule', 'select cancel or reschedule');
+assert.ok(['booking', 'idempotency', 'cancel', 'reschedule'].includes(scenario), 'unknown demo');
 const booking = {
   dealershipId: 'd1000000-0000-0000-0000-000000000001',
   customerId: 'c1100000-0000-0000-0000-000000000011',
@@ -44,7 +44,13 @@ async function show(expectedStatus, version) {
   return current;
 }
 await show('confirmed', 1);
-if (scenario === 'cancel') {
+if (scenario === 'booking') {
+  console.log('Booking confirmed', created.appointmentId);
+} else if (scenario === 'idempotency') {
+  const replay = await request('/appointments', 'POST', 201, booking, 'demo-book');
+  assert.deepEqual(replay, created);
+  console.log('Same key, same receipt', replay.appointmentId);
+} else if (scenario === 'cancel') {
   const first = await request(path + '/cancel', 'POST', 200);
   const repeat = await request(path + '/cancel', 'POST', 200);
   assert.deepEqual(repeat, first);

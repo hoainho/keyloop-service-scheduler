@@ -1,0 +1,45 @@
+utc: 2026-11-26T10:07:11.624Z
+cwd: <repo>
+base: b2c5288ef0b498a8ab80f5856eee4d2cf9b28ad0
+head: b2c5288ef0b498a8ab80f5856eee4d2cf9b28ad0 (worktree dirty: 11 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node_modules/.bin/vitest run test/unit/submission.test.ts test/integration/submission-demo.test.ts
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/submission-demo.test.ts
+owned fixture 8e14a07b3850c6af3e5106337d0ce7405d8350ba55c431ab83333cd539f233c2 keyloop.test.owner ad43117d7dc3 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+stdout | test/integration/submission-demo.test.ts > T9-DEMO records the authenticated booking transaction
+POST /appointments 201
+GET /appointments/786ef216-a103-4487-ae59-f5340e9b992b 200
+confirmed v1 2026-12-01T09:00:00.000Z 2026-12-01T10:00:00.000Z
+Booking confirmed 786ef216-a103-4487-ae59-f5340e9b992b
+
+
+stdout | test/integration/submission-demo.test.ts > T9-DEMO records the authenticated idempotency transaction
+POST /appointments 201
+GET /appointments/a6a45926-61b9-45af-acb3-9af75a7db6a9 200
+confirmed v1 2026-12-01T09:00:00.000Z 2026-12-01T10:00:00.000Z
+POST /appointments 201
+Same key, same receipt a6a45926-61b9-45af-acb3-9af75a7db6a9
+
+
+ ✓ test/integration/submission-demo.test.ts (2 tests) 2190ms
+   ✓ T9-DEMO records the authenticated booking transaction 415ms
+ ✓ test/unit/submission.test.ts (7 tests) 106ms
+
+ Test Files  2 passed (2)
+      Tests  9 passed (9)
+   Start at  17:07:11
+   Duration  2.79s (tests 90%, import 9%, transform 1%)
+
+---
+exit status: 0

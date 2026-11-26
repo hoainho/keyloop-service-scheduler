@@ -1,0 +1,17 @@
+utc: 2026-11-26T10:08:34.382Z
+cwd: <repo>
+base: b2c5288ef0b498a8ab80f5856eee4d2cf9b28ad0
+head: 05e650f7826d1d24913ad270de684274922c193a (worktree clean)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node tools/delivery/check-bootstrap.mjs preload-plan
+---
+check-bootstrap preload-plan: FAILED
+  - scripts/preload-images.sh must not exist in T0 (helper deferred, no prototype)
+  - scripts/images must not exist in T0 (helper deferred, no prototype)
+  - tools/images.lock.json must not exist in T0 (helper deferred, no prototype)
+  - test/unit/preload-images.test.ts must not exist in T0 (helper deferred, no prototype)
+  - test/integration/preload-images.test.ts must not exist in T0 (helper deferred, no prototype)
+---
+exit status: 1

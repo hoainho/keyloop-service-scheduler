@@ -28,7 +28,7 @@
     "security:osv": "node tools/delivery/security/osv.mjs",
     "security:eslint": "node tools/delivery/security/eslint.mjs",
     "security": "npm run security:semgrep && npm run security:audit && npm run security:osv && npm run security:eslint",
-    "verify": "npm run lint && npm run format:check && npm run typecheck && npm test && npm run build && npm run check:bootstrap && npm run check:boundaries && npm run docs:check -- T1 && npm run docs:check -- T2 && npm run docs:check -- T6 && node tools/delivery/check-t1-wiring.mjs && npm run security && npm run smoke:t0 && npm run observability:check && npm run observability:check -- --self-test",
+    "verify": "npm run lint && npm run format:check && npm run typecheck && npm test && npm run build && npm run check:bootstrap && npm run check:boundaries && npm run docs:check -- T1 && npm run docs:check -- T2 && npm run docs:check -- T6 && node tools/delivery/check-t1-wiring.mjs && npm run security && npm run smoke:t0 && npm run observability:check && npm run observability:check -- --self-test && npm run evidence:check",
     "commitlint": "commitlint",
     "maintenance:prune-idempotency": "tsx scripts/prune-idempotency.ts",
     "db:up": "node scripts/db.mjs up",
@@ -38,7 +38,9 @@
     "load:local": "node scripts/load/run.mjs",
     "mutation:sql": "node tools/delivery/sql-controls.mjs",
     "test:mutation": "node tools/delivery/domain-mutation.mjs run",
-    "mutation:check": "node tools/delivery/domain-mutation.mjs check"
+    "mutation:check": "node tools/delivery/domain-mutation.mjs check",
+    "smoke:readme": "node tools/delivery/submission.mjs --quickstart",
+    "evidence:check": "node tools/delivery/submission.mjs"
   },
   "license": "UNLICENSED",
   "dependencies": {
