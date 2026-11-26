@@ -54,7 +54,7 @@ it('T9 refuses an overlong decoded video', () => {
 it('T9 static and submission jobs require the same pinned tool installer', () => {
   const workflow = readFileSync('.github/workflows/ci.yml', 'utf8');
   for (const job of ['static', 'submission']) {
-    const definition = workflow.split('  ' + job + ':\n')[1]?.split(/\n  [\w-]+:\n/)[0];
+    const definition = workflow.split('  ' + job + ':\n')[1]?.split(/\n {2}[\w-]+:\n/)[0];
     expect(definition).toContain('bash tools/media/install-linux-ffmpeg.sh');
     expect(definition).not.toContain('apt-get');
   }

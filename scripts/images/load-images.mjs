@@ -103,7 +103,10 @@ function startupImage() {
   let postgres = lock.postgres.tag + '@' + lock.postgres.index;
   for (const pin of Object.values(lock)) {
     const ref = pin.tag.split(':')[0] + '@' + pin.index;
-    const expected = pin.platforms[platform].config;
+    const expected =
+      platform === 'linux/arm64'
+        ? pin.platforms['linux/arm64'].config
+        : pin.platforms['linux/amd64'].config;
     const rows = proof.filter(
       (row) => row.tag === pin.tag && row.ref === ref && row.expected === expected,
     );
