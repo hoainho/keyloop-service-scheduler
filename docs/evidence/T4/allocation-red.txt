@@ -1,0 +1,84 @@
+utc: 2026-11-26T07:05:12.464Z
+cwd: <repo>
+base: a99bba84f318e399648a0d27dbccabd8ebda6c48
+head: 807364abb0cc1bac6c88adbb77cf09bfc2c9e364 (worktree dirty: 6 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: node_modules/.bin/vitest run test/unit/allocation.test.ts test/integration/booking-allocation.test.ts -t SCARCE-SKILL-ORDER --reporter=verbose --reporter=./test/helpers/require-executed-reporter.mjs
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+stdout | test/integration/booking-allocation.test.ts
+owned fixture 4b37c7e757b70861ec5be88a7f75555899d35af29acdcc0ddbb66d2fc20510ea keyloop.test.owner 7c61b622a973 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ × test/integration/booking-allocation.test.ts > SCARCE-SKILL-ORDER oil first true 200ms
+   → expected 409 to be 201 // Object.is equality
+ ✓ test/integration/booking-allocation.test.ts > SCARCE-SKILL-ORDER oil first false 108ms
+ × test/unit/allocation.test.ts > allocation within one dealership snapshot > SCARCE-SKILL-ORDER oil first = true 4ms
+   → expected { …(2) } to deeply equal { …(2) }
+ ✓ test/unit/allocation.test.ts > allocation within one dealership snapshot > SCARCE-SKILL-ORDER oil first = false 0ms
+ ↓ test/unit/allocation.test.ts > allocation within one dealership snapshot > EQUAL-SKILL-TIE counts distinct skills then compares UUIDs regardless of row order
+ ↓ test/unit/allocation.test.ts > allocation within one dealership snapshot > documents the equal-skill limit: the first oil booking can exhaust inspection capacity
+ ↓ test/unit/allocation.test.ts > allocation within one dealership snapshot > requires one qualified technician and one bay free for the entire half-open interval
+ ↓ test/unit/allocation.test.ts > allocation within one dealership snapshot > rejects an empty or reversed requested interval
+ ↓ test/unit/allocation.test.ts > SCARCE-SKILL-CATALOG replaces a free generalist seen before a free specialist
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/booking-allocation.test.ts > SCARCE-SKILL-ORDER oil first true
+AssertionError: expected 409 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 409
+
+ ❯ test/integration/booking-allocation.test.ts:18:55
+     16|     };
+     17|   for (const b of oilFirst ? [oil, inspection] : [inspection, oil])
+     18|     expect((await f.post(b, b.serviceTypeId)).status).toBe(201);
+       |                                                       ^
+     19|   expect(
+     20|     (
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/unit/allocation.test.ts > allocation within one dealership snapshot > SCARCE-SKILL-ORDER oil first = true
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+
+- Expected
++ Received
+
+  {
+    "bayId": "00000000-0000-4000-8000-000000000011",
+-   "technicianId": "00000000-0000-4000-8000-000000000002",
++   "technicianId": "00000000-0000-4000-8000-000000000001",
+  }
+
+ ❯ test/unit/allocation.test.ts:49:23
+     47|     const firstSlot = oilFirst ? oil : inspection;
+     48|     const firstPair = allocatePair(resources, oilFirst ? 'oil' : 'insp…
+     49|     expect(firstPair).toEqual({ technicianId: oilFirst ? b : a, bayId:…
+       |                       ^
+     50|     const afterFirst = reserve(resources, firstPair!, firstSlot);
+     51|     expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 2 passed | 5 skipped (9)
+   Start at  14:05:12
+   Duration  2.58s (tests 89%, import 10%, transform 1%)
+
+owned cleanup (label keyloop.test.owner=7c61b622a973): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 1

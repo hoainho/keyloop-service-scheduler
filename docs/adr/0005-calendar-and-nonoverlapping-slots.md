@@ -37,6 +37,6 @@ Opening hours are local wall-clock times in a dealership's time zone; booking is
 
 ## Where to verify
 
-The [calendar and seeded property tests](../../test/unit/calendar.test.ts) exercise both London transitions, both 30-minute Lord Howe transitions, invalid opening boundaries and UTC round trips. The [allocation tests](../../test/unit/allocation.test.ts) exercise both arrival orders, catalog order and equal-skill ties. Booking HTTP responses and both 201s in the scarce-skill fixture belong to T4.
+The [calendar and seeded property tests](../../test/unit/calendar.test.ts) exercise both London transitions, both 30-minute Lord Howe transitions, invalid opening boundaries and UTC round trips. The [allocation tests](../../test/unit/allocation.test.ts) exercise both arrival orders, catalog order and equal-skill ties. The [T4 real-listener test](../../test/integration/booking-allocation.test.ts) now exercises both request orders and checks the persisted technician IDs.
 
 The [PostgreSQL reader](../../src/adapters/availability-postgres.ts) reads the scoped service, hours, skill catalog and confirmed occupancy on one client. A real writer changes hours and books the only qualified technician while the GET waits at the occupancy read. READ COMMITTED loses the first slot. REPEATABLE READ READ ONLY preserves the original offers and the next GET sees the committed schedule. [Snapshot comparison and live API evidence](../evidence/T3/README.md).
