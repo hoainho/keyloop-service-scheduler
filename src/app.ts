@@ -11,6 +11,8 @@ import Fastify, { type FastifyInstance } from 'fastify';
 import { registerHealthRoutes } from './adapters/http/health.js';
 import type { ReadinessProbe } from './application/ports/readiness.js';
 
+const writerAdmission = new BookingAdmission();
+
 export interface BuildAppOptions {
   readonly booking?: BookingOptions;
   readonly readiness: ReadinessProbe;
@@ -37,11 +39,7 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
         : { level, serializers: { req: (req) => ({ method: req.method }) } },
   });
   if (options.booking)
-    registerBooking(
-      app,
-      options.booking.scope,
-      bookingService(options.booking, new BookingAdmission()),
-    );
+    registerBooking(app, options.booking.scope, bookingService(options.booking, writerAdmission));
   registerHealthRoutes(app, options.readiness);
   if (options.availability) {
     const { pool, dealershipId, nowNs } = options.availability;

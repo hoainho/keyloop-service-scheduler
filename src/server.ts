@@ -1,3 +1,4 @@
+import { pruneKeys, startKeyMaintenance } from './adapters/idempotency-maintenance.js';
 import { buildApp } from './app.js';
 import {
   createApplicationPool,
@@ -47,10 +48,19 @@ async function main(): Promise<void> {
     },
   });
 
+  const stopMaintenance = startKeyMaintenance(async () => {
+    try {
+      const { removed, stale } = await pruneKeys(applicationPool);
+      if (stale || removed) emit({ event: 'idempotency_prune', removed, stale });
+    } catch {
+      emit({ event: 'idempotency_prune_unavailable' });
+    }
+  });
   const shutdown = createShutdown({
     timeoutMs: DRAIN_DEADLINE_MS,
     steps: [
       { name: 'http', run: () => app.close() },
+      { name: 'idempotency_maintenance', run: stopMaintenance },
       { name: 'pools', run: () => Promise.all([applicationPool.end(), readinessPool.end()]) },
     ],
   });

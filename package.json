@@ -30,6 +30,7 @@
     "security": "npm run security:semgrep && npm run security:audit && npm run security:osv && npm run security:eslint",
     "verify": "npm run lint && npm run format:check && npm run typecheck && npm test && npm run build && npm run check:bootstrap && npm run check:boundaries && npm run docs:check -- T1 && npm run docs:check -- T2 && node tools/delivery/check-t1-wiring.mjs && npm run security && npm run smoke:t0",
     "commitlint": "commitlint",
+    "maintenance:prune-idempotency": "tsx scripts/prune-idempotency.ts",
     "db:up": "node scripts/db.mjs up",
     "db:down": "node scripts/db.mjs down",
     "db:seed": "node scripts/db.mjs seed"
