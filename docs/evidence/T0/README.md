@@ -60,6 +60,15 @@ C1 notes: startup (container creation, image pull and Testcontainers' wait strat
 
 C2 notes: the checker now rejects any reference to `process`, `globalThis` or `global` in `src/domain/`, not only `process.env`; property names, strings and comments stay accepted (healthy lookalike control).
 
+## Resume round: mutation controls and ownership labels
+
+| ID | What | Evidence |
+| --- | --- | --- |
+| MUT | Controls for the surviving mutants of the unit-only StrykerJS run at `0f84490` (score 0.5166; `src/` is byte-identical between `0f84490` and this round). Spec file `test/unit/mutation-controls.test.ts` `faba0640f854f124ad8a555898cef8d653550ea2a8cab775e213f305e9e8304e`. Sample of 13 survivor lines mutated by hand: the existing suite lets all 13 survive, the new controls kill all 13. The full repaired `mutation-check` result is in [mutation-check](MUT-mutation-check.md) | [existing suite: 13 survived](MUT-sample-red-existing-suite.txt) [new controls: 13 killed](MUT-sample-green-new-controls.txt) |
+| OWN | Per-run owner labels on Testcontainers, server-smoke and Compose resources (container, volume, network); exact-ID plus label guarded cleanup; foreign and unlabelled decoys untouched; spec files `test/unit/owned-resources.test.ts` `49188920f2ffd52fcb7785279462f4040ffd099fa12f660866da58b3088f218c`, `test/integration/ownership.test.ts` `2ebb831f0631327a8302239236168c41f1cc8c2e153f8dde7e9eef4b5592c44e` | [unit red](OWN-unit-red.txt) [unit green](OWN-unit-green.txt) [Compose red](OWN-integration-red-compose.txt) [integration green](OWN-integration-green.txt) [incident record](incident-2026-11-25.md) |
+
+Mutation notes: `src/server.ts` (43 survivors) is a process entry point exercised through the real executable in `test/integration/lifecycle.test.ts`, not by unit tests, and the unit-only scope does not run it. Three `src/adapters/postgres.ts` survivors at lines 87, 88 and 97 are redundant defensive guards (`released`, `settled`) that overlap, so each single mutation is behaviorally equivalent; `src/lifecycle.ts` line 42 (`{ current: undefined }` to `{}`) is equivalent at runtime. The remaining lines are killed by the controls above.
+
 ## Notes a reviewer should know
 
 - **Seed versus product red.** The empty seed has no `package.json`; its failing `npm test` is [seed evidence only](seed-probe.txt).
