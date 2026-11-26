@@ -1,0 +1,195 @@
+utc: 2026-11-26T08:08:34.404Z
+cwd: <repo>
+base: 2b71abf280b7d4687c2566c3a967c4bae8d9e611
+head: 2b71abf280b7d4687c2566c3a967c4bae8d9e611 (worktree dirty: 7 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node_modules/.bin/vitest run test/integration/api-contract.test.ts test/integration/tenant-auth.test.ts test/integration/rate-limit.test.ts test/integration/log-redaction.test.ts
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/tenant-auth.test.ts
+owned fixture dc4deb210d86a57dd946ef88077f601382a9ea1632a855c160650d8b140b61a5 keyloop.test.owner fb7162c3c591 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ❯ test/integration/tenant-auth.test.ts (3 tests | 3 failed) 2474ms
+   × JWT-VERIFY rejects unverified credentials before checkout and enforces 30 second claim boundaries 325ms
+   × TENANT-DENIAL refuses route, list and write mismatches before opening a SQL connection 128ms
+   × SUBJECT-SCOPE isolates booking receipts within a dealership and checks foreign targets before replay 156ms
+stdout | test/integration/log-redaction.test.ts
+owned fixture 123da7dee84d73c21f6a9466499889d315dfa9619bf7b3fab736d8f7eb2af45e keyloop.test.owner fb7162c3c591 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ❯ test/integration/log-redaction.test.ts (1 test | 1 failed) 2001ms
+   × SECRET-CANARIES scrubs actual Pino and HTTP errors at the production entry point 419ms
+stdout | test/integration/api-contract.test.ts
+owned fixture 682641cd58b958268fcbafa1fecdeb8f2f3adae8daa53b4e585efc5f1bd71882 keyloop.test.owner fb7162c3c591 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ❯ test/integration/api-contract.test.ts (1 test | 1 failed) 1741ms
+   × SERIALIZED-CONTRACT validates observed status, media type and body against the served operation 164ms
+stdout | test/integration/rate-limit.test.ts
+owned fixture de6d38e6612dce0daa6c0f00eaf827ed40b6e785273a1c53b70b535919ce8b45 keyloop.test.owner fb7162c3c591 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ❯ test/integration/rate-limit.test.ts (2 tests | 2 failed) 2164ms
+   × AUTHENTICATED-LIMIT allows 60 across routes per tenant and subject, then resets on the next minute 441ms
+   × SOURCE-LIMIT shares 30 invalid and missing requests by socket IP despite forwarded headers 121ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/api-contract.test.ts > SERIALIZED-CONTRACT validates observed status, media type and body against the served operation
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ test/integration/api-contract.test.ts:11:27
+      9|   const headers = { authorization: bearer(), 'idempotency-key': 'contr…
+     10|   const spec = await f.app.inject({ url: '/docs/json', headers });
+     11|   expect(spec.statusCode).toBe(200);
+       |                           ^
+     12|   const document = spec.json();
+     13|   expect(document.components.securitySchemes.bearerAuth).toMatchObject…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  test/integration/log-redaction.test.ts > SECRET-CANARIES scrubs actual Pino and HTTP errors at the production entry point
+AssertionError: expected 400 to be 401 // Object.is equality
+
+- Expected
++ Received
+
+- 401
++ 400
+
+ ❯ test/integration/log-redaction.test.ts:51:30
+     49|     };
+     50|     const anonymous = await fetch(base + '/appointments?canary=' + can…
+     51|     expect(anonymous.status).toBe(401);
+       |                              ^
+     52|     for (const [code, sql] of [
+     53|       [
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  test/integration/rate-limit.test.ts > AUTHENTICATED-LIMIT allows 60 across routes per tenant and subject, then resets on the next minute
+AssertionError: expected 404 to be 429 // Object.is equality
+
+- Expected
++ Received
+
+- 429
++ 404
+
+ ❯ test/integration/rate-limit.test.ts:13:30
+     11|     ).toBe(200);
+     12|   const blocked = await f.app.inject({ url: '/docs/json', headers: { a…
+     13|   expect(blocked.statusCode).toBe(429);
+       |                              ^
+     14|   expect(blocked.headers['retry-after']).toBe('60');
+     15|   expect(blocked.json().code).toBe('rate_limited');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  test/integration/rate-limit.test.ts > SOURCE-LIMIT shares 30 invalid and missing requests by socket IP despite forwarded headers
+AssertionError: expected 200 to be 401 // Object.is equality
+
+- Expected
++ Received
+
+- 401
++ 200
+
+ ❯ test/integration/rate-limit.test.ts:43:7
+     41|         })
+     42|       ).statusCode,
+     43|     ).toBe(401);
+       |       ^
+     44|   for (const url of ['/appointments', '/unknown', '/docs/json'])
+     45|     expect((await f.app.inject({ url })).statusCode).toBe(429);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  test/integration/tenant-auth.test.ts > JWT-VERIFY rejects unverified credentials before checkout and enforces 30 second claim boundaries
+AssertionError: expected 200 to be 401 // Object.is equality
+
+- Expected
++ Received
+
+- 401
++ 200
+
+ ❯ test/integration/tenant-auth.test.ts:33:28
+     31|   for (const value of invalid) {
+     32|     const res = await list('Bearer ' + value);
+     33|     expect(res.statusCode).toBe(401);
+       |                            ^
+     34|     expect(res.headers['content-type']).toMatch(/^application\/problem…
+     35|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  test/integration/tenant-auth.test.ts > TENANT-DENIAL refuses route, list and write mismatches before opening a SQL connection
+AssertionError: expected 403 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 403
+
+ ❯ test/integration/tenant-auth.test.ts:73:5
+     71|       })
+     72|     ).statusCode,
+     73|   ).toBe(200);
+       |     ^
+     74| });
+     75| it('SUBJECT-SCOPE isolates booking receipts within a dealership and ch…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  test/integration/tenant-auth.test.ts > SUBJECT-SCOPE isolates booking receipts within a dealership and checks foreign targets before replay
+AssertionError: expected [ 201, 409 ] to deeply equal [ 201, 201 ]
+
+- Expected
++ Received
+
+  [
+    201,
+-   201,
++   409,
+  ]
+
+ ❯ test/integration/tenant-auth.test.ts:85:40
+     83|   const a = await post('alice', stamp('09:00')),
+     84|     b = await post('ben', stamp('11:00'));
+     85|   expect([a.statusCode, b.statusCode]).toEqual([201, 201]);
+       |                                        ^
+     86|   expect(a.json().appointmentId).not.toBe(b.json().appointmentId);
+     87|   expect((await post('alice', stamp('09:00'))).body).toBe(a.body);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  7 failed (7)
+   Start at  15:08:34
+   Duration  9.54s (tests 91%, import 8%)
+
+---
+exit status: 1
