@@ -1,0 +1,62 @@
+utc: 2026-11-26T07:03:43.056Z
+cwd: <repo>
+base: a99bba84f318e399648a0d27dbccabd8ebda6c48
+head: 3b0328a3f0e9afba4d2e1bc10958d62dddeba3a6 (worktree dirty: 19 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: node_modules/.bin/vitest run test/integration/booking-ordering.test.ts -t EXTERNAL-WRITER-RETRY --reporter=verbose --reporter=./test/helpers/require-executed-reporter.mjs
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+stdout | test/integration/booking-ordering.test.ts
+owned fixture d91cb20427dbc6b7187c911cc7f895bc613a8d671f31776aeb1d08859ad32896 keyloop.test.owner 263e4e66d355 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ ↓ test/integration/booking-ordering.test.ts > RC-AFTER-LOCK LOCK-BEFORE-OCCUPANCY NO-INTERNAL-EXCLUSION-RETRY FK-KEY-SHARE-PROGRESS
+ × test/integration/booking-ordering.test.ts > EXTERNAL-WRITER-RETRY rolls back a genuine exclusion then classifies fresh vehicle occupancy 188ms
+   → expected { status: 503, location: null, …(2) } to match object { status: 409, …(1) }
+(9 matching properties omitted from actual)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/booking-ordering.test.ts > EXTERNAL-WRITER-RETRY rolls back a genuine exclusion then classifies fresh vehicle occupancy
+AssertionError: expected { status: 503, location: null, …(2) } to match object { status: 409, …(1) }
+(9 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "body": {
+-     "code": "vehicle_conflict",
++     "code": "dependency_unavailable",
+    },
+-   "status": 409,
++   "status": 503,
+  }
+
+ ❯ test/integration/booking-ordering.test.ts:72:19
+     70|     await f.db.c.query('SELECT pg_advisory_unlock(4381)');
+     71|   }
+     72|   expect(await a).toMatchObject({ status: 409, body: { code: 'vehicle_…
+       |                   ^
+     73|   expect((await f.db.c.query('SELECT is_called,last_value FROM attempt…
+     74|     is_called: true,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+   Start at  14:03:43
+   Duration  2.13s (tests 90%, import 9%, transform 1%)
+
+owned cleanup (label keyloop.test.owner=263e4e66d355): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 1
