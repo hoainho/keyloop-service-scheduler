@@ -1,0 +1,10 @@
+{
+  "official": {
+    "postgres": "postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+    "note": "Docker official image, OCI index digest; default for Testcontainers, Compose and hosted CI."
+  },
+  "alternate": {
+    "postgres": "pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a",
+    "note": "Host-only diagnostic (PostgreSQL 16.15, cached locally). Third-party image; never default, never CI. Requires KEYLOOP_LOCAL_IMAGE_MODE=alternate-pg16 and an explicit TESTCONTAINERS_RYUK_DISABLED=true."
+  }
+}

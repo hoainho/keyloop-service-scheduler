@@ -1,0 +1,22 @@
+utc: 2026-11-26T01:14:01.950Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: 103d1913d986b405704fe20a5bde804b3777e985 (worktree dirty: 4 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npx vitest run test/unit/boundaries.test.ts
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+ ✓ test/unit/boundaries.test.ts (8 tests) 118ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  08:14:02
+   Duration  539ms (import 53%, tests 36%, transform 11%, worker 1%)
+
+---
+exit status: 0

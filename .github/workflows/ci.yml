@@ -1,0 +1,139 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+# One run per workflow, repository and head branch; a newer push cancels the superseded run.
+# A cancelled run is not green: the aggregate job fails unless every job succeeded.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.repository }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm run test:unit
+      - run: npm run build
+      - run: npm run check:boundaries
+
+  docs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check:bootstrap
+      - run: node tools/delivery/check-bootstrap.mjs --self-test all
+      - run: node tools/delivery/check-boundaries.mjs --self-test
+
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # Official digest image with default Ryuk: no KEYLOOP_LOCAL_IMAGE_MODE, no Ryuk override.
+      - run: node tools/delivery/capture.mjs reports/ci/test-integration.txt -- npm run test:integration
+      - run: node tools/delivery/capture.mjs reports/ci/smoke-t0.txt -- npm run smoke:t0
+      - run: node tools/delivery/capture.mjs reports/ci/smoke-t0-compose.txt -- npm run smoke:t0 -- --compose
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: integration-outputs
+          path: reports/ci/
+          if-no-files-found: warn
+
+  security:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: node tools/delivery/capture.mjs reports/ci/security-semgrep.txt -- npm run security:semgrep
+      - run: node tools/delivery/capture.mjs reports/ci/security-audit.txt -- npm run security:audit
+      - run: node tools/delivery/capture.mjs reports/ci/security-osv.txt -- npm run security:osv
+      - run: node tools/delivery/capture.mjs reports/ci/security-eslint.txt -- npm run security:eslint
+      - run: node tools/delivery/check-bootstrap.mjs semgrep
+      # Raw reports and SARIF are private workflow artifacts only; nothing is uploaded to code scanning.
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: security-reports
+          path: |
+            reports/ci/
+            reports/security/
+          if-no-files-found: warn
+
+  commitlint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Lint every unique commit of the change
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          SEED=34be3edcf7c43738d84231f7f21223a6f288e0d2
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            BASE_REF="$PR_BASE_SHA"; HEAD="$PR_HEAD_SHA"
+          else
+            HEAD="$PUSH_AFTER"; BASE_REF="$PUSH_BEFORE"
+            if [ -z "$BASE_REF" ] || [ "$BASE_REF" = "0000000000000000000000000000000000000000" ]; then BASE_REF="$SEED"; fi
+          fi
+          git cat-file -e "$BASE_REF^{commit}" || git fetch --no-tags origin "$BASE_REF"
+          git cat-file -e "$HEAD^{commit}"
+          BASE=$(git merge-base "$BASE_REF" "$HEAD")
+          echo "commitlint range: $BASE..$HEAD"
+          npm run commitlint -- --from "$BASE" --to "$HEAD" --verbose
+
+  aggregate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    needs: [static, docs, integration, security, commitlint]
+    if: ${{ always() }}
+    steps:
+      - env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          echo "$RESULTS"
+          node -e 'const r = JSON.parse(process.env.RESULTS); const bad = Object.entries(r).filter(([, v]) => v.result !== "success"); if (bad.length) { console.error("not green:", JSON.stringify(bad.map(([k, v]) => [k, v.result]))); process.exit(1); }'

@@ -1,0 +1,118 @@
+utc: 2026-11-26T05:31:12.077Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: 93ffefcfcc2117e0461c9815cec45f069ad77e5b (worktree dirty: 1 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: node node_modules/vitest/vitest.mjs run --root /tmp/keyloop-readiness-93ffefc.9Ze8Aa/sensitivity predicate.test.ts
+---
+
+ RUN  v5.1.2 /private/tmp/keyloop-readiness-93ffefc.9Ze8Aa/sensitivity
+
+ ❯ predicate.test.ts (5 tests | 5 failed) 36ms
+   × unexpected-status 6ms
+   × unsanitized-503 6ms
+   × wrong-200-body 2ms
+   × never-recovered 20ms
+   × late-200 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  predicate.test.ts > unexpected-status
+AssertionError: expected 502 to be 503 // Object.is equality
+
+- Expected
++ Received
+
+- 503
++ 502
+
+ ❯ predicate.test.ts:20:34
+     18|               expect(performance.now()).toBeLessThanOrEqual(deadline);
+     19|               if (res.status === 200) return true;
+     20|               expect(res.status).toBe(503);
+       |                                  ^
+     21|               expect(res.body).toBe('{"status":"not_ready"}');
+     22|               return false;
+ ❯ eventually predicate.test.ts:5:11
+ ❯ check predicate.test.ts:15:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  predicate.test.ts > unsanitized-503
+AssertionError: expected 'artificial detail' to be '{"status":"not_ready"}' // Object.is equality
+
+Expected: "{"status":"not_ready"}"
+Received: "artificial detail"
+
+ ❯ predicate.test.ts:21:32
+     19|               if (res.status === 200) return true;
+     20|               expect(res.status).toBe(503);
+     21|               expect(res.body).toBe('{"status":"not_ready"}');
+       |                                ^
+     22|               return false;
+     23|             },
+ ❯ eventually predicate.test.ts:5:11
+ ❯ check predicate.test.ts:15:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  predicate.test.ts > wrong-200-body
+AssertionError: expected '{"status":"not_ready"}' to be '{"status":"ready"}' // Object.is equality
+
+Expected: "{"status":"ready"}"
+Received: "{"status":"not_ready"}"
+
+ ❯ check predicate.test.ts:27:34
+     25|           );
+     26|           expect(recovered.status).toBe(200);
+     27|           expect(recovered.body).toBe('{"status":"ready"}');
+       |                                  ^
+     28|
+     29| }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  predicate.test.ts > never-recovered
+AssertionError: expected 503 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 503
+
+ ❯ check predicate.test.ts:26:36
+     24|             deadline - performance.now(),
+     25|           );
+     26|           expect(recovered.status).toBe(200);
+       |                                    ^
+     27|           expect(recovered.body).toBe('{"status":"ready"}');
+     28|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  predicate.test.ts > late-200
+AssertionError: expected 10001 to be less than or equal to 10000
+ ❯ predicate.test.ts:18:41
+     16|             () => get('/readyz'),
+     17|             (res) => {
+     18|               expect(performance.now()).toBeLessThanOrEqual(deadline);
+       |                                         ^
+     19|               if (res.status === 200) return true;
+     20|               expect(res.status).toBe(503);
+ ❯ eventually predicate.test.ts:5:11
+ ❯ check predicate.test.ts:15:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  12:31:12
+   Duration  233ms (tests 39%, transform 37%, import 16%, worker 8%)
+
+---
+exit status: 1

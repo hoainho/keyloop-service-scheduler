@@ -1,0 +1,27 @@
+utc: 2026-11-25T15:11:44.562Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: bdb526bb0d5818400232cbc43ebfde982f8351c9 (worktree dirty: 5 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: bash -c npm run build && npm run smoke:t0
+---
+
+> keyloop-service-scheduler@0.0.0 build
+> tsc -p tsconfig.build.json
+
+
+> keyloop-service-scheduler@0.0.0 smoke:t0
+> node scripts/smoke-t0.mjs
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+database: SQL ready after 1 attempt(s), 17 ms: {"value":1,"version":"PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit"}
+server listening on 127.0.0.1:53153 (PORT=0, learned from the ready message)
+GET /healthz -> 200 {"status":"ok"}
+GET /readyz  -> 200 {"status":"ready"}
+server exited code=0 signal=null after 5 ms
+smoke:t0 OK
+---
+exit status: 0

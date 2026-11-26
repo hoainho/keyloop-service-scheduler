@@ -1,0 +1,46 @@
+utc: 2026-11-25T14:31:02.414Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: 34be3edcf7c43738d84231f7f21223a6f288e0d2 (worktree dirty: 24 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: bash -c timeout 75 docker pull postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d; echo "pull exit: $?"; timeout 75 docker pull testcontainers/ryuk:0.14.0; echo "ryuk pull exit: $?"
+---
+docker.io/library/postgres@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d: Pulling from library/postgres
+b90627b8f429: Pulling fs layer
+5a23bde80647: Pulling fs layer
+2a4ca402b55c: Pulling fs layer
+2c4caf63822d: Pulling fs layer
+a37be121ef1e: Pulling fs layer
+a2890c6b1169: Pulling fs layer
+9aaf72025461: Pulling fs layer
+07c083e9bc2d: Pulling fs layer
+3293c7517e77: Pulling fs layer
+d07e8323be0b: Pulling fs layer
+9aaf72025461: Waiting
+07c083e9bc2d: Waiting
+3293c7517e77: Waiting
+d07e8323be0b: Waiting
+2c4caf63822d: Waiting
+a37be121ef1e: Waiting
+a2890c6b1169: Waiting
+2a4ca402b55c: Verifying Checksum
+2a4ca402b55c: Download complete
+2c4caf63822d: Verifying Checksum
+2c4caf63822d: Download complete
+a37be121ef1e: Download complete
+5a23bde80647: Verifying Checksum
+5a23bde80647: Download complete
+b90627b8f429: Verifying Checksum
+b90627b8f429: Download complete
+b90627b8f429: Pull complete
+5a23bde80647: Pull complete
+2a4ca402b55c: Pull complete
+2c4caf63822d: Pull complete
+a37be121ef1e: Pull complete
+pull exit: 124
+Error response from daemon: Get "https://registry-1.docker.io/v2/": context deadline exceeded
+ryuk pull exit: 1
+---
+exit status: 0

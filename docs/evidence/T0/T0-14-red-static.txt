@@ -1,0 +1,13 @@
+utc: 2026-11-25T14:21:46.167Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: 34be3edcf7c43738d84231f7f21223a6f288e0d2 (worktree dirty: 18 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node scripts/check-bootstrap.mjs semgrep --fixture missing-error-flag
+---
+check-bootstrap semgrep --fixture missing-error-flag: FAILED
+  - wrapper must pass --error
+---
+exit status: 1

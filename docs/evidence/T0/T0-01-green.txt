@@ -1,0 +1,22 @@
+utc: 2026-11-25T14:35:16.417Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: 565e6a1e20be56feb44566f08cf67ce0b7043fc9 (worktree clean)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: bash -c node scripts/check-bootstrap.mjs runtime && npm ci && npm run typecheck && npm run build
+---
+check-bootstrap runtime: OK
+
+added 389 packages in 5s
+
+> keyloop-service-scheduler@0.0.0 typecheck
+> tsc --noEmit -p tsconfig.json
+
+
+> keyloop-service-scheduler@0.0.0 build
+> tsc -p tsconfig.build.json
+
+---
+exit status: 0

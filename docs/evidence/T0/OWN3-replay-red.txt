@@ -1,0 +1,79 @@
+utc: 2026-11-26T01:33:18.078Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: d1114c66d425d79e971035b9fe03258096428a04 (worktree dirty: 1 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npx vitest run test/unit/compose-lifecycle.test.ts
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+ ❯ test/unit/compose-lifecycle.test.ts (4 tests | 3 failed) 3629ms
+   ❯ Compose stop/start act on the verified service container by exact ID (4)
+     × T0-OWN the successful path stops and starts the resolved service container ID, verified immediately before each 973ms
+     ✓ T0-OWN a mismatch service container fails closed: no stop or start is issued 759ms
+     × T0-OWN a ambiguous service container fails closed: no stop or start is issued 957ms
+     × T0-OWN a absent service container fails closed: no stop or start is issued 940ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/unit/compose-lifecycle.test.ts > Compose stop/start act on the verified service container by exact ID > T0-OWN the successful path stops and starts the resolved service container ID, verified immediately before each
+AssertionError: expected [ [ 'compose', '-p', …(5) ] ] to deeply equal [ [ 'stop', 'aaaaaaaaaaaa' ] ]
+
+- Expected
++ Received
+
+  [
+    [
++     "compose",
++     "-p",
++     "keyloop-smoke-d44b9c00",
++     "-f",
++     "compose.yaml",
+      "stop",
+-     "aaaaaaaaaaaa",
++     "db",
+    ],
+  ]
+
+ ❯ test/unit/compose-lifecycle.test.ts:176:38
+    174|     expect(status).toBe(0);
+    175|     // lifecycle operations are plain `docker stop|start <exact id>`, …
+    176|     expect(lifecycle(calls, 'stop')).toEqual([['stop', 'aaaaaaaaaaaa']…
+       |                                      ^
+    177|     expect(lifecycle(calls, 'start')).toEqual([['start', 'aaaaaaaaaaaa…
+    178|     // the service container was looked up including stopped ones, by …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/unit/compose-lifecycle.test.ts > Compose stop/start act on the verified service container by exact ID > T0-OWN a ambiguous service container fails closed: no stop or start is issued
+ FAIL  test/unit/compose-lifecycle.test.ts > Compose stop/start act on the verified service container by exact ID > T0-OWN a absent service container fails closed: no stop or start is issued
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/unit/compose-lifecycle.test.ts:199:22
+    197|     it(`T0-OWN a ${mode} service container fails closed: no stop or st…
+    198|       const { calls, output, status } = await run(mode);
+    199|       expect(status).toBe(1);
+       |                      ^
+    200|       expect(output).toMatch(/refusing .*stop\/start/);
+    201|       expect(lifecycle(calls, 'stop')).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  08:33:18
+   Duration  3.87s (tests 99%)
+
+---
+exit status: 1

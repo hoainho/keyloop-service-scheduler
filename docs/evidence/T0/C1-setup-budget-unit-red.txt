@@ -1,0 +1,300 @@
+utc: 2026-11-25T15:05:23.907Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: 7ebe81b5a653c9ebecfd07671a5de9af79eba16c (worktree dirty: 9 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm run test:unit -- test/unit/setup-budget.test.ts -t T0-SETUP
+---
+
+> keyloop-service-scheduler@0.0.0 test:unit
+> vitest run test/unit test/unit/setup-budget.test.ts -t T0-SETUP
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+ ❯ test/unit/setup-budget.test.ts (9 tests | 8 failed) 30016ms
+   ❯ one 60-second startup-and-readiness setup budget (7)
+     × T0-SETUP budget is 60 s in total and only ever shrinks 6ms
+     × T0-SETUP the environment can lower the budget but never raise it above 60 s 1ms
+     × T0-SETUP startup that consumes budget leaves only the remainder for SQL and commands 1ms
+     × T0-SETUP command timeouts honour their own cap but never exceed the remainder or reach zero 0ms
+     × T0-SETUP a startup that uses the whole budget never reaches SQL, logs sanitized and cleans up 2ms
+     × T0-SETUP a failing readiness wait logs safely, cleans up and keeps the cause 1ms
+     ✓ T0-SETUP a diagnostics or cleanup failure never masks the setup error 0ms
+   ❯ setup deadline on a startup that never settles (1)
+     × T0-SETUP rejects at the budget and cleans a handle that arrives late 30002ms
+   ❯ startup log sanitizing (1)
+     × T0-SETUP redacts credentials and secrets, keeps the tail and caps the size 1ms
+ ↓ test/unit/capture.test.ts (5 tests | 5 skipped)
+ ↓ test/unit/nonempty.test.ts (1 test | 1 skipped)
+ ↓ test/unit/boundaries.test.ts (6 tests | 6 skipped)
+ ↓ test/unit/health.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/readiness.test.ts (9 tests | 9 skipped)
+ ↓ test/unit/scanner-classification.test.ts (5 tests | 5 skipped)
+ ↓ test/unit/shutdown.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/exceptions.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/config.test.ts (2 tests | 2 skipped)
+ ↓ test/unit/gh-expr.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/images.test.ts (3 tests | 3 skipped)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/unit/setup-budget.test.ts > one 60-second startup-and-readiness setup budget > T0-SETUP budget is 60 s in total and only ever shrinks
+AssertionError: expected +0 to be 25000 // Object.is equality
+
+- Expected
++ Received
+
+- 25000
++ 0
+
+ ❯ test/unit/setup-budget.test.ts:28:30
+     26|     expect(budget.remaining()).toBe(60_000);
+     27|     clock.advance(25_000);
+     28|     expect(budget.elapsed()).toBe(25_000);
+       |                              ^
+     29|     expect(budget.remaining()).toBe(35_000);
+     30|     clock.advance(100_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  test/unit/setup-budget.test.ts > one 60-second startup-and-readiness setup budget > T0-SETUP the environment can lower the budget but never raise it above 60 s
+AssertionError: expected 60000 to be 700 // Object.is equality
+
+- Expected
++ Received
+
+- 700
++ 60000
+
+ ❯ test/unit/setup-budget.test.ts:36:63
+     34|   it('T0-SETUP the environment can lower the budget but never raise it…
+     35|     expect(budgetFromEnv({})).toBe(60_000);
+     36|     expect(budgetFromEnv({ KEYLOOP_SETUP_BUDGET_MS: '700' })).toBe(700…
+       |                                                               ^
+     37|     expect(budgetFromEnv({ KEYLOOP_SETUP_BUDGET_MS: '600000' })).toBe(…
+     38|     expect(budgetFromEnv({ KEYLOOP_SETUP_BUDGET_MS: 'abc' })).toBe(60_…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  test/unit/setup-budget.test.ts > one 60-second startup-and-readiness setup budget > T0-SETUP startup that consumes budget leaves only the remainder for SQL and commands
+AssertionError: expected { startRemaining: 120000, …(2) } to deeply equal { startRemaining: 60000, …(2) }
+
+- Expected
++ Received
+
+  {
+-   "commandCap": 35000,
+-   "sqlTotal": 35000,
+-   "startRemaining": 60000,
++   "commandCap": 180000,
++   "sqlTotal": 60000,
++   "startRemaining": 120000,
+  }
+
+ ❯ test/unit/setup-budget.test.ts:58:18
+     56|       },
+     57|     });
+     58|     expect(seen).toEqual({ startRemaining: 60_000, sqlTotal: 35_000, c…
+       |                  ^
+     59|   });
+     60|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  test/unit/setup-budget.test.ts > one 60-second startup-and-readiness setup budget > T0-SETUP command timeouts honour their own cap but never exceed the remainder or reach zero
+AssertionError: expected 180000 to be 60000 // Object.is equality
+
+- Expected
++ Received
+
+- 60000
++ 180000
+
+ ❯ test/unit/setup-budget.test.ts:65:36
+     63|     const budget = createSetupBudget(60_000, clock.now);
+     64|     expect(commandTimeout(budget, 10_000)).toBe(10_000);
+     65|     expect(commandTimeout(budget)).toBe(60_000);
+       |                                    ^
+     66|     clock.advance(59_999);
+     67|     expect(commandTimeout(budget, 10_000)).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  test/unit/setup-budget.test.ts > one 60-second startup-and-readiness setup budget > T0-SETUP a startup that uses the whole budget never reaches SQL, logs sanitized and cleans up
+AssertionError: promise resolved "{ id: 'c1' }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "id": "c1",
+  }
+
+ ❯ test/unit/setup-budget.test.ts:92:6
+     90|         secrets: ['hunter2'],
+     91|       }),
+     92|     ).rejects.toThrow(/setup budget exhausted before SQL readiness/);
+       |      ^
+     93|     expect(waitReady).not.toHaveBeenCalled();
+     94|     expect(cleanup).toHaveBeenCalledTimes(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  test/unit/setup-budget.test.ts > one 60-second startup-and-readiness setup budget > T0-SETUP a failing readiness wait logs safely, cleans up and keeps the cause
+AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
+ ❯ test/unit/setup-budget.test.ts:118:21
+    116|       }),
+    117|     ).rejects.toThrow(/not SQL-ready after 3 attempts/);
+    118|     expect(cleanup).toHaveBeenCalledTimes(1);
+       |                     ^
+    119|     expect(logs.join('\n')).not.toContain('abc123');
+    120|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  test/unit/setup-budget.test.ts > setup deadline on a startup that never settles > T0-SETUP rejects at the budget and cleans a handle that arrives late
+TestTimeoutError: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/unit/setup-budget.test.ts:151:3
+    149|   });
+    150|
+    151|   it('T0-SETUP rejects at the budget and cleans a handle that arrives …
+       |   ^
+    152|     const budget = createSetupBudget(60_000);
+    153|     let finish: (h: string) => void = () => undefined;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  test/unit/setup-budget.test.ts > startup log sanitizing > T0-SETUP redacts credentials and secrets, keeps the tail and caps the size
+AssertionError: expected 'line 0\nline 1\nline 2\nline 3\nline …' not to contain 'pw123'
+
+- Expected
++ Received
+
+- pw123
++ line 0
++ line 1
++ line 2
++ line 3
++ line 4
++ line 5
++ line 6
++ line 7
++ line 8
++ line 9
++ line 10
++ line 11
++ line 12
++ line 13
++ line 14
++ line 15
++ line 16
++ line 17
++ line 18
++ line 19
++ line 20
++ line 21
++ line 22
++ line 23
++ line 24
++ line 25
++ line 26
++ line 27
++ line 28
++ line 29
++ line 30
++ line 31
++ line 32
++ line 33
++ line 34
++ line 35
++ line 36
++ line 37
++ line 38
++ line 39
++ line 40
++ line 41
++ line 42
++ line 43
++ line 44
++ line 45
++ line 46
++ line 47
++ line 48
++ line 49
++ line 50
++ line 51
++ line 52
++ line 53
++ line 54
++ line 55
++ line 56
++ line 57
++ line 58
++ line 59
++ line 60
++ line 61
++ line 62
++ line 63
++ line 64
++ line 65
++ line 66
++ line 67
++ line 68
++ line 69
++ line 70
++ line 71
++ line 72
++ line 73
++ line 74
++ line 75
++ line 76
++ line 77
++ line 78
++ line 79
++ line 80
++ line 81
++ line 82
++ line 83
++ line 84
++ line 85
++ line 86
++ line 87
++ line 88
++ line 89
++ line 90
++ line 91
++ line 92
++ line 93
++ line 94
++ line 95
++ line 96
++ line 97
++ line 98
++ line 99
++ url postgres://u:***@h:5432/db and Authorization: Bearer *** and secret-literal
+
+ ❯ test/unit/setup-budget.test.ts:187:21
+    185|     );
+    186|     const out = sanitizeLog(lines.join('\n'), ['secret-literal']);
+    187|     expect(out).not.toContain('pw123');
+       |                     ^
+    188|     expect(out).not.toContain('abc.def');
+    189|     expect(out).not.toContain('secret-literal');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed | 11 skipped (12)
+      Tests  8 failed | 1 passed | 43 skipped (52)
+   Start at  22:05:24
+   Duration  31.46s (tests 99%, import 1%)
+
+---
+exit status: 1

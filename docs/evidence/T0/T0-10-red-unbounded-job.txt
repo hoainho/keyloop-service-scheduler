@@ -1,0 +1,13 @@
+utc: 2026-11-25T14:29:12.581Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: 34be3edcf7c43738d84231f7f21223a6f288e0d2 (worktree dirty: 23 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node scripts/check-bootstrap.mjs delivery --fixture unbounded-job
+---
+check-bootstrap delivery --fixture unbounded-job: FAILED
+  - job integration has no timeout-minutes (unbounded job)
+---
+exit status: 1

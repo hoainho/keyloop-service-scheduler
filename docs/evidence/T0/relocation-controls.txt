@@ -1,0 +1,49 @@
+utc: 2026-11-25T14:55:25.565Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: fcbd08c68a8817efdecf3e73f6f3423fd9d3a6b6 (worktree dirty: 12 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: bash -c node tools/delivery/security/create-fixtures.mjs --output <tmp>/tmp.4NXsBFk04u; for t in semgrep audit osv eslint; do echo "== negative control: npm run security:$t -- --target fixture"; npm run security:$t -- --target <tmp>/tmp.4NXsBFk04u/$t; echo "exit=$?"; done; true
+---
+fixtures created: semgrep audit osv eslint (expected: semgrep javascript.jsonwebtoken.security.jwt-hardcode.hardcoded-jwt-secret, npm audit GHSA-35jh-r3h4-6jhm, OSV GHSA-35jh-r3h4-6jhm, eslint security/detect-eval-with-expression)
+== negative control: npm run security:semgrep -- --target fixture
+
+> keyloop-service-scheduler@0.0.0 security:semgrep
+> node tools/delivery/security/semgrep.mjs --target <tmp>/tmp.4NXsBFk04u/semgrep
+
+FINDING rule=javascript.express.security.audit.xss.direct-response-write.direct-response-write at <tmp>/tmp.4NXsBFk04u/semgrep/app.js:5
+FINDING rule=javascript.jsonwebtoken.security.jwt-hardcode.hardcoded-jwt-secret at <tmp>/tmp.4NXsBFk04u/semgrep/app.js:5
+FINDINGS (semgrep): 2 finding(s); SARIF reports/security/semgrep.fixture.sarif (private artifact)
+exit=1
+== negative control: npm run security:audit -- --target fixture
+
+> keyloop-service-scheduler@0.0.0 security:audit
+> node tools/delivery/security/audit.mjs --target <tmp>/tmp.4NXsBFk04u/audit
+
+FINDING advisory=GHSA-35jh-r3h4-6jhm package=lodash@4.17.20 severity=high
+FINDING advisory=GHSA-r5fr-rjxr-66jc package=lodash@4.17.20 severity=high
+FINDINGS (npm-audit): 2 unexcepted high/critical advisory(ies); raw report reports/security/npm-audit.fixture.json
+exit=1
+== negative control: npm run security:osv -- --target fixture
+
+> keyloop-service-scheduler@0.0.0 security:osv
+> node tools/delivery/security/osv.mjs --target <tmp>/tmp.4NXsBFk04u/osv
+
+FINDING advisory=GHSA-29mw-wpgm-hmr9 aliases=CVE-2020-28500 package=lodash@4.17.20
+FINDING advisory=GHSA-35jh-r3h4-6jhm aliases=CVE-2021-23337 package=lodash@4.17.20
+FINDING advisory=GHSA-r5fr-rjxr-66jc aliases=CVE-2026-4800 package=lodash@4.17.20
+FINDING advisory=GHSA-xxjr-mmjv-4gpg aliases=CVE-2025-13465 package=lodash@4.17.20
+FINDINGS (osv): 4 unexcepted vulnerability(ies); raw report reports/security/osv.fixture.json
+exit=1
+== negative control: npm run security:eslint -- --target fixture
+
+> keyloop-service-scheduler@0.0.0 security:eslint
+> node tools/delivery/security/eslint.mjs --target <tmp>/tmp.4NXsBFk04u/eslint
+
+FINDING rule=security/detect-eval-with-expression at ./bad.js:1
+FINDINGS (eslint-security): 1 finding(s)
+exit=1
+---
+exit status: 0

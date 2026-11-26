@@ -1,0 +1,106 @@
+# captured by shell redirect: scripts/capture.mjs is the unit under test
+utc: 2026-11-25T14:02:12Z
+head: 34be3edcf7c43738d84231f7f21223a6f288e0d2 (worktree dirty: uncommitted seam + tests)
+node: v22.22.3
+command: npm run test:unit -- test/unit/capture.test.ts -t T0-10
+
+> keyloop-service-scheduler@0.0.0 test:unit
+> vitest run test/unit test/unit/capture.test.ts -t T0-10
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+ ❯ test/unit/capture.test.ts (4 tests | 4 failed) 260ms
+   ❯ capture wrapper (4)
+     × T0-10 preserves the real child exit status and stderr 79ms
+     × T0-10 header has timestamp, cwd, SHAs, versions, full command and no secrets 76ms
+     × T0-10 prints the alternate-image evidence header when that mode is selected 67ms
+     × T0-10 rejects invocations without a command 35ms
+ ↓ test/unit/images.test.ts (3 tests | 3 skipped)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/unit/capture.test.ts > capture wrapper > T0-10 preserves the real child exit status and stderr
+AssertionError: expected +0 to be 7 // Object.is equality
+
+- Expected
++ Received
+
+- 7
++ 0
+
+ ❯ test/unit/capture.test.ts:25:22
+     23|       "console.log('to-stdout'); console.error('boom-on-stderr'); proc…
+     24|     ]);
+     25|     expect(r.status).toBe(7);
+       |                      ^
+     26|     const text = readFileSync(out, 'utf8');
+     27|     expect(text).toContain('to-stdout');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  test/unit/capture.test.ts > capture wrapper > T0-10 header has timestamp, cwd, SHAs, versions, full command and no secrets
+AssertionError: expected 'postgres://app:hunter2@127.0.0.1:5432…' to match /^utc: \d{4}-\d\d-\d\dT[\d:.]+Z$/m
+
+- Expected:
+/^utc: \d{4}-\d\d-\d\dT[\d:.]+Z$/m
+
++ Received:
+"postgres://app:hunter2@127.0.0.1:5432/db
+"
+
+ ❯ test/unit/capture.test.ts:41:18
+     39|     expect(r.status).toBe(0);
+     40|     const text = readFileSync(out, 'utf8');
+     41|     expect(text).toMatch(/^utc: \d{4}-\d\d-\d\dT[\d:.]+Z$/m);
+       |                  ^
+     42|     expect(text).toMatch(/^cwd: /m);
+     43|     expect(text).toMatch(/^base: [0-9a-f]{40}/m);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  test/unit/capture.test.ts > capture wrapper > T0-10 prints the alternate-image evidence header when that mode is selected
+AssertionError: expected '' to contain 'local alternate image, Ryuk off'
+
+- Expected
++ Received
+
+- local alternate image, Ryuk off
+
+ ❯ test/unit/capture.test.ts:63:39
+     61|     });
+     62|     expect(r.status).toBe(0);
+     63|     expect(readFileSync(out, 'utf8')).toContain('local alternate image…
+       |                                       ^
+     64|   });
+     65|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  test/unit/capture.test.ts > capture wrapper > T0-10 rejects invocations without a command
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ test/unit/capture.test.ts:68:22
+     66|   it('T0-10 rejects invocations without a command', () => {
+     67|     const r = capture(join(work, 'x.txt'), []);
+     68|     expect(r.status).toBe(2);
+       |                      ^
+     69|   });
+     70| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed | 1 skipped (2)
+      Tests  4 failed | 3 skipped (7)
+   Start at  21:02:12
+   Duration  458ms (tests 91%, import 5%, transform 2%, worker 2%)
+
+exit status: 1

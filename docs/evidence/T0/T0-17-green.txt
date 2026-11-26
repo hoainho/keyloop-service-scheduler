@@ -1,0 +1,22 @@
+utc: 2026-11-25T14:54:20.601Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: fcbd08c68a8817efdecf3e73f6f3423fd9d3a6b6 (worktree dirty: 4 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: bash -c npm run security:eslint && node tools/delivery/check-bootstrap.mjs security-rules && node tools/delivery/check-bootstrap.mjs --self-test security-rules
+---
+
+> keyloop-service-scheduler@0.0.0 security:eslint
+> node tools/delivery/security/eslint.mjs
+
+eslint-security: clean (all reviewed rules at error, --max-warnings=0)
+check-bootstrap security-rules: OK
+self-test security-rules good fixture: nested exit 0 PASS
+self-test security-rules --fixture missing-security-rule: nested exit 1, expected rule matched PASS
+self-test security-rules --fixture blanket-exemption: nested exit 1, expected rule matched PASS
+self-test security-rules --fixture inline-disable: nested exit 1, expected rule matched PASS
+self-test security-rules --fixture warning-tolerant-lint: nested exit 1, expected rule matched PASS
+---
+exit status: 0

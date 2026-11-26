@@ -1,0 +1,46 @@
+utc: 2026-11-25T14:54:10.215Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: fcbd08c68a8817efdecf3e73f6f3423fd9d3a6b6 (worktree clean)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: bash -c node tools/delivery/check-bootstrap.mjs tooling && node tools/delivery/check-bootstrap.mjs --self-test tooling && npm run lint && npm run format:check && make check
+---
+check-bootstrap tooling: OK
+self-test tooling good fixture: nested exit 0 PASS
+self-test tooling eslint rejects invalid temporary TS fixture: nested exit 1 PASS
+self-test tooling prettier would rewrite badly formatted temporary TS fixture: nested exit 0 PASS
+self-test tooling --fixture missing-check-target: nested exit 1, expected rule matched PASS
+self-test tooling --fixture mutating-format-check: nested exit 1, expected rule matched PASS
+self-test tooling --fixture warning-tolerant-lint: nested exit 1, expected rule matched PASS
+self-test tooling --fixture unordered-verify: nested exit 1, expected rule matched PASS
+
+> keyloop-service-scheduler@0.0.0 lint
+> eslint . --max-warnings=0
+
+
+> keyloop-service-scheduler@0.0.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+npm run lint
+
+> keyloop-service-scheduler@0.0.0 lint
+> eslint . --max-warnings=0
+
+npm run format:check
+
+> keyloop-service-scheduler@0.0.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+npm run typecheck
+
+> keyloop-service-scheduler@0.0.0 typecheck
+> tsc --noEmit -p tsconfig.json
+
+---
+exit status: 0

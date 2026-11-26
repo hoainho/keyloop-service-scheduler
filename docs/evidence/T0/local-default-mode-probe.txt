@@ -1,0 +1,50 @@
+utc: 2026-11-25T14:32:32.817Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: 34be3edcf7c43738d84231f7f21223a6f288e0d2 (worktree dirty: 24 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: timeout 150 npm run test:integration -- test/integration/readiness.pg.test.ts -t T0-04
+---
+
+> keyloop-service-scheduler@0.0.0 test:integration
+> vitest run test/integration test/integration/readiness.pg.test.ts -t T0-04
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+ ❯ test/integration/readiness.pg.test.ts (5 tests | 5 skipped) 120005ms
+   ↓ readiness against real PostgreSQL (5)
+     ↓ T0-04 reports ready after an actual SELECT 1 on a database without migrations
+     ↓ T0-05 outage gives 503 not_ready with health 200; the same endpoint recovers within 10 s
+     ↓ T0-05 forced upstream-port rotation: the raw old port cannot recover, the stable proxy does
+     ↓ T0-06 stalled DB fails readiness within 1,500 ms without leaking waiters, sockets or sessions
+     ↓ T0-06 holding all 10 application clients cannot fail readiness of a healthy database
+ ↓ test/integration/lifecycle.test.ts (3 tests | 3 skipped)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/readiness.pg.test.ts [ test/integration/readiness.pg.test.ts ]
+HookTimeoutError: Hook timed out in 120000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+ ❯ test/integration/readiness.pg.test.ts:54:1
+     52| }
+     53|
+     54| beforeAll(async () => {
+       | ^
+     55|   process.on('unhandledRejection', onRejection);
+     56|   db = await OwnedPostgres.start();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 skipped (2)
+      Tests  8 skipped (8)
+   Start at  21:32:33
+   Duration  120.64s (tests 100%)
+
+require-executed-reporter: zero tests executed; selection matched nothing
+---
+exit status: 1

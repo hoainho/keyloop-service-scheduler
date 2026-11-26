@@ -1,0 +1,32 @@
+utc: 2026-11-25T15:11:34.432Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: bdb526bb0d5818400232cbc43ebfde982f8351c9 (worktree dirty: 4 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: npm run test:integration -- test/integration/lifecycle.test.ts -t T0-07
+---
+
+> keyloop-service-scheduler@0.0.0 test:integration
+> vitest run test/integration test/integration/lifecycle.test.ts -t T0-07
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+ ↓ test/integration/startup-budget.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/readiness.pg.test.ts (5 tests | 5 skipped)
+ ✓ test/integration/lifecycle.test.ts (3 tests) 8572ms
+   ✓ real executable lifecycle (3)
+     ✓ T0-07 serves health/readiness on a PORT=0 address and drains both pools within 5 s 382ms
+     ✓ T0-07 an unfinished in-flight request never makes the process outlive the 5 s drain bound 5310ms
+
+ Test Files  1 passed | 2 skipped (3)
+      Tests  3 passed | 8 skipped (11)
+   Start at  22:11:34
+   Duration  9.47s (tests 94%, import 5%)
+
+---
+exit status: 0

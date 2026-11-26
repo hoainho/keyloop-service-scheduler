@@ -1,0 +1,58 @@
+utc: 2026-11-26T00:19:39.997Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: 933e7520c2b4d8a6b615513a02a3258d0fb85261 (worktree dirty: 12 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: node node_modules/vitest/vitest.mjs run test/integration/ownership.test.ts -t Compose smoke
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+compose project keyloop-smoke-a089ad62
+ ❯ test/integration/ownership.test.ts (3 tests | 1 failed | 2 skipped) 4158ms
+   ❯ Keyloop-created resources carry an owner label and are cleaned by exact ID plus label (3)
+     ↓ T0-OWN the database container carries the per-run owner and setup labels
+     ↓ T0-OWN cleanup removes the owned container and leaves labelled-differently and unlabelled decoys alone
+     × T0-OWN the Compose smoke labels container, volume and network and leaves none behind 4157ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/ownership.test.ts > Keyloop-created resources carry an owner label and are cleaned by exact ID plus label > T0-OWN the Compose smoke labels container, volume and network and leaves none behind
+AssertionError: expected 'image mode: local alternate image, Ry…' to match /compose project keyloop-smoke-([0-9a-…/
+
+- Expected:
+/compose project keyloop-smoke-([0-9a-f]{8}) \(owner label keyloop\.owner=\1\)/
+
++ Received:
+"image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+compose project keyloop-smoke-a089ad62
+compose db: SQL ready after 11 attempt(s), 1068 ms: {\"value\":1,\"version\":\"PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit\"}
+server_version 16.15 (Debian 16.15-1.pgdg12+2)
+compose db: SQL ready after 1 attempt(s), 22 ms: {\"value\":1,\"version\":\"PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit\"}
+row after stop/start: {\"id\":1,\"note\":\"survives stop/start\"}
+smoke:t0 --compose OK
+"
+
+ ❯ test/integration/ownership.test.ts:98:20
+     96|         .join('\n')}\n`,
+     97|     );
+     98|     expect(output).toMatch(
+       |                    ^
+     99|       /compose project keyloop-smoke-([0-9a-f]{8}) \(owner label keylo…
+    100|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 skipped (3)
+   Start at  07:19:40
+   Duration  4.93s (tests 95%, import 5%)
+
+owned cleanup (label keyloop.test.owner=bd728f3fcced): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 1

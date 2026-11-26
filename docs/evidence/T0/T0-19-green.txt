@@ -1,0 +1,16 @@
+utc: 2026-11-25T14:54:23.893Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: fcbd08c68a8817efdecf3e73f6f3423fd9d3a6b6 (worktree dirty: 6 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: bash -c node tools/delivery/check-bootstrap.mjs preload-plan && node tools/delivery/check-bootstrap.mjs --self-test preload-plan
+---
+check-bootstrap preload-plan: OK
+self-test preload-plan good fixture: nested exit 0 PASS
+self-test preload-plan --fixture missing-t9-handoff: nested exit 1, expected rule matched PASS
+self-test preload-plan --fixture handoff-drops-proof-command: nested exit 1, expected rule matched PASS
+self-test preload-plan --fixture prototype-present: nested exit 1, expected rule matched PASS
+---
+exit status: 0

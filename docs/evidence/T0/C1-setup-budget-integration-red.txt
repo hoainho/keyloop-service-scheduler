@@ -1,0 +1,67 @@
+utc: 2026-11-25T15:05:55.926Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: 7ebe81b5a653c9ebecfd07671a5de9af79eba16c (worktree dirty: 10 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: npm run test:integration -- test/integration/startup-budget.test.ts -t T0-SETUP
+---
+
+> keyloop-service-scheduler@0.0.0 test:integration
+> vitest run test/integration test/integration/startup-budget.test.ts -t T0-SETUP
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+ ↓ test/integration/readiness.pg.test.ts (5 tests | 5 skipped)
+ ↓ test/integration/lifecycle.test.ts (3 tests | 3 skipped)
+ ❯ test/integration/startup-budget.test.ts (3 tests | 2 failed) 66612ms
+   ❯ bounded real PostgreSQL setup (3)
+     ✓ T0-SETUP a healthy setup finishes inside one budget through the final endpoint 2184ms
+     × T0-SETUP a stalled setup fails inside the budget, logs safely and removes its own container 61724ms
+     × T0-SETUP Compose smoke applies the same budget at command level and removes its project 2703ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/startup-budget.test.ts > bounded real PostgreSQL setup > T0-SETUP a stalled setup fails inside the budget, logs safely and removes its own container
+AssertionError: expected 61723 to be less than or equal to 23000
+ ❯ test/integration/startup-budget.test.ts:51:21
+     49|     const elapsed = Date.now() - begun;
+     50|     expect(message).toMatch(/not SQL-ready|setup budget exhausted/);
+     51|     expect(elapsed).toBeLessThanOrEqual(8_000 + 15_000);
+       |                     ^
+     52|     const text = logs.join('\n');
+     53|     expect(text).toContain('startup diagnostics');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/integration/startup-budget.test.ts > bounded real PostgreSQL setup > T0-SETUP Compose smoke applies the same budget at command level and removes its project
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/integration/startup-budget.test.ts:66:22
+     64|     });
+     65|     const output = `${r.stdout}${r.stderr}`;
+     66|     expect(r.status).toBe(1);
+       |                      ^
+     67|     expect(output).toMatch(/setup budget exhausted/);
+     68|     const project =
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 2 skipped (3)
+      Tests  2 failed | 1 passed | 8 skipped (11)
+   Start at  22:05:56
+   Duration  67.84s (tests 99%, import 1%)
+
+---
+exit status: 1

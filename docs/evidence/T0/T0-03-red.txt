@@ -1,0 +1,78 @@
+utc: 2026-11-25T14:12:24.956Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: 34be3edcf7c43738d84231f7f21223a6f288e0d2 (worktree dirty: 15 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm run test:unit -- test/unit/health.test.ts -t T0-03
+---
+
+> keyloop-service-scheduler@0.0.0 test:unit
+> vitest run test/unit test/unit/health.test.ts -t T0-03
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+ ❯ test/unit/health.test.ts (3 tests | 2 failed | 1 skipped) 66ms
+   ❯ app factory and liveness (3)
+     ↓ T0-02 factory builds isolated instances without sockets or DB access
+     × T0-03 liveness is exactly 200 {"status":"ok"} and never touches the DB probe 63ms
+     × T0-03 liveness stays 200 while a hung probe is never consulted 2ms
+ ↓ test/unit/readiness.test.ts (9 tests | 9 skipped)
+ ↓ test/unit/capture.test.ts (4 tests | 4 skipped)
+ ↓ test/unit/images.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/shutdown.test.ts (3 tests | 3 skipped)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/unit/health.test.ts > app factory and liveness > T0-03 liveness is exactly 200 {"status":"ok"} and never touches the DB probe
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ test/unit/health.test.ts:62:32
+     60|       for (let i = 0; i < 3; i += 1) {
+     61|         const res = await app.inject({ method: 'GET', url: '/healthz' …
+     62|         expect(res.statusCode).toBe(200);
+       |                                ^
+     63|         expect(res.headers['content-type']).toMatch(/^application\/jso…
+     64|         expect(res.body).toBe('{"status":"ok"}');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/unit/health.test.ts > app factory and liveness > T0-03 liveness stays 200 while a hung probe is never consulted
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ test/unit/health.test.ts:78:30
+     76|     try {
+     77|       const res = await app.inject({ method: 'GET', url: '/healthz' });
+     78|       expect(res.statusCode).toBe(200);
+       |                              ^
+     79|       expect(hung.check).toHaveBeenCalledTimes(0);
+     80|     } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 4 skipped (5)
+      Tests  2 failed | 20 skipped (22)
+   Start at  21:12:25
+   Duration  656ms (tests 50%, import 34%, worker 8%, transform 7%)
+
+    Isolate  5 workers spawned · ~72ms startup each (spawn + environment, per file)
+             at least ~288ms faster with isolate: false — reuses workers across files instead of one per file
+
+---
+exit status: 1

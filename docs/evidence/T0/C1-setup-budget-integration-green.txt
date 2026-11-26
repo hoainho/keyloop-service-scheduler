@@ -1,0 +1,33 @@
+utc: 2026-11-25T15:08:41.548Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: 7ebe81b5a653c9ebecfd07671a5de9af79eba16c (worktree dirty: 14 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: npm run test:integration -- test/integration/startup-budget.test.ts -t T0-SETUP
+---
+
+> keyloop-service-scheduler@0.0.0 test:integration
+> vitest run test/integration test/integration/startup-budget.test.ts -t T0-SETUP
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+ ✓ test/integration/startup-budget.test.ts (3 tests) 23160ms
+   ✓ bounded real PostgreSQL setup (3)
+     ✓ T0-SETUP a healthy setup finishes inside one budget through the final endpoint 2801ms
+     ✓ T0-SETUP a stalled setup fails inside the budget, logs safely and removes its own container 8654ms
+     ✓ T0-SETUP Compose smoke applies the same budget at command level and removes its project 11703ms
+ ↓ test/integration/readiness.pg.test.ts (5 tests | 5 skipped)
+ ↓ test/integration/lifecycle.test.ts (3 tests | 3 skipped)
+
+ Test Files  1 passed | 2 skipped (3)
+      Tests  3 passed | 8 skipped (11)
+   Start at  22:08:42
+   Duration  24.76s (tests 97%, import 3%)
+
+---
+exit status: 0

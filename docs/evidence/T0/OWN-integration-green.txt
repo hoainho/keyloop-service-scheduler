@@ -1,0 +1,34 @@
+utc: 2026-11-26T00:19:57.841Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: 933e7520c2b4d8a6b615513a02a3258d0fb85261 (worktree dirty: 15 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: node node_modules/vitest/vitest.mjs run test/integration/ownership.test.ts
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+ownership: observed labels on 0ab4ddff8cfe: keyloop.test.owner=e2e538c0db64 keyloop.test.setup=f4238fa469
+Error: No such object: c1f14a11e0ff4b6efbeee3f4207e412d68a5c5a2f616f0e1e4a059b41576c1b3
+ownership: sweep after dispose {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+compose project keyloop-smoke-c82ef16f (owner label keyloop.owner=c82ef16f)
+owned resources: containers=1 volumes=1 networks=1
+owned cleanup after down: {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+ ✓ test/integration/ownership.test.ts (3 tests) 10346ms
+   ✓ Keyloop-created resources carry an owner label and are cleaned by exact ID plus label (3)
+     ✓ T0-OWN the database container carries the per-run owner and setup labels 2414ms
+     ✓ T0-OWN cleanup removes the owned container and leaves labelled-differently and unlabelled decoys alone 3918ms
+     ✓ T0-OWN the Compose smoke labels container, volume and network and leaves none behind 4013ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  07:19:58
+   Duration  11.00s (tests 98%, import 2%)
+
+owned cleanup (label keyloop.test.owner=e2e538c0db64): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 0

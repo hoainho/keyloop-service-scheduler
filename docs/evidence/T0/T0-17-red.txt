@@ -1,0 +1,17 @@
+utc: 2026-11-25T14:20:07.225Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: 34be3edcf7c43738d84231f7f21223a6f288e0d2 (worktree dirty: 16 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm run security:eslint -- --target <tmp>/tmp.sYf7Nwyz7V/eslint
+---
+
+> keyloop-service-scheduler@0.0.0 security:eslint
+> node scripts/security/eslint.mjs --target <tmp>/tmp.sYf7Nwyz7V/eslint
+
+FINDING rule=security/detect-eval-with-expression at ./bad.js:1
+FINDINGS (eslint-security): 1 finding(s)
+---
+exit status: 1

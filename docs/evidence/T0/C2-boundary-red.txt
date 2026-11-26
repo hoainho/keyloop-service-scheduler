@@ -1,0 +1,126 @@
+utc: 2026-11-25T15:03:59.517Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: 7ebe81b5a653c9ebecfd07671a5de9af79eba16c (worktree dirty: 2 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: bash -c npm run test:unit -- test/unit/boundaries.test.ts -t T0-11; node tools/delivery/check-boundaries.mjs --self-test
+---
+
+> keyloop-service-scheduler@0.0.0 test:unit
+> vitest run test/unit test/unit/boundaries.test.ts -t T0-11
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+ ↓ test/unit/capture.test.ts (5 tests | 5 skipped)
+ ↓ test/unit/health.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/exceptions.test.ts (3 tests | 3 skipped)
+ ❯ test/unit/boundaries.test.ts (6 tests | 3 failed) 102ms
+   ❯ domain must stay independent of process and environment (6)
+     ✓ T0-11 rejects direct process.env (positive control) 36ms
+     × T0-11 rejects globalThis.process.env 21ms
+     × T0-11 rejects computed process['env'] 15ms
+     × T0-11 rejects destructured process 13ms
+     ✓ T0-11 keeps accepting healthy lookalikes and the valid layout 15ms
+     ✓ T0-11 registers every bypass as a named self-test control 1ms
+ ↓ test/unit/nonempty.test.ts (1 test | 1 skipped)
+ ↓ test/unit/readiness.test.ts (9 tests | 9 skipped)
+ ↓ test/unit/scanner-classification.test.ts (5 tests | 5 skipped)
+ ↓ test/unit/shutdown.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/config.test.ts (2 tests | 2 skipped)
+ ↓ test/unit/gh-expr.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/images.test.ts (3 tests | 3 skipped)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/unit/boundaries.test.ts > domain must stay independent of process and environment > T0-11 rejects globalThis.process.env
+AssertionError: expected [] to deeply equal [ StringMatching{…} ]
+
+- Expected
++ Received
+
+- [
+-   StringMatching /probe\.ts:1: domain must not touch process\/environment/,
+- ]
++ []
+
+ ❯ test/unit/boundaries.test.ts:35:87
+     33|
+     34|   it('T0-11 rejects globalThis.process.env', () => {
+     35|     expect(errorsFor(domainOnly('export const zone = globalThis.proces…
+       |                                                                                       ^
+     36|       expect.stringMatching(/probe\.ts:1: domain must not touch proces…
+     37|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  test/unit/boundaries.test.ts > domain must stay independent of process and environment > T0-11 rejects computed process['env']
+AssertionError: expected [] to deeply equal [ StringMatching{…} ]
+
+- Expected
++ Received
+
+- [
+-   StringMatching /probe\.ts:1: domain must not touch process\/environment/,
+- ]
++ []
+
+ ❯ test/unit/boundaries.test.ts:41:79
+     39|
+     40|   it("T0-11 rejects computed process['env']", () => {
+     41|     expect(errorsFor(domainOnly("export const zone = process['env'].TZ…
+       |                                                                               ^
+     42|       expect.stringMatching(/probe\.ts:1: domain must not touch proces…
+     43|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  test/unit/boundaries.test.ts > domain must stay independent of process and environment > T0-11 rejects destructured process
+AssertionError: expected [] to deeply equal [ StringMatching{…} ]
+
+- Expected
++ Received
+
+- [
+-   StringMatching /probe\.ts:1: domain must not touch process\/environment/,
+- ]
++ []
+
+ ❯ test/unit/boundaries.test.ts:49:7
+     47|     expect(
+     48|       errorsFor(domainOnly('const { env } = process;\nexport const zon…
+     49|     ).toEqual([expect.stringMatching(/probe\.ts:1: domain must not tou…
+       |       ^
+     50|   });
+     51|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 10 skipped (11)
+      Tests  3 failed | 3 passed | 37 skipped (43)
+   Start at  22:04:00
+   Duration  1.81s (import 66%, tests 16%, transform 14%, worker 4%)
+
+    Isolate  11 workers spawned · ~70ms startup each (spawn + environment, per file)
+             at least ~703ms faster with isolate: false — reuses workers across files instead of one per file
+
+self-test valid layout (real calendar port/adapter, pure UTC domain, composition wiring): PASS
+self-test direct: PASS (rejected with 1 error(s))
+self-test alias: PASS (rejected with 1 error(s))
+self-test barrel: PASS (rejected with 1 error(s))
+self-test import-type: PASS (rejected with 1 error(s))
+self-test dynamic: PASS (rejected with 1 error(s))
+self-test require: PASS (rejected with 1 error(s))
+self-test third-party: PASS (rejected with 2 error(s))
+self-test process-access: PASS (rejected with 1 error(s))
+self-test globalthis-process-env: FAIL (rejected with 0 error(s))
+self-test computed-process-env: FAIL (rejected with 0 error(s))
+self-test destructured-process: FAIL (rejected with 0 error(s))
+self-test composition-laundering: PASS (rejected with 1 error(s))
+self-test application-imports-adapter: PASS (rejected with 1 error(s))
+---
+exit status: 1

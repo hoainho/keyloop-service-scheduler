@@ -1,0 +1,58 @@
+utc: 2026-11-25T14:11:05.755Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: 34be3edcf7c43738d84231f7f21223a6f288e0d2 (worktree dirty: 15 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: npm run test:integration -- test/integration/lifecycle.test.ts -t T0-07
+---
+
+> keyloop-service-scheduler@0.0.0 test:integration
+> vitest run test/integration test/integration/lifecycle.test.ts -t T0-07
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+ ↓ test/integration/readiness.pg.test.ts (5 tests | 5 skipped)
+ ❯ test/integration/lifecycle.test.ts (3 tests | 1 failed) 7970ms
+   ❯ real executable lifecycle (3)
+     ✓ T0-07 refuses to start without DATABASE_URL and never prints a ready message 108ms
+     × T0-07 serves health/readiness on a PORT=0 address and drains both pools within 5 s 128ms
+     ✓ T0-07 an unfinished in-flight request never makes the process outlive the 5 s drain bound 5294ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/lifecycle.test.ts > real executable lifecycle > T0-07 serves health/readiness on a PORT=0 address and drains both pools within 5 s
+AssertionError: expected { status: 404, …(1) } to deeply equal { Object (status, body) }
+
+- Expected
++ Received
+
+  {
+-   "body": "{\"status\":\"ok\"}",
+-   "status": 200,
++   "body": "{\"message\":\"Route GET:/healthz not found\",\"error\":\"Not Found\",\"statusCode\":404}",
++   "status": 404,
+  }
+
+ ❯ test/integration/lifecycle.test.ts:120:20
+    118|
+    119|     const health = await http(s, '/healthz');
+    120|     expect(health).toEqual({ status: 200, body: '{"status":"ok"}' });
+       |                    ^
+    121|     const ready = await http(s, '/readyz');
+    122|     expect(ready).toEqual({ status: 200, body: '{"status":"ready"}' });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 skipped (2)
+      Tests  1 failed | 2 passed | 5 skipped (8)
+   Start at  21:11:06
+   Duration  8.64s (tests 95%, import 4%)
+
+---
+exit status: 1

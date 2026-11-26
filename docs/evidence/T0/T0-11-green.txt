@@ -1,0 +1,59 @@
+utc: 2026-11-25T15:11:12.975Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: bdb526bb0d5818400232cbc43ebfde982f8351c9 (worktree clean)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: bash -c npm run test:unit -- test/unit/boundaries.test.ts -t T0-11 && npm run check:boundaries && node tools/delivery/check-boundaries.mjs --self-test
+---
+
+> keyloop-service-scheduler@0.0.0 test:unit
+> vitest run test/unit test/unit/boundaries.test.ts -t T0-11
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+ ↓ test/unit/setup-budget.test.ts (9 tests | 9 skipped)
+ ↓ test/unit/capture.test.ts (5 tests | 5 skipped)
+ ↓ test/unit/nonempty.test.ts (1 test | 1 skipped)
+ ↓ test/unit/health.test.ts (3 tests | 3 skipped)
+ ✓ test/unit/boundaries.test.ts (6 tests) 51ms
+ ↓ test/unit/readiness.test.ts (9 tests | 9 skipped)
+ ↓ test/unit/shutdown.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/scanner-classification.test.ts (5 tests | 5 skipped)
+ ↓ test/unit/exceptions.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/config.test.ts (2 tests | 2 skipped)
+ ↓ test/unit/gh-expr.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/images.test.ts (3 tests | 3 skipped)
+
+ Test Files  1 passed | 11 skipped (12)
+      Tests  6 passed | 46 skipped (52)
+   Start at  22:11:13
+   Duration  1.44s (import 65%, transform 17%, tests 11%, worker 6%)
+
+    Isolate  12 workers spawned · ~66ms startup each (spawn + environment, per file)
+             at least ~728ms faster with isolate: false — reuses workers across files instead of one per file
+
+
+> keyloop-service-scheduler@0.0.0 check:boundaries
+> node tools/delivery/check-boundaries.mjs
+
+check-boundaries src: OK
+self-test valid layout (real calendar port/adapter, pure UTC domain, composition wiring): PASS
+self-test direct: PASS (rejected with 1 error(s))
+self-test alias: PASS (rejected with 1 error(s))
+self-test barrel: PASS (rejected with 1 error(s))
+self-test import-type: PASS (rejected with 1 error(s))
+self-test dynamic: PASS (rejected with 1 error(s))
+self-test require: PASS (rejected with 1 error(s))
+self-test third-party: PASS (rejected with 2 error(s))
+self-test process-access: PASS (rejected with 1 error(s))
+self-test globalthis-process-env: PASS (rejected with 1 error(s))
+self-test computed-process-env: PASS (rejected with 1 error(s))
+self-test destructured-process: PASS (rejected with 1 error(s))
+self-test composition-laundering: PASS (rejected with 1 error(s))
+self-test application-imports-adapter: PASS (rejected with 1 error(s))
+---
+exit status: 0

@@ -1,0 +1,24 @@
+utc: 2026-11-25T14:54:31.131Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: fcbd08c68a8817efdecf3e73f6f3423fd9d3a6b6 (worktree dirty: 8 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: bash -c npm run security:audit && node tools/delivery/check-bootstrap.mjs exceptions && node tools/delivery/check-bootstrap.mjs --self-test exceptions
+---
+
+> keyloop-service-scheduler@0.0.0 security:audit
+> node tools/delivery/security/audit.mjs
+
+npm-audit: clean at --audit-level=high --include=dev (0 excepted); raw status 0
+check-bootstrap exceptions: OK
+self-test exceptions good fixture: nested exit 0 PASS
+self-test exceptions --fixture expired: nested exit 1, expected rule matched PASS
+self-test exceptions --fixture missing-approval: nested exit 1, expected rule matched PASS
+self-test exceptions --fixture over-14-days: nested exit 1, expected rule matched PASS
+self-test exceptions --fixture wildcard-package: nested exit 1, expected rule matched PASS
+self-test exceptions --fixture version-range: nested exit 1, expected rule matched PASS
+self-test exceptions --fixture malformed: nested exit 1, expected rule matched PASS
+---
+exit status: 0

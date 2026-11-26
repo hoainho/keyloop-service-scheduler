@@ -1,0 +1,23 @@
+utc: 2026-11-25T14:26:22.671Z
+cwd: <repo>
+base: 34be3edcf7c43738d84231f7f21223a6f288e0d2
+head: 34be3edcf7c43738d84231f7f21223a6f288e0d2 (worktree dirty: 23 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node scripts/check-boundaries.mjs --fixture domain-imports-adapter
+---
+check-boundaries --fixture domain-imports-adapter: FAILED
+  - src/application/bad8.ts:1: import of "../app.js" resolves to src/app.ts: application must not depend on composition
+  - src/application/bad9.ts:1: import of "../adapters/calendar/temporal.js" resolves to src/adapters/calendar/temporal.ts: application must not depend on adapters
+  - src/domain/bad0.ts:1: import of "../adapters/calendar/temporal.js" resolves to src/adapters/calendar/temporal.ts: domain must not depend on adapters
+  - src/domain/bad1.ts:1: import of "@adapters/calendar/temporal.js" resolves to src/adapters/calendar/temporal.ts: domain must not depend on adapters
+  - src/domain/bad3.ts:1: import type of "../application/ports/calendar.js" resolves to src/application/ports/calendar.ts: domain must not depend on application
+  - src/domain/bad4.ts:1: dynamic import() of "../adapters/calendar/temporal.js" resolves to src/adapters/calendar/temporal.ts: domain must not depend on adapters
+  - src/domain/bad5.ts:2: require() of "../adapters/calendar/temporal.js" resolves to src/adapters/calendar/temporal.ts: domain must not depend on adapters
+  - src/domain/bad6.ts:1: import of "temporal-polyfill": domain may import no third-party, node: or I/O module
+  - src/domain/bad6.ts:2: import of "node:fs": domain may import no third-party, node: or I/O module
+  - src/domain/bad7.ts:1: domain must not touch process/environment
+  - src/domain/index.ts:2: export * of "../adapters/calendar/temporal.js" resolves to src/adapters/calendar/temporal.ts: domain must not depend on adapters
+---
+exit status: 1
