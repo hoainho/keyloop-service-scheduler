@@ -102,7 +102,7 @@ describe('Keyloop-created resources carry an owner label and are cleaned by exac
     );
     expect(output).toContain('owned resources: containers=1 volumes=1 networks=1');
     expect(output).toContain(
-      'owned cleanup after down: {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}',
+      'owned cleanup (guarded, per resource): {"containers":1,"volumes":1,"networks":1,"skipped":0,"leftovers":0}',
     );
     expect(r.status).toBe(0);
   }, 150_000);

@@ -40,6 +40,18 @@ export function listOwned({ run, kind, label, value }) {
     .filter((id) => id !== '' && spec.valid(id));
 }
 
+/** Listed IDs re-inspected one by one: only those whose own label equals this run value remain. */
+export function verifiedOwned({ run, kind, label, value }) {
+  const spec = specOf(kind);
+  return listOwned({ run, kind, label, value }).filter((id) => {
+    try {
+      return run(spec.inspect(spec.format(label), id)).trim() === value;
+    } catch {
+      return false;
+    }
+  });
+}
+
 export function removeOwned({ run, kind, id, label, value }) {
   const spec = specOf(kind);
   if (!value || typeof id !== 'string' || !spec.valid(id)) return 'skipped';

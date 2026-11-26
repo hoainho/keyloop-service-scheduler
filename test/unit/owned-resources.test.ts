@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { listOwned, removeOwned, sweepOwned, type DockerRun } from '../../scripts/lib/owned.mjs';
+import {
+  listOwned,
+  removeOwned,
+  sweepOwned,
+  verifiedOwned,
+  type DockerRun,
+} from '../../scripts/lib/owned.mjs';
 
 const LABEL = 'keyloop.test.owner';
 const MINE = 'run-abc123';
@@ -142,5 +148,19 @@ describe('guarded cleanup removes only exact-ID resources carrying this run labe
     expect(listOwned({ run: d.run, kind: 'container', label: LABEL, value: '' })).toEqual([]);
     expect(sweepOwned({ run: d.run, label: LABEL, value: '' }).containers).toBe(0);
     expect(d.left()).toEqual(['555555555555']);
+  });
+
+  it('T0-OWN verifiedOwned returns only listed IDs whose own inspected label equals this run value', () => {
+    const d = fakeDocker([
+      { kind: 'container', id: '111111111111', labels: { owner: MINE } },
+      { kind: 'container', id: '222222222222', labels: { owner: 'other' } },
+    ]);
+    // a listing that wrongly includes a foreign ID must not make it a verified target
+    const listing: DockerRun = (args) =>
+      args.some((a) => a.startsWith('label=')) ? '111111111111\n222222222222\n' : d.run(args);
+    expect(verifiedOwned({ run: listing, kind: 'container', label: LABEL, value: MINE })).toEqual([
+      '111111111111',
+    ]);
+    expect(d.calls.some((c) => c.includes('rm'))).toBe(false);
   });
 });

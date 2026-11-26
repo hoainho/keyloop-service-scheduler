@@ -7,7 +7,7 @@ import { randomBytes } from 'node:crypto';
 import { PostgreSqlContainer } from '@testcontainers/postgresql';
 import pg from 'pg';
 import { describeImageMode, resolveImage } from './lib/images.mjs';
-import { listOwned, removeOwned, sweepOwned } from './lib/owned.mjs';
+import { listOwned, removeOwned, sweepOwned, verifiedOwned } from './lib/owned.mjs';
 import {
   boundedSetup,
   budgetFromEnv,
@@ -212,11 +212,30 @@ async function composeSmoke() {
       },
       diagnostics: async () => compose(['logs', '--no-color', '--tail', '40', 'db'], 10_000),
       cleanup: async () => {
-        compose(['down', '-v'], 120_000);
+        teardown();
       },
     });
   const owned = (kind) =>
     listOwned({ run: runDocker, kind, label: COMPOSE_OWNER_LABEL, value: ownerId });
+  // Guarded teardown: containers, then volumes, then networks, each removed only by an exact ID
+  // whose own inspected label equals this run's value. Never a blanket `compose down`.
+  const teardown = () => {
+    const swept = sweepOwned({ run: runDocker, label: COMPOSE_OWNER_LABEL, value: ownerId });
+    log(`owned cleanup (guarded, per resource): ${JSON.stringify(swept)}`);
+    return swept;
+  };
+  // An explicit stop/start targets the project's service only after its container is verified.
+  const requireOwnedService = () => {
+    if (
+      verifiedOwned({
+        run: runDocker,
+        kind: 'container',
+        label: COMPOSE_OWNER_LABEL,
+        value: ownerId,
+      }).length === 0
+    )
+      throw new Error('refusing compose stop/start: no container verified as owned by this run');
+  };
   log(`compose project ${project} (owner label ${COMPOSE_OWNER_LABEL}=${ownerId})`);
   try {
     const budget = createSetupBudget(budgetFromEnv(process.env));
@@ -230,7 +249,9 @@ async function composeSmoke() {
     if (!version.startsWith('16.')) throw new Error(`expected PostgreSQL 16, got ${version}`);
     await sql(url, 'CREATE TABLE smoke_marker (id int PRIMARY KEY, note text)');
     await sql(url, "INSERT INTO smoke_marker VALUES (1, 'survives stop/start')");
+    requireOwnedService();
     compose(['stop', 'db']);
+    requireOwnedService();
     await startup(createSetupBudget(budgetFromEnv(process.env)), ['start', 'db']);
     url = composeUrl(createSetupBudget());
     const row = (await sql(url, 'SELECT id, note FROM smoke_marker')).rows[0];
@@ -238,15 +259,8 @@ async function composeSmoke() {
     if (row?.note !== 'survives stop/start') throw new Error('row did not survive stop/start');
     log('smoke:t0 --compose OK');
   } finally {
-    try {
-      compose(['down', '-v'], 120_000);
-    } catch (error) {
-      log(`cleanup warning: ${error.message.split('\n')[0]}`);
-    }
-    // Exact-ID plus label check: nothing carrying this run's label may remain, and only
-    // resources carrying it are ever removed here.
-    const swept = sweepOwned({ run: runDocker, label: COMPOSE_OWNER_LABEL, value: ownerId });
-    log(`owned cleanup after down: ${JSON.stringify(swept)}`);
+    // Exact-ID plus label check before every removal; a leftover fails the run.
+    const swept = teardown();
     if (swept.leftovers > 0) process.exitCode = 1;
   }
 }
