@@ -1,0 +1,32 @@
+utc: 2026-11-26T07:09:19.588Z
+cwd: <repo>
+base: a99bba84f318e399648a0d27dbccabd8ebda6c48
+head: c96201920c1927a231be357897b3140051bc55ea (worktree dirty: 3 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: node_modules/.bin/vitest run test/unit/booking-admission.test.ts test/integration/outbox.test.ts -t arrival order|receipt write failure --reporter=verbose --reporter=./test/helpers/require-executed-reporter.mjs
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+stdout | test/integration/outbox.test.ts
+owned fixture fadef9f02966568e5ed8d8e3ce622f7187288fef3a4a92ac787a5edbb93cf618 keyloop.test.owner 05883c2215eb {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ ↓ test/integration/outbox.test.ts > EVENT-IFF-COMMIT and OUTBOX-UUID-CANONICAL survive replay and roll back an outbox write error
+ ✓ test/integration/outbox.test.ts > a receipt write failure after the event insert rolls back all three rows 200ms
+ ✓ test/unit/booking-admission.test.ts > grants a dealership its queued writer permits in arrival order 1ms
+
+ Test Files  2 passed (2)
+      Tests  2 passed | 1 skipped (3)
+   Start at  14:09:19
+   Duration  2.27s (tests 89%, import 10%, transform 1%)
+
+owned cleanup (label keyloop.test.owner=05883c2215eb): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 0
