@@ -1,0 +1,53 @@
+utc: 2026-11-26T09:39:14.001Z
+cwd: <repo>
+base: 3592142e62ad8ad1572f44f1b4b1c4dc4704b81d
+head: d5a6bb454e1a073bbdc30f3524e5c6f92a01b27e (worktree dirty: 13 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: sh -ec cd "$1" && shift && exec "$@" sh <tmp>/keyloop-sql-cpe1xr ~/.nvm/versions/node/v22.22.3/bin/node node_modules/vitest/vitest.mjs run test/integration/outbox.test.ts -t EVENT-IFF-COMMIT --reporter=default --reporter=json --outputFile.json=<tmp>/keyloop-sql-cpe1xr/result.json
+---
+
+ RUN  v5.1.2 <tmp>/keyloop-sql-cpe1xr
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/outbox.test.ts
+owned fixture 8e34b2caa9c81ef3640254a16e5440273564386a1c76657f4cd5651f58ee383a keyloop.test.owner f504c6880fc5 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ❯ test/integration/outbox.test.ts (2 tests | 1 failed | 1 skipped) 1909ms
+   × EVENT-IFF-COMMIT and OUTBOX-UUID-CANONICAL survive replay and roll back an outbox write error 244ms
+   ↓ a receipt write failure after the event insert rolls back all three rows
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/outbox.test.ts > EVENT-IFF-COMMIT and OUTBOX-UUID-CANONICAL survive replay and roll back an outbox write error
+AssertionError: expected 201 to be 500 // Object.is equality
+
+- Expected
++ Received
+
+- 500
++ 201
+
+ ❯ test/integration/outbox.test.ts:8:35
+      6|     "ALTER TABLE outbox_events ADD CONSTRAINT fail_event CHECK(event_t…
+      7|   );
+      8|   expect((await f.post()).status).toBe(500);
+       |                                   ^
+      9|   expect(await f.counts()).toEqual({ appointments: 0, events: 0, keys:…
+     10|   await f.db.c.query('ALTER TABLE outbox_events DROP CONSTRAINT fail_e…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+   Start at  16:39:14
+   Duration  2.34s (tests 88%, import 10%, transform 2%)
+
+JSON report written to <tmp>/keyloop-sql-cpe1xr/result.json
+---
+exit status: 1

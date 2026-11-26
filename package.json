@@ -35,7 +35,8 @@
     "db:down": "node scripts/db.mjs down",
     "db:seed": "node scripts/db.mjs seed",
     "observability:check": "node tools/delivery/check-observability.mjs",
-    "load:local": "node scripts/load/run.mjs"
+    "load:local": "node scripts/load/run.mjs",
+    "mutation:sql": "node tools/delivery/sql-controls.mjs"
   },
   "license": "UNLICENSED",
   "dependencies": {

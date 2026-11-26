@@ -1,0 +1,56 @@
+utc: 2026-11-26T09:39:08.539Z
+cwd: <repo>
+base: 3592142e62ad8ad1572f44f1b4b1c4dc4704b81d
+head: d5a6bb454e1a073bbdc30f3524e5c6f92a01b27e (worktree dirty: 13 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: sh -ec cd "$1" && shift && exec "$@" sh <tmp>/keyloop-sql-cpe1xr ~/.nvm/versions/node/v22.22.3/bin/node node_modules/vitest/vitest.mjs run test/integration/tenant-auth.test.ts -t SUBJECT-SCOPE --reporter=default --reporter=json --outputFile.json=<tmp>/keyloop-sql-cpe1xr/result.json
+---
+
+ RUN  v5.1.2 <tmp>/keyloop-sql-cpe1xr
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/tenant-auth.test.ts
+owned fixture b22b9bb1e49d9ad34aba07d06b684158cdfad472eb6e0a0511fee78739fb737e keyloop.test.owner 968e962231c3 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ❯ test/integration/tenant-auth.test.ts (5 tests | 1 failed | 4 skipped) 1982ms
+   ↓ JWT-VERIFY rejects unverified credentials before checkout and enforces 30 second claim boundaries
+   ↓ TENANT-DENIAL refuses route, list and write mismatches before opening a SQL connection
+   × SUBJECT-SCOPE isolates booking receipts within a dealership and checks foreign targets before replay 373ms
+   ↓ JWT-TEMPORAL requires both NumericDate claims and accepts the bearer scheme case-insensitively
+   ↓ SCOPE-FIRST returns 403 for an explicit foreign dealership before idempotency or SQL
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/tenant-auth.test.ts > SUBJECT-SCOPE isolates booking receipts within a dealership and checks foreign targets before replay
+AssertionError: expected 200 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 200
+
+ ❯ test/integration/tenant-auth.test.ts:106:30
+    104|     ];
+    105|     for (const res of responses) {
+    106|       expect(res.statusCode).toBe(404);
+       |                              ^
+    107|       expect(res.json().code).toBe('object_not_found');
+    108|       expect(res.body).not.toContain(id);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 skipped (5)
+   Start at  16:39:08
+   Duration  2.45s (tests 87%, import 10%, transform 3%)
+
+JSON report written to <tmp>/keyloop-sql-cpe1xr/result.json
+---
+exit status: 1
