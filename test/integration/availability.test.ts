@@ -1,3 +1,4 @@
+import { jwtConfig, bearer } from '../helpers/jwt-fixture.js';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { afterEach, beforeEach, expect, it } from 'vitest';
@@ -25,7 +26,8 @@ beforeEach(async () => {
   pool = createApplicationPool(f.url);
   const options = {
     readiness: { check: async () => true },
-    availability: { pool, dealershipId: ids.D1, nowNs: () => now },
+    authentication: jwtConfig,
+    availability: { pool, nowNs: () => now },
   };
   app = buildApp(options);
   base = await app.listen({ host: '127.0.0.1', port: 0 });
@@ -34,7 +36,8 @@ afterEach(async () => {
   await app.close();
   await pool.end();
 });
-const get = (path = route()) => fetch(base + path, { headers: { 'x-dealership-id': ids.D2 } });
+const get = (path = route()) =>
+  fetch(base + path, { headers: { authorization: bearer(), 'x-dealership-id': ids.D2 } });
 async function body(path = route()) {
   const response = await get(path);
   expect(response.status).toBe(200);
@@ -256,7 +259,7 @@ it('AVAILABILITY-DEMO presents the actual open oil grid, occupied inspection tec
     ['saturday', 0, 'Closed day'],
   ] as const) {
     const { stdout } = await exec(process.execPath, ['scripts/demo-availability.mjs', scenario], {
-      env: { ...process.env, API_URL: base },
+      env: { ...process.env, API_URL: base, DEMO_AUTHORIZATION: bearer() },
     });
     expect(stdout).toContain('HTTP 200');
     expect(stdout).toContain(count + ' slots');
@@ -268,7 +271,7 @@ it('AVAILABILITY-DEMO presents the actual open oil grid, occupied inspection tec
     const { stdout, stderr } = await exec(
       'python3',
       ['tools/media/capture_terminal.py', 'docs/evidence/T3/availability.tape', output],
-      { env: { ...process.env, API_URL: base }, timeout: 150_000 },
+      { env: { ...process.env, API_URL: base, DEMO_AUTHORIZATION: bearer() }, timeout: 150_000 },
     );
     console.log(stdout, stderr);
   }

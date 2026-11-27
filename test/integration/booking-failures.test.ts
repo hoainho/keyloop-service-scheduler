@@ -9,7 +9,14 @@ it('single raw key and safe parser errors precede checkout', async () => {
     new Promise<{ status?: number | undefined; data: string }>((resolve, reject) => {
       const r = httpRequest(
         f.base + '/appointments',
-        { method: 'POST', headers: { 'idempotency-key': key, 'content-type': 'application/json' } },
+        {
+          method: 'POST',
+          headers: {
+            authorization: f.authorization(),
+            'idempotency-key': key,
+            'content-type': 'application/json',
+          },
+        },
         (res) => {
           let data = '';
           res.setEncoding('utf8');

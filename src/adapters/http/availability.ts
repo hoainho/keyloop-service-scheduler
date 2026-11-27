@@ -1,3 +1,5 @@
+import { contract } from './contract.js';
+import { requestScope } from './authentication.js';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import {
   AvailabilityUnavailable,
@@ -51,22 +53,25 @@ function problem(request: FastifyRequest, reply: FastifyReply, code: keyof typeo
 
 export function registerAvailabilityRoute(
   app: FastifyInstance,
-  dealershipId: string,
   availability: ReturnType<typeof createAvailability>,
 ) {
   app.get<{ Params: { id: string }; Querystring: Record<string, unknown> }>(
     '/dealerships/:id/availability',
+    { schema: contract.availability, attachValidation: true },
     async (request, reply) => {
+      const { dealershipId } = requestScope(request);
       const { id } = request.params;
       const { serviceTypeId, date } = request.query;
+      if (uuidInput(id) && id.toLowerCase() !== dealershipId)
+        return problem(request, reply, 'tenant_mismatch');
       if (
+        request.validationError ||
         !uuidInput(id) ||
         !uuidInput(serviceTypeId) ||
         !localDate(date) ||
         Object.keys(request.query).length !== 2
       )
         return problem(request, reply, 'invalid_request');
-      if (id.toLowerCase() !== dealershipId) return problem(request, reply, 'tenant_mismatch');
       try {
         const result = await availability({
           dealershipId,

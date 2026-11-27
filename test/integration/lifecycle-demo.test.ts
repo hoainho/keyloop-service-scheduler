@@ -7,7 +7,7 @@ const f = bookingFixture();
 it.each(['cancel', 'reschedule'] as const)(
   'LIFECYCLE-DEMO records live %s and verifies committed cardinality',
   async (scenario) => {
-    const env = { ...process.env, API_URL: f.base };
+    const env = { ...process.env, API_URL: f.base, DEMO_AUTHORIZATION: f.authorization() };
     const directory = process.env.KEYLOOP_T5_RECORD_DIR;
     const run = promisify(execFile);
     const { stdout } = directory

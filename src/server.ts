@@ -1,3 +1,4 @@
+import { authenticationFromEnv } from './adapters/http/authentication.js';
 import { pruneKeys, startKeyMaintenance } from './adapters/idempotency-maintenance.js';
 import { buildApp } from './app.js';
 import {
@@ -30,19 +31,14 @@ async function main(): Promise<void> {
   const applicationPool = createApplicationPool(config.databaseUrl, { onError });
   const readinessPool = createReadinessPool(config.databaseUrl, { onError });
   const app = buildApp({
+    authentication: authenticationFromEnv(process.env),
     readiness: createReadinessProbe(readinessPool),
     logLevel: config.logLevel,
     booking: {
       pool: applicationPool,
-      scope: {
-        dealershipId: 'd1000000-0000-0000-0000-000000000001',
-        subjectId: 'demo-service-advisor',
-      },
       nowNs: () => BigInt(Date.now()) * 1_000_000n,
     },
     availability: {
-      // Trusted synthetic dealership context for the T2–T5 demo. T6 supplies authenticated scope.
-      dealershipId: 'd1000000-0000-0000-0000-000000000001',
       pool: applicationPool,
       nowNs: () => BigInt(Date.now()) * 1_000_000n,
     },

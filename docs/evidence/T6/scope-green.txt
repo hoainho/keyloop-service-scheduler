@@ -1,0 +1,29 @@
+utc: 2026-11-26T08:14:15.619Z
+cwd: <repo>
+base: 2b71abf280b7d4687c2566c3a967c4bae8d9e611
+head: 07aac5c332d51c3662222202ad06c8337d5e322c (worktree dirty: 45 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node_modules/.bin/vitest run test/integration/tenant-auth.test.ts -t SCOPE-FIRST
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/tenant-auth.test.ts
+owned fixture 48ffe410aad269a2149a4cebe9e1a658451cf5079da8781c837fee2603323236 keyloop.test.owner ab88be40d633 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ✓ test/integration/tenant-auth.test.ts (5 tests | 4 skipped) 2185ms
+   ✓ SCOPE-FIRST returns 403 for an explicit foreign dealership before idempotency or SQL 347ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 4 skipped (5)
+   Start at  15:14:15
+   Duration  2.75s (tests 89%, import 10%, transform 2%)
+
+---
+exit status: 0

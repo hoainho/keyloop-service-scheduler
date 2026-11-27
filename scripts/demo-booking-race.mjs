@@ -14,7 +14,11 @@ const post = async (i) => {
     method: 'POST',
     redirect: 'error',
     signal: AbortSignal.timeout(5500),
-    headers: { 'content-type': 'application/json', 'idempotency-key': 'demo-' + i },
+    headers: {
+      authorization: process.env.DEMO_AUTHORIZATION,
+      'content-type': 'application/json',
+      'idempotency-key': 'demo-' + i,
+    },
     body: JSON.stringify({
       dealershipId: 'd1000000-0000-0000-0000-000000000001',
       customerId: 'c1100000-0000-0000-0000-000000000011',

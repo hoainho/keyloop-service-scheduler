@@ -37,12 +37,15 @@ it('RACE-DEMO records ten live POST results on a fresh one-pair fixture', async 
     const { stdout, stderr } = await exec(
       'python3',
       ['tools/media/capture_terminal.py', 'docs/evidence/T4/race.tape', output],
-      { env: { ...process.env, API_URL: f.base }, timeout: 150000 },
+      {
+        env: { ...process.env, API_URL: f.base, DEMO_AUTHORIZATION: f.authorization() },
+        timeout: 150000,
+      },
     );
     console.log(stdout, stderr);
   } else {
     const { stdout } = await exec(process.execPath, ['scripts/demo-booking-race.mjs'], {
-      env: { ...process.env, API_URL: f.base },
+      env: { ...process.env, API_URL: f.base, DEMO_AUTHORIZATION: f.authorization() },
     });
     console.log(stdout);
     expect(stdout).toContain('201 confirmed: 1');
