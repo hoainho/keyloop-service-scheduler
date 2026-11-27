@@ -2,7 +2,7 @@
 
 ## Status
 
-Proposed for T1 review. Nho approved the upstream architecture at `746e1e3dfe74b89bfd11414c97fd35739145ee57`. T0 implements readiness. T7 supplies telemetry and T8 supplies load evidence.
+Proposed for T1 review. Nho approved the upstream architecture at `746e1e3dfe74b89bfd11414c97fd35739145ee57`. T0 implemented readiness. T7 exercised the signals and private management listener on the real service. Independent review remains pending; T8 owns sustained-load evidence.
 
 ## Context
 
@@ -21,7 +21,8 @@ A scheduler must say whether it is healthy, whether it is close to its limits, a
 - **Signals (T7).** RED metrics, p95/p99, conflicts, pool wait, readiness, outbox pending and age, idempotency cleanup. Linked trace HTTP, application, outbox enqueue and `pg`. Metric labels are route templates and bounded outcomes only. Alerts: 5xx above 1% over 5 minutes with a traffic guard, p95 above 300 ms over 10 minutes, readiness, outbox and cleanup backlog. Exporter failure never blocks a booking.
 - **Management listener.** Metrics on a private `:9090` listener (loopback natively; inside the isolated Compose network, published to loopback only), never a tenant route.
 - **Capacity.** Assumptions and arithmetic are in [system-design section 9](../system-design.md#9-capacity-assumptions-and-arithmetic): 640 appointments per day, about 0.044 attempts per second, 22 database connections, about 456 MiB per year. They are inputs, not measurements. SLO figures are proposals; T8 measures a fixed local workload and reports the actual values, including a miss.
-- **Tracing limits.** A scratch spike showed Node 22.22.3 ESM `node:http` and `pg` spans in one trace using the OpenTelemetry instrumentation loader plus a preload on an alternate PostgreSQL 16.15 image. It did not use Fastify, NodeNext, the official image or hosted CI. The loader and preload tuple must be re-proved in T7 on the real app; "it worked in scratch" is not evidence for it.
+- **Runtime tracing.** Node 22.22.3 preloads the instrumentation hook before the emitted Fastify entry point. The official PostgreSQL 16.16 run observed linked HTTP, booking, enqueue and pg spans and a committed traceparent. A rejected enqueue produced error spans and a rollback with no event. The OTLP outage control returned HTTP 503 from the collector while the booking committed.
+- **Denominators.** The business RED alert includes all completed appointment and dealership HTTP responses. Availability uses eligible successes, business 5xx and authenticated throttles. The playback measured 43 business responses, eight eligible successes and zero eligible failures. The authenticated throttle control measured 59 successes out of 60 eligible responses. The 30-day availability target remains a proposal.
 
 ## Consequences
 
@@ -31,4 +32,4 @@ A scheduler must say whether it is healthy, whether it is close to its limits, a
 
 ## Where to verify
 
-Today: `test/integration/readiness.pg.test.ts` and `test/unit/readiness.test.ts` (exact 500 ms on a fake clock, separate pool under saturation, external 1,500 ms ceiling for a stalled DB, cleanup). Not yet written: T7 `observability.test.ts`, `observability:check` with an inert-alert fixture, promtool fire and quiet fixtures; T8 local k6 run, `resilience.test.ts`.
+The [T7 evidence index](../evidence/T7/README.md) links the real-process tests, promtool controls, screenshots and playback. The [operator guide](../../observability/README.md) specifies listeners, signals, thresholds and reproduction commands. T0 readiness tests still cover the separate pool and 500 ms deadline. T8 owns the local load and resilience runs.

@@ -22,6 +22,60 @@ services:
       timeout: 3s
       retries: 20
 
+  scheduler:
+    profiles: [observability]
+    image: node:22.22.3-bookworm-slim@sha256:e21fc383b50d5347dc7a9f1cae45b8f4e2f0d39f7ade28e4eef7d2934522b752
+    labels: &telemetry-labels
+      keyloop.owner: ${KEYLOOP_OWNER_LABEL:-keyloop-local-dev}
+    user: node
+    working_dir: /scheduler
+    command: [node, --import, ./dist/preload.js, dist/server.js]
+    volumes:
+      - ./dist:/scheduler/dist:ro
+      - ./node_modules:/scheduler/node_modules:ro
+      - ./package.json:/scheduler/package.json:ro
+    environment:
+      HOST: 0.0.0.0
+      PORT: '3000'
+      METRICS_HOST: 0.0.0.0
+      METRICS_PORT: '9090'
+      KEYLOOP_COMPOSE_OBSERVABILITY: '1'
+      DATABASE_URL: postgres://keyloop:keyloop-local-dev@db:5432/keyloop
+      JWT_PUBLIC_KEY: ${JWT_PUBLIC_KEY:-}
+      JWT_ISSUER: keyloop-local-demo
+      JWT_AUDIENCE: keyloop-scheduler
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://jaeger:4318/v1/traces
+    ports:
+      ['127.0.0.1:${KEYLOOP_API_PORT:-3000}:3000', '127.0.0.1:${KEYLOOP_METRICS_PORT:-9090}:9090']
+  prometheus:
+    profiles: [observability]
+    image: prom/prometheus:v3.16.0@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06
+    labels: *telemetry-labels
+    tmpfs: ['/prometheus:uid=65534,gid=65534']
+    volumes:
+      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./observability/alerts.yml:/etc/prometheus/alerts.yml:ro
+    ports: ['127.0.0.1:${KEYLOOP_PROMETHEUS_PORT:-9091}:9090']
+  jaeger:
+    profiles: [observability]
+    image: jaegertracing/jaeger:2.23.0@sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e
+    labels: *telemetry-labels
+    tmpfs: [/tmp]
+    ports: ['127.0.0.1:${KEYLOOP_JAEGER_PORT:-16686}:16686']
+  grafana:
+    profiles: [observability]
+    image: grafana/grafana:13.3.2@sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101
+    labels: *telemetry-labels
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: 'true'
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_SECURITY_DISABLE_INITIAL_ADMIN_CREATION: 'true'
+      GF_ANALYTICS_REPORTING_ENABLED: 'false'
+    volumes:
+      - ./observability/provisioning:/etc/grafana/provisioning:ro
+      - ./observability/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ['127.0.0.1:${KEYLOOP_GRAFANA_PORT:-3001}:3000']
+
 volumes:
   db-data:
     labels:

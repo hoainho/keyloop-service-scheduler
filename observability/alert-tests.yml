@@ -1,0 +1,167 @@
+rule_files:
+  - alerts.yml
+evaluation_interval: 1m
+tests:
+  - name: fire on sustained errors, slow requests and backlog
+    interval: 1m
+    input_series:
+      - series: keyloop_http_requests_total{route="/appointments",outcome="2xx"}
+        values: 0+90x25
+      - series: keyloop_http_requests_total{route="/appointments",outcome="5xx"}
+        values: 0+10x25
+      - series: keyloop_http_duration_seconds_bucket{route="/appointments",outcome="2xx",le="0.3"}
+        values: 0+80x25
+      - series: keyloop_http_duration_seconds_bucket{route="/appointments",outcome="2xx",le="1"}
+        values: 0+100x25
+      - series: keyloop_http_duration_seconds_bucket{route="/appointments",outcome="2xx",le="+Inf"}
+        values: 0+100x25
+      - series: keyloop_outbox_pending
+        values: 10001x25
+      - series: keyloop_outbox_oldest_seconds
+        values: '0x25'
+      - series: keyloop_idempotency_cleanup_stale
+        values: 1x25
+      - series: keyloop_ready
+        values: '0x25'
+    alert_rule_test:
+      - eval_time: 20m
+        alertname: KeyloopHighErrorRate
+        exp_alerts:
+          - exp_labels: {}
+            exp_annotations: {}
+      - eval_time: 20m
+        alertname: KeyloopSlowRequests
+        exp_alerts:
+          - exp_labels: {}
+            exp_annotations: {}
+      - eval_time: 20m
+        alertname: KeyloopNotReady
+        exp_alerts:
+          - exp_labels: {}
+            exp_annotations: {}
+      - eval_time: 20m
+        alertname: KeyloopOutboxCapacity
+        exp_alerts:
+          - exp_labels: {}
+            exp_annotations: {}
+      - eval_time: 20m
+        alertname: KeyloopCleanupBacklog
+        exp_alerts:
+          - exp_labels: {}
+            exp_annotations: {}
+  - name: quiet at supported boundaries
+    interval: 1m
+    input_series:
+      - series: keyloop_http_requests_total{route="/appointments",outcome="2xx"}
+        values: 0+99x25
+      - series: keyloop_http_requests_total{route="/appointments",outcome="5xx"}
+        values: 0+1x25
+      - series: keyloop_http_duration_seconds_bucket{route="/appointments",outcome="2xx",le="0.3"}
+        values: 0+98x25
+      - series: keyloop_http_duration_seconds_bucket{route="/appointments",outcome="2xx",le="1"}
+        values: 0+100x25
+      - series: keyloop_http_duration_seconds_bucket{route="/appointments",outcome="2xx",le="+Inf"}
+        values: 0+100x25
+      - series: keyloop_outbox_pending
+        values: 10000x25
+      - series: keyloop_outbox_oldest_seconds
+        values: 86400x25
+      - series: keyloop_idempotency_cleanup_stale
+        values: '0x25'
+      - series: keyloop_ready
+        values: 1x25
+    alert_rule_test:
+      - eval_time: 20m
+        alertname: KeyloopHighErrorRate
+        exp_alerts: []
+      - eval_time: 20m
+        alertname: KeyloopSlowRequests
+        exp_alerts: []
+      - eval_time: 20m
+        alertname: KeyloopNotReady
+        exp_alerts: []
+      - eval_time: 20m
+        alertname: KeyloopOutboxCapacity
+        exp_alerts: []
+      - eval_time: 20m
+        alertname: KeyloopCleanupBacklog
+        exp_alerts: []
+  - name: low traffic guard and oldest pending event
+    interval: 1m
+    input_series:
+      - series: keyloop_http_requests_total{route="/appointments",outcome="2xx"}
+        values: 0+0x25
+      - series: keyloop_http_requests_total{route="/appointments",outcome="5xx"}
+        values: 0+1x25
+      - series: keyloop_http_duration_seconds_bucket{route="/appointments",outcome="2xx",le="0.3"}
+        values: 0+100x25
+      - series: keyloop_http_duration_seconds_bucket{route="/appointments",outcome="2xx",le="1"}
+        values: 0+100x25
+      - series: keyloop_http_duration_seconds_bucket{route="/appointments",outcome="2xx",le="+Inf"}
+        values: 0+100x25
+      - series: keyloop_outbox_pending
+        values: 1x25
+      - series: keyloop_outbox_oldest_seconds
+        values: 86401x25
+      - series: keyloop_idempotency_cleanup_stale
+        values: '0x25'
+      - series: keyloop_ready
+        values: 1x25
+    alert_rule_test:
+      - eval_time: 20m
+        alertname: KeyloopHighErrorRate
+        exp_alerts: []
+      - eval_time: 20m
+        alertname: KeyloopSlowRequests
+        exp_alerts: []
+      - eval_time: 20m
+        alertname: KeyloopNotReady
+        exp_alerts: []
+      - eval_time: 20m
+        alertname: KeyloopOutboxCapacity
+        exp_alerts:
+          - exp_labels: {}
+            exp_annotations: {}
+      - eval_time: 20m
+        alertname: KeyloopCleanupBacklog
+        exp_alerts: []
+  - name: unavailable scrape
+    interval: 1m
+    input_series:
+      - series: up{job="scheduler"}
+        values: '0x25'
+    alert_rule_test:
+      - eval_time: 20m
+        alertname: KeyloopHighErrorRate
+        exp_alerts: []
+      - eval_time: 20m
+        alertname: KeyloopSlowRequests
+        exp_alerts: []
+      - eval_time: 20m
+        alertname: KeyloopNotReady
+        exp_alerts:
+          - exp_labels: {}
+            exp_annotations: {}
+      - eval_time: 20m
+        alertname: KeyloopOutboxCapacity
+        exp_alerts: []
+      - eval_time: 20m
+        alertname: KeyloopCleanupBacklog
+        exp_alerts: []
+
+  - name: Booking fraction after create replay and conflict then no traffic
+    interval: 5s
+    input_series:
+      - series: keyloop_booking_requests_total
+        values: '0 0 1 2 3+0x25'
+      - series: keyloop_booking_conflicts_total
+        values: '0 0 0 0 1+0x25'
+    promql_expr_test:
+      - expr: &booking_fraction sum(rate(keyloop_booking_conflicts_total[1m])) / (sum(rate(keyloop_booking_requests_total[1m])) > 0)
+        eval_time: 30s
+        exp_samples:
+          - labels: '{}'
+            value: 0.3333333333333333
+      - expr: *booking_fraction
+        eval_time: 2m
+        exp_samples: []

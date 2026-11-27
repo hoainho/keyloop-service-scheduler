@@ -1,3 +1,6 @@
+import { observe } from '../observability/observers.js';
+import { traced } from '../observability/spans.js';
+import type { SchedulerMetrics } from '../observability/metrics.js';
 import { contract } from './contract.js';
 import { requestScope } from './authentication.js';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
@@ -61,6 +64,7 @@ export function registerBooking(
   app: FastifyInstance,
   book: ReturnType<typeof createBooking>,
   lifecycle: ReturnType<typeof createLifecycle>,
+  metrics?: SchedulerMetrics,
 ) {
   app.register(async (routes) => {
     routes.addHook('preValidation', async (req) => {
@@ -94,10 +98,10 @@ export function registerBooking(
       '/appointments',
       { schema: contract.book },
       async (req, reply) => {
-        const result = await book(
-          prepareBooking(req.body, requestScope(req), requestKey(req)),
-          req.id,
+        const result = await traced('booking.create', () =>
+          book(prepareBooking(req.body, requestScope(req), requestKey(req)), req.id),
         );
+        if (!result.replayed) observe(() => metrics?.created.inc());
         return reply.code(201).header('Location', result.location).send(result.response);
       },
     );

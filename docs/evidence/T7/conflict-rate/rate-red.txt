@@ -1,0 +1,46 @@
+utc: 2026-11-26T08:55:05.241Z
+cwd: <repo>
+base: 20b91cbed4173eafb1b12b05ce6ee11d81861553
+head: 20b91cbed4173eafb1b12b05ce6ee11d81861553 (worktree dirty: 4 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node_modules/.bin/vitest run test/integration/observability.test.ts -t T7-CONFLICT-RATE
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/observability.test.ts
+owned fixture 6855444f77736913c5e1fc2d7074ccff24285279ef43dbec1b5944c678774489 keyloop.test.owner 62138114e159 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ❯ test/integration/observability.test.ts (3 tests | 1 failed | 2 skipped) 3092ms
+   ↓ T7-LOG correlates accepted and rejected requests and excludes private fields
+   ↓ T7-METRICS observes committed creation, replay, conflict and durable backlog on private listener
+   × T7-CONFLICT-RATE counts completed booking posts and excludes reads of the same route 509ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/observability.test.ts > T7-CONFLICT-RATE counts completed booking posts and excludes reads of the same route
+AssertionError: expected [ …(69) ] to include 'keyloop_booking_requests_total 1'
+ ❯ test/integration/observability.test.ts:126:23
+    124|       expect((await f.post(future, key, app.url)).status).toBe(status);
+    125|       const samples = (await scrape()).split('\n');
+    126|       expect(samples).toContain('keyloop_booking_requests_total ' + po…
+       |                       ^
+    127|       expect(samples).toContain('keyloop_booking_conflicts_total ' + c…
+    128|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 skipped (3)
+   Start at  15:55:05
+   Duration  3.64s (tests 93%, import 6%, transform 1%)
+
+---
+exit status: 1

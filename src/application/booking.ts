@@ -61,6 +61,7 @@ export function chooseBooking(
 }
 
 export interface Receipt {
+  replayed?: boolean;
   response: { appointmentId: string };
   location: string;
 }

@@ -1,0 +1,17 @@
+utc: 2026-11-26T08:54:46.196Z
+cwd: <repo>
+base: 20b91cbed4173eafb1b12b05ce6ee11d81861553
+head: 20b91cbed4173eafb1b12b05ce6ee11d81861553 (worktree clean)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm run docs:check -- T1
+---
+
+> keyloop-service-scheduler@0.0.0 docs:check
+> node tools/delivery/check-docs.mjs T1
+
+docs:check T1: FAILED
+  - T1-NFR-SLO: lacks "not measurements"
+---
+exit status: 1

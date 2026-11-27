@@ -1,0 +1,54 @@
+utc: 2026-11-26T08:55:42.078Z
+cwd: <repo>
+base: 20b91cbed4173eafb1b12b05ce6ee11d81861553
+head: aed22aa52d3c0295e4ee8f82ba50d0598f7d4d32 (worktree dirty: 9 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node scripts/demo-observability.mjs --capture --grafana-only
+---
+Network t7-c6a37f4d-8225-45e8-a368-770e1ef5263d_default  Creating
+Network t7-c6a37f4d-8225-45e8-a368-770e1ef5263d_default  Created
+Volume "t7-c6a37f4d-8225-45e8-a368-770e1ef5263d_db-data"  Creating
+Volume "t7-c6a37f4d-8225-45e8-a368-770e1ef5263d_db-data"  Created
+Container t7-c6a37f4d-8225-45e8-a368-770e1ef5263d-db-1  Creating
+Container t7-c6a37f4d-8225-45e8-a368-770e1ef5263d-db-1  Created
+Container t7-c6a37f4d-8225-45e8-a368-770e1ef5263d-db-1  Starting
+Container t7-c6a37f4d-8225-45e8-a368-770e1ef5263d-db-1  Started
+Container t7-c6a37f4d-8225-45e8-a368-770e1ef5263d-grafana-1  Creating
+Container t7-c6a37f4d-8225-45e8-a368-770e1ef5263d-scheduler-1  Creating
+Container t7-c6a37f4d-8225-45e8-a368-770e1ef5263d-jaeger-1  Creating
+Container t7-c6a37f4d-8225-45e8-a368-770e1ef5263d-prometheus-1  Creating
+Container t7-c6a37f4d-8225-45e8-a368-770e1ef5263d-jaeger-1  Created
+Container t7-c6a37f4d-8225-45e8-a368-770e1ef5263d-grafana-1  Created
+Container t7-c6a37f4d-8225-45e8-a368-770e1ef5263d-prometheus-1  Created
+Container t7-c6a37f4d-8225-45e8-a368-770e1ef5263d-scheduler-1  Created
+Container t7-c6a37f4d-8225-45e8-a368-770e1ef5263d-jaeger-1  Starting
+Container t7-c6a37f4d-8225-45e8-a368-770e1ef5263d-scheduler-1  Starting
+Container t7-c6a37f4d-8225-45e8-a368-770e1ef5263d-prometheus-1  Starting
+Container t7-c6a37f4d-8225-45e8-a368-770e1ef5263d-grafana-1  Starting
+Container t7-c6a37f4d-8225-45e8-a368-770e1ef5263d-jaeger-1  Started
+Container t7-c6a37f4d-8225-45e8-a368-770e1ef5263d-grafana-1  Started
+Container t7-c6a37f4d-8225-45e8-a368-770e1ef5263d-scheduler-1  Started
+Container t7-c6a37f4d-8225-45e8-a368-770e1ef5263d-prometheus-1  Started
+GET /dealerships/d1000000-0000-0000-0000-000000000001/availability -> 200
+POST /appointments -> 201
+POST /appointments -> 201
+POST /appointments -> 409
+GET /appointments -> 200
+GET /appointments/35d2ae2d-5f76-4bb5-9605-e0edabc18e21 -> 200
+POST /appointments/35d2ae2d-5f76-4bb5-9605-e0edabc18e21/reschedule -> 200
+POST /appointments/35d2ae2d-5f76-4bb5-9605-e0edabc18e21/cancel -> 200
+GET /appointments -> 403
+GET /appointments/51600000-0000-0000-0000-000000000060 -> 404
+30 unauthenticated requests -> 401
+GET /appointments -> 429
+RED completed business requests 43 5xx 0
+keyloop_eligible_requests_total{outcome="success"} 8
+keyloop_eligible_requests_total{outcome="failure"} 0
+Jaeger http://127.0.0.1:55088/trace/e0b58418f97ee1424845b4a38170da60 Grafana http://127.0.0.1:55089/d/keyloop-scheduler/service-scheduler Metrics http://127.0.0.1:55090/metrics
+Grafana booking conflict rate: 33.3%
+Verified linked booking and enqueue spans, provisioned dashboard results, and live management counters with Chromium 141.0.7390.37
+Owned cleanup { containers: 5, volumes: 1, networks: 1, skipped: 0, leftovers: 0 }
+---
+exit status: 0

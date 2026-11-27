@@ -1,0 +1,23 @@
+groups:
+  - name: keyloop
+    rules:
+      - alert: KeyloopHighErrorRate
+        expr: >-
+          sum(rate(keyloop_http_requests_total{route=~"/appointments.*|/dealerships/.*",outcome="5xx"}[5m])) / sum(rate(keyloop_http_requests_total{route=~"/appointments.*|/dealerships/.*"}[5m])) > 0.01 and sum(increase(keyloop_http_requests_total{route=~"/appointments.*|/dealerships/.*"}[5m])) >= 20
+        for: 5m
+      - alert: KeyloopSlowRequests
+        expr: >-
+          histogram_quantile(0.95, sum by (le) (rate(keyloop_http_duration_seconds_bucket{route=~"/appointments.*|/dealerships/.*"}[5m]))) > 0.3
+        for: 10m
+      - alert: KeyloopNotReady
+        expr: >-
+          min(keyloop_ready) == 0 or min(up{job="scheduler"}) == 0
+        for: 1m
+      - alert: KeyloopOutboxCapacity
+        expr: >-
+          max(keyloop_outbox_pending) > 10000 or max(keyloop_outbox_oldest_seconds) > 86400
+        for: 1m
+      - alert: KeyloopCleanupBacklog
+        expr: >-
+          max(keyloop_idempotency_cleanup_stale) > 0
+        for: 1m
