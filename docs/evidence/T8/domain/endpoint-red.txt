@@ -1,0 +1,48 @@
+utc: 2026-11-26T09:47:59.755Z
+cwd: <repo>
+base: 3592142e62ad8ad1572f44f1b4b1c4dc4704b81d
+head: 8fbec796e01537db06bc7dcc036ce5f8038f7ea6 (worktree dirty: 16 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node tools/delivery/domain-mutation.mjs endpoint
+---
+
+ RUN  v5.1.2 <tmp>/keyloop-domain-rKdkBZ
+
+ ❯ test/unit/allocation.test.ts (7 tests | 1 failed | 6 skipped) 3ms
+   ❯ allocation within one dealership snapshot (6)
+     × requires one qualified technician and one bay free for the entire half-open interval 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/unit/allocation.test.ts > allocation within one dealership snapshot > requires one qualified technician and one bay free for the entire half-open interval
+AssertionError: expected null to deeply equal { …(2) }
+
+- Expected:
+{
+  "bayId": "00000000-0000-4000-8000-000000000012",
+  "technicianId": "00000000-0000-4000-8000-000000000002",
+}
+
++ Received:
+null
+
+ ❯ test/unit/allocation.test.ts:94:49
+     92|       ],
+     93|     };
+     94|     expect(allocatePair(resources, 'oil', oil)).toEqual({ technicianId…
+       |                                                 ^
+     95|     expect(allocatePair(resources, 'major', oil)).toBeNull();
+     96|     expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 skipped (7)
+   Start at  16:48:00
+   Duration  77ms (transform 57%, import 22%, tests 15%, worker 6%)
+
+---
+exit status: 1

@@ -1,0 +1,32 @@
+utc: 2026-11-26T09:39:06.209Z
+cwd: <repo>
+base: 3592142e62ad8ad1572f44f1b4b1c4dc4704b81d
+head: d5a6bb454e1a073bbdc30f3524e5c6f92a01b27e (worktree dirty: 13 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: sh -ec cd "$1" && shift && exec "$@" sh <tmp>/keyloop-sql-cpe1xr ~/.nvm/versions/node/v22.22.3/bin/node node_modules/vitest/vitest.mjs run test/integration/duration.test.ts -t DURATION-FORGED --reporter=default --reporter=json --outputFile.json=<tmp>/keyloop-sql-cpe1xr/result.json
+---
+
+ RUN  v5.1.2 <tmp>/keyloop-sql-cpe1xr
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/duration.test.ts
+owned fixture b103d4a38c479efb8edcf54b16066e0a0b46b140550995fa1825aed974679a85 keyloop.test.owner 05c73060b8eb {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+stdout | test/integration/duration.test.ts > DURATION-FORGED
+SQL rejection 23503 appt_service_duration_fk
+
+ ✓ test/integration/duration.test.ts (14 tests | 13 skipped) 1718ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 13 skipped (14)
+   Start at  16:39:06
+   Duration  2.02s (tests 93%, import 7%)
+
+JSON report written to <tmp>/keyloop-sql-cpe1xr/result.json
+---
+exit status: 0

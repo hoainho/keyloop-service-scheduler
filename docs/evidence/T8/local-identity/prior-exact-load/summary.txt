@@ -1,0 +1,9 @@
+
+--- warm ---
+{"latency":{"avg":14.70521675531917,"max":61.696,"p(95)":29.21785,"p(99)":35.192409999999995,"thresholds":{"p(95)<300":false,"p(99)<750":false}},"requests":{"count":752,"rate":25.048013411079435},"get":601,"book":151,"conflict":0,"throttle":0,"drops":0,"server":0,"checks":1,"VUs":50}
+
+--- ordinary ---
+{"latency":{"p(95)":27.034049999999997,"p(99)":31.928489999999996,"avg":14.145553066666658,"max":59.223,"thresholds":{"p(95)<300":false,"p(99)<750":false}},"requests":{"count":7500,"rate":24.999794668353125},"get":6000,"book":1500,"conflict":0,"throttle":0,"drops":0,"server":0,"checks":1,"VUs":50}
+
+--- race ---
+{"latency":{"max":101.945,"p(95)":18.3752,"p(99)":30.203699999999706,"avg":11.254607000000002},"requests":{"count":1000,"rate":556.5967006060781,"thresholds":{"count==1000":false}},"get":null,"book":100,"conflict":900,"throttle":0,"drops":null,"server":0,"checks":1,"VUs":1}

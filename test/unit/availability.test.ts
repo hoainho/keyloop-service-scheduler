@@ -17,6 +17,20 @@ const request: AvailabilityRequest = {
   openings: [span(0, 50)],
 };
 
+it('terminates after exhausting a finite opening', () => {
+  // A bounded observer converts a backwards, unbounded grid walk into an assertion.
+  // The two-slot input permits ample extra boundary reads for other implementations.
+  let reads = 0;
+  const opening = {
+    startNs: ns(0),
+    get endNs() {
+      expect(++reads, 'finite opening must terminate').toBeLessThan(64);
+      return ns(20);
+    },
+  };
+  expect(availableSlots({ ...request, openings: [opening] })).toEqual([span(0, 10), span(10, 20)]);
+});
+
 it('sorts and deduplicates opening intervals and anchors the grid separately at each opening', () => {
   const openings = Object.freeze([span(36, 61), span(2, 15), span(15, 27), span(2, 15)]);
   expect(availableSlots({ ...request, openings })).toEqual([

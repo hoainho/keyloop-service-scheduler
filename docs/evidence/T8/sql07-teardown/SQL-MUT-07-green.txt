@@ -1,0 +1,30 @@
+utc: 2026-11-26T10:20:36.172Z
+cwd: <repo>
+base: b2c5288ef0b498a8ab80f5856eee4d2cf9b28ad0
+head: b2c5288ef0b498a8ab80f5856eee4d2cf9b28ad0 (worktree dirty: 2 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: sh -ec cd "$1" && shift && exec "$@" sh <tmp>/keyloop-sql-FVEKq3 ~/.nvm/versions/node/v22.22.3/bin/node node_modules/vitest/vitest.mjs run test/integration/booking-ordering.test.ts -t LOCK-BEFORE-OCCUPANCY --reporter=default --reporter=json --outputFile.json=<tmp>/keyloop-sql-FVEKq3/result.json
+---
+
+ RUN  v5.1.2 <tmp>/keyloop-sql-FVEKq3
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/booking-ordering.test.ts
+owned fixture b8984e793755c174d51b19fcadd909298e0b416bffc6790918da68663968708c keyloop.test.owner 0604529b9319 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ✓ test/integration/booking-ordering.test.ts (2 tests | 1 skipped) 1935ms
+   ✓ RC-AFTER-LOCK LOCK-BEFORE-OCCUPANCY NO-INTERNAL-EXCLUSION-RETRY FK-KEY-SHARE-PROGRESS 310ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 1 skipped (2)
+   Start at  17:20:36
+   Duration  2.35s (tests 89%, import 9%, transform 1%)
+
+JSON report written to <tmp>/keyloop-sql-FVEKq3/result.json
+---
+exit status: 0

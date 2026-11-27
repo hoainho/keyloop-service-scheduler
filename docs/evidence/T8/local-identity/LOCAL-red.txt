@@ -1,0 +1,103 @@
+utc: 2026-11-27T05:58:42.666Z
+cwd: <repo>
+base: 3592142e62ad8ad1572f44f1b4b1c4dc4704b81d
+head: cee734cbe71802687b9d734ffdcc492a35c463ff (worktree dirty: 2 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npx vitest run test/unit/load-fixture.test.ts
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+ ❯ test/unit/load-fixture.test.ts (15 tests | 9 failed) 62ms
+   ✓ LOCAL rejects implicit fixtures, target overrides and unknown switches before startup 1ms
+   ✓ LOCAL binds the request origin to the exact owned scheduler publication 1ms
+   ✓ LOCAL accepts the matching configured pin and daemon image ID for db 0ms
+   × LOCAL refuses db with matching ownership but wrong image ref 2ms
+   × LOCAL refuses db with matching ownership but wrong image id 0ms
+   × LOCAL refuses db with matching ownership but wrong image both 0ms
+   ✓ LOCAL accepts the matching configured pin and daemon image ID for scheduler 0ms
+   × LOCAL refuses scheduler with matching ownership but wrong image ref 0ms
+   × LOCAL refuses scheduler with matching ownership but wrong image id 0ms
+   × LOCAL refuses scheduler with matching ownership but wrong image both 0ms
+   × LOCAL refuses inherited DOCKER_CONFIG before even inspecting or provisioning Docker 50ms
+   ✓ LOCAL refuses inherited DOCKER_CONTEXT before even inspecting or provisioning Docker 1ms
+   ✓ LOCAL refuses inherited DOCKER_HOST before even inspecting or provisioning Docker 1ms
+   × LOCAL refuses inherited DOCKER_TLS_VERIFY before even inspecting or provisioning Docker 1ms
+   × LOCAL freezes the inspected local endpoint for Compose and owned cleanup despite context drift 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/unit/load-fixture.test.ts > LOCAL refuses db with matching ownership but wrong image ref
+ FAIL  test/unit/load-fixture.test.ts > LOCAL refuses db with matching ownership but wrong image id
+ FAIL  test/unit/load-fixture.test.ts > LOCAL refuses db with matching ownership but wrong image both
+ FAIL  test/unit/load-fixture.test.ts > LOCAL refuses scheduler with matching ownership but wrong image ref
+ FAIL  test/unit/load-fixture.test.ts > LOCAL refuses scheduler with matching ownership but wrong image id
+ FAIL  test/unit/load-fixture.test.ts > LOCAL refuses scheduler with matching ownership but wrong image both
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ test/unit/load-fixture.test.ts:82:77
+     80|       if (mismatch !== 'id') inspected.Config.Image = 'unrelated:lates…
+     81|       if (mismatch !== 'ref') inspected.Image = 'sha256:' + 'e'.repeat…
+     82|       expect(() => fixtureOrigin(owner, inspected, service, pins[servi…
+       |                                                                             ^
+     83|     });
+     84|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  test/unit/load-fixture.test.ts > LOCAL refuses inherited DOCKER_CONFIG before even inspecting or provisioning Docker
+ FAIL  test/unit/load-fixture.test.ts > LOCAL refuses inherited DOCKER_TLS_VERIFY before even inspecting or provisioning Docker
+AssertionError: expected [Function] to throw error matching /override/i but got 'The input did not match the regular e…'
+
+- Expected:
+/override/i
+
++ Received:
+"The input did not match the regular expression /^unix:\\/\\//. Input:
+
+'tcp://foreign.invalid:2376'
+"
+
+ ❯ test/unit/load-fixture.test.ts:94:27
+     92|     process.argv = [process.execPath, 'scripts/load/run.mjs', '--local…
+     93|     try {
+     94|       await expect(import('../../scripts/load/run.mjs')).rejects.toThr…
+       |                           ^
+     95|       expect(dockerTool).not.toHaveBeenCalled();
+     96|     } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  test/unit/load-fixture.test.ts > LOCAL freezes the inspected local endpoint for Compose and owned cleanup despite context drift
+AssertionError: expected [Function] to throw error including 'fixture provisioning sentinel' but got 'expected undefined to match object { …'
+
+Expected: "fixture provisioning sentinel"
+Received: "expected undefined to match object { …(2) }"
+
+ ❯ test/unit/load-fixture.test.ts:131:25
+    129|   process.argv = [process.execPath, 'scripts/load/run.mjs', '--local-f…
+    130|   try {
+    131|     await expect(import('../../scripts/load/run.mjs')).rejects.toThrow(
+       |                         ^
+    132|       'fixture provisioning sentinel',
+    133|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  9 failed | 6 passed (15)
+   Start at  12:58:43
+   Duration  422ms (tests 67%, transform 23%, import 8%, worker 2%)
+
+---
+exit status: 1

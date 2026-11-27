@@ -1,0 +1,32 @@
+utc: 2026-11-26T09:38:52.183Z
+cwd: <repo>
+base: 3592142e62ad8ad1572f44f1b4b1c4dc4704b81d
+head: d5a6bb454e1a073bbdc30f3524e5c6f92a01b27e (worktree dirty: 13 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: sh -ec cd "$1" && shift && exec "$@" sh <tmp>/keyloop-sql-cpe1xr ~/.nvm/versions/node/v22.22.3/bin/node node_modules/vitest/vitest.mjs run test/integration/constraints.test.ts -t BAY-OVERLAP equal --reporter=default --reporter=json --outputFile.json=<tmp>/keyloop-sql-cpe1xr/result.json
+---
+
+ RUN  v5.1.2 <tmp>/keyloop-sql-cpe1xr
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/constraints.test.ts
+owned fixture d9f78f652eedfcf3ad13635db8bf9d10dc52a97483044f233abdbb1cf89ae45f keyloop.test.owner 51c65ed45666 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+stdout | test/integration/constraints.test.ts > BAY-OVERLAP equal
+SQL rejection 23P01 appt_bay_no_overlap
+
+ ✓ test/integration/constraints.test.ts (30 tests | 29 skipped) 1749ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 29 skipped (30)
+   Start at  16:38:52
+   Duration  2.10s (tests 93%, import 6%)
+
+JSON report written to <tmp>/keyloop-sql-cpe1xr/result.json
+---
+exit status: 0

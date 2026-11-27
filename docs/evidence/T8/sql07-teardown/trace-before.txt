@@ -1,0 +1,91 @@
+utc: 2026-11-26T10:19:08.004Z
+cwd: <repo>
+base: b2c5288ef0b498a8ab80f5856eee4d2cf9b28ad0
+head: unknown (worktree clean)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: sh -ec cd "$1" && shift && exec "$@" sh <tmp>/keyloop-sql-lhUWPJ ~/.nvm/versions/node/v22.22.3/bin/node node_modules/vitest/vitest.mjs run test/integration/booking-ordering.test.ts -t LOCK-BEFORE-OCCUPANCY --reporter=default --reporter=json --outputFile.json=<tmp>/keyloop-sql-lhUWPJ/result.json
+---
+
+ RUN  v5.1.2 <tmp>/keyloop-sql-lhUWPJ
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/booking-ordering.test.ts
+owned fixture 5eaea59d70a75f2151bde80322217b3e94e445ce43dde17db2a3fe6ff578da2f keyloop.test.owner 98f0cec31ddf {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+stdout | test/integration/booking-ordering.test.ts > RC-AFTER-LOCK LOCK-BEFORE-OCCUPANCY NO-INTERNAL-EXCLUSION-RETRY FK-KEY-SHARE-PROGRESS
+ORDER_TRACE teardown starts with outstanding HTTP requests 2
+
+stdout | test/integration/booking-ordering.test.ts > RC-AFTER-LOCK LOCK-BEFORE-OCCUPANCY NO-INTERNAL-EXCLUSION-RETRY FK-KEY-SHARE-PROGRESS
+ORDER_TRACE teardown finished in ms 70027 outstanding 0
+
+ ❯ test/integration/booking-ordering.test.ts (2 tests | 1 failed | 1 skipped) 73317ms
+   × RC-AFTER-LOCK LOCK-BEFORE-OCCUPANCY NO-INTERNAL-EXCLUSION-RETRY FK-KEY-SHARE-PROGRESS 71695ms
+   ↓ EXTERNAL-WRITER-RETRY rolls back a genuine exclusion then classifies fresh vehicle occupancy
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/booking-ordering.test.ts > RC-AFTER-LOCK LOCK-BEFORE-OCCUPANCY NO-INTERNAL-EXCLUSION-RETRY FK-KEY-SHARE-PROGRESS
+AssertionError: expected undefined to be type of 'number'
+
+Expected: "number"
+Received: "undefined"
+
+ ❯ waiter test/integration/booking-ordering.test.ts:38:6
+     36|       { timeout: 1400, interval: 10 },
+     37|     )
+     38|     .toBeTypeOf('number');
+       |      ^
+     39|   return pid!;
+     40| }
+ ❯ test/integration/booking-ordering.test.ts:52:11
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ waiter test/integration/booking-ordering.test.ts:25:3
+ ❯ test/integration/booking-ordering.test.ts:52:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/integration/booking-ordering.test.ts > RC-AFTER-LOCK LOCK-BEFORE-OCCUPANCY NO-INTERNAL-EXCLUSION-RETRY FK-KEY-SHARE-PROGRESS
+Error: ORDER_TRACE unsettled ordering requests at teardown: 2
+ ❯ test/helpers/booking-fixture.ts:51:33
+     49|     await pool.end();
+     50|     console.log("ORDER_TRACE teardown finished in ms", Math.round(perf…
+     51|     if(outstanding !== 0) throw new Error("ORDER_TRACE unsettled order…
+       |                                 ^
+     52|   });
+     53|   function post(...args: Parameters<typeof submit>){ pending++; return…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+Error: Connection terminated unexpectedly
+ ❯ Connection.<anonymous> ../../../../../../..~/orca/workspaces/keyloop-service-scheduler/keyloop-t8-implement/node_modules/pg/lib/client.js:204:73
+ ❯ Object.onceWrapper node:events:633:28
+ ❯ Connection.emit node:events:519:28
+ ❯ Socket.<anonymous> ../../../../../../..~/orca/workspaces/keyloop-service-scheduler/keyloop-t8-implement/node_modules/pg/lib/connection.js:64:12
+ ❯ Socket.emit node:events:519:28
+ ❯ TCP.<anonymous> node:net:346:12
+
+This error originated in "test/integration/booking-ordering.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+     Errors  1 error
+   Start at  17:19:08
+   Duration  73.83s (tests 100%)
+
+JSON report written to <tmp>/keyloop-sql-lhUWPJ/result.json
+---
+exit status: 1

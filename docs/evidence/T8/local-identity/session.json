@@ -1,0 +1,18 @@
+{
+  "sessionId": "01a21b90-184d-7460-85e5-8b7c1f0faa58",
+  "orcaTaskId": "task_85553737dfa1",
+  "orcaDispatchId": "ctx_c6744e442fad",
+  "ompVersion": "19.2.1",
+  "model": "openai-codex/gpt-6.1-sol",
+  "thinkingLevel": "high",
+  "resolvedModelIsFallback": false,
+  "api": "openai-codex-responses",
+  "credentialId": 1,
+  "serviceTier": "default",
+  "authAuthority": "Coordinator-provided managed Work Pro subscription; observed journal uses the openai-codex OAuth route, not an API-key provider",
+  "helpers": 0,
+  "globalChanges": false,
+  "authorBase": "cee734cbe71802687b9d734ffdcc492a35c463ff",
+  "actualMain": "ded95f40279f59648de34ab5c55f06a96fc2ea9b",
+  "previousIntegrationTree": "557cc8dd4582a01ed440bb1bb624ffd7844cf744"
+}

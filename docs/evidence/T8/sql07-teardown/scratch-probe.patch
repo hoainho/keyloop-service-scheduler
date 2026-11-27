@@ -1,0 +1,20 @@
+--- a/test/helpers/booking-fixture.ts
++++ b/test/helpers/booking-fixture.ts
+@@ -42,11 +42,16 @@
+     now = BigInt(Date.parse(stamp('08:00'))) * 1_000_000n;
+     base = await listen();
+   });
++  let pending = 0;
+   afterEach(async () => {
++    const outstanding=pending; const start=performance.now(); console.log("ORDER_TRACE teardown starts with outstanding HTTP requests", outstanding);
+     for (const app of apps.splice(0)) await app.close();
+     await pool.end();
++    console.log("ORDER_TRACE teardown finished in ms", Math.round(performance.now()-start), "outstanding",pending);
++    if(outstanding !== 0) throw new Error("ORDER_TRACE unsettled ordering requests at teardown: "+outstanding);
+   });
+-  async function post(body: unknown = requestBody, key: string | null = 'test-key', origin = base) {
++  function post(...args: Parameters<typeof submit>){ pending++; return submit(...args).finally(()=>{ pending--; }); }
++  async function submit(body: unknown = requestBody, key: string | null = 'test-key', origin = base) {
+     const res = await fetch(origin + '/appointments', {
+       method: 'POST',
+       headers: {

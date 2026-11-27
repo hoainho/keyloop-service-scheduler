@@ -1,0 +1,84 @@
+utc: 2026-11-26T09:46:42.973Z
+cwd: <repo>
+base: 3592142e62ad8ad1572f44f1b4b1c4dc4704b81d
+head: c9c7ebf9cfe588e5c40a58f15d18c9a154b76801 (worktree dirty: 18 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node_modules/.bin/vitest run test/integration/resilience.test.ts
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/resilience.test.ts > OUTAGE rejects authenticated operations atomically and recovers after a real DB restart
+/healthz 200 2 ms
+
+stdout | test/integration/resilience.test.ts > OUTAGE rejects authenticated operations atomically and recovers after a real DB restart
+/readyz 503 3 ms
+
+stdout | test/integration/resilience.test.ts > OUTAGE rejects authenticated operations atomically and recovers after a real DB restart
+/dealerships/d1000000-0000-0000-0000-000000000001/availability 503 3 ms
+
+stdout | test/integration/resilience.test.ts > OUTAGE rejects authenticated operations atomically and recovers after a real DB restart
+/appointments 503 3 ms
+
+stdout | test/integration/resilience.test.ts > OUTAGE rejects authenticated operations atomically and recovers after a real DB restart
+/appointments/697b5029-85fd-42ad-93ab-79d060f9a75f/reschedule 503 2 ms
+
+stdout | test/integration/resilience.test.ts > DRAIN release verifies SIGTERM at a real precommit barrier
+locked statement before release [ { pid: 207, age_ms: 63 } ]
+
+stdout | test/integration/resilience.test.ts > DRAIN release verifies SIGTERM at a real precommit barrier
+release booking HTTP 201
+
+stdout | test/integration/resilience.test.ts > DRAIN release verifies SIGTERM at a real precommit barrier
+shutdown outcome {"event":"shutdown_complete","ok":false,"failed":["http"],"timedOut":true}
+SIGTERM release exit 1 elapsed ms 5013
+
+stdout | test/integration/resilience.test.ts > DRAIN expire verifies SIGTERM at a real precommit barrier
+expire booking HTTP 503
+
+stdout | test/integration/resilience.test.ts > DRAIN expire verifies SIGTERM at a real precommit barrier
+shutdown outcome {"event":"shutdown_complete","ok":false,"failed":["http"],"timedOut":true}
+SIGTERM expire exit 1 elapsed ms 5014
+
+ ❯ test/integration/resilience.test.ts (3 tests | 2 failed) 17499ms
+   ✓ OUTAGE rejects authenticated operations atomically and recovers after a real DB restart 2895ms
+   × DRAIN release verifies SIGTERM at a real precommit barrier 6874ms
+   × DRAIN expire verifies SIGTERM at a real precommit barrier 6960ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/resilience.test.ts > DRAIN release verifies SIGTERM at a real precommit barrier
+AssertionError: expected 5012.997917 to be less than 5000
+ ❯ test/integration/resilience.test.ts:157:18
+    155|       );
+    156|       console.log('SIGTERM', mode, 'exit', code, 'elapsed ms', Math.ro…
+    157|       expect(ms).toBeLessThan(5000);
+       |                  ^
+    158|       expect(code).toBe(mode === 'release' ? 0 : 1);
+    159|       expect(app.logs()).toContain('"timedOut":' + (mode === 'expire')…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/integration/resilience.test.ts > DRAIN expire verifies SIGTERM at a real precommit barrier
+AssertionError: expected 5014.497000000001 to be less than 5000
+ ❯ test/integration/resilience.test.ts:157:18
+    155|       );
+    156|       console.log('SIGTERM', mode, 'exit', code, 'elapsed ms', Math.ro…
+    157|       expect(ms).toBeLessThan(5000);
+       |                  ^
+    158|       expect(code).toBe(mode === 'release' ? 0 : 1);
+    159|       expect(app.logs()).toContain('"timedOut":' + (mode === 'expire')…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  16:46:43
+   Duration  17.99s (tests 99%, import 1%)
+
+---
+exit status: 1

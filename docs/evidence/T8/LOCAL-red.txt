@@ -1,0 +1,110 @@
+utc: 2026-11-26T09:17:50.918Z
+cwd: <repo>
+base: 3592142e62ad8ad1572f44f1b4b1c4dc4704b81d
+head: 3592142e62ad8ad1572f44f1b4b1c4dc4704b81d (worktree dirty: 3 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm run test:unit -- test/unit/load-fixture.test.ts
+---
+
+> keyloop-service-scheduler@0.0.0 test:unit
+> vitest run test/unit test/unit/load-fixture.test.ts
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+ ✓ test/unit/compose-lifecycle.test.ts (4 tests) 2816ms
+   ✓ Compose stop/start act on the verified service container by exact ID (4)
+     ✓ T0-OWN the successful path stops and starts the resolved service container ID, verified immediately before each 872ms
+     ✓ T0-OWN a mismatch service container fails closed: no stop or start is issued 607ms
+     ✓ T0-OWN a ambiguous service container fails closed: no stop or start is issued 606ms
+     ✓ T0-OWN a absent service container fails closed: no stop or start is issued 730ms
+ ✓ test/unit/compose-teardown.test.ts (1 test) 1757ms
+   ✓ Compose teardown is guarded per resource and never a blanket down (1)
+     ✓ T0-OWN failure cleanup removes only exact-ID resources whose inspected label matches, never runs compose down 1756ms
+ ✓ test/unit/capture.test.ts (5 tests) 713ms
+ ✓ test/unit/safe-path.test.ts (11 tests) 479ms
+   ✓ evidence and report writers stay inside their owned root (11)
+     ✓ T0-F3 the fixture generator only writes inside its own output directory 423ms
+ ✓ test/unit/nonempty.test.ts (1 test) 320ms
+   ✓ empty selections are failures (1)
+     ✓ T0-10 a -t filter that matches nothing exits nonzero 319ms
+ ✓ test/unit/eslint-scope.test.ts (5 tests) 352ms
+   ✓ filesystem rule scope (Nho #42 2026-11-25) (5)
+     ✓ T0-F3 lint (eslint.config.mjs): src/** negative control - the rule still fires, without exception 311ms
+ ✓ test/unit/boundaries.test.ts (10 tests) 129ms
+ ✓ test/unit/health.test.ts (3 tests) 186ms
+ ✓ test/unit/calendar.test.ts (17 tests) 124ms
+ ✓ test/unit/mutation-controls.test.ts (16 tests) 78ms
+ ✓ test/unit/setup-budget.test.ts (9 tests) 39ms
+ ✓ test/unit/availability.test.ts (7 tests) 12ms
+ ✓ test/unit/readiness.test.ts (9 tests) 7ms
+ ✓ test/unit/observability-delivery.test.ts (1 test) 8ms
+ ✓ test/unit/booking-request.test.ts (8 tests) 4ms
+ ✓ test/unit/shutdown.test.ts (3 tests) 3ms
+ ✓ test/unit/owned-resources.test.ts (6 tests) 3ms
+ ✓ test/unit/scanner-classification.test.ts (5 tests) 3ms
+ ✓ test/unit/booking-maintenance.test.ts (1 test) 3ms
+ ✓ test/unit/allocation.test.ts (7 tests) 3ms
+ ✓ test/unit/config.test.ts (2 tests) 2ms
+ ✓ test/unit/exceptions.test.ts (3 tests) 2ms
+ ✓ test/unit/images.test.ts (3 tests) 2ms
+ ✓ test/unit/gh-expr.test.ts (3 tests) 2ms
+ ❯ test/unit/load-fixture.test.ts (2 tests | 2 failed) 3ms
+   × LOCAL rejects implicit fixtures, target overrides and unknown switches before startup 3ms
+   × LOCAL binds the request origin to the exact owned scheduler publication 0ms
+ ✓ test/unit/booking-admission.test.ts (1 test) 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/unit/load-fixture.test.ts > LOCAL rejects implicit fixtures, target overrides and unknown switches before startup
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ test/unit/load-fixture.test.ts:13:42
+     11| it('LOCAL rejects implicit fixtures, target overrides and unknown swit…
+     12|   for (const args of [[], ['--negative-control'], ['--local-fixture', …
+     13|     expect(() => fixtureFlags(args, {})).toThrow(/local fixture/i);
+       |                                          ^
+     14|   expect(() => fixtureFlags(['--local-fixture'], { API_URL: 'http://12…
+     15|   expect(fixtureFlags(['--local-fixture', '--negative-control'], {})).…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/unit/load-fixture.test.ts > LOCAL binds the request origin to the exact owned scheduler publication
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ test/unit/load-fixture.test.ts:21:87
+     19|   expect(fixtureOrigin(owner, endpoint())).toBe('http://127.0.0.1:5312…
+     20|   for (const key of Object.keys(labels))
+     21|     expect(() => fixtureOrigin(owner, endpoint(port, {...labels, [key]…
+       |                                                                                       ^
+     22|   for (const HostIp of ['0.0.0.0', '192.0.2.1', 'localhost', '127.0.0.…
+     23|     expect(() => fixtureOrigin(owner, endpoint({...port, HostIp}))).to…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 25 passed (26)
+      Tests  2 failed | 141 passed (143)
+   Start at  16:17:51
+   Duration  9.08s (tests 93%, import 5%, transform 1%)
+
+    Isolate  26 workers spawned · ~47ms startup each (spawn + environment, per file)
+             at least ~1.16s faster with isolate: false — reuses workers across files instead of one per file
+
+---
+exit status: 1

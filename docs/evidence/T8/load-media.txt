@@ -1,0 +1,57 @@
+utc: 2026-11-26T09:41:02.588Z
+cwd: <repo>
+base: 3592142e62ad8ad1572f44f1b4b1c4dc4704b81d
+head: d5a6bb454e1a073bbdc30f3524e5c6f92a01b27e (worktree dirty: 18 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: python3 tools/media/capture_terminal.py docs/evidence/T8/load.tape docs/evidence/T8/load.mp4
+---
+native macOS VHS v0.12.1
+ttyd version 1.7.7-unknown
+File: <repo>/docs/evidence/T8/load.tape
+Set Shell bash
+Set Width 1260
+Set Height 760
+Set FontSize 19
+Set TypingSpeed 25ms
+Set WaitTimeout 100s
+Hide 
+Type cd "$KEYLOOP_PROJECT_ROOT" && export PS1="$ " && clear
+Enter 1
+Sleep 500ms
+Show 
+Type # Live 30-second replay of the measured arrival rates on a fresh fixture
+Enter 1
+Type npm run load:local -- --local-fixture --warmup-only
+Enter 1
+Wait Screen k6 warm exit 0
+failed to execute command: timeout waiting for "Screen k6 warm exit 0" to match k6 warm exit 0; last value was: $ # Live 30-second replay of the measured arrival rates on a fresh fixture
+$ npm run load:local -- --local-fixture --warmup-only                                                                                                                                     
+                                                                                                                                                                                          
+> keyloop-service-scheduler@0.0.0 load:local                                                                                                                                              
+> node scripts/load/run.mjs --local-fixture --warmup-only                                                                                                                                 
+                                                                                                                                                                                          
+Summary directory ~/orca/workspaces/keyloop-service-scheduler/keyloop-t8-implem                                                                                              
+ent/reports/T8/healthy/0259074e-874d-4282-94a3-6fc689be8eb4                                                                                                                               
+k6 v2.4.0 (commit/dd9395906d, go1.26.11, darwin/arm64)                                                                                                                                    
+Network t8-6168bb96-cc75-4d63-b7e0-389a405eac3e_default  Creating                                                                                                                         
+Network t8-6168bb96-cc75-4d63-b7e0-389a405eac3e_default  Created                                                                                                                          
+Volume "t8-6168bb96-cc75-4d63-b7e0-389a405eac3e_db-data"  Creating                                                                                                                        
+Volume "t8-6168bb96-cc75-4d63-b7e0-389a405eac3e_db-data"  Created                                                                                                                         
+Container t8-6168bb96-cc75-4d63-b7e0-389a405eac3e-db-1  Creating                                                                                                                          
+Container t8-6168bb96-cc75-4d63-b7e0-389a405eac3e-db-1  Created                                                                                                                           
+Container t8-6168bb96-cc75-4d63-b7e0-389a405eac3e-db-1  Starting                                                                                                                          
+Container t8-6168bb96-cc75-4d63-b7e0-389a405eac3e-db-1  Started                                                                                                                           
+Container t8-6168bb96-cc75-4d63-b7e0-389a405eac3e-scheduler-1  Creating                                                                                                                   
+Container t8-6168bb96-cc75-4d63-b7e0-389a405eac3e-scheduler-1  Created                                                                                                                    
+Container t8-6168bb96-cc75-4d63-b7e0-389a405eac3e-scheduler-1  Starting                                                                                                                   
+Container t8-6168bb96-cc75-4d63-b7e0-389a405eac3e-scheduler-1  Started                                                                                                                    
+                                                                                                                                                                                          
+                                                                                                                                                                                          
+  █ THRESHOLDS                                                                                                                                                                            
+                                                                                                                                                                                          
+recording failed
+vhs exited 1
+---
+exit status: 1

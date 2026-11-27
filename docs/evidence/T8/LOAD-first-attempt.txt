@@ -1,0 +1,199 @@
+utc: 2026-11-26T09:20:31.972Z
+cwd: <repo>
+base: 3592142e62ad8ad1572f44f1b4b1c4dc4704b81d
+head: eb63409a8bc241761aa223e5a04c8ebd9d3dcbca (worktree clean)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm run load:local -- --local-fixture --negative-control
+---
+
+> keyloop-service-scheduler@0.0.0 load:local
+> node scripts/load/run.mjs --local-fixture --negative-control
+
+Summary directory <repo>/reports/T8/negative/2e1f0dc2-55d9-4d8d-be3d-4af937f3f969
+k6 v2.4.0 (commit/dd9395906d, go1.26.11, darwin/arm64)
+Network t8-30761505-0db0-43d4-9aa6-69af4c30fab2_default  Creating
+Network t8-30761505-0db0-43d4-9aa6-69af4c30fab2_default  Created
+Volume "t8-30761505-0db0-43d4-9aa6-69af4c30fab2_db-data"  Creating
+Volume "t8-30761505-0db0-43d4-9aa6-69af4c30fab2_db-data"  Created
+Container t8-30761505-0db0-43d4-9aa6-69af4c30fab2-db-1  Creating
+Container t8-30761505-0db0-43d4-9aa6-69af4c30fab2-db-1  Created
+Container t8-30761505-0db0-43d4-9aa6-69af4c30fab2-db-1  Starting
+Container t8-30761505-0db0-43d4-9aa6-69af4c30fab2-db-1  Started
+Container t8-30761505-0db0-43d4-9aa6-69af4c30fab2-scheduler-1  Creating
+Container t8-30761505-0db0-43d4-9aa6-69af4c30fab2-scheduler-1  Created
+Container t8-30761505-0db0-43d4-9aa6-69af4c30fab2-scheduler-1  Starting
+Container t8-30761505-0db0-43d4-9aa6-69af4c30fab2-scheduler-1  Started
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✗ 'rate==1' rate=80.00%
+
+    dropped_iterations
+    ✓ 'count==0' count=0
+
+    get_ok
+    ✓ 'count>=600' count=600
+
+    http_req_duration
+    ✓ 'p(95)<300' p(95)=35.71ms
+    ✓ 'p(99)<750' p(99)=41.6ms
+
+    new_bookings
+    ✗ 'count>=150' count=0
+
+    server_errors
+    ✓ 'rate<0.01' rate=0.00%
+
+    slot_conflicts
+    ✗ 'count==0' count=150
+
+    throttles
+    ✓ 'count==0' count=0
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 750    24.997851/s
+    checks_succeeded...: 80.00% 600 out of 750
+    checks_failed......: 20.00% 150 out of 750
+
+    ✓ availability returns slots
+    ✗ new appointment created
+      ↳  0% — ✓ 0 / ✗ 150
+
+    CUSTOM
+    get_ok.........................: 600    19.998281/s
+    new_bookings...................: 0      0/s
+    server_errors..................: 0.00%  0 out of 750
+    slot_conflicts.................: 150    4.99957/s
+    status_200.....................: 600    19.998281/s
+    status_409.....................: 150    4.99957/s
+    throttles......................: 0      0/s
+
+    HTTP
+    http_req_duration..............: avg=13.83ms max=66.11ms p(95)=35.71ms p(99)=41.6ms 
+      { expected_response:true }...: avg=9.36ms  max=45.13ms p(95)=15.4ms  p(99)=19.75ms
+    http_req_failed................: 20.00% 150 out of 750
+    http_reqs......................: 750    24.997851/s
+
+    EXECUTION
+    dropped_iterations.............: 0      0/s
+    iteration_duration.............: avg=14.35ms max=67.32ms p(95)=36.17ms p(99)=42.49ms
+    iterations.....................: 750    24.997851/s
+    vus............................: 0      min=0          max=0 
+    vus_max........................: 50     min=50         max=50
+
+    NETWORK
+    data_received..................: 257 kB 8.6 kB/s
+    data_sent......................: 637 kB 21 kB/s
+
+
+
+time="2026-11-26T16:21:16+07:00" level=error msg="thresholds on metrics 'checks, new_bookings, slot_conflicts' have been crossed"
+k6 warm exit 99 signal null
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✗ 'rate==1' rate=79.98%
+
+    dropped_iterations
+    ✓ 'count==0' count=0
+
+    get_ok
+    ✓ 'count>=6000' count=6000
+
+    http_req_duration
+    ✓ 'p(95)<300' p(95)=32.83ms
+    ✓ 'p(99)<750' p(99)=36.61ms
+
+    new_bookings
+    ✗ 'count>=1500' count=0
+
+    server_errors
+    ✓ 'rate<0.01' rate=0.00%
+
+    slot_conflicts
+    ✗ 'count==0' count=1501
+
+    throttles
+    ✓ 'count==0' count=0
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 7501   25.000679/s
+    checks_succeeded...: 79.98% 6000 out of 7501
+    checks_failed......: 20.01% 1501 out of 7501
+
+    ✓ availability returns slots
+    ✗ new appointment created
+      ↳  0% — ✓ 0 / ✗ 1501
+
+    CUSTOM
+    get_ok.........................: 6000   19.997877/s
+    new_bookings...................: 0      0/s
+    server_errors..................: 0.00%  0 out of 7501
+    slot_conflicts.................: 1501   5.002802/s
+    status_200.....................: 6000   19.997877/s
+    status_409.....................: 1501   5.002802/s
+    throttles......................: 0      0/s
+
+    HTTP
+    http_req_duration..............: avg=12.81ms max=73.78ms p(95)=32.83ms p(99)=36.61ms
+      { expected_response:true }...: avg=8.74ms  max=73.78ms p(95)=13.53ms p(99)=16.93ms
+    http_req_failed................: 20.01% 1501 out of 7501
+    http_reqs......................: 7501   25.000679/s
+
+    EXECUTION
+    dropped_iterations.............: 0      0/s
+    iteration_duration.............: avg=13.3ms  max=74.35ms p(95)=33.33ms p(99)=37.09ms
+    iterations.....................: 7501   25.000679/s
+    vus............................: 0      min=0            max=0 
+    vus_max........................: 50     min=50           max=50
+
+    NETWORK
+    data_received..................: 2.6 MB 8.6 kB/s
+    data_sent......................: 6.4 MB 21 kB/s
+
+
+
+time="2026-11-26T16:26:19+07:00" level=error msg="thresholds on metrics 'checks, new_bookings, slot_conflicts' have been crossed"
+k6 ordinary exit 99 signal null
+Owned cleanup { containers: 2, volumes: 1, networks: 1, skipped: 0, leftovers: 0 }
+<repo>/node_modules/pg/lib/client.js:694
+          Error.captureStackTrace(err)
+                ^
+
+error: syntax error at or near "overlaps"
+    at <repo>/node_modules/pg/lib/client.js:694:17
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async runFixture (file://<repo>/scripts/load/run.mjs:118:9)
+    at async file://<repo>/scripts/load/run.mjs:147:18 {
+  length: 98,
+  severity: 'ERROR',
+  code: '42601',
+  detail: undefined,
+  hint: undefined,
+  position: '708',
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'scan.l',
+  line: '1244',
+  routine: 'scanner_yyerror'
+}
+
+Node.js v22.22.3
+---
+exit status: 1

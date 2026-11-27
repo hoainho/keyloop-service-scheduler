@@ -1,0 +1,33 @@
+utc: 2026-11-27T06:01:27.248Z
+cwd: <repo>
+base: 3592142e62ad8ad1572f44f1b4b1c4dc4704b81d
+head: cee734cbe71802687b9d734ffdcc492a35c463ff (worktree dirty: 4 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm run load:local -- --local-fixture --warmup-only
+---
+
+> keyloop-service-scheduler@0.0.0 load:local
+> node scripts/load/run.mjs --local-fixture --warmup-only
+
+Summary directory <repo>/reports/T8/healthy/e41cd4e2-6f14-423f-b0bf-22a101b84371
+k6 v2.4.0 (commit/dd9395906d, go1.26.11, darwin/arm64)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Pinned fixture image required
+    at runFixture (file://<repo>/scripts/load/run.mjs:71:12)
+    at file://<repo>/scripts/load/run.mjs:165:24 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '',
+  expected: /@sha256:[0-9a-f]{64}$/,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v22.22.3
+---
+exit status: 1

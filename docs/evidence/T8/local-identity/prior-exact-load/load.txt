@@ -1,0 +1,244 @@
+
+> keyloop-service-scheduler@0.0.0 load:local
+> node scripts/load/run.mjs --local-fixture
+
+Summary directory /private/tmp/keyloop-pr9-review-task_8b6b375b10a0/tree/reports/T8/healthy/4660591a-59b6-4165-97f4-1d7065e24c8c
+k6 v2.4.0 (commit/dd9395906d, go1.26.11, darwin/arm64)
+Network t8-8ea4b2be-44c3-4d95-a9de-35b6ab0bd103_default  Creating
+Network t8-8ea4b2be-44c3-4d95-a9de-35b6ab0bd103_default  Created
+Volume "t8-8ea4b2be-44c3-4d95-a9de-35b6ab0bd103_db-data"  Creating
+Volume "t8-8ea4b2be-44c3-4d95-a9de-35b6ab0bd103_db-data"  Created
+Container t8-8ea4b2be-44c3-4d95-a9de-35b6ab0bd103-db-1  Creating
+Container t8-8ea4b2be-44c3-4d95-a9de-35b6ab0bd103-db-1  Created
+Container t8-8ea4b2be-44c3-4d95-a9de-35b6ab0bd103-db-1  Starting
+Container t8-8ea4b2be-44c3-4d95-a9de-35b6ab0bd103-db-1  Started
+Container t8-8ea4b2be-44c3-4d95-a9de-35b6ab0bd103-scheduler-1  Creating
+Container t8-8ea4b2be-44c3-4d95-a9de-35b6ab0bd103-scheduler-1  Created
+Container t8-8ea4b2be-44c3-4d95-a9de-35b6ab0bd103-scheduler-1  Starting
+Container t8-8ea4b2be-44c3-4d95-a9de-35b6ab0bd103-scheduler-1  Started
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+    dropped_iterations
+    ✓ 'count==0' count=0
+
+    get_ok
+    ✓ 'count>=600' count=601
+
+    http_req_duration
+    ✓ 'p(95)<300' p(95)=29.21ms
+    ✓ 'p(99)<750' p(99)=35.19ms
+
+    new_bookings
+    ✓ 'count>=150' count=151
+
+    server_errors
+    ✓ 'rate<0.01' rate=0.00%
+
+    slot_conflicts
+    ✓ 'count==0' count=0
+
+    throttles
+    ✓ 'count==0' count=0
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 752     25.048013/s
+    checks_succeeded...: 100.00% 752 out of 752
+    checks_failed......: 0.00%   0 out of 752
+
+    ✓ availability returns slots
+    ✓ new appointment created
+
+    CUSTOM
+    get_ok.........................: 601    20.018426/s
+    new_bookings...................: 151    5.029588/s
+    server_errors..................: 0.00%  0 out of 752
+    slot_conflicts.................: 0      0/s
+    status_200.....................: 601    20.018426/s
+    status_201.....................: 151    5.029588/s
+    throttles......................: 0      0/s
+
+    HTTP
+    http_req_duration..............: avg=14.7ms  max=61.69ms p(95)=29.21ms p(99)=35.19ms
+      { expected_response:true }...: avg=14.7ms  max=61.69ms p(95)=29.21ms p(99)=35.19ms
+    http_req_failed................: 0.00%  0 out of 752
+    http_reqs......................: 752    25.048013/s
+
+    EXECUTION
+    dropped_iterations.............: 0      0/s
+    iteration_duration.............: avg=15.29ms max=62.64ms p(95)=29.91ms p(99)=35.96ms
+    iterations.....................: 752    25.048013/s
+    vus............................: 0      min=0        max=0 
+    vus_max........................: 50     min=50       max=50
+
+    NETWORK
+    data_received..................: 854 kB 28 kB/s
+    data_sent......................: 638 kB 21 kB/s
+
+
+
+k6 warm exit 0 signal null
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+    dropped_iterations
+    ✓ 'count==0' count=0
+
+    get_ok
+    ✓ 'count>=6000' count=6000
+
+    http_req_duration
+    ✓ 'p(95)<300' p(95)=27.03ms
+    ✓ 'p(99)<750' p(99)=31.92ms
+
+    new_bookings
+    ✓ 'count>=1500' count=1500
+
+    server_errors
+    ✓ 'rate<0.01' rate=0.00%
+
+    slot_conflicts
+    ✓ 'count==0' count=0
+
+    throttles
+    ✓ 'count==0' count=0
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 7500    24.999795/s
+    checks_succeeded...: 100.00% 7500 out of 7500
+    checks_failed......: 0.00%   0 out of 7500
+
+    ✓ availability returns slots
+    ✓ new appointment created
+
+    CUSTOM
+    get_ok.........................: 6000   19.999836/s
+    new_bookings...................: 1500   4.999959/s
+    server_errors..................: 0.00%  0 out of 7500
+    slot_conflicts.................: 0      0/s
+    status_200.....................: 6000   19.999836/s
+    status_201.....................: 1500   4.999959/s
+    throttles......................: 0      0/s
+
+    HTTP
+    http_req_duration..............: avg=14.14ms max=59.22ms p(95)=27.03ms p(99)=31.92ms
+      { expected_response:true }...: avg=14.14ms max=59.22ms p(95)=27.03ms p(99)=31.92ms
+    http_req_failed................: 0.00%  0 out of 7500
+    http_reqs......................: 7500   24.999795/s
+
+    EXECUTION
+    dropped_iterations.............: 0      0/s
+    iteration_duration.............: avg=14.72ms max=59.96ms p(95)=27.59ms p(99)=32.65ms
+    iterations.....................: 7500   24.999795/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 50     min=50        max=50
+
+    NETWORK
+    data_received..................: 8.5 MB 28 kB/s
+    data_sent......................: 6.4 MB 21 kB/s
+
+
+
+k6 ordinary exit 0 signal null
+Durable rows {
+  bookings: 1651,
+  events: 1651,
+  receipts: 1651,
+  rounds: 960,
+  missing_events: 0,
+  overlapping_pairs: 0
+}
+Owned cleanup { containers: 2, volumes: 1, networks: 1, skipped: 0, leftovers: 0 }
+Network t8-25cbfef4-bf1d-4000-848e-e4beb64bef2d_default  Creating
+Network t8-25cbfef4-bf1d-4000-848e-e4beb64bef2d_default  Created
+Volume "t8-25cbfef4-bf1d-4000-848e-e4beb64bef2d_db-data"  Creating
+Volume "t8-25cbfef4-bf1d-4000-848e-e4beb64bef2d_db-data"  Created
+Container t8-25cbfef4-bf1d-4000-848e-e4beb64bef2d-db-1  Creating
+Container t8-25cbfef4-bf1d-4000-848e-e4beb64bef2d-db-1  Created
+Container t8-25cbfef4-bf1d-4000-848e-e4beb64bef2d-db-1  Starting
+Container t8-25cbfef4-bf1d-4000-848e-e4beb64bef2d-db-1  Started
+Container t8-25cbfef4-bf1d-4000-848e-e4beb64bef2d-scheduler-1  Creating
+Container t8-25cbfef4-bf1d-4000-848e-e4beb64bef2d-scheduler-1  Created
+Container t8-25cbfef4-bf1d-4000-848e-e4beb64bef2d-scheduler-1  Starting
+Container t8-25cbfef4-bf1d-4000-848e-e4beb64bef2d-scheduler-1  Started
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+    http_reqs
+    ✓ 'count==1000' count=1000
+
+    new_bookings
+    ✓ 'count==100' count=100
+
+    server_errors
+    ✓ 'rate<0.01' rate=0.00%
+
+    slot_conflicts
+    ✓ 'count==900' count=900
+
+    throttles
+    ✓ 'count==0' count=0
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 100     55.65967/s
+    checks_succeeded...: 100.00% 100 out of 100
+    checks_failed......: 0.00%   0 out of 100
+
+    ✓ one creation and nine slot conflicts per round
+
+    CUSTOM
+    new_bookings...................: 100    55.65967/s
+    server_errors..................: 0.00%  0 out of 1000
+    slot_conflicts.................: 900    500.937031/s
+    status_201.....................: 100    55.65967/s
+    status_409.....................: 900    500.937031/s
+    throttles......................: 0      0/s
+
+    HTTP
+    http_req_duration..............: avg=11.25ms max=101.94ms p(95)=18.37ms p(99)=30.2ms 
+      { expected_response:true }...: avg=4.96ms  max=62.84ms  p(95)=6.45ms  p(99)=9.75ms 
+    http_req_failed................: 90.00% 900 out of 1000
+    http_reqs......................: 1000   556.596701/s
+
+    EXECUTION
+    iteration_duration.............: avg=17.94ms max=104.25ms p(95)=24.27ms p(99)=34.02ms
+    iterations.....................: 100    55.65967/s
+    vus............................: 1      min=1           max=1
+    vus_max........................: 1      min=1           max=1
+
+    NETWORK
+    data_received..................: 755 kB 420 kB/s
+    data_sent......................: 1.0 MB 568 kB/s
+
+
+
+k6 race exit 0 signal null
+Durable rows {
+  bookings: 100,
+  events: 100,
+  receipts: 100,
+  rounds: 100,
+  missing_events: 0,
+  overlapping_pairs: 0
+}
+Owned cleanup { containers: 2, volumes: 1, networks: 1, skipped: 0, leftovers: 0 }
+
+exit=0

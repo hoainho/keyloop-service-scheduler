@@ -46,7 +46,14 @@ export async function server(databaseUrl: string, extra: Record<string, string> 
         .find((s) => s.includes('"event":"ready"'));
       if (line) {
         const ready = JSON.parse(line);
-        return { url: 'http://127.0.0.1:' + ready.port, ready, logs: () => logs, close };
+        return {
+          url: 'http://127.0.0.1:' + ready.port,
+          ready,
+          logs: () => logs,
+          close,
+          child,
+          exited,
+        };
       }
       await Promise.race([
         once(child.stdout, 'data'),

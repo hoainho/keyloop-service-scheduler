@@ -1,0 +1,57 @@
+utc: 2026-11-26T09:40:36.088Z
+cwd: <repo>
+base: 3592142e62ad8ad1572f44f1b4b1c4dc4704b81d
+head: d5a6bb454e1a073bbdc30f3524e5c6f92a01b27e (worktree dirty: 13 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: sh -ec cd "$1" && shift && exec "$@" sh <tmp>/keyloop-sql-cpe1xr ~/.nvm/versions/node/v22.22.3/bin/node node_modules/vitest/vitest.mjs run test/integration/booking-ordering.test.ts -t RC-AFTER-LOCK --reporter=default --reporter=json --outputFile.json=<tmp>/keyloop-sql-cpe1xr/result.json
+---
+
+ RUN  v5.1.2 <tmp>/keyloop-sql-cpe1xr
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/booking-ordering.test.ts
+owned fixture 4410014d8851b714a8e7e062051ff72f6e867f071eabc231e6bea9dd52015509 keyloop.test.owner 49961c94a034 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ❯ test/integration/booking-ordering.test.ts (2 tests | 1 failed | 1 skipped) 1948ms
+   × RC-AFTER-LOCK LOCK-BEFORE-OCCUPANCY NO-INTERNAL-EXCLUSION-RETRY FK-KEY-SHARE-PROGRESS 311ms
+   ↓ EXTERNAL-WRITER-RETRY rolls back a genuine exclusion then classifies fresh vehicle occupancy
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/booking-ordering.test.ts > RC-AFTER-LOCK LOCK-BEFORE-OCCUPANCY NO-INTERNAL-EXCLUSION-RETRY FK-KEY-SHARE-PROGRESS
+AssertionError: expected [ { isolation: 'repeatable read' } ] to deeply equal [ { isolation: 'read committed' } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "isolation": "read committed",
++     "isolation": "repeatable read",
+    },
+  ]
+
+ ❯ test/integration/booking-ordering.test.ts:58:71
+     56|   expect((await a).status).toBe(201);
+     57|   expect(await b).toMatchObject({ status: 409, body: { code: 'slot_una…
+     58|   expect((await f.db.c.query('SELECT isolation FROM observed')).rows).…
+       |                                                                       ^
+     59|     { isolation: 'read committed' },
+     60|   ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+   Start at  16:40:36
+   Duration  2.33s (tests 90%, import 8%, transform 1%)
+
+JSON report written to <tmp>/keyloop-sql-cpe1xr/result.json
+---
+exit status: 1

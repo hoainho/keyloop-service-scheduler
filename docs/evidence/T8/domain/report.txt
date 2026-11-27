@@ -1,0 +1,134 @@
+utc: 2026-11-26T09:49:37.824Z
+cwd: <repo>
+base: 3592142e62ad8ad1572f44f1b4b1c4dc4704b81d
+head: 8fbec796e01537db06bc7dcc036ce5f8038f7ea6 (worktree dirty: 18 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm run mutation:check
+---
+
+> keyloop-service-scheduler@0.0.0 mutation:check
+> node tools/delivery/domain-mutation.mjs check
+
+{
+  "killed": 110,
+  "total": 117,
+  "score": 94.01709401709402,
+  "survivors": [
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "19",
+      "location": {
+        "end": {
+          "column": 97,
+          "line": 38
+        },
+        "start": {
+          "column": 56,
+          "line": 38
+        }
+      },
+      "status": "Survived",
+      "replacement": "\"\""
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "28",
+      "location": {
+        "end": {
+          "column": 39,
+          "line": 42
+        },
+        "start": {
+          "column": 18,
+          "line": 42
+        }
+      },
+      "status": "Survived",
+      "replacement": "candidate.id <= bay.id"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "53",
+      "location": {
+        "end": {
+          "column": 63,
+          "line": 55
+        },
+        "start": {
+          "column": 35,
+          "line": 55
+        }
+      },
+      "status": "Survived",
+      "replacement": "candidate.id <= technician.id"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "69",
+      "location": {
+        "end": {
+          "column": 66,
+          "line": 16
+        },
+        "start": {
+          "column": 28,
+          "line": 16
+        }
+      },
+      "status": "Survived",
+      "replacement": "\"\""
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "81",
+      "location": {
+        "end": {
+          "column": 47,
+          "line": 19
+        },
+        "start": {
+          "column": 11,
+          "line": 19
+        }
+      },
+      "status": "Survived",
+      "replacement": "true"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "86",
+      "location": {
+        "end": {
+          "column": 64,
+          "line": 20
+        },
+        "start": {
+          "column": 28,
+          "line": 20
+        }
+      },
+      "status": "Survived",
+      "replacement": "\"\""
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "98",
+      "location": {
+        "end": {
+          "column": 73,
+          "line": 29
+        },
+        "start": {
+          "column": 26,
+          "line": 29
+        }
+      },
+      "status": "Survived",
+      "replacement": "\"\""
+    }
+  ]
+}
+---
+exit status: 0
