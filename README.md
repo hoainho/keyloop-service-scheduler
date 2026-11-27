@@ -2,96 +2,101 @@
 
 ## Reviewer's 5-minute path
 
-**What it is:** a backend REST service (Keyloop Scenario A) that books a vehicle service appointment when a bay and a qualified technician are free for the whole service duration. PostgreSQL persists the appointment and its confirmation event together.
+A dealership can promise a service time only when a bay and a qualified technician are both free for the entire job. This Scenario A REST backend confirms that promise in PostgreSQL and returns the appointment linking the customer, vehicle and assigned resources.
 
-**Available now.** The Fastify scaffold serves health and database readiness. The availability endpoint returns feasible service slots. The [schema and ERD](docs/design/T2.md) cover persisted appointments, resource exclusions and outbox events. Use the migration CLI below to initialize storage. Booking accepts a scoped idempotency key and returns a replayable confirmation. The appointment API supports scoped reads, cancellation and atomic rescheduling. Business routes require a verified tenant JWT. Run the [five-minute client walkthrough](docs/api/curl-examples.md) to exercise the API in a fresh fixture or open Swagger UI. Private management metrics are planned for T7.
+With Node 22.22.3, Docker Compose, curl and jq, run this from a fresh checkout. It builds the service, provisions a labelled local database, exercises the signed-in client and cleans up its fixture.
 
-**Run it** (Node 22.22.3, Docker, `make`):
-
-```bash
-make run
-```
-
-then `curl 127.0.0.1:3000/healthz` (always `{"status":"ok"}`) and `curl 127.0.0.1:3000/readyz` (`{"status":"ready"}` once PostgreSQL answers).
-
-**Where things live:** product code in [`src/`](src/app.ts) (`src/domain/` computes availability and allocates resources), then tests in [`test/`](test/unit/health.test.ts) and [`test/integration/`](test/integration/readiness.pg.test.ts), then the [system design and rendered architecture](docs/system-design.md) and [ADRs 0001–0007](docs/adr/0002-layering-and-postgres-authority.md). Delivery-only verification tooling (static checks, diagram rendering, evidence capture, scanner wrappers) is in `tools/delivery/`; reviewers can skip it.
-
-## Commands
-
-| Goal                     | Command                                                                                            |
-| ------------------------ | -------------------------------------------------------------------------------------------------- |
-| Install exactly          | `npm ci`                                                                                           |
-| Lint, format, types      | `npm run lint`, `npm run format:check`, `npm run typecheck`                                        |
-| Tests                    | `npm test` (unit and real PostgreSQL integration), `npm run test:unit`, `npm run test:integration` |
-| Build and start          | `npm run build`, `npm start` (`DATABASE_URL` required)                                             |
-| Static checks            | `npm run check:bootstrap`, `npm run check:boundaries`                                              |
-| Design docs and diagrams | `npm run docs:check -- T1`; `npm ci --prefix tools/delivery && npm run diagrams:render -- T1`      |
-| Security (all blocking)  | `npm run security`                                                                                 |
-| Everything               | `npm run verify`                                                                                   |
-| Local database           | `make db-up`, `make db-down` (data volume is preserved)                                            |
-
-Configuration: `DATABASE_URL` (required, `postgres://`), `HOST` (default `127.0.0.1`), `PORT` (default `3000`, `0` for an OS-assigned port), `LOG_LEVEL`. See `.env.example`; credentials in the repository are artificial.
-
-## Process and evidence
-
-Contributor and agent rules: [`AGENTS.md`](AGENTS.md). Per-criterion red/green evidence: [T0](docs/evidence/T0/README.md), [T1](docs/evidence/T1/README.md), [T2](docs/evidence/T2/README.md), [T3](docs/evidence/T3/README.md) and [T4](docs/evidence/T4/README.md). AI collaboration: [activity log](docs/ai-collaboration/log.md) and [T1 per-artifact provenance](docs/ai-collaboration/T1-provenance.md).
-
-## Service availability
-
-With the artificial demo catalog loaded, request oil-change availability for a dealership-local date. The server supplies the demo dealership context. Caller headers cannot select another dealership.
+<!-- quickstart -->
 
 ```sh
-curl -sS 'http://127.0.0.1:3000/dealerships/d1000000-0000-0000-0000-000000000001/availability?serviceTypeId=51600000-0000-0000-0000-000000000060&date=2099-12-01'
+npm ci && npm run build && node scripts/demo-observability.mjs --quickstart
 ```
 
-The response contains `timeZone` and ordered `slots` with UTC `startAt` and `endAt`. Each slot has a free bay and a qualified technician for the full service. A closed day or fully occupied workshop returns 200 with an empty array. The GET is advisory and reserves nothing. [Watch the live fixture](docs/evidence/T3/availability.mp4) or [replay the tests](docs/evidence/T3/README.md).
+Start with the [domain allocator](src/domain/) and [integration tests](test/integration/), then follow the [system design](docs/system-design.md) and [consistency decision](docs/adr/0004-transaction-idempotency-outbox.md). The HTTP scaffold includes health and readiness. A production identity provider is planned.
 
-## Book an appointment
+## Why Scenario A
 
-With the disposable demo database migrated and seeded, submit the requested customer, vehicle, dealership, service and whole-minute start. The server supplies the synthetic subject and selects the resources.
+An availability list can become stale while a customer chooses. The booking operation must still honor technician qualifications, bay availability and vehicle occupancy at commit time. That makes the difference between advising and confirming observable with two real clients. The client stub consists of authenticated curl examples, an HTTP request collection and Swagger UI.
 
-```sh
-curl -i 'http://127.0.0.1:3000/appointments' \
-  -H 'Content-Type: application/json' -H 'Idempotency-Key: demo-oil-1' \
-  -d '{"dealershipId":"d1000000-0000-0000-0000-000000000001","customerId":"c1100000-0000-0000-0000-000000000011","vehicleId":"e1100000-0000-0000-0000-000000000011","serviceTypeId":"51600000-0000-0000-0000-000000000060","startAt":"2099-12-01T10:00:00Z"}'
+## Run and test
+
+For interactive development, initialize the local signing key with `node scripts/local-token.mjs init`, export its public half as `JWT_PUBLIC_KEY`, set issuer and audience, and start the database and service with `make run`. The local signer issues a five-minute synthetic dealership token. Keep the private key and bearer off screen. Follow the complete migration, seed, environment and token commands in the [local auth guide](docs/api/curl-examples.md#start-an-interactive-local-instance).
+
+Run `npm ci` and `npm run build` for a clean build. `npm test` runs unit and real PostgreSQL tests. `npm run verify` adds lint, formatting, types, boundaries, security scans and smoke requests. The development database retains its volume after `make db-down`. Compose's default database binding is loopback. The quickstart uses a separate project and dynamic ports.
+
+## API examples
+
+Use [requests.http](requests.http) in order, with the local token in the client environment. The [executable curl walkthrough](scripts/demo.sh) checks the actual status and response at each step. These examples use the synthetic dealership and oil service in the seed.
+
+| Operation                     | Request and result                                                                                                                                                                                 |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Availability                  | `GET /dealerships/{dealer}/availability?date=2099-12-01&serviceTypeId={service}` returns feasible slots in the dealership's calendar.                                                              |
+| Book                          | `POST /appointments` with a fresh `Idempotency-Key` and the JSON below returns 201 and the new appointment ID. On contention a 409 includes alternatives when available.                           |
+| Replay                        | Repeat the same POST with the same key and payload to retrieve the original receipt. Changing the payload under that key is a conflict.                                                            |
+| List and read                 | `GET /appointments` and `GET /appointments/{id}` read the caller's dealership. An unknown or foreign appointment yields 404.                                                                       |
+| Reschedule                    | `POST /appointments/{id}/reschedule` with a new key and `{"dealershipId":"d1000000-0000-0000-0000-000000000001","expectedVersion":1,"startAt":"2099-12-01T12:00:00Z"}` atomically moves version 1. |
+| Cancel                        | `POST /appointments/{id}/cancel` releases capacity and returns the cancelled state.                                                                                                                |
+| Operational and client routes | `GET /healthz` probes the process. `GET /readyz` checks PostgreSQL. Open authenticated Swagger at `/docs/` or fetch `/docs/json`. Scrape `/metrics` on the separate management listener.           |
+
+```json
+{
+  "dealershipId": "d1000000-0000-0000-0000-000000000001",
+  "serviceTypeId": "51600000-0000-0000-0000-000000000060",
+  "customerId": "c1100000-0000-0000-0000-000000000011",
+  "vehicleId": "e1100000-0000-0000-0000-000000000011",
+  "startAt": "2099-12-01T09:00:00Z"
+}
 ```
 
-A committed booking returns 201, an appointment ID and a Location. Within 24 hours an equivalent request with the same scoped key replays that response. A changed request under that key returns 409. Capacity or vehicle conflicts can include up to three advisory alternatives. The maintenance job runs at startup and hourly. With `DATABASE_URL` set, run `npm run maintenance:prune-idempotency` for an additional bounded batch. [Watch the ten-vehicle race](docs/evidence/T4/race.mp4)
+## Architecture, consistency and assumptions
 
-## Read, cancel or reschedule an appointment
+Fastify verifies the tenant and validates requests. Application ports separate the scheduling rules from PostgreSQL and HTTP. The calendar computes eligibility over half-open intervals, so an appointment may start exactly when another ends. Opening hours use the dealership's time zone. Storage records instants and tenant-scoped relationships. [System design and diagrams](docs/system-design.md) · [Schema and ERD](docs/design/T2.md)
 
-Follow the booking Location with GET to see the current status, version, resource IDs and interval. `GET /appointments` lists the fixture dealership’s appointments in start-time and ID order. Send an empty POST to the Location plus `/cancel` to release the resources. A repeated cancel returns the original cancellation timestamp.
+The write path locks, rechecks and allocates before committing the appointment, receipt and outbox event in one transaction. PostgreSQL exclusions independently reject overlapping resource assignments. Admission bounds protect the connection pool; serialization can limit throughput at a busy dealership. A distributed lock would add another failure domain and still require durable constraints. Publishing to a broker inline would introduce a second commit boundary. The outbox leaves delivery to a future publisher. [Atomic write ADR](docs/adr/0004-transaction-idempotency-outbox.md)
 
-To move a confirmed appointment, POST to the Location plus `/reschedule` with an `Idempotency-Key` and JSON fields `dealershipId`, `startAt` and `expectedVersion`. Use the version from GET. The move keeps the appointment ID, customer, vehicle and original service version. A successful replay returns the stored receipt even after another change. [Lifecycle recordings and tests](docs/evidence/T5/README.md)
+| Decision                                                                                | Operational consequence                                                   |
+| --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| [Private repository security](docs/adr/0001-private-repo-security.md)                   | Open-source scanners block delivery.                                      |
+| [Layering and PostgreSQL](docs/adr/0002-layering-and-postgres-authority.md)             | Tests exercise conflicts against the same database engine as the service. |
+| [Tenant and privacy boundary](docs/adr/0003-tenant-and-privacy-boundary.md)             | The verified identity controls the dealership scope.                      |
+| [Transactions, receipts and outbox](docs/adr/0004-transaction-idempotency-outbox.md)    | Retries recover a committed response.                                     |
+| [Calendar and nonoverlapping slots](docs/adr/0005-calendar-and-nonoverlapping-slots.md) | The whole service must fit inside opening hours.                          |
+| [Reschedule versioning](docs/adr/0006-reschedule-versioning.md)                         | A stale client cannot silently overwrite a newer change.                  |
+| [Observability and capacity](docs/adr/0007-observability-and-capacity.md)               | Metrics, traces and bounded queues expose saturation and outcomes.        |
 
-## Health and readiness
+## Observability and measured quality
 
-- `GET /healthz`: `200 {"status":"ok"}` while HTTP is serving; never consults the database.
-- `GET /readyz`: runs `SELECT 1` through a dedicated one-connection pool under a 500 ms end-to-end deadline; `200 {"status":"ready"}` or `503 {"status":"not_ready"}`. Concurrent probes share one query; results are not cached; the application pool being saturated cannot make a healthy database look unready.
+Use the [observability profile](observability/README.md) to follow a booking through its outbox enqueue in Jaeger, then inspect conflicts and pending events in Grafana. Readiness uses a separate max-one pool and a 500 ms deadline. The availability and latency objectives in ADR 0007 are **proposed SLOs**. The following numbers describe particular runs.
 
-## Security gates
+| Local evidence                                                                 | Measurement                                                                                                                                                                                                        |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [Ordinary load](docs/evidence/T8/README.md#local-load-at-96f59d6) at `96f59d6` | After warmup, 300 seconds at 20 availability reads and five booking arrivals per second produced 6,000 successful reads and 1,501 new bookings. HTTP p95 was 21.44 ms and p99 was 25.82 ms. No iterations dropped. |
+| [Domain mutation](docs/evidence/T8/README.md#domain-mutation)                  | Stryker killed 110 of 117 mutants (94.02%) with seven survivors. The weak suite scored 2.56%. An interval-boundary control required an actual allocation assertion.                                                |
+| [SQL omission controls](docs/evidence/T8/sql/)                                 | All ten intentional SQL or ordering omissions failed their intended assertions. The same assertions passed after restoration.                                                                                      |
+| [Outage and shutdown](docs/evidence/T8/README.md)                              | Tests close admission during drain and check durable state after commit or rollback. Database loss affects readiness while liveness stays available.                                                               |
 
-Semgrep, npm audit, OSV and ESLint security all block in CI and in `npm run verify`; the exception list is empty by default. CodeQL is dormant until the repository is explicitly public. Details: [ADR 0001](docs/adr/0001-private-repo-security.md).
+## Feature recordings
+
+| Watch                                                      | What to inspect                                             |
+| ---------------------------------------------------------- | ----------------------------------------------------------- |
+| [Availability](docs/evidence/features/availability.mp4)    | An occupied technician moves the first feasible slot.       |
+| [Booking](docs/evidence/features/booking.mp4)              | A 201 followed by a read of the committed appointment.      |
+| [Race and 409](docs/evidence/features/race.mp4)            | Ten clients contend for one pair of resources.              |
+| [Idempotency](docs/evidence/features/idempotency.mp4)      | A retry returns the same appointment ID and receipt.        |
+| [Cancellation](docs/evidence/features/cancel.mp4)          | Cancelling releases the slot for a new booking.             |
+| [Swagger](docs/evidence/features/swagger.webm)             | Try it out reads tenant-scoped appointments.                |
+| [Observability](docs/evidence/features/observability.webm) | Compare the booking trace, enqueue span and conflict panel. |
 
 ## AI Collaboration Narrative
 
-The brief expects generative-AI collaboration under the applicant's direction and verification. This section is a skeleton that is filled from the real log in [`docs/ai-collaboration/log.md`](docs/ai-collaboration/log.md); it contains only verified activity.
+The applicant selected the scenario and owned the design and acceptance decisions. Agents implemented bounded slices with real failing assertions before production changes. The design history records both Anthropic and OpenAI authorship. The [decision and correction log](docs/ai-collaboration/log.md) and [artifact provenance](docs/ai-collaboration/T1-provenance.md) distinguish authoring from independent review.
 
-- **T0 (scaffold, health, CI):** implemented by a dispatched AI worker (configured as OMP `@implement`/Devin; every recorded assistant turn was served by `anthropic/claude-sonnet-5-5`, see the log) test-first from an approved plan; every criterion has a captured red and a green run in [`docs/evidence/T0/`](docs/evidence/T0/README.md).
-- **T1 (design, ADRs, diagrams and delivery checks):** one worker session served by **Anthropic `claude-sonnet-5-5` and OpenAI `gpt-6.1-sol`**; both made real changes. [GenAI in design](docs/evidence/T1/genai-in-design.md) records mistakes and the approved retrospective prose-check chronology; [artifact provenance](docs/ai-collaboration/T1-provenance.md) separates source authorship from generated evidence. T1 is design documentation, not a booking implementation; independent scoped reviews are pending.
-- **T3 (advisory availability).** OpenAI Codex added the calendar, allocator, snapshot, GET and terminal demonstration. The concurrency control exposed a torn read and the mutation pilot identified a missing technician order in the tests. [T3 receipts](docs/evidence/T3/README.md)
-- **T4 (booking).** OpenAI Codex integrated the real PostgreSQL write path. The concurrency controls distinguished mutex order, isolation, external constraint retries and busy-vehicle alternatives. [T4 receipts](docs/evidence/T4/README.md)
-- **Later tasks:** to be added as they are completed, with the agent/model, intent, corrections and evidence for each.
+In T0-AI-01 through T0-AI-06 alone there were **four confirmed defect rows** and **two scanner findings**. A TCP proxy sent duplicate protocol bytes after resuming; a real PostgreSQL connection caught the error. Later, the T7 counter callback caused a committed booking to return 500. A test forced the counter failure and required the client to receive the committed 201. [T0 ledger](docs/ai-collaboration/log.md) · [T7 evidence](docs/evidence/T7/README.md)
 
-## Database schema and demo data
+A deliberate red test specifies behavior. A design correction changes a proposal. A surviving mutant identifies missing detection. A registry timeout prevents a measurement. Those categories have different meanings. The seven survivors are tracked in the domain report; the original local Docker Hub outage and later preload proof have separate records. A whole-project count of accepted/rejected AI suggestions or independent review rounds is unavailable from the repository ledger. [Design corrections](docs/evidence/T1/genai-in-design.md) · [Preload evidence](docs/evidence/T9/real-preload-handoff.md)
 
-See the [schema guide and ERD](docs/design/T2.md). With `DATABASE_URL` set, run `npm run db:up` to apply pending migrations. A successful command prints the resulting ledger.
+## Future work and reproduction
 
-For a disposable database provisioned by the harness, use its exact database name and the run ID from its ownership comment. The URL must use the literal loopback endpoint. These example environment variables refer to the current owned fixture.
+Production identity federation, technician rota editing, a downstream publisher and a customer-facing UI are scope cuts. Validate publisher retries and deduplication before promising delivery. Measure the busiest dealership under production traffic before changing the lock policy. Use the [timed owner walkthrough](docs/video-script.md) to present the system.
 
-```sh
-npm run db:seed -- --disposable --expected-database "$DB_NAME" --owner-run "$KEYLOOP_TEST_RUN_ID"
-npm run db:down -- --steps 1 --disposable --expected-database "$DB_NAME" --owner-run "$KEYLOOP_TEST_RUN_ID"
-```
-
-Seed accepts an empty catalog or the exact artificial demo. Down refuses business rows and preserves the migration ledger and extension. Run `npm run docs:check -- T2` to check the design links and ERD, or `npm run diagrams:render -- T2` to regenerate the PNG with the existing delivery renderer.
+For delivery reproduction, reviewers can skip diagram generation during the five-minute run. `npm run docs:check -- T1` checks the design and `npm run diagrams:render -- T1` regenerates diagrams. The [submission evidence](docs/evidence/T9/README.md) links the checked commands and recording provenance.

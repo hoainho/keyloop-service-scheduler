@@ -1,0 +1,79 @@
+utc: 2026-11-26T10:08:34.572Z
+cwd: <repo>
+base: b2c5288ef0b498a8ab80f5856eee4d2cf9b28ad0
+head: 05e650f7826d1d24913ad270de684274922c193a (worktree dirty: 1 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm run test:unit -- test/unit/preload-images.test.ts -t T0-19
+---
+
+> keyloop-service-scheduler@0.0.0 test:unit
+> vitest run test/unit test/unit/preload-images.test.ts -t T0-19
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/unit/preload-images.test.ts > T0-19 offline preload > host preload wrong-pin checks both archives before load and verifies the daemon
+wrong-pin exit 1 Docker loads 0 index digest mismatch
+
+stdout | test/unit/preload-images.test.ts > T0-19 offline preload > host preload altered-ryuk checks both archives before load and verifies the daemon
+altered-ryuk exit 1 Docker loads 0 layer digest mismatch
+
+stdout | test/unit/preload-images.test.ts > T0-19 offline preload > host preload missing-blob checks both archives before load and verifies the daemon
+missing-blob exit 1 Docker loads 0 download failed: library/postgres blobs/sha256:e1be9dc8d85a0cb66f242fc2a1358f4086290f5307e0d05229782ce0cd15d7bf
+
+stdout | test/unit/preload-images.test.ts > T0-19 offline preload > host preload tag-collision checks both archives before load and verifies the daemon
+tag-collision exit 1 Docker loads 0 conflicting tag testcontainers/ryuk:0.14.0 already points to sha256:1111111111111111111111111111111111111111111111111111111111111111
+
+stdout | test/unit/preload-images.test.ts > T0-19 offline preload > host preload wrong-rootfs checks both archives before load and verifies the daemon
+wrong-rootfs exit 1 Docker loads 1 loaded identity mismatch for postgres:16-alpine
+
+ ✓ test/unit/preload-images.test.ts (19 tests) 6970ms
+   ✓ T0-19 offline preload (19)
+     ✓ builds and verifies postgres with original config ID and ordered rootfs 347ms
+     ✓ builds and verifies ryuk with original config ID and ordered rootfs 322ms
+     ✓ host preload wrong-pin checks both archives before load and verifies the daemon 373ms
+     ✓ host preload altered-ryuk checks both archives before load and verifies the daemon 742ms
+     ✓ host preload tag-collision checks both archives before load and verifies the daemon 1339ms
+     ✓ host preload wrong-rootfs checks both archives before load and verifies the daemon 1135ms
+     ✓ host preload ok checks both archives before load and verifies the daemon 1159ms
+ ↓ test/unit/calendar.test.ts (17 tests | 17 skipped)
+ ↓ test/unit/compose-lifecycle.test.ts (4 tests | 4 skipped)
+ ↓ test/unit/mutation-controls.test.ts (16 tests | 16 skipped)
+ ↓ test/unit/readiness.test.ts (9 tests | 9 skipped)
+ ↓ test/unit/owned-resources.test.ts (6 tests | 6 skipped)
+ ↓ test/unit/setup-budget.test.ts (9 tests | 9 skipped)
+ ↓ test/unit/availability.test.ts (8 tests | 8 skipped)
+ ↓ test/unit/safe-path.test.ts (11 tests | 11 skipped)
+ ↓ test/unit/booking-request.test.ts (8 tests | 8 skipped)
+ ↓ test/unit/boundaries.test.ts (10 tests | 10 skipped)
+ ↓ test/unit/scanner-classification.test.ts (5 tests | 5 skipped)
+ ↓ test/unit/allocation.test.ts (7 tests | 7 skipped)
+ ↓ test/unit/compose-teardown.test.ts (1 test | 1 skipped)
+ ↓ test/unit/capture.test.ts (5 tests | 5 skipped)
+ ↓ test/unit/health.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/eslint-scope.test.ts (5 tests | 5 skipped)
+ ↓ test/unit/exceptions.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/shutdown.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/gh-expr.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/domain-report.test.ts (4 tests | 4 skipped)
+ ↓ test/unit/load-fixture.test.ts (2 tests | 2 skipped)
+ ↓ test/unit/images.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/config.test.ts (2 tests | 2 skipped)
+ ↓ test/unit/booking-maintenance.test.ts (1 test | 1 skipped)
+ ↓ test/unit/booking-admission.test.ts (1 test | 1 skipped)
+ ↓ test/unit/nonempty.test.ts (1 test | 1 skipped)
+ ↓ test/unit/observability-delivery.test.ts (1 test | 1 skipped)
+
+ Test Files  1 passed | 27 skipped (28)
+      Tests  19 passed | 148 skipped (167)
+   Start at  17:08:35
+   Duration  10.00s (tests 91%, import 6%, transform 3%, worker 1%)
+
+    Isolate  28 workers spawned · ~55ms startup each (spawn + environment, per file)
+             at least ~1.47s faster with isolate: false — reuses workers across files instead of one per file
+
+---
+exit status: 0

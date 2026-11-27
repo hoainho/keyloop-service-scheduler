@@ -1,0 +1,30 @@
+utc: 2026-11-26T08:15:50.900Z
+cwd: <repo>
+base: 5edc91fdd0ddb5e892c13dd49f89a892b4ed457d
+head: 5edc91fdd0ddb5e892c13dd49f89a892b4ed457d (worktree dirty: 23 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: bash -ec bash -n scripts/preload-images.sh && bash -n scripts/images/acquire.sh && npm run lint && npm run typecheck && npm run format:check && npm run check:boundaries
+---
+
+> keyloop-service-scheduler@0.0.0 lint
+> eslint . --max-warnings=0
+
+
+> keyloop-service-scheduler@0.0.0 typecheck
+> tsc --noEmit -p tsconfig.json
+
+
+> keyloop-service-scheduler@0.0.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> keyloop-service-scheduler@0.0.0 check:boundaries
+> node tools/delivery/check-boundaries.mjs
+
+check-boundaries src: OK
+---
+exit status: 0

@@ -10,6 +10,7 @@ import { sweepOwned } from './lib/owned.mjs';
 import { createSetupBudget } from './lib/setup-budget.mjs';
 import { waitForSql } from './lib/wait-sql.mjs';
 
+const quickstart = process.argv.includes('--quickstart');
 const owner = 't7-' + randomUUID();
 const { publicKey, privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
 const env = {
@@ -67,17 +68,9 @@ try {
       ownerRun: owner,
       expectedDatabase: 'keyloop',
     });
-    compose(['up', '-d', 'scheduler', 'jaeger', 'prometheus', 'grafana']);
+    compose(['up', '-d', 'scheduler', ...(quickstart ? [] : ['jaeger', 'prometheus', 'grafana'])]);
     const api = 'http://' + endpoint('scheduler', 3000);
-    const metrics = 'http://' + endpoint('scheduler', 9090) + '/metrics';
-    const grafana = 'http://' + endpoint('grafana', 3000);
-    const jaeger = 'http://' + endpoint('jaeger', 16686);
-    await Promise.all([
-      available(api + '/readyz'),
-      available(metrics),
-      available(grafana + '/api/health'),
-      available(jaeger),
-    ]);
+    await available(api + '/readyz');
     const jwt = await new SignJWT({ dealershipId: 'd1000000-0000-0000-0000-000000000001' })
       .setProtectedHeader({ alg: 'RS256' })
       .setIssuer('keyloop-local-demo')
@@ -94,57 +87,67 @@ try {
       { headers },
     );
     assert.equal(forbidden.status, 403);
-    await delay(10500); // Sample both business outcome series before the booking walkthrough.
+    if (!quickstart) await delay(10500); // Sample both business outcome series before the booking walkthrough.
     execFileSync('bash', ['scripts/demo.sh', '--fixture'], {
       env: { ...env, API_URL: api, DEMO_AUTHORIZATION: 'Bearer ' + jwt },
       stdio: 'inherit',
       timeout: 60000,
     });
-    const {
-      rows: [event],
-    } = await client.query(
-      "SELECT traceparent FROM outbox_events WHERE event_type='AppointmentConfirmed'",
-    );
-    const traceId = event.traceparent.split('-')[1];
-    assert.match(traceId, /^[a-f0-9]{32}$/);
-    const traceUrl = jaeger + '/trace/' + traceId;
-    const dashboardUrl = grafana + '/d/keyloop-scheduler/service-scheduler';
-    await available(jaeger + '/api/traces/' + traceId);
-    await delay(10500);
-    const samples = (await (await fetch(metrics)).text())
-      .split('\n')
-      .filter(
-        (line) =>
-          line.startsWith('keyloop_http_requests_total{route="/appointments') ||
-          line.startsWith('keyloop_http_requests_total{route="/dealerships/'),
+    if (!quickstart) {
+      const metrics = 'http://' + endpoint('scheduler', 9090) + '/metrics';
+      const grafana = 'http://' + endpoint('grafana', 3000);
+      const jaeger = 'http://' + endpoint('jaeger', 16686);
+      await Promise.all([
+        available(metrics),
+        available(grafana + '/api/health'),
+        available(jaeger),
+      ]);
+      const {
+        rows: [event],
+      } = await client.query(
+        "SELECT traceparent FROM outbox_events WHERE event_type='AppointmentConfirmed'",
       );
-    const total = (lines) => lines.reduce((sum, line) => sum + Number(line.split(' ').at(-1)), 0);
-    console.log(
-      'RED completed business requests',
-      total(samples),
-      '5xx',
-      total(samples.filter((line) => line.includes('outcome="5xx"'))),
-    );
-    console.log(
-      (await (await fetch(metrics)).text())
+      const traceId = event.traceparent.split('-')[1];
+      assert.match(traceId, /^[a-f0-9]{32}$/);
+      const traceUrl = jaeger + '/trace/' + traceId;
+      const dashboardUrl = grafana + '/d/keyloop-scheduler/service-scheduler';
+      await available(jaeger + '/api/traces/' + traceId);
+      await delay(10500);
+      const samples = (await (await fetch(metrics)).text())
         .split('\n')
-        .filter((line) => line.startsWith('keyloop_eligible_requests_total{'))
-        .join('\n'),
-    );
-    console.log('Jaeger', traceUrl, 'Grafana', dashboardUrl, 'Metrics', metrics);
-    if (process.argv.includes('--capture'))
-      execFileSync(
-        process.execPath,
-        [
-          'tools/media/capture-observability.mjs',
-          traceUrl,
-          dashboardUrl,
-          metrics,
-          ...process.argv.slice(2).filter((arg) => arg === '--grafana-only'),
-        ],
-        { stdio: 'inherit', env: process.env, timeout: 90000 },
+        .filter(
+          (line) =>
+            line.startsWith('keyloop_http_requests_total{route="/appointments') ||
+            line.startsWith('keyloop_http_requests_total{route="/dealerships/'),
+        );
+      const total = (lines) => lines.reduce((sum, line) => sum + Number(line.split(' ').at(-1)), 0);
+      console.log(
+        'RED completed business requests',
+        total(samples),
+        '5xx',
+        total(samples.filter((line) => line.includes('outcome="5xx"'))),
       );
-    if (process.argv.includes('--record')) await delay(90000);
+      console.log(
+        (await (await fetch(metrics)).text())
+          .split('\n')
+          .filter((line) => line.startsWith('keyloop_eligible_requests_total{'))
+          .join('\n'),
+      );
+      console.log('Jaeger', traceUrl, 'Grafana', dashboardUrl, 'Metrics', metrics);
+      if (process.argv.includes('--capture'))
+        execFileSync(
+          process.execPath,
+          [
+            'tools/media/capture-observability.mjs',
+            traceUrl,
+            dashboardUrl,
+            metrics,
+            ...process.argv.slice(2).filter((arg) => arg === '--grafana-only' || arg === '--video'),
+          ],
+          { stdio: 'inherit', env: process.env, timeout: 90000 },
+        );
+      if (process.argv.includes('--record')) await delay(90000);
+    }
   } finally {
     await client.end();
   }

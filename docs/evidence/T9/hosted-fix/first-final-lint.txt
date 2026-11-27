@@ -1,0 +1,32 @@
+utc: 2026-11-26T11:11:23.348Z
+cwd: <repo>
+base: 03c2fac2e492d8fc125a8fc3f3725a6ff2bf3892
+head: da82d647e4518c8930ff5cb05d6f20fb3848fb8a (worktree clean)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: bash -ec npm ci && npm run verify
+---
+npm warn deprecated prom-client@15.1.3: prom-client has been replaced by @prometheus-io/client
+
+added 443 packages in 4s
+
+> keyloop-service-scheduler@0.0.0 verify
+> npm run lint && npm run format:check && npm run typecheck && npm test && npm run build && npm run check:bootstrap && npm run check:boundaries && npm run docs:check -- T1 && npm run docs:check -- T2 && npm run docs:check -- T6 && node tools/delivery/check-t1-wiring.mjs && npm run security && npm run smoke:t0 && npm run observability:check && npm run observability:check -- --self-test && npm run evidence:check
+
+
+> keyloop-service-scheduler@0.0.0 lint
+> eslint . --max-warnings=0
+
+
+<repo>/scripts/images/load-images.mjs
+  106:22  error  Generic Object Injection Sink  security/detect-object-injection
+
+<repo>/test/unit/submission.test.ts
+  57:69  error  Spaces are hard to count. Use {2}  no-regex-spaces
+
+✖ 2 problems (2 errors, 0 warnings)
+  1 error and 0 warnings potentially fixable with the `--fix` option.
+
+---
+exit status: 1

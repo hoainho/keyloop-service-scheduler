@@ -1,0 +1,20 @@
+utc: 2026-11-26T08:13:33.583Z
+cwd: <repo>
+base: 5edc91fdd0ddb5e892c13dd49f89a892b4ed457d
+head: 5edc91fdd0ddb5e892c13dd49f89a892b4ed457d (worktree dirty: 16 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: bash -c set -euo pipefail
+dir=$(mktemp -d)
+trap 'rm -rf -- "$dir"' EXIT
+config=$(node scripts/images/metadata.mjs config-name postgres linux/arm64)
+tar -xOf reports/preload/postgres.tar manifest.json > "$dir/manifest.json"
+printf '{}\n' > "$dir/$config"
+BAD_ARCHIVE="$dir/postgres-corrupt-config.tar"
+tar -cf "$BAD_ARCHIVE" -C "$dir" "$config" manifest.json
+bash scripts/preload-images.sh --verify-archive "$BAD_ARCHIVE" --image postgres --platform linux/arm64
+---
+config digest mismatch
+---
+exit status: 1

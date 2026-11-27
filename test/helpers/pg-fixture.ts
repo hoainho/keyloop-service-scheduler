@@ -1,5 +1,6 @@
 import { execFile, execFileSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
+import { resolve } from 'node:path';
 import { promisify } from 'node:util';
 import { PostgreSqlContainer, type StartedPostgreSqlContainer } from '@testcontainers/postgresql';
 import pg from 'pg';
@@ -59,10 +60,26 @@ export class OwnedPostgres {
   }
 
   static async start(
-    options: { setupId?: string; startupTimeoutMs?: number } = {},
+    options: { setupId?: string; startupTimeoutMs?: number; verifiedPreload?: boolean } = {},
   ): Promise<OwnedPostgres> {
     const resolved = resolveImage(process.env);
-    let builder = new PostgreSqlContainer(resolved.image)
+    let image = resolved.image;
+    if (options.verifiedPreload) {
+      if (resolved.mode !== 'official')
+        throw new Error('preload proof requires official images and default Ryuk');
+      const platform = dockerSync(['version', '--format', '{{.Server.Os}}/{{.Server.Arch}}']);
+      image = execFileSync(
+        process.execPath,
+        [resolve('scripts/images/load-images.mjs'), platform, '--startup-image'],
+        {
+          cwd: 'reports/preload',
+          encoding: 'utf8',
+          timeout: 10000,
+        },
+      ).trim();
+      console.log('verified preload startup reference', image);
+    }
+    let builder = new PostgreSqlContainer(image)
       .withDatabase(DB_NAME)
       .withUsername(DB_USER)
       .withPassword(DB_PASSWORD)
@@ -74,7 +91,7 @@ export class OwnedPostgres {
       builder = builder.withStartupTimeout(options.startupTimeoutMs);
     }
     const container = await builder.start();
-    return new OwnedPostgres(container, container.getId(), resolved.image, resolved.mode);
+    return new OwnedPostgres(container, container.getId(), image, resolved.mode);
   }
 
   get id(): string {
@@ -178,6 +195,7 @@ export interface StartedDatabase {
 export interface StartOptions {
   readonly totalMs?: number;
   readonly setupId?: string;
+  readonly verifiedPreload?: boolean;
   readonly log?: (message: string) => void;
   /** Test seam: runs after the proxy exists and before SQL readiness is awaited. */
   readonly beforeReady?: (proxy: TcpProxy) => void;
@@ -203,7 +221,11 @@ export async function startDatabaseWithProxy(options: StartOptions = {}): Promis
     secrets: [DB_PASSWORD],
     ...(options.log ? { log: options.log } : {}),
     start: async (b) => {
-      db = await OwnedPostgres.start({ setupId, startupTimeoutMs: b.remaining() });
+      db = await OwnedPostgres.start({
+        setupId,
+        startupTimeoutMs: b.remaining(),
+        verifiedPreload: options.verifiedPreload === true,
+      });
       proxy = await TcpProxy.start({ host: '127.0.0.1', port: await db.hostPort() });
       options.beforeReady?.(proxy);
       return proxy;

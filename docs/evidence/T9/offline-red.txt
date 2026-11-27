@@ -1,0 +1,284 @@
+utc: 2026-11-26T05:12:22.986Z
+cwd: <repo>
+base: 93ffefcfcc2117e0461c9815cec45f069ad77e5b
+head: 93ffefcfcc2117e0461c9815cec45f069ad77e5b (worktree dirty: 5 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm run test:unit -- test/unit/preload-images.test.ts -t T0-19
+---
+
+> keyloop-service-scheduler@0.0.0 test:unit
+> vitest run test/unit test/unit/preload-images.test.ts -t T0-19
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+ ❯ test/unit/preload-images.test.ts (12 tests | 12 failed) 567ms
+   ❯ T0-19 offline preload (12)
+     × builds and verifies postgres with original config ID and ordered rootfs 41ms
+     × builds and verifies ryuk with original config ID and ordered rootfs 71ms
+     × rejects corrupted index bytes before publishing 36ms
+     × rejects corrupted manifest bytes before publishing 40ms
+     × rejects corrupted config bytes before publishing 49ms
+     × rejects corrupted layer bytes before publishing 46ms
+     × refuses an index descriptor for the wrong platform 19ms
+     × enforces the real project pins and fixed image selectors 27ms
+     × rejects archive with missing layer 67ms
+     × rejects archive with corrupt layer 51ms
+     × rejects archive with corrupt config 58ms
+     × rejects archive with unexpected tag 59ms
+ ↓ test/unit/capture.test.ts (5 tests | 5 skipped)
+ ↓ test/unit/images.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/boundaries.test.ts (10 tests | 10 skipped)
+ ↓ test/unit/compose-lifecycle.test.ts (4 tests | 4 skipped)
+ ↓ test/unit/compose-teardown.test.ts (1 test | 1 skipped)
+ ↓ test/unit/config.test.ts (2 tests | 2 skipped)
+ ↓ test/unit/eslint-scope.test.ts (5 tests | 5 skipped)
+ ↓ test/unit/exceptions.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/gh-expr.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/health.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/mutation-controls.test.ts (16 tests | 16 skipped)
+ ↓ test/unit/nonempty.test.ts (1 test | 1 skipped)
+ ↓ test/unit/owned-resources.test.ts (6 tests | 6 skipped)
+ ↓ test/unit/readiness.test.ts (9 tests | 9 skipped)
+ ↓ test/unit/safe-path.test.ts (11 tests | 11 skipped)
+ ↓ test/unit/scanner-classification.test.ts (5 tests | 5 skipped)
+ ↓ test/unit/setup-budget.test.ts (9 tests | 9 skipped)
+ ↓ test/unit/shutdown.test.ts (3 tests | 3 skipped)
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/unit/preload-images.test.ts > T0-19 offline preload > builds and verifies postgres with original config ID and ordered rootfs
+ FAIL  test/unit/preload-images.test.ts > T0-19 offline preload > builds and verifies ryuk with original config ID and ordered rootfs
+AssertionError: offline preload not implemented
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ test/unit/preload-images.test.ts:76:44
+     74|     (image) => {
+     75|       const result = build(image);
+     76|       expect(result.status, result.stderr).toBe(0);
+       |                                            ^
+     77|       const entries = JSON.parse(member('manifest.json').toString());
+     78|       expect(entries).toEqual([
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  test/unit/preload-images.test.ts > T0-19 offline preload > rejects corrupted index bytes before publishing
+AssertionError: expected 'offline preload not implemented\n' to contain 'index digest mismatch'
+
+- Expected
++ Received
+
+- index digest mismatch
++ offline preload not implemented
++
+
+ ❯ test/unit/preload-images.test.ts:106:27
+    104|     const result = build();
+    105|     expect(result.status).toBe(1);
+    106|     expect(result.stderr).toContain(kind + ' digest mismatch');
+       |                           ^
+    107|     expect(existsSync(archive)).toBe(false);
+    108|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  test/unit/preload-images.test.ts > T0-19 offline preload > rejects corrupted manifest bytes before publishing
+AssertionError: expected 'offline preload not implemented\n' to contain 'manifest digest mismatch'
+
+- Expected
++ Received
+
+- manifest digest mismatch
++ offline preload not implemented
++
+
+ ❯ test/unit/preload-images.test.ts:106:27
+    104|     const result = build();
+    105|     expect(result.status).toBe(1);
+    106|     expect(result.stderr).toContain(kind + ' digest mismatch');
+       |                           ^
+    107|     expect(existsSync(archive)).toBe(false);
+    108|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  test/unit/preload-images.test.ts > T0-19 offline preload > rejects corrupted config bytes before publishing
+AssertionError: expected 'offline preload not implemented\n' to contain 'config digest mismatch'
+
+- Expected
++ Received
+
+- config digest mismatch
++ offline preload not implemented
++
+
+ ❯ test/unit/preload-images.test.ts:106:27
+    104|     const result = build();
+    105|     expect(result.status).toBe(1);
+    106|     expect(result.stderr).toContain(kind + ' digest mismatch');
+       |                           ^
+    107|     expect(existsSync(archive)).toBe(false);
+    108|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  test/unit/preload-images.test.ts > T0-19 offline preload > rejects corrupted layer bytes before publishing
+AssertionError: expected 'offline preload not implemented\n' to contain 'layer digest mismatch'
+
+- Expected
++ Received
+
+- layer digest mismatch
++ offline preload not implemented
++
+
+ ❯ test/unit/preload-images.test.ts:106:27
+    104|     const result = build();
+    105|     expect(result.status).toBe(1);
+    106|     expect(result.stderr).toContain(kind + ' digest mismatch');
+       |                           ^
+    107|     expect(existsSync(archive)).toBe(false);
+    108|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  test/unit/preload-images.test.ts > T0-19 offline preload > refuses an index descriptor for the wrong platform
+AssertionError: expected 'offline preload not implemented\n' to contain 'platform mismatch'
+
+- Expected
++ Received
+
+- platform mismatch
++ offline preload not implemented
++
+
+ ❯ test/unit/preload-images.test.ts:113:27
+    111|     const result = build('postgres', 'linux/amd64');
+    112|     expect(result.status).toBe(1);
+    113|     expect(result.stderr).toContain('platform mismatch');
+       |                           ^
+    114|     expect(existsSync(archive)).toBe(false);
+    115|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  test/unit/preload-images.test.ts > T0-19 offline preload > enforces the real project pins and fixed image selectors
+AssertionError: expected 'offline preload not implemented\n' to contain 'index digest mismatch'
+
+- Expected
++ Received
+
+- index digest mismatch
++ offline preload not implemented
++
+
+ ❯ test/unit/preload-images.test.ts:124:25
+    122|     const real = run(args, 'postgres', platform, 'scripts/preload-imag…
+    123|     expect(real.status).toBe(1);
+    124|     expect(real.stderr).toContain('index digest mismatch');
+       |                         ^
+    125|     for (const image of [
+    126|       'registry.invalid/postgres:16',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  test/unit/preload-images.test.ts > T0-19 offline preload > rejects archive with missing layer
+AssertionError: expected 'offline preload not implemented\n' to contain 'archive entries'
+
+- Expected
++ Received
+
+- archive entries
++ offline preload not implemented
++
+
+ ❯ test/unit/preload-images.test.ts:158:29
+    156|       const result = run(['--verify-archive', archive]);
+    157|       expect(result.status).toBe(1);
+    158|       expect(result.stderr).toContain(
+       |                             ^
+    159|         damage === 'missing layer'
+    160|           ? 'archive entries'
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  test/unit/preload-images.test.ts > T0-19 offline preload > rejects archive with corrupt layer
+AssertionError: expected 'offline preload not implemented\n' to contain 'diff ID mismatch'
+
+- Expected
++ Received
+
+- diff ID mismatch
++ offline preload not implemented
++
+
+ ❯ test/unit/preload-images.test.ts:158:29
+    156|       const result = run(['--verify-archive', archive]);
+    157|       expect(result.status).toBe(1);
+    158|       expect(result.stderr).toContain(
+       |                             ^
+    159|         damage === 'missing layer'
+    160|           ? 'archive entries'
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  test/unit/preload-images.test.ts > T0-19 offline preload > rejects archive with corrupt config
+AssertionError: expected 'offline preload not implemented\n' to contain 'config digest mismatch'
+
+- Expected
++ Received
+
+- config digest mismatch
++ offline preload not implemented
++
+
+ ❯ test/unit/preload-images.test.ts:158:29
+    156|       const result = run(['--verify-archive', archive]);
+    157|       expect(result.status).toBe(1);
+    158|       expect(result.stderr).toContain(
+       |                             ^
+    159|         damage === 'missing layer'
+    160|           ? 'archive entries'
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+ FAIL  test/unit/preload-images.test.ts > T0-19 offline preload > rejects archive with unexpected tag
+AssertionError: expected 'offline preload not implemented\n' to contain 'archive manifest'
+
+- Expected
++ Received
+
+- archive manifest
++ offline preload not implemented
++
+
+ ❯ test/unit/preload-images.test.ts:158:29
+    156|       const result = run(['--verify-archive', archive]);
+    157|       expect(result.status).toBe(1);
+    158|       expect(result.stderr).toContain(
+       |                             ^
+    159|         damage === 'missing layer'
+    160|           ? 'archive entries'
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
+
+
+ Test Files  1 failed | 18 skipped (19)
+      Tests  12 failed | 99 skipped (111)
+   Start at  12:12:24
+   Duration  5.85s (import 52%, tests 28%, transform 13%, worker 7%)
+
+    Isolate  19 workers spawned · ~148ms startup each (spawn + environment, per file)
+             at least ~2.66s faster with isolate: false — reuses workers across files instead of one per file
+
+---
+exit status: 1

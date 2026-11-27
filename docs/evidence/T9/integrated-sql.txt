@@ -1,0 +1,77 @@
+utc: 2026-11-26T10:09:25.852Z
+cwd: <repo>
+base: b2c5288ef0b498a8ab80f5856eee4d2cf9b28ad0
+head: 05e650f7826d1d24913ad270de684274922c193a (worktree dirty: 22 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm run test:integration -- test/integration/preload-images.test.ts -t T0-19
+---
+
+> keyloop-service-scheduler@0.0.0 test:integration
+> vitest run test/integration test/integration/preload-images.test.ts -t T0-19
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+ ↓ test/integration/migrations.test.ts (60 tests | 60 skipped)
+ ↓ test/integration/availability.test.ts (14 tests | 14 skipped)
+ ↓ test/integration/reschedule.test.ts (10 tests | 10 skipped)
+ ↓ test/integration/readiness.pg.test.ts (5 tests | 5 skipped)
+ ↓ test/integration/tenant-fks.test.ts (64 tests | 64 skipped)
+ ↓ test/integration/duration.test.ts (14 tests | 14 skipped)
+ ↓ test/integration/booking-failures.test.ts (9 tests | 9 skipped)
+ ↓ test/integration/resilience.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/lifecycle.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/tenant-auth.test.ts (5 tests | 5 skipped)
+ ↓ test/integration/observability.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/appointment-lifecycle.test.ts (4 tests | 4 skipped)
+ ↓ test/integration/log-redaction.test.ts (1 test | 1 skipped)
+ ↓ test/integration/api-contract.test.ts (2 tests | 2 skipped)
+ ↓ test/integration/ownership.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/observability-trace.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/last-attempt.test.ts (4 tests | 4 skipped)
+ ↓ test/integration/constraints.test.ts (30 tests | 30 skipped)
+ ↓ test/integration/booking-ordering.test.ts (2 tests | 2 skipped)
+ ↓ test/integration/booking-restart.test.ts (1 test | 1 skipped)
+stdout | test/integration/preload-images.test.ts > T0-19 official PostgreSQL 16 executes SQL with default Ryuk and releases the owned fixture
+owned SQL fixture c728853cd65e6a301d89f1cd859c061c8c74608411e0408f737e4894a709fcfd keyloop.test.owner=206539ad7c63 {"value":1,"version":"PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit"} volumes [ '64c219a73a830f86e37ffa1bd9c120ba8b99d6f1300a32d4e5b987f26563317b' ]
+official fixture linux/arm64 postgres sha256:31b7df755869f3d5b0a8a87e0f29ea85cac62a522f008681d304e311160d181f running default Ryuk a984ee676fa71581f59dcfd73677b79e59b1c07a1d4b655c3f06fa36e009c7d4 sha256:52785d2485ac7df684b8740e233427b5ed4d0ee39132f1bb54ddc54df767bf38 org.testcontainers.session-id=4d41da4dd9cf
+
+stdout | test/integration/preload-images.test.ts > T0-19 official PostgreSQL 16 executes SQL with default Ryuk and releases the owned fixture
+owned cleanup verified c728853cd65e6a301d89f1cd859c061c8c74608411e0408f737e4894a709fcfd and 1 attached volume(s) absent
+
+ ✓ test/integration/preload-images.test.ts (1 test) 2705ms
+   ✓ T0-19 official PostgreSQL 16 executes SQL with default Ryuk and releases the owned fixture 2705ms
+ ↓ test/integration/contention.test.ts (2 tests | 2 skipped)
+ ↓ test/integration/startup-budget.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/booking.test.ts (5 tests | 5 skipped)
+ ↓ test/integration/appointment-revisions.test.ts (2 tests | 2 skipped)
+ ↓ test/integration/rate-limit.test.ts (3 tests | 3 skipped)
+ ↓ test/integration/conflict-alternatives.test.ts (1 test | 1 skipped)
+ ↓ test/integration/booking-race.test.ts (2 tests | 2 skipped)
+ ↓ test/integration/outbox.test.ts (2 tests | 2 skipped)
+ ↓ test/integration/observability-sli.test.ts (1 test | 1 skipped)
+ ↓ test/integration/lifecycle-demo.test.ts (2 tests | 2 skipped)
+ ↓ test/integration/idempotency.test.ts (2 tests | 2 skipped)
+ ↓ test/integration/booking-maintenance.test.ts (1 test | 1 skipped)
+ ↓ test/integration/client-demo.test.ts (1 test | 1 skipped)
+ ↓ test/integration/idempotency-retention.test.ts (1 test | 1 skipped)
+ ↓ test/integration/submission-demo.test.ts (2 tests | 2 skipped)
+ ↓ test/integration/booking-allocation.test.ts (2 tests | 2 skipped)
+ ↓ test/integration/observability-isolation.test.ts (1 test | 1 skipped)
+ ↓ test/integration/booking-vehicle.test.ts (1 test | 1 skipped)
+ ↓ test/integration/vehicle-constraints.test.ts (10 tests | 10 skipped)
+
+ Test Files  1 passed | 39 skipped (40)
+      Tests  1 passed | 284 skipped (285)
+   Start at  17:09:26
+   Duration  13.75s (import 73%, tests 25%, transform 2%, worker 1%)
+
+     Import  95 modules were evaluated 123 times · 7.98s total, 73% of tracked time
+             ~1.82s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+---
+exit status: 0

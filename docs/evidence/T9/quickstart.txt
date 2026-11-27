@@ -1,0 +1,43 @@
+utc: 2026-11-26T10:09:24.386Z
+cwd: <repo>
+base: b2c5288ef0b498a8ab80f5856eee4d2cf9b28ad0
+head: b2c5288ef0b498a8ab80f5856eee4d2cf9b28ad0 (worktree dirty: 11 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node tools/delivery/submission.mjs --quickstart
+---
+npm warn deprecated prom-client@15.1.3: prom-client has been replaced by @prometheus-io/client
+
+added 443 packages in 5s
+
+> keyloop-service-scheduler@0.0.0 build
+> tsc -p tsconfig.build.json
+
+Network t7-4e53a5b9-d471-4a34-832c-9933575a309f_default  Creating
+Network t7-4e53a5b9-d471-4a34-832c-9933575a309f_default  Created
+Volume "t7-4e53a5b9-d471-4a34-832c-9933575a309f_db-data"  Creating
+Volume "t7-4e53a5b9-d471-4a34-832c-9933575a309f_db-data"  Created
+Container t7-4e53a5b9-d471-4a34-832c-9933575a309f-db-1  Creating
+Container t7-4e53a5b9-d471-4a34-832c-9933575a309f-db-1  Created
+Container t7-4e53a5b9-d471-4a34-832c-9933575a309f-db-1  Starting
+Container t7-4e53a5b9-d471-4a34-832c-9933575a309f-db-1  Started
+Container t7-4e53a5b9-d471-4a34-832c-9933575a309f-scheduler-1  Creating
+Container t7-4e53a5b9-d471-4a34-832c-9933575a309f-scheduler-1  Created
+Container t7-4e53a5b9-d471-4a34-832c-9933575a309f-scheduler-1  Starting
+Container t7-4e53a5b9-d471-4a34-832c-9933575a309f-scheduler-1  Started
+GET /dealerships/d1000000-0000-0000-0000-000000000001/availability -> 200
+POST /appointments -> 201
+POST /appointments -> 201
+POST /appointments -> 409
+GET /appointments -> 200
+GET /appointments/ff77789e-0f93-4eb5-94ed-133a76b92348 -> 200
+POST /appointments/ff77789e-0f93-4eb5-94ed-133a76b92348/reschedule -> 200
+POST /appointments/ff77789e-0f93-4eb5-94ed-133a76b92348/cancel -> 200
+GET /appointments -> 403
+GET /appointments/51600000-0000-0000-0000-000000000060 -> 404
+30 unauthenticated requests -> 401
+GET /appointments -> 429
+Owned cleanup { containers: 2, volumes: 1, networks: 1, skipped: 0, leftovers: 0 }
+---
+exit status: 0

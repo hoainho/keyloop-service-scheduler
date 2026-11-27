@@ -1,0 +1,190 @@
+utc: 2026-11-26T08:10:31.533Z
+cwd: <repo>
+base: 5edc91fdd0ddb5e892c13dd49f89a892b4ed457d
+head: 5edc91fdd0ddb5e892c13dd49f89a892b4ed457d (worktree dirty: 4 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm run test:unit -- test/unit/preload-images.test.ts -t host preload
+---
+
+> keyloop-service-scheduler@0.0.0 test:unit
+> vitest run test/unit test/unit/preload-images.test.ts -t host preload
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+ ❯ test/unit/preload-images.test.ts (19 tests | 6 failed | 13 skipped) 224ms
+   ❯ T0-19 offline preload (19)
+     ↓ builds and verifies postgres with original config ID and ordered rootfs
+     ↓ builds and verifies ryuk with original config ID and ordered rootfs
+     ↓ rejects corrupted index bytes before publishing
+     ↓ rejects corrupted manifest bytes before publishing
+     ↓ rejects corrupted config bytes before publishing
+     ↓ rejects corrupted layer bytes before publishing
+     ↓ refuses an index descriptor for the wrong platform
+     ↓ enforces the real project pins and fixed image selectors
+     ↓ rejects archive with missing layer
+     ↓ rejects archive with corrupt layer
+     ↓ rejects archive with corrupt config
+     ↓ rejects archive with unexpected tag
+     ↓ accepts the Docker manifest list used by Ryuk with OCI Linux children
+     × host preload wrong-pin checks both archives before load and verifies the daemon 41ms
+     × host preload altered-ryuk checks both archives before load and verifies the daemon 37ms
+     × host preload missing-blob checks both archives before load and verifies the daemon 35ms
+     × host preload tag-collision checks both archives before load and verifies the daemon 39ms
+     × host preload wrong-rootfs checks both archives before load and verifies the daemon 36ms
+     × host preload ok checks both archives before load and verifies the daemon 36ms
+ ↓ test/unit/compose-lifecycle.test.ts (4 tests | 4 skipped)
+ ↓ test/unit/mutation-controls.test.ts (16 tests | 16 skipped)
+ ↓ test/unit/readiness.test.ts (9 tests | 9 skipped)
+ ↓ test/unit/owned-resources.test.ts (6 tests | 6 skipped)
+ ↓ test/unit/setup-budget.test.ts (9 tests | 9 skipped)
+ ↓ test/unit/safe-path.test.ts (11 tests | 11 skipped)
+ ↓ test/unit/boundaries.test.ts (10 tests | 10 skipped)
+ ↓ test/unit/scanner-classification.test.ts (5 tests | 5 skipped)
+ ↓ test/unit/compose-teardown.test.ts (1 test | 1 skipped)
+ ↓ test/unit/capture.test.ts (5 tests | 5 skipped)
+ ↓ test/unit/health.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/eslint-scope.test.ts (5 tests | 5 skipped)
+ ↓ test/unit/exceptions.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/shutdown.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/gh-expr.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/images.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/config.test.ts (2 tests | 2 skipped)
+ ↓ test/unit/nonempty.test.ts (1 test | 1 skipped)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/unit/preload-images.test.ts > T0-19 offline preload > host preload wrong-pin checks both archives before load and verifies the daemon
+AssertionError: expected 'unsupported image\n' to contain 'index digest mismatch'
+
+- Expected
++ Received
+
+- index digest mismatch
++ unsupported image
++
+
+ ❯ test/unit/preload-images.test.ts:276:45
+    274|         },
+    275|       );
+    276|       expect(result.stdout + result.stderr).toContain(diagnostic);
+       |                                             ^
+    277|       expect(result.status).toBe(scenario === 'ok' ? 0 : 1);
+    278|       const log = join(dir, 'commands');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  test/unit/preload-images.test.ts > T0-19 offline preload > host preload altered-ryuk checks both archives before load and verifies the daemon
+AssertionError: expected 'unsupported image\n' to contain 'layer digest mismatch'
+
+- Expected
++ Received
+
+- layer digest mismatch
++ unsupported image
++
+
+ ❯ test/unit/preload-images.test.ts:276:45
+    274|         },
+    275|       );
+    276|       expect(result.stdout + result.stderr).toContain(diagnostic);
+       |                                             ^
+    277|       expect(result.status).toBe(scenario === 'ok' ? 0 : 1);
+    278|       const log = join(dir, 'commands');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  test/unit/preload-images.test.ts > T0-19 offline preload > host preload missing-blob checks both archives before load and verifies the daemon
+AssertionError: expected 'unsupported image\n' to contain 'download failed'
+
+- Expected
++ Received
+
+- download failed
++ unsupported image
++
+
+ ❯ test/unit/preload-images.test.ts:276:45
+    274|         },
+    275|       );
+    276|       expect(result.stdout + result.stderr).toContain(diagnostic);
+       |                                             ^
+    277|       expect(result.status).toBe(scenario === 'ok' ? 0 : 1);
+    278|       const log = join(dir, 'commands');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  test/unit/preload-images.test.ts > T0-19 offline preload > host preload tag-collision checks both archives before load and verifies the daemon
+AssertionError: expected 'unsupported image\n' to contain 'conflicting tag'
+
+- Expected
++ Received
+
+- conflicting tag
++ unsupported image
++
+
+ ❯ test/unit/preload-images.test.ts:276:45
+    274|         },
+    275|       );
+    276|       expect(result.stdout + result.stderr).toContain(diagnostic);
+       |                                             ^
+    277|       expect(result.status).toBe(scenario === 'ok' ? 0 : 1);
+    278|       const log = join(dir, 'commands');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  test/unit/preload-images.test.ts > T0-19 offline preload > host preload wrong-rootfs checks both archives before load and verifies the daemon
+AssertionError: expected 'unsupported image\n' to contain 'loaded identity mismatch'
+
+- Expected
++ Received
+
+- loaded identity mismatch
++ unsupported image
++
+
+ ❯ test/unit/preload-images.test.ts:276:45
+    274|         },
+    275|       );
+    276|       expect(result.stdout + result.stderr).toContain(diagnostic);
+       |                                             ^
+    277|       expect(result.status).toBe(scenario === 'ok' ? 0 : 1);
+    278|       const log = join(dir, 'commands');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  test/unit/preload-images.test.ts > T0-19 offline preload > host preload ok checks both archives before load and verifies the daemon
+AssertionError: expected 'unsupported image\n' to contain 'verified tag'
+
+- Expected
++ Received
+
+- verified tag
++ unsupported image
++
+
+ ❯ test/unit/preload-images.test.ts:276:45
+    274|         },
+    275|       );
+    276|       expect(result.stdout + result.stderr).toContain(diagnostic);
+       |                                             ^
+    277|       expect(result.status).toBe(scenario === 'ok' ? 0 : 1);
+    278|       const log = join(dir, 'commands');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed | 18 skipped (19)
+      Tests  6 failed | 112 skipped (118)
+   Start at  15:10:31
+   Duration  1.85s (import 48%, tests 31%, transform 17%, worker 4%)
+
+    Isolate  19 workers spawned · ~46ms startup each (spawn + environment, per file)
+             at least ~823ms faster with isolate: false — reuses workers across files instead of one per file
+
+---
+exit status: 1
