@@ -20,7 +20,7 @@ Record in a disposable checkout with the [pinned native macOS kit](../../../tool
 | Swagger | [Browser](../features/swagger.webm) | Fresh authenticated browser execution of GET /appointments with a 200 response and the cancelled row. [Capture script](../../../tools/media/capture-swagger.mjs) · [Receipt](record-swagger.txt) |
 | Observability | [Browser](../features/observability.webm) | [Pinned Playwright capture](../../../tools/media/capture-observability.mjs) · [Grafana, Jaeger and live metric assertions](record-observability.txt) |
 
-The five native recordings and observability browser recording were prepared against provisional T8 `b2c5288` using the submission playback scripts. The [owner script](../../video-script.md) is for the separate 5–10 minute submission walkthrough.
+The five native recordings and observability browser recording were prepared against provisional T8 `b2c5288` using the submission playback scripts.
 
 ## Additional proofs
 

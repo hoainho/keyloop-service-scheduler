@@ -97,6 +97,6 @@ A deliberate red test specifies behavior. A design correction changes a proposal
 
 ## Future work and reproduction
 
-Production identity federation, technician rota editing, a downstream publisher and a customer-facing UI are scope cuts. Validate publisher retries and deduplication before promising delivery. Measure the busiest dealership under production traffic before changing the lock policy. Use the [timed owner walkthrough](docs/video-script.md) to present the system.
+Production identity federation, technician rota editing, a downstream publisher and a customer-facing UI are scope cuts. Validate publisher retries and deduplication before promising delivery. Measure the busiest dealership under production traffic before changing the lock policy.
 
 For delivery reproduction, reviewers can skip diagram generation during the five-minute run. `npm run docs:check -- T1` checks the design and `npm run diagrams:render -- T1` regenerates diagrams. The [submission evidence](docs/evidence/T9/README.md) links the checked commands and recording provenance.

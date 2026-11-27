@@ -57,7 +57,7 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
     execFileSync('bash', ['-ec', quickstart(readme)], { stdio: 'inherit' });
   else {
     const errors = inspectReadme(process.cwd(), readme);
-    for (const file of ['docs/video-script.md', 'docs/evidence/T9/README.md'])
+    for (const file of ['docs/evidence/T9/README.md'])
       checkLinks(process.cwd(), file, readFileSync(file, 'utf8'), errors);
     quickstart(readme);
     for (const name of [
