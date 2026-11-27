@@ -1,0 +1,48 @@
+utc: 2026-11-26T10:15:11.615Z
+cwd: <repo>
+base: b2c5288ef0b498a8ab80f5856eee4d2cf9b28ad0
+head: e23cac1d740d67a9e8a8b6978b7082c29c504dba (worktree dirty: 1 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: bash scripts/replay-submission.sh swagger
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/client-demo.test.ts
+owned fixture a0193cf71a99a1f9b9742ec8832a3131f1d09204f4095beab3755930af1969af keyloop.test.owner 7772ce9cd957 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+stdout | test/integration/client-demo.test.ts > CLIENT exercises the curl walkthrough against a fresh listening application
+GET /dealerships/d1000000-0000-0000-0000-000000000001/availability -> 200
+POST /appointments -> 201
+POST /appointments -> 201
+POST /appointments -> 409
+GET /appointments -> 200
+GET /appointments/1fde29d7-2bb9-4562-8c18-89833a190d32 -> 200
+POST /appointments/1fde29d7-2bb9-4562-8c18-89833a190d32/reschedule -> 200
+POST /appointments/1fde29d7-2bb9-4562-8c18-89833a190d32/cancel -> 200
+GET /appointments -> 403
+GET /appointments/51600000-0000-0000-0000-000000000060 -> 404
+30 unauthenticated requests -> 401
+GET /appointments -> 429
+
+
+stdout | test/integration/client-demo.test.ts > CLIENT exercises the curl walkthrough against a fresh listening application
+Swagger executed authenticated GET /appointments, returned 200 and the cancelled row
+
+
+ ✓ test/integration/client-demo.test.ts (1 test) 12683ms
+   ✓ CLIENT exercises the curl walkthrough against a fresh listening application 11112ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  17:15:11
+   Duration  13.26s (tests 98%, import 2%)
+
+---
+exit status: 0

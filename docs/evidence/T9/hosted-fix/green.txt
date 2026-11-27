@@ -1,0 +1,106 @@
+utc: 2026-11-26T11:10:40.943Z
+cwd: <repo>
+base: 03c2fac2e492d8fc125a8fc3f3725a6ff2bf3892
+head: 03c2fac2e492d8fc125a8fc3f3725a6ff2bf3892 (worktree dirty: 8 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm run test:unit -- test/unit/preload-images.test.ts test/unit/submission.test.ts
+---
+
+> keyloop-service-scheduler@0.0.0 test:unit
+> vitest run test/unit test/unit/preload-images.test.ts test/unit/submission.test.ts
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/unit/preload-images.test.ts > T0-19 offline preload > host preload wrong-pin checks both archives before load and verifies the daemon
+wrong-pin exit 1 Docker loads 0 index digest mismatch
+
+stdout | test/unit/preload-images.test.ts > T0-19 offline preload > host preload altered-ryuk checks both archives before load and verifies the daemon
+altered-ryuk exit 1 Docker loads 0 layer digest mismatch
+
+stdout | test/unit/preload-images.test.ts > T0-19 offline preload > host preload missing-blob checks both archives before load and verifies the daemon
+missing-blob exit 1 Docker loads 0 download failed: library/postgres blobs/sha256:e1be9dc8d85a0cb66f242fc2a1358f4086290f5307e0d05229782ce0cd15d7bf
+
+stdout | test/unit/preload-images.test.ts > T0-19 offline preload > host preload tag-collision checks both archives before load and verifies the daemon
+tag-collision exit 1 Docker loads 0 conflicting tag testcontainers/ryuk:0.14.0 already points to sha256:1111111111111111111111111111111111111111111111111111111111111111
+
+stdout | test/unit/preload-images.test.ts > T0-19 offline preload > host preload wrong-rootfs checks both archives before load and verifies the daemon
+wrong-rootfs exit 1 Docker loads 1 loaded identity mismatch for postgres:16-alpine
+
+stdout | test/unit/preload-images.test.ts > T0-19 offline preload > host preload daemon-offline checks both archives before load and verifies the daemon
+daemon-offline exit 1 Docker loads 0 docker image inspect postgres:16-alpine failed: Cannot connect to the Docker daemon
+
+stdout | test/unit/preload-images.test.ts > T0-19 offline preload > host preload wrong-ref checks both archives before load and verifies the daemon
+wrong-ref exit 1 Docker loads 0 docker image inspect postgres:16-alpine failed: Error response from daemon: No such image: unrelated:tag
+
+stdout | test/unit/preload-images.test.ts > T0-19 offline preload > host preload ambiguous checks both archives before load and verifies the daemon
+ambiguous exit 1 Docker loads 0 docker image inspect postgres:16-alpine failed: request failed: No such image: postgres:16-alpine
+
+stdout | test/unit/preload-images.test.ts > T0-19 offline preload > host preload wrong-status checks both archives before load and verifies the daemon
+wrong-status exit 1 Docker loads 0 docker image inspect postgres:16-alpine failed: Error response from daemon: No such image: postgres:16-alpine
+
+ ✓ test/unit/preload-images.test.ts (24 tests) 11055ms
+   ✓ T0-19 offline preload (24)
+     ✓ host preload altered-ryuk checks both archives before load and verifies the daemon 737ms
+     ✓ host preload tag-collision checks both archives before load and verifies the daemon 1025ms
+     ✓ host preload wrong-rootfs checks both archives before load and verifies the daemon 973ms
+     ✓ host preload daemon-offline checks both archives before load and verifies the daemon 916ms
+     ✓ host preload wrong-ref checks both archives before load and verifies the daemon 917ms
+     ✓ host preload ambiguous checks both archives before load and verifies the daemon 924ms
+     ✓ host preload wrong-status checks both archives before load and verifies the daemon 962ms
+     ✓ host preload docker28 checks both archives before load and verifies the daemon 1253ms
+     ✓ host preload ok checks both archives before load and verifies the daemon 1191ms
+ ✓ test/unit/submission.test.ts (9 tests) 436ms
+   ✓ T9 rejects incorrect installer bytes before publishing either executable 338ms
+ ✓ test/unit/compose-lifecycle.test.ts (4 tests) 2867ms
+   ✓ Compose stop/start act on the verified service container by exact ID (4)
+     ✓ T0-OWN the successful path stops and starts the resolved service container ID, verified immediately before each 832ms
+     ✓ T0-OWN a mismatch service container fails closed: no stop or start is issued 684ms
+     ✓ T0-OWN a ambiguous service container fails closed: no stop or start is issued 679ms
+     ✓ T0-OWN a absent service container fails closed: no stop or start is issued 671ms
+ ✓ test/unit/compose-teardown.test.ts (1 test) 1794ms
+   ✓ Compose teardown is guarded per resource and never a blanket down (1)
+     ✓ T0-OWN failure cleanup removes only exact-ID resources whose inspected label matches, never runs compose down 1793ms
+ ✓ test/unit/capture.test.ts (5 tests) 801ms
+ ✓ test/unit/safe-path.test.ts (11 tests) 539ms
+   ✓ evidence and report writers stay inside their owned root (11)
+     ✓ T0-F3 the fixture generator only writes inside its own output directory 477ms
+ ✓ test/unit/eslint-scope.test.ts (5 tests) 289ms
+ ✓ test/unit/nonempty.test.ts (1 test) 347ms
+   ✓ empty selections are failures (1)
+     ✓ T0-10 a -t filter that matches nothing exits nonzero 346ms
+ ✓ test/unit/health.test.ts (3 tests) 143ms
+ ✓ test/unit/boundaries.test.ts (10 tests) 152ms
+ ✓ test/unit/calendar.test.ts (17 tests) 128ms
+ ✓ test/unit/mutation-controls.test.ts (16 tests) 85ms
+ ✓ test/unit/setup-budget.test.ts (9 tests) 40ms
+ ✓ test/unit/availability.test.ts (8 tests) 13ms
+ ✓ test/unit/observability-delivery.test.ts (1 test) 11ms
+ ✓ test/unit/readiness.test.ts (9 tests) 8ms
+ ✓ test/unit/domain-report.test.ts (4 tests) 6ms
+ ✓ test/unit/booking-request.test.ts (8 tests) 5ms
+ ✓ test/unit/shutdown.test.ts (3 tests) 4ms
+ ✓ test/unit/scanner-classification.test.ts (5 tests) 3ms
+ ✓ test/unit/owned-resources.test.ts (6 tests) 3ms
+ ✓ test/unit/booking-maintenance.test.ts (1 test) 3ms
+ ✓ test/unit/allocation.test.ts (7 tests) 3ms
+ ✓ test/unit/exceptions.test.ts (3 tests) 2ms
+ ✓ test/unit/load-fixture.test.ts (2 tests) 2ms
+ ✓ test/unit/config.test.ts (2 tests) 2ms
+ ✓ test/unit/gh-expr.test.ts (3 tests) 2ms
+ ✓ test/unit/images.test.ts (3 tests) 2ms
+ ✓ test/unit/booking-admission.test.ts (1 test) 2ms
+
+ Test Files  29 passed (29)
+      Tests  181 passed (181)
+   Start at  18:10:41
+   Duration  20.99s (tests 97%, import 2%)
+
+    Isolate  29 workers spawned · ~51ms startup each (spawn + environment, per file)
+             at least ~1.43s faster with isolate: false — reuses workers across files instead of one per file
+
+---
+exit status: 0

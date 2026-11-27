@@ -1,0 +1,12 @@
+utc: 2026-11-26T10:09:13.913Z
+cwd: <repo>
+base: b2c5288ef0b498a8ab80f5856eee4d2cf9b28ad0
+head: 05e650f7826d1d24913ad270de684274922c193a (worktree dirty: 21 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node tools/delivery/check-bootstrap.mjs preload-plan
+---
+check-bootstrap preload-plan: OK
+---
+exit status: 0

@@ -1,0 +1,58 @@
+utc: 2026-11-26T10:07:56.320Z
+cwd: <repo>
+base: b2c5288ef0b498a8ab80f5856eee4d2cf9b28ad0
+head: b2c5288ef0b498a8ab80f5856eee4d2cf9b28ad0 (worktree dirty: 11 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: bash scripts/replay-submission.sh race
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/booking-race.test.ts
+owned fixture 6b603944852be4c74c5282810186c751e9a1682aafec85e3e43a94134011fee8 keyloop.test.owner 9eeb7cf8b99f {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+stdout | test/integration/booking-race.test.ts > RACE-DEMO records ten live POST results on a fresh one-pair fixture
+native macOS VHS v0.12.1
+ttyd version 1.7.7-unknown
+Set Shell bash
+Set Width 1280
+Set Height 740
+Set FontSize 21
+Set TypingSpeed 35ms
+Set WaitTimeout 15s
+Hide 
+Type cd "$KEYLOOP_PROJECT_ROOT" && export PS1="$ " && clear
+Enter 1
+Sleep 500ms
+Show 
+Type # Ten vehicles request one service appointment at the same time.
+Enter 1
+Type node scripts/demo-booking-race.mjs
+Enter 1
+Wait Screen 409 slot_unavailable: 9
+Sleep 4s
+full decode passed: h264 1280x740, 7.400000 seconds, 48323 bytes, sha256 9b5f1cbfca7ecca00b075f3819eab533872d724ad8fdf0aa57bcd3ccd7218723
+ File: <repo>/docs/evidence/T4/race.tape
+Creating capture.mp4...
+Host your GIF on vhs.charm.sh: vhs publish <file>.gif
+
+
+stdout | test/integration/booking-race.test.ts > RACE-DEMO records ten live POST results on a fresh one-pair fixture
+Independent SQL counts { appointments: 1, events: 1, keys: 1 }
+
+ ✓ test/integration/booking-race.test.ts (2 tests | 1 skipped) 14468ms
+   ✓ RACE-DEMO records ten live POST results on a fresh one-pair fixture 12872ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 1 skipped (2)
+   Start at  17:07:56
+   Duration  14.88s (tests 98%, import 1%)
+
+---
+exit status: 0

@@ -1,0 +1,24 @@
+utc: 2026-11-26T08:17:01.585Z
+cwd: <repo>
+base: 5edc91fdd0ddb5e892c13dd49f89a892b4ed457d
+head: 5edc91fdd0ddb5e892c13dd49f89a892b4ed457d (worktree dirty: 24 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: bash -c set -euo pipefail
+for kind in running image reference; do
+  before=docs/evidence/T9/daemon-before.txt
+  after=docs/evidence/T9/daemon-after.txt
+  missing=$(comm -23 <(grep "^$kind " "$before" | sort) <(grep "^$kind " "$after" | sort))
+  [[ -z "$missing" ]] || { echo "$missing"; exit 1; }
+  echo "$kind: $(grep -c "^$kind " "$before") existing records preserved; $(grep -c "^$kind " "$after") after"
+done
+jq -e 'length == 2 and all(.[]; .after.tag.id == .expected and .after.digest.id == .expected and .after.tag.repoDigests == [.ref] and .after.digest.repoDigests == [.ref])' reports/preload/proof.json reports/preload-replay/proof.json
+---
+running: 4 existing records preserved; 6 after
+image: 16 existing records preserved; 16 after
+reference: 24 existing records preserved; 25 after
+true
+true
+---
+exit status: 0

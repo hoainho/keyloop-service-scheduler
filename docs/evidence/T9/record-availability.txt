@@ -1,0 +1,84 @@
+utc: 2026-11-26T10:07:14.720Z
+cwd: <repo>
+base: b2c5288ef0b498a8ab80f5856eee4d2cf9b28ad0
+head: b2c5288ef0b498a8ab80f5856eee4d2cf9b28ad0 (worktree dirty: 11 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: bash scripts/replay-submission.sh availability
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/availability.test.ts
+owned fixture 46c67bf71e2b33e290e06d03d5a245cf1684a214823035514a656f1a93ec9014 keyloop.test.owner a7827bdb4640 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+stdout | test/integration/availability.test.ts > AVAILABILITY-DEMO presents the actual open oil grid, occupied inspection technician and closed Saturday
+GET /dealerships/d1000000-0000-0000-0000-000000000001/availability
+serviceTypeId=51600000-0000-0000-0000-000000000060&date=2026-12-01
+HTTP 200
+Europe/London | 8 slots
+Earliest: 2026-12-01T09:00:00Z to 2026-12-01T10:00:00Z
+
+stdout | test/integration/availability.test.ts > AVAILABILITY-DEMO presents the actual open oil grid, occupied inspection technician and closed Saturday
+GET /dealerships/d1000000-0000-0000-0000-000000000001/availability
+serviceTypeId=51300000-0000-0000-0000-000000000030&date=2026-12-01
+HTTP 200
+Europe/London | 14 slots
+Earliest: 2026-12-01T10:00:00Z to 2026-12-01T10:30:00Z
+
+stdout | test/integration/availability.test.ts > AVAILABILITY-DEMO presents the actual open oil grid, occupied inspection technician and closed Saturday
+GET /dealerships/d1000000-0000-0000-0000-000000000001/availability
+serviceTypeId=51600000-0000-0000-0000-000000000060&date=2026-12-05
+HTTP 200
+Europe/London | 0 slots
+Closed day
+
+stdout | test/integration/availability.test.ts > AVAILABILITY-DEMO presents the actual open oil grid, occupied inspection technician and closed Saturday
+native macOS VHS v0.12.1
+ttyd version 1.7.7-unknown
+Set Shell bash
+Set Width 1280
+Set Height 740
+Set FontSize 21
+Set TypingSpeed 35ms
+Set WaitTimeout 15s
+Hide 
+Type cd "$KEYLOOP_PROJECT_ROOT" && export PS1="$ " && clear
+Enter 1
+Sleep 500ms
+Show 
+Type # Tuesday at Demo workshop: the inspection technician is booked 09:00-10:00.
+Enter 1
+Type node scripts/demo-availability.mjs oil
+Enter 1
+Wait Screen 2026-12-01T09:00:00Z to 2026-12-01T10:00:00Z
+Sleep 3s
+Type node scripts/demo-availability.mjs inspection
+Enter 1
+Wait Screen 2026-12-01T10:00:00Z to 2026-12-01T10:30:00Z
+Sleep 3s
+Type node scripts/demo-availability.mjs saturday
+Enter 1
+Wait Screen Closed day
+Sleep 3s
+full decode passed: h264 1280x740, 15.560000 seconds, 212552 bytes, sha256 34a54f8ab103ed660541941ddd75da7466a3dd6bec90a9899fc96a287e3e3c6b
+ File: <repo>/docs/evidence/T3/availability.tape
+Creating capture.mp4...
+Host your GIF on vhs.charm.sh: vhs publish <file>.gif
+
+
+ ✓ test/integration/availability.test.ts (14 tests | 13 skipped) 28993ms
+   ✓ AVAILABILITY-DEMO presents the actual open oil grid, occupied inspection technician and closed Saturday 27406ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 13 skipped (14)
+   Start at  17:07:14
+   Duration  29.40s (tests 99%, import 1%)
+
+---
+exit status: 0

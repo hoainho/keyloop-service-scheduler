@@ -1,0 +1,53 @@
+utc: 2026-11-26T08:11:26.493Z
+cwd: <repo>
+base: 5edc91fdd0ddb5e892c13dd49f89a892b4ed457d
+head: 5edc91fdd0ddb5e892c13dd49f89a892b4ed457d (worktree dirty: 9 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm run test:unit -- test/unit/preload-images.test.ts -t host preload
+---
+
+> keyloop-service-scheduler@0.0.0 test:unit
+> vitest run test/unit test/unit/preload-images.test.ts -t host preload
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+ ✓ test/unit/preload-images.test.ts (19 tests | 13 skipped) 4609ms
+   ✓ T0-19 offline preload (19)
+     ✓ host preload wrong-pin checks both archives before load and verifies the daemon 395ms
+     ✓ host preload altered-ryuk checks both archives before load and verifies the daemon 631ms
+     ✓ host preload tag-collision checks both archives before load and verifies the daemon 1276ms
+     ✓ host preload wrong-rootfs checks both archives before load and verifies the daemon 1046ms
+     ✓ host preload ok checks both archives before load and verifies the daemon 1059ms
+ ↓ test/unit/owned-resources.test.ts (6 tests | 6 skipped)
+ ↓ test/unit/images.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/boundaries.test.ts (10 tests | 10 skipped)
+ ↓ test/unit/capture.test.ts (5 tests | 5 skipped)
+ ↓ test/unit/compose-lifecycle.test.ts (4 tests | 4 skipped)
+ ↓ test/unit/compose-teardown.test.ts (1 test | 1 skipped)
+ ↓ test/unit/config.test.ts (2 tests | 2 skipped)
+ ↓ test/unit/eslint-scope.test.ts (5 tests | 5 skipped)
+ ↓ test/unit/exceptions.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/gh-expr.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/health.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/mutation-controls.test.ts (16 tests | 16 skipped)
+ ↓ test/unit/nonempty.test.ts (1 test | 1 skipped)
+ ↓ test/unit/readiness.test.ts (9 tests | 9 skipped)
+ ↓ test/unit/safe-path.test.ts (11 tests | 11 skipped)
+ ↓ test/unit/scanner-classification.test.ts (5 tests | 5 skipped)
+ ↓ test/unit/setup-budget.test.ts (9 tests | 9 skipped)
+ ↓ test/unit/shutdown.test.ts (3 tests | 3 skipped)
+
+ Test Files  1 passed | 18 skipped (19)
+      Tests  6 passed | 112 skipped (118)
+   Start at  15:11:26
+   Duration  6.36s (tests 90%, import 8%, transform 1%, worker 1%)
+
+    Isolate  19 workers spawned · ~52ms startup each (spawn + environment, per file)
+             at least ~936ms faster with isolate: false — reuses workers across files instead of one per file
+
+---
+exit status: 0

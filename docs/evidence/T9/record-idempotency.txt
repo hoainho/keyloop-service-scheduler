@@ -1,0 +1,50 @@
+utc: 2026-11-26T10:08:11.505Z
+cwd: <repo>
+base: b2c5288ef0b498a8ab80f5856eee4d2cf9b28ad0
+head: b2c5288ef0b498a8ab80f5856eee4d2cf9b28ad0 (worktree dirty: 11 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: bash scripts/replay-submission.sh idempotency
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/submission-demo.test.ts
+owned fixture b84048a3dfe5a4ddeb99b38735abe8d5998c4d59a89890d9f985422d9beaff12 keyloop.test.owner 49dcef2426cb {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+stdout | test/integration/submission-demo.test.ts > T9-DEMO records the authenticated idempotency transaction
+native macOS VHS v0.12.1
+ttyd version 1.7.7-unknown
+Set Shell bash
+Set Width 1440
+Set Height 780
+Set FontSize 20
+Set TypingSpeed 25ms
+Set WaitTimeout 20s
+Hide 
+Type cd "$KEYLOOP_PROJECT_ROOT" && export PS1="$ " && clear
+Enter 1
+Sleep 500ms
+Show 
+Type node scripts/demo-lifecycle.mjs idempotency
+Enter 1
+Wait Screen Same key, same receipt
+Sleep 4s
+full decode passed: h264 1440x780, 4.880000 seconds, 40384 bytes, sha256 d7823992db485d21fef261b119a48d8517c4407d663e821f6cbd1a03917dd114
+
+
+ ✓ test/integration/submission-demo.test.ts (2 tests | 1 skipped) 11984ms
+   ✓ T9-DEMO records the authenticated idempotency transaction 10368ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 1 skipped (2)
+   Start at  17:08:11
+   Duration  12.46s (tests 98%, import 2%)
+
+---
+exit status: 0

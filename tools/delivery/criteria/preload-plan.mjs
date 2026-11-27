@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { text } from './util.mjs';
 
-const FORBIDDEN_FILES = [
+const HELPER_PATHS = [
   'scripts/preload-images.sh',
   'scripts/images',
   'tools/images.lock.json',
@@ -34,9 +34,26 @@ export function validate(root) {
     if (!/Ryuk/i.test(doc) || !/hosted/i.test(doc))
       errors.push('handoff must keep hosted default-Ryuk proof mandatory in T0');
   }
-  for (const path of FORBIDDEN_FILES) {
-    if (existsSync(join(root, path)))
-      errors.push(`${path} must not exist in T0 (helper deferred, no prototype)`);
+  const integrated = existsSync(join(root, 'docs/evidence/T9/real-preload-handoff.md'));
+  for (const path of HELPER_PATHS) {
+    const present = existsSync(join(root, path));
+    if (integrated && !present) errors.push('T9 preload implementation missing ' + path);
+    if (!integrated && present)
+      errors.push(path + ' must not exist in T0 (helper deferred, no prototype)');
+  }
+  if (integrated) {
+    const prior = text(root, 'docs/evidence/T0/T0-19-green.txt', errors);
+    if (!prior?.includes('check-bootstrap preload-plan: OK') || !prior.includes('exit status: 0')) {
+      errors.push('missing historical T0 deferral proof');
+    }
+    const ci = text(root, '.github/workflows/ci.yml', errors) ?? '';
+    if (
+      !ci.includes(
+        'bash scripts/preload-images.sh --platform linux/amd64 --output reports/preload',
+      ) ||
+      !ci.includes('test/integration/preload-images.test.ts -t T0-19')
+    )
+      errors.push('missing hosted T9 acquisition or default startup proof');
   }
   return errors;
 }
@@ -67,6 +84,12 @@ export const fixtures = {
         .split('\n')
         .filter((line) => !line.includes('npm run test:integration'))
         .join('\n');
+    },
+  },
+  'integrated-helper-missing': {
+    expect: /T9 preload implementation missing/,
+    mutate(files) {
+      files['docs/evidence/T9/real-preload-handoff.md'] = 'integrated';
     },
   },
   'prototype-present': {

@@ -7,10 +7,17 @@ const [trace, dashboard, metrics] = process.argv.slice(2, 5).map((raw) => {
   return url;
 });
 const grafanaOnly = process.argv.includes('--grafana-only');
+const video = process.argv.includes('--video');
 const browser = await chromium.launch();
 try {
   assert.equal(browser.version(), '141.0.7390.37');
-  const page = await browser.newPage({ viewport: { width: 1440, height: 960 } });
+  const context = await browser.newContext({
+    viewport: { width: 1440, height: 960 },
+    ...(video
+      ? { recordVideo: { dir: 'reports/t9-browser', size: { width: 1440, height: 960 } } }
+      : {}),
+  });
+  const page = await context.newPage();
   const origins = new Set([trace.origin, dashboard.origin, metrics.origin]);
   await page.route('**/*', (route) =>
     origins.has(new URL(route.request().url()).origin) ? route.continue() : route.abort(),
@@ -18,7 +25,8 @@ try {
   await page.goto(trace.href);
   await page.getByText('booking.create', { exact: false }).first().waitFor();
   await page.getByText('outbox.enqueue', { exact: false }).first().waitFor();
-  if (!grafanaOnly) await page.screenshot({ path: 'docs/evidence/T7/jaeger.png' });
+  if (!video && !grafanaOnly) await page.screenshot({ path: 'docs/evidence/T7/jaeger.png' });
+  if (video) await page.waitForTimeout(3500);
   const pendingEvents = page.waitForResponse(async (response) => {
     if (!response.url().includes('/api/ds/query') || !response.ok()) return false;
     try {
@@ -41,14 +49,22 @@ try {
   await fraction.waitFor();
   console.log('Grafana booking conflict rate:', await fraction.innerText());
   await pendingEvents;
-  await page.screenshot({ path: 'docs/evidence/T7/conflict-rate/grafana.png' });
+  if (video) await page.waitForTimeout(4500);
+  else await page.screenshot({ path: 'docs/evidence/T7/conflict-rate/grafana.png' });
   await page.goto(metrics.href);
   const text = await page.locator('body').innerText();
   assert.ok(text.includes('keyloop_outbox_pending 3'));
   assert.ok(text.includes('keyloop_booking_conflicts_total 1'));
   await page.evaluate(() => globalThis.find('keyloop_bookings_created_total'));
   assert.ok(text.split('\n').includes('keyloop_booking_requests_total 3'));
-  if (!grafanaOnly) await page.screenshot({ path: 'docs/evidence/T7/metrics.png' });
+  if (!video && !grafanaOnly) await page.screenshot({ path: 'docs/evidence/T7/metrics.png' });
+  if (video) {
+    await page.waitForTimeout(2500);
+    const recording = page.video();
+    await context.close();
+    await recording.saveAs('docs/evidence/features/observability.webm');
+    await recording.delete();
+  }
   console.log(
     'Verified linked booking and enqueue spans, provisioned dashboard results, and live management counters with Chromium ' +
       browser.version(),

@@ -184,6 +184,11 @@ function validate(files) {
 }
 
 const args = process.argv.slice(2);
+if (args.length === 1 && args[0] === 'T9') {
+  const { execFileSync } = await import('node:child_process');
+  execFileSync(process.execPath, ['tools/delivery/submission.mjs'], { stdio: 'inherit' });
+  process.exit(0);
+}
 const [first, second, third] = args;
 const task = first === '--self-test' ? second : first;
 const FIXTURES = new Map(

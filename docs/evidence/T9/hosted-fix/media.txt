@@ -1,0 +1,221 @@
+utc: 2026-11-26T11:11:19.446Z
+cwd: <repo>
+base: 03c2fac2e492d8fc125a8fc3f3725a6ff2bf3892
+head: 03c2fac2e492d8fc125a8fc3f3725a6ff2bf3892 (worktree dirty: 8 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: bash -ec npm run test:unit -- -t "T9 refuses an overlong decoded video" --reporter verbose && npm run evidence:check
+---
+
+> keyloop-service-scheduler@0.0.0 test:unit
+> vitest run test/unit -t T9 refuses an overlong decoded video --reporter verbose
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+ ↓ test/unit/preload-images.test.ts > T0-19 offline preload > builds and verifies postgres with original config ID and ordered rootfs
+ ↓ test/unit/preload-images.test.ts > T0-19 offline preload > builds and verifies ryuk with original config ID and ordered rootfs
+ ↓ test/unit/preload-images.test.ts > T0-19 offline preload > rejects corrupted index bytes before publishing
+ ↓ test/unit/preload-images.test.ts > T0-19 offline preload > rejects corrupted manifest bytes before publishing
+ ↓ test/unit/preload-images.test.ts > T0-19 offline preload > rejects corrupted config bytes before publishing
+ ↓ test/unit/preload-images.test.ts > T0-19 offline preload > rejects corrupted layer bytes before publishing
+ ↓ test/unit/preload-images.test.ts > T0-19 offline preload > refuses an index descriptor for the wrong platform
+ ↓ test/unit/preload-images.test.ts > T0-19 offline preload > enforces the real project pins and fixed image selectors
+ ↓ test/unit/preload-images.test.ts > T0-19 offline preload > rejects archive with missing layer
+ ↓ test/unit/preload-images.test.ts > T0-19 offline preload > rejects archive with corrupt layer
+ ↓ test/unit/preload-images.test.ts > T0-19 offline preload > rejects archive with corrupt config
+ ↓ test/unit/preload-images.test.ts > T0-19 offline preload > rejects archive with unexpected tag
+ ↓ test/unit/preload-images.test.ts > T0-19 offline preload > accepts the Docker manifest list used by Ryuk with OCI Linux children
+ ↓ test/unit/preload-images.test.ts > T0-19 offline preload > host preload wrong-pin checks both archives before load and verifies the daemon
+ ↓ test/unit/preload-images.test.ts > T0-19 offline preload > host preload altered-ryuk checks both archives before load and verifies the daemon
+ ↓ test/unit/preload-images.test.ts > T0-19 offline preload > host preload missing-blob checks both archives before load and verifies the daemon
+ ↓ test/unit/preload-images.test.ts > T0-19 offline preload > host preload tag-collision checks both archives before load and verifies the daemon
+ ↓ test/unit/preload-images.test.ts > T0-19 offline preload > host preload wrong-rootfs checks both archives before load and verifies the daemon
+ ↓ test/unit/preload-images.test.ts > T0-19 offline preload > host preload daemon-offline checks both archives before load and verifies the daemon
+ ↓ test/unit/preload-images.test.ts > T0-19 offline preload > host preload wrong-ref checks both archives before load and verifies the daemon
+ ↓ test/unit/preload-images.test.ts > T0-19 offline preload > host preload ambiguous checks both archives before load and verifies the daemon
+ ↓ test/unit/preload-images.test.ts > T0-19 offline preload > host preload wrong-status checks both archives before load and verifies the daemon
+ ↓ test/unit/preload-images.test.ts > T0-19 offline preload > host preload docker28 checks both archives before load and verifies the daemon
+ ↓ test/unit/preload-images.test.ts > T0-19 offline preload > host preload ok checks both archives before load and verifies the daemon
+ ↓ test/unit/compose-lifecycle.test.ts > Compose stop/start act on the verified service container by exact ID > T0-OWN the successful path stops and starts the resolved service container ID, verified immediately before each
+ ↓ test/unit/compose-lifecycle.test.ts > Compose stop/start act on the verified service container by exact ID > T0-OWN a mismatch service container fails closed: no stop or start is issued
+ ↓ test/unit/compose-lifecycle.test.ts > Compose stop/start act on the verified service container by exact ID > T0-OWN a ambiguous service container fails closed: no stop or start is issued
+ ↓ test/unit/compose-lifecycle.test.ts > Compose stop/start act on the verified service container by exact ID > T0-OWN a absent service container fails closed: no stop or start is issued
+ ↓ test/unit/compose-teardown.test.ts > Compose teardown is guarded per resource and never a blanket down > T0-OWN failure cleanup removes only exact-ID resources whose inspected label matches, never runs compose down
+ ↓ test/unit/capture.test.ts > capture wrapper > T0-10 preserves the real child exit status and stderr
+ ↓ test/unit/capture.test.ts > capture wrapper > T0-10 header has timestamp, cwd, SHAs, versions, full command and no secrets
+ ↓ test/unit/capture.test.ts > capture wrapper > T0-10 redacts temp-directory host paths
+ ↓ test/unit/capture.test.ts > capture wrapper > T0-10 prints the alternate-image evidence header when that mode is selected
+ ↓ test/unit/capture.test.ts > capture wrapper > T0-10 rejects invocations without a command
+ ↓ test/unit/safe-path.test.ts > evidence and report writers stay inside their owned root > T0-F3 accepts a valid path inside the root, existing or not
+ ↓ test/unit/safe-path.test.ts > evidence and report writers stay inside their owned root > T0-F3 rejects ../ escapes, absolute outside paths and prefix look-alikes
+ ↓ test/unit/safe-path.test.ts > evidence and report writers stay inside their owned root > T0-F3 rejects writes that would escape through an existing parent symlink
+ ↓ test/unit/safe-path.test.ts > evidence and report writers stay inside their owned root > T0-F3 fails closed on a dangling terminal symlink, even one pointing outside
+ ↓ test/unit/safe-path.test.ts > evidence and report writers stay inside their owned root > T0-F3 fails closed on a dangling parent symlink and on an unresolvable symlink loop
+ ↓ test/unit/safe-path.test.ts > evidence and report writers stay inside their owned root > T0-F3 the capture writer refuses a dangling symlink output without writing through it
+ ↓ test/unit/safe-path.test.ts > evidence and report writers stay inside their owned root > T0-F3 resolves a symlinked root alias and accepts any one of several roots
+ ↓ test/unit/safe-path.test.ts > evidence and report writers stay inside their owned root > T0-F3 the default root is the repository: reports/ is accepted, the parent is not
+ ↓ test/unit/safe-path.test.ts > evidence and report writers stay inside their owned root > T0-F3 the capture writer refuses an output path outside the repository
+ ↓ test/unit/safe-path.test.ts > evidence and report writers stay inside their owned root > T0-F3 the scanner report writer refuses a path outside the repository
+ ↓ test/unit/safe-path.test.ts > evidence and report writers stay inside their owned root > T0-F3 the fixture generator only writes inside its own output directory
+ ↓ test/unit/submission.test.ts > T9 rejects broken file
+ ↓ test/unit/submission.test.ts > T9 rejects broken anchor
+ ↓ test/unit/submission.test.ts > T9 rejects missing narrative
+ ↓ test/unit/submission.test.ts > T9 rejects missing counters
+ ↓ test/unit/submission.test.ts > T9 reads the executable marked block and refuses substituted commands
+ ↓ test/unit/submission.test.ts > T9 refuses an oversize file before decode
+ ✓ test/unit/submission.test.ts > T9 refuses an overlong decoded video 263ms
+ ↓ test/unit/submission.test.ts > T9 static and submission jobs require the same pinned tool installer
+ ↓ test/unit/submission.test.ts > T9 rejects incorrect installer bytes before publishing either executable
+ ↓ test/unit/nonempty.test.ts > empty selections are failures > T0-10 a -t filter that matches nothing exits nonzero
+ ↓ test/unit/eslint-scope.test.ts > filesystem rule scope (Nho #42 2026-11-25) > T0-F3 lint (eslint.config.mjs): src/** negative control - the rule still fires, without exception
+ ↓ test/unit/eslint-scope.test.ts > filesystem rule scope (Nho #42 2026-11-25) > T0-F3 lint (eslint.config.mjs): only test/** and tools/delivery/** are exempt, no scripts/** blanket
+ ↓ test/unit/eslint-scope.test.ts > filesystem rule scope (Nho #42 2026-11-25) > T0-F3 security gate: src/** negative control - the rule still fires, without exception
+ ↓ test/unit/eslint-scope.test.ts > filesystem rule scope (Nho #42 2026-11-25) > T0-F3 security gate: only test/** and tools/delivery/** are exempt, no scripts/** blanket
+ ↓ test/unit/eslint-scope.test.ts > filesystem rule scope (Nho #42 2026-11-25) > T0-F3 the approved globs are listed in the manifest at tools/security/eslint-rules.json
+ ↓ test/unit/boundaries.test.ts > domain must stay independent of process and environment > T0-11 rejects direct process.env (positive control)
+ ↓ test/unit/boundaries.test.ts > domain must stay independent of process and environment > T0-11 rejects globalThis.process.env
+ ↓ test/unit/boundaries.test.ts > domain must stay independent of process and environment > T0-11 rejects computed process['env']
+ ↓ test/unit/boundaries.test.ts > domain must stay independent of process and environment > T0-11 rejects destructured process
+ ↓ test/unit/boundaries.test.ts > domain must stay independent of process and environment > T0-11 keeps accepting healthy lookalikes and the valid layout
+ ↓ test/unit/boundaries.test.ts > domain must stay independent of process and environment > T0-F2 accepts a lexically bound name process: parameter, local, catch, destructured
+ ↓ test/unit/boundaries.test.ts > domain must stay independent of process and environment > T0-F2 still rejects ambient use beside a shadowing function and all ambient bypasses
+ ↓ test/unit/boundaries.test.ts > domain must stay independent of process and environment > T0-F2b treats TypeScript ambient declarations as nonbinding at runtime
+ ↓ test/unit/boundaries.test.ts > domain must stay independent of process and environment > T0-F2b still accepts true runtime bindings beside an ambient declaration of another name
+ ↓ test/unit/boundaries.test.ts > domain must stay independent of process and environment > T0-11 registers every bypass as a named self-test control
+ ↓ test/unit/health.test.ts > app factory and liveness > T0-02 factory builds isolated instances without sockets or DB access
+ ↓ test/unit/health.test.ts > app factory and liveness > T0-03 liveness is exactly 200 {"status":"ok"} and never touches the DB probe
+ ↓ test/unit/health.test.ts > app factory and liveness > T0-03 liveness stays 200 while a hung probe is never consulted
+ ↓ test/unit/calendar.test.ts > Europe/London 2024-03-31 independently resolves both day starts and the 1440 closing
+ ↓ test/unit/calendar.test.ts > Europe/London 2024-10-27 independently resolves both day starts and the 1440 closing
+ ↓ test/unit/calendar.test.ts > Australia/Lord_Howe 2024-10-06 independently resolves both day starts and the 1440 closing
+ ↓ test/unit/calendar.test.ts > Australia/Lord_Howe 2024-04-07 independently resolves both day starts and the 1440 closing
+ ↓ test/unit/calendar.test.ts > Europe/London 2024-03-31 rejects either boundary anywhere inside the gap or fold
+ ↓ test/unit/calendar.test.ts > Europe/London 2024-10-27 rejects either boundary anywhere inside the gap or fold
+ ↓ test/unit/calendar.test.ts > Australia/Lord_Howe 2024-10-06 rejects either boundary anywhere inside the gap or fold
+ ↓ test/unit/calendar.test.ts > Australia/Lord_Howe 2024-04-07 rejects either boundary anywhere inside the gap or fold
+ ↓ test/unit/calendar.test.ts > requires a real ISO local date and a named IANA zone even on closed days
+ ↓ test/unit/calendar.test.ts > validates the entire catalog week, including days outside the request
+ ↓ test/unit/calendar.test.ts > selects by the local weekday and retains adjacent intervals across a year boundary
+ ↓ test/unit/calendar.test.ts > separates the first instant of a civil day from a configured midnight boundary
+ ↓ test/unit/calendar.test.ts > serializes UTC without losing nanoseconds or collapsing repeated local times
+ ↓ test/unit/calendar.test.ts > checks valid local boundaries on both sides of each transition against explicit UTC offsets
+ ↓ test/unit/calendar.test.ts > matches an independent feasible-grid oracle over transition days and resource calendars
+ ↓ test/unit/calendar.test.ts > keeps the opening anchor when busy bays and qualified technicians touch both ends of a slot
+ ↓ test/unit/calendar.test.ts > reads each of the seven lower-case ISO weekday keys
+ ↓ test/unit/mutation-controls.test.ts > configuration messages and boundaries > T0-MUT ConfigError carries its own name
+ ↓ test/unit/mutation-controls.test.ts > configuration messages and boundaries > T0-MUT a missing and an empty DATABASE_URL both report "required", not a parse error
+ ↓ test/unit/mutation-controls.test.ts > configuration messages and boundaries > T0-MUT an unparseable URL and a wrong scheme report distinct exact messages
+ ↓ test/unit/mutation-controls.test.ts > configuration messages and boundaries > T0-MUT the port boundary is exactly 65535 and rejections use the exact message
+ ↓ test/unit/mutation-controls.test.ts > configuration messages and boundaries > T0-MUT the log-level message lists every allowed level and each level is accepted
+ ↓ test/unit/mutation-controls.test.ts > configuration messages and boundaries > T0-MUT an empty HOST is rejected with its own message; an explicit host is kept
+ ↓ test/unit/mutation-controls.test.ts > /readyz and logger wiring > T0-MUT /readyz answers 200 ready when the probe says ready, consulting it once
+ ↓ test/unit/mutation-controls.test.ts > /readyz and logger wiring > T0-MUT /readyz answers 503 not_ready when the probe says false or throws
+ ↓ test/unit/mutation-controls.test.ts > /readyz and logger wiring > T0-MUT no log level or "silent" disables the logger; any other level enables it at that level
+ ↓ test/unit/mutation-controls.test.ts > shutdown naming at the deadline > T0-MUT a hung step without a name reports no failed name rather than inventing one
+ ↓ test/unit/mutation-controls.test.ts > pool factories > T0-MUT the application pool is lazy, max 10, with a default and an overridable name
+ ↓ test/unit/mutation-controls.test.ts > pool factories > T0-MUT the readiness pool is max 1 with 500 ms driver and server limits
+ ↓ test/unit/mutation-controls.test.ts > pool factories > T0-MUT idle-client errors are sanitized to {pool, code} per pool and never throw
+ ↓ test/unit/mutation-controls.test.ts > readiness probe failure paths that settle without waiting for the deadline > T0-MUT a synchronous pool.connect throw settles false immediately and clears its timer
+ ↓ test/unit/mutation-controls.test.ts > readiness probe failure paths that settle without waiting for the deadline > T0-MUT a rejected acquisition settles false immediately, not at the deadline
+ ↓ test/unit/mutation-controls.test.ts > readiness probe failure paths that settle without waiting for the deadline > T0-MUT a probe that failed does not leak into the next one (a fresh probe starts)
+ ↓ test/unit/setup-budget.test.ts > one 60-second startup-and-readiness setup budget > T0-SETUP budget is 60 s in total and only ever shrinks
+ ↓ test/unit/setup-budget.test.ts > one 60-second startup-and-readiness setup budget > T0-SETUP the environment can lower the budget but never raise it above 60 s
+ ↓ test/unit/setup-budget.test.ts > one 60-second startup-and-readiness setup budget > T0-SETUP startup that consumes budget leaves only the remainder for SQL and commands
+ ↓ test/unit/setup-budget.test.ts > one 60-second startup-and-readiness setup budget > T0-SETUP command timeouts honour their own cap but never exceed the remainder or reach zero
+ ↓ test/unit/setup-budget.test.ts > one 60-second startup-and-readiness setup budget > T0-SETUP a startup that uses the whole budget never reaches SQL, logs sanitized and cleans up
+ ↓ test/unit/setup-budget.test.ts > one 60-second startup-and-readiness setup budget > T0-SETUP a failing readiness wait logs safely, cleans up and keeps the cause
+ ↓ test/unit/setup-budget.test.ts > one 60-second startup-and-readiness setup budget > T0-SETUP a diagnostics or cleanup failure never masks the setup error
+ ↓ test/unit/setup-budget.test.ts > setup deadline on a startup that never settles > T0-SETUP rejects at the budget and cleans a handle that arrives late
+ ↓ test/unit/setup-budget.test.ts > startup log sanitizing > T0-SETUP redacts credentials and secrets, keeps the tail and caps the size
+ ↓ test/unit/availability.test.ts > terminates after exhausting a finite opening
+ ↓ test/unit/availability.test.ts > sorts and deduplicates opening intervals and anchors the grid separately at each opening
+ ↓ test/unit/availability.test.ts > rejects distinct overlapping, empty and reversed openings
+ ↓ test/unit/availability.test.ts > rejects non-positive or non-whole service durations even on a closed day
+ ↓ test/unit/availability.test.ts > uses elapsed minutes, includes now and exact closing, excludes a start one instant in the past
+ ↓ test/unit/availability.test.ts > cannot splice partially free resources or bridge a break to finish the service
+ ↓ test/unit/availability.test.ts > applies known vehicle occupancy to alternatives while resource-only availability includes those slots
+ ↓ test/unit/availability.test.ts > matches an exhaustive minute-grid oracle and invariants (seed 0x7a310c)
+ ↓ test/unit/observability-delivery.test.ts > T7-DELIVERY runs alert and dashboard validation in full verify and hosted CI
+ ↓ test/unit/readiness.test.ts > readiness probe deadline and cleanup > T0-06 enforces an exact 500 ms deadline when acquisition never completes
+ ↓ test/unit/readiness.test.ts > readiness probe deadline and cleanup > T0-06 acquisition and query share one 500 ms budget and the client is destroyed
+ ↓ test/unit/readiness.test.ts > readiness probe deadline and cleanup > T0-06 a late acquisition after the deadline is destroyed exactly once and never queried
+ ↓ test/unit/readiness.test.ts > readiness probe deadline and cleanup > T0-06 a late rejected acquisition produces no unhandled rejection
+ ↓ test/unit/readiness.test.ts > readiness probe deadline and cleanup > T0-06 a healthy probe releases the client back to the pool without destroying it
+ ↓ test/unit/readiness.test.ts > readiness probe deadline and cleanup > T0-06 a failed query is not ready and destroys the client
+ ↓ test/unit/readiness.test.ts > readiness probe deadline and cleanup > T0-06 repeated timeouts never exhaust the pool: every acquired client is destroyed once
+ ↓ test/unit/readiness.test.ts > readiness single-flight > T0-06 concurrent probes share one query; a completed result is not cached
+ ↓ test/unit/readiness.test.ts > readiness single-flight > T0-06 a failing first caller settles every waiter and the next request recovers
+ ↓ test/unit/domain-report.test.ts > DOMAIN refuses a missing domain file even when all reported mutants died
+ ↓ test/unit/domain-report.test.ts > DOMAIN refuses a run with a timed-out mutant
+ ↓ test/unit/domain-report.test.ts > DOMAIN refuses empty mutation results even with matching source text
+ ↓ test/unit/domain-report.test.ts > DOMAIN rejects a truncated HTML artifact containing the report name
+ ↓ test/unit/booking-request.test.ts > typed booking preparation > UUID canonicalizes every ID
+ ↓ test/unit/booking-request.test.ts > typed booking preparation > UUID rejects malformed UUID text in each position
+ ↓ test/unit/booking-request.test.ts > typed booking preparation > INSTANT normalizes equivalent instants across UTC day boundaries
+ ↓ test/unit/booking-request.test.ts > typed booking preparation > INSTANT rejects invalid dates, implicit zones and sub-minute instants
+ ↓ test/unit/booking-request.test.ts > typed booking preparation > KEY accepts and preserves 1–128 printable ASCII characters only
+ ↓ test/unit/booking-request.test.ts > typed booking preparation > HASH has a stable operation-specific SHA-256 vector after reordering and normalization
+ ↓ test/unit/booking-request.test.ts > typed booking preparation > HASH changes when any validated field changes, including swapped UUID roles
+ ↓ test/unit/booking-request.test.ts > typed booking preparation > SCOPE separates subject, tenant, operation and key from payload identity
+ ↓ test/unit/shutdown.test.ts > bounded shutdown > T0-07 runs steps in order and reports ok
+ ↓ test/unit/shutdown.test.ts > bounded shutdown > T0-07 a step that never settles fails visibly at exactly 5 s instead of hanging
+ ↓ test/unit/shutdown.test.ts > bounded shutdown > T0-07 a failing step does not skip later steps and repeated calls share one run
+ ↓ test/unit/scanner-classification.test.ts > scanner wrappers separate findings from infrastructure failures > T0-15 npm audit: a real high advisory is a finding with its ID
+ ↓ test/unit/scanner-classification.test.ts > scanner wrappers separate findings from infrastructure failures > T0-15 npm audit: .error, exit 1 without an advisory, odd statuses and bad JSON are infrastructure
+ ↓ test/unit/scanner-classification.test.ts > scanner wrappers separate findings from infrastructure failures > T0-16 OSV: vulnerability tuples are extracted; malformed reports are infrastructure
+ ↓ test/unit/scanner-classification.test.ts > scanner wrappers separate findings from infrastructure failures > T0-14 Semgrep: SARIF results map to rule IDs; empty SARIF is not a result
+ ↓ test/unit/scanner-classification.test.ts > scanner wrappers separate findings from infrastructure failures > T0-17 ESLint: only security rule findings count; parse errors and inconsistent exits are infrastructure
+ ↓ test/unit/owned-resources.test.ts > guarded cleanup removes only exact-ID resources carrying this run label > T0-OWN removes a container only when its label equals this run value
+ ↓ test/unit/owned-resources.test.ts > guarded cleanup removes only exact-ID resources carrying this run label > T0-OWN never removes by name or pattern, on a missing label value or on an inspect failure
+ ↓ test/unit/owned-resources.test.ts > guarded cleanup removes only exact-ID resources carrying this run label > T0-OWN volumes and networks are guarded the same way
+ ↓ test/unit/owned-resources.test.ts > guarded cleanup removes only exact-ID resources carrying this run label > T0-OWN a sweep lists by the exact label, removes containers then volumes then networks, reports leftovers
+ ↓ test/unit/owned-resources.test.ts > guarded cleanup removes only exact-ID resources carrying this run label > T0-OWN an empty run value lists and sweeps nothing
+ ↓ test/unit/owned-resources.test.ts > guarded cleanup removes only exact-ID resources carrying this run label > T0-OWN verifiedOwned returns only listed IDs whose own inspected label equals this run value
+ ↓ test/unit/booking-maintenance.test.ts > runs on startup and hourly, skips overlapping jobs and drains on close
+ ↓ test/unit/allocation.test.ts > allocation within one dealership snapshot > SCARCE-SKILL-ORDER oil first = true
+ ↓ test/unit/allocation.test.ts > allocation within one dealership snapshot > SCARCE-SKILL-ORDER oil first = false
+ ↓ test/unit/allocation.test.ts > allocation within one dealership snapshot > EQUAL-SKILL-TIE counts distinct skills then compares UUIDs regardless of row order
+ ↓ test/unit/allocation.test.ts > allocation within one dealership snapshot > documents the equal-skill limit: the first oil booking can exhaust inspection capacity
+ ↓ test/unit/allocation.test.ts > allocation within one dealership snapshot > requires one qualified technician and one bay free for the entire half-open interval
+ ↓ test/unit/allocation.test.ts > allocation within one dealership snapshot > rejects an empty or reversed requested interval
+ ↓ test/unit/allocation.test.ts > SCARCE-SKILL-CATALOG replaces a free generalist seen before a free specialist
+ ↓ test/unit/load-fixture.test.ts > LOCAL rejects implicit fixtures, target overrides and unknown switches before startup
+ ↓ test/unit/load-fixture.test.ts > LOCAL binds the request origin to the exact owned scheduler publication
+ ↓ test/unit/exceptions.test.ts > approved-exception policy parser (injected clock, synthetic approval metadata) > T0-15 the shipped default (empty list) and a valid synthetic entry parse
+ ↓ test/unit/exceptions.test.ts > approved-exception policy parser (injected clock, synthetic approval metadata) > T0-15 rejects expired, over-14-day, missing-approval, wildcard, range and malformed entries
+ ↓ test/unit/exceptions.test.ts > approved-exception policy parser (injected clock, synthetic approval metadata) > T0-15 matches only the exact advisory, package and version tuple
+ ↓ test/unit/config.test.ts > configuration > T0-07 applies loopback and port defaults and accepts PORT=0
+ ↓ test/unit/config.test.ts > configuration > T0-07 rejects bad values without echoing the connection URL
+ ↓ test/unit/gh-expr.test.ts > GitHub expression semantics used by the CodeQL guard > T0-18 loose equality coerces null and false to 0, so the loose guard is unsafe
+ ↓ test/unit/gh-expr.test.ts > GitHub expression semantics used by the CodeQL guard > T0-18 exact Boolean check runs only for a literal false
+ ↓ test/unit/gh-expr.test.ts > GitHub expression semantics used by the CodeQL guard > T0-18 unparseable guards fail closed and evaluator follows documented operators
+ ↓ test/unit/images.test.ts > image mode selection (decision 2) > T0-IMG default is the official digest with Ryuk enabled
+ ↓ test/unit/images.test.ts > image mode selection (decision 2) > T0-IMG disabling Ryuk without the alternate opt-in is refused
+ ↓ test/unit/images.test.ts > image mode selection (decision 2) > T0-IMG alternate requires explicit Ryuk disable, refuses CI, prints the header
+ ↓ test/unit/booking-admission.test.ts > grants a dealership its queued writer permits in arrival order
+
+ Test Files  1 passed | 28 skipped (29)
+      Tests  1 passed | 180 skipped (181)
+   Start at  18:11:19
+   Duration  2.41s (import 54%, tests 31%, transform 10%, worker 5%)
+
+    Isolate  29 workers spawned · ~48ms startup each (spawn + environment, per file)
+             at least ~1.35s faster with isolate: false — reuses workers across files instead of one per file
+
+
+> keyloop-service-scheduler@0.0.0 evidence:check
+> node tools/delivery/submission.mjs
+
+availability.mp4 15.56 seconds, decoded
+booking.mp4 4.8 seconds, decoded
+race.mp4 7.4 seconds, decoded
+idempotency.mp4 4.88 seconds, decoded
+cancel.mp4 4.84 seconds, decoded
+swagger.webm 9.84 seconds, decoded
+observability.webm 12.08 seconds, decoded
+Submission links, narrative, replay command and seven decoded clips passed
+---
+exit status: 0
