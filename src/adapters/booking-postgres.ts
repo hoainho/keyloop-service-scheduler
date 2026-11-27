@@ -8,6 +8,7 @@ import {
   BookingFailure,
   type PreparedBooking,
   type BookingScope,
+  type BookingInput,
 } from '../application/booking.js';
 import { availableSlots } from '../domain/availability.js';
 import { InvalidLocalDate, type DealershipCalendar } from '../application/ports/calendar.js';
@@ -21,9 +22,9 @@ export interface BookingOptions {
   readonly appointmentId?: () => string;
 }
 
-async function reserve(
+export async function reserve(
   c: pg.PoolClient,
-  request: PreparedBooking,
+  fingerprint: string,
   key: string[],
 ): Promise<Receipt | undefined> {
   // ON CONFLICT locks the competing row even when the expiry predicate is false.
@@ -33,7 +34,7 @@ async function reserve(
  ON CONFLICT(dealership_id,subject_id,operation,key) DO UPDATE
  SET fingerprint=excluded.fingerprint,created_at=excluded.created_at,expires_at=excluded.expires_at,response=NULL,location=NULL
  WHERE idempotency_keys.expires_at <= clock_timestamp() RETURNING key`,
-    [...key, request.fingerprint],
+    [...key, fingerprint],
   );
   if (reservation.rowCount) return;
   const {
@@ -45,8 +46,70 @@ async function reserve(
   );
   if (!stored || !stored.response || !stored.location)
     throw new Error('Incomplete booking receipt');
-  if (stored.fingerprint !== request.fingerprint) throw new BookingFailure('idempotency_conflict');
+  if (stored.fingerprint !== fingerprint) throw new BookingFailure('idempotency_conflict');
   return { response: stored.response, location: stored.location };
+}
+
+export type ScheduleInput = Pick<
+  BookingInput,
+  'dealershipId' | 'serviceTypeId' | 'vehicleId' | 'startAt'
+>;
+export async function verifyDealer(c: pg.PoolClient, tenant: string) {
+  if (!(await c.query('SELECT id FROM public.dealerships WHERE id=$1', [tenant])).rowCount)
+    throw new BookingFailure('object_not_found');
+}
+export async function lockDealer(c: pg.PoolClient, tenant: string) {
+  const {
+    rows: [dealer],
+  } = await c.query<{ timezone: string }>(
+    'SELECT timezone FROM public.dealerships WHERE id=$1 FOR NO KEY UPDATE',
+    [tenant],
+  );
+  if (!dealer) throw new BookingFailure('object_not_found');
+  return dealer.timezone;
+}
+export async function readSchedule(
+  c: pg.PoolClient,
+  calendar: DealershipCalendar,
+  body: ScheduleInput,
+  timeZone: string,
+  excludeAppointmentId?: string,
+) {
+  const startNs = BigInt(Date.parse(body.startAt)) * 1_000_000n;
+  const date = calendar.localDateAt(startNs, timeZone);
+  const snapshot = await readDay(
+    c,
+    calendar,
+    { dealershipId: body.dealershipId, serviceTypeId: body.serviceTypeId, date },
+    body.vehicleId,
+    excludeAppointmentId,
+  );
+  if (!snapshot) throw new BookingFailure('object_not_found');
+  return { snapshot, startNs };
+}
+export async function enqueue(
+  c: pg.PoolClient,
+  tenant: string,
+  appointmentId: string,
+  version: number,
+  eventType: 'AppointmentConfirmed' | 'AppointmentCancelled' | 'AppointmentRescheduled',
+  requestId: string,
+) {
+  await c.query(
+    `INSERT INTO public.outbox_events(id,dealership_id,appointment_id,appointment_version,event_type,payload,request_id)
+ VALUES($1,$2,$3,$4,$5,$6,$7)`,
+    [randomUUID(), tenant, appointmentId, version, eventType, { appointmentId }, requestId],
+  );
+}
+export async function saveReceipt(
+  c: pg.PoolClient,
+  key: string[],
+  { response, location }: Receipt,
+) {
+  await c.query(
+    `UPDATE public.idempotency_keys SET response=$5,location=$6 WHERE dealership_id=$1 AND subject_id=$2 AND operation=$3 AND key=$4`,
+    [...key, response, location],
+  );
 }
 
 function commands(
@@ -61,19 +124,11 @@ function commands(
   const key = [tenant, namespace.subjectId, namespace.operation, namespace.key];
   return {
     async verifyDealer() {
-      if (!(await c.query('SELECT id FROM public.dealerships WHERE id=$1', [tenant])).rowCount)
-        throw new BookingFailure('object_not_found');
+      await verifyDealer(c, tenant);
     },
-    reserve: () => reserve(c, request, key),
+    reserve: () => reserve(c, request.fingerprint, key),
     async lockDealer() {
-      const {
-        rows: [dealer],
-      } = await c.query<{ timezone: string }>(
-        'SELECT timezone FROM public.dealerships WHERE id=$1 FOR NO KEY UPDATE',
-        [tenant],
-      );
-      if (!dealer) throw new BookingFailure('object_not_found');
-      return dealer.timezone;
+      return lockDealer(c, tenant);
     },
     async readSchedule(timeZone) {
       const {
@@ -85,16 +140,7 @@ function commands(
       );
       if (!vehicle) throw new BookingFailure('object_not_found');
       if (vehicle.customer_id !== body.customerId) throw new BookingFailure('invalid_owner');
-      const startNs = BigInt(Date.parse(body.startAt)) * 1_000_000n;
-      const date = calendar.localDateAt(startNs, timeZone);
-      const snapshot = await readDay(
-        c,
-        calendar,
-        { dealershipId: tenant, serviceTypeId: body.serviceTypeId, date },
-        body.vehicleId,
-      );
-      if (!snapshot) throw new BookingFailure('object_not_found');
-      return { snapshot, startNs };
+      return readSchedule(c, calendar, body, timeZone);
     },
     async insert(slot, duration) {
       const {
@@ -119,26 +165,20 @@ function commands(
       return row!.id;
     },
     async enqueueConfirmed(appointmentId) {
-      await c.query(
-        `INSERT INTO public.outbox_events(id,dealership_id,appointment_id,appointment_version,event_type,payload,request_id)
- VALUES($1,$2,$3,1,'AppointmentConfirmed',$4,$5)`,
-        [randomUUID(), tenant, appointmentId, { appointmentId }, requestId],
-      );
+      await enqueue(c, tenant, appointmentId, 1, 'AppointmentConfirmed', requestId);
     },
     async saveReceipt({ response, location }) {
-      await c.query(
-        `UPDATE public.idempotency_keys SET response=$5,location=$6 WHERE dealership_id=$1 AND subject_id=$2 AND operation=$3 AND key=$4`,
-        [...key, response, location],
-      );
+      await saveReceipt(c, key, { response, location });
     },
   };
 }
 
-async function alternatives(
+export async function findAlternatives(
   c: pg.PoolClient,
   calendar: DealershipCalendar,
-  { body }: PreparedBooking,
+  body: ScheduleInput,
   nowNs: bigint,
+  excludeAppointmentId?: string,
 ) {
   const {
     rows: [dealer],
@@ -148,6 +188,7 @@ async function alternatives(
   if (!dealer) throw unavailable();
   const startNs = BigInt(Date.parse(body.startAt)) * 1_000_000n;
   const slots: { startAt: string; endAt: string }[] = [];
+  const earliest = excludeAppointmentId ? nowNs + 1n : nowNs;
   let searchThrough = calendar.localDateAt(startNs, dealer.timezone);
   for (let day = 0; day < 7 && slots.length < 3; day++) {
     searchThrough = calendar.localDateAt(startNs, dealer.timezone, day);
@@ -157,11 +198,12 @@ async function alternatives(
         calendar,
         { dealershipId: body.dealershipId, serviceTypeId: body.serviceTypeId, date: searchThrough },
         body.vehicleId,
+        excludeAppointmentId,
       );
       if (!snapshot) throw unavailable();
       for (const slot of availableSlots({
         ...snapshot,
-        nowNs: nowNs > startNs ? nowNs : startNs,
+        nowNs: earliest > startNs ? earliest : startNs,
       }).slice(0, 3 - slots.length)) {
         slots.push({
           startAt: calendar.formatUtc(slot.startNs),
@@ -179,29 +221,35 @@ const exclusions = new Set([
   'appt_technician_no_overlap',
   'appt_vehicle_no_overlap',
 ]);
+export async function writeTransaction<T>(
+  pool: pg.Pool,
+  deadline: number,
+  work: (client: pg.PoolClient) => Promise<T>,
+) {
+  try {
+    return await transaction(pool, deadline, 'write', work);
+  } catch (error) {
+    if (
+      error instanceof pg.DatabaseError &&
+      (error.code === '40P01' || (error.code === '23P01' && exclusions.has(error.constraint ?? '')))
+    )
+      throw new ConcurrentScheduleWrite();
+    throw error;
+  }
+}
 export function createBookingStore(
   options: BookingOptions,
   calendar: DealershipCalendar,
 ): BookingStore {
   return {
     async write(request, requestId, deadline, work) {
-      try {
-        return await transaction(options.pool, deadline, 'write', (client) =>
-          work(commands(client, request, options, calendar, requestId)),
-        );
-      } catch (error) {
-        if (
-          error instanceof pg.DatabaseError &&
-          (error.code === '40P01' ||
-            (error.code === '23P01' && exclusions.has(error.constraint ?? '')))
-        )
-          throw new ConcurrentScheduleWrite();
-        throw error;
-      }
+      return writeTransaction(options.pool, deadline, (client) =>
+        work(commands(client, request, options, calendar, requestId)),
+      );
     },
     alternatives(request, nowNs, deadline) {
       return transaction(options.pool, deadline, 'read', (client) =>
-        alternatives(client, calendar, request, nowNs),
+        findAlternatives(client, calendar, request.body, nowNs),
       ).catch(() => {
         throw unavailable();
       });

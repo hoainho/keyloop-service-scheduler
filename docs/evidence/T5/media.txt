@@ -1,0 +1,110 @@
+utc: 2026-11-26T07:41:18.793Z
+cwd: <repo>
+base: 63708ca0e3883c9b65316990c1d312525179b93a
+head: 63708ca0e3883c9b65316990c1d312525179b93a (worktree dirty: 20 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node_modules/.bin/vitest run test/integration/lifecycle-demo.test.ts
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/lifecycle-demo.test.ts
+owned fixture ab2128fd3a6ea68eee516c890c5d9c14a714df8b67250e3556e3674a6c250d68 keyloop.test.owner c8abec0a5e63 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+stdout | test/integration/lifecycle-demo.test.ts > LIFECYCLE-DEMO records live cancel and verifies committed cardinality
+native macOS VHS v0.12.1
+ttyd version 1.7.7-unknown
+Set Shell bash
+Set Width 1440
+Set Height 780
+Set FontSize 20
+Set TypingSpeed 25ms
+Set WaitTimeout 20s
+Hide 
+Type cd "$KEYLOOP_PROJECT_ROOT" && export PS1="$ " && clear
+Enter 1
+Sleep 500ms
+Show 
+Type node scripts/demo-lifecycle.mjs cancel
+Enter 1
+Wait Screen Rebooked
+Sleep 4s
+full decode passed: h264 1440x780, 4.920000 seconds, 75319 bytes, sha256 0498f7896307f0a089718f81cb58b304832528d7a85cbaa306bb60a30c4557d4
+
+
+stdout | test/integration/lifecycle-demo.test.ts > LIFECYCLE-DEMO records live cancel and verifies committed cardinality
+Committed revision snapshots [
+  {
+    version: 1,
+    status: 'confirmed',
+    start_at: 2026-12-01T09:00:00.000Z,
+    end_at: 2026-12-01T10:00:00.000Z
+  },
+  {
+    version: 1,
+    status: 'confirmed',
+    start_at: 2026-12-01T09:00:00.000Z,
+    end_at: 2026-12-01T10:00:00.000Z
+  },
+  {
+    version: 2,
+    status: 'cancelled',
+    start_at: 2026-12-01T09:00:00.000Z,
+    end_at: 2026-12-01T10:00:00.000Z
+  }
+]
+
+stdout | test/integration/lifecycle-demo.test.ts > LIFECYCLE-DEMO records live reschedule and verifies committed cardinality
+native macOS VHS v0.12.1
+ttyd version 1.7.7-unknown
+Set Shell bash
+Set Width 1440
+Set Height 780
+Set FontSize 20
+Set TypingSpeed 25ms
+Set WaitTimeout 20s
+Hide 
+Type cd "$KEYLOOP_PROJECT_ROOT" && export PS1="$ " && clear
+Enter 1
+Sleep 500ms
+Show 
+Type node scripts/demo-lifecycle.mjs reschedule
+Enter 1
+Wait Screen Move replay returned
+Sleep 4s
+full decode passed: h264 1440x780, 5.000000 seconds, 63588 bytes, sha256 573b5e8ff567898fc89fb5c27da0d4eaf141e5ed2930a57c88641a9761144fd7
+
+
+stdout | test/integration/lifecycle-demo.test.ts > LIFECYCLE-DEMO records live reschedule and verifies committed cardinality
+Committed revision snapshots [
+  {
+    version: 1,
+    status: 'confirmed',
+    start_at: 2026-12-01T09:00:00.000Z,
+    end_at: 2026-12-01T10:00:00.000Z
+  },
+  {
+    version: 2,
+    status: 'confirmed',
+    start_at: 2026-12-01T11:00:00.000Z,
+    end_at: 2026-12-01T12:00:00.000Z
+  }
+]
+
+ ✓ test/integration/lifecycle-demo.test.ts (2 tests) 25764ms
+   ✓ LIFECYCLE-DEMO records live cancel and verifies committed cardinality 14650ms
+   ✓ LIFECYCLE-DEMO records live reschedule and verifies committed cardinality 9333ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  14:41:19
+   Duration  26.31s (tests 99%, import 1%)
+
+---
+exit status: 0

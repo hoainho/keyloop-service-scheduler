@@ -1,0 +1,129 @@
+utc: 2026-11-26T07:40:29.052Z
+cwd: <repo>
+base: 63708ca0e3883c9b65316990c1d312525179b93a
+head: 63708ca0e3883c9b65316990c1d312525179b93a (worktree dirty: 20 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node_modules/.bin/vitest run test/integration/appointment-lifecycle.test.ts test/integration/reschedule.test.ts test/integration/appointment-revisions.test.ts test/integration/lifecycle-demo.test.ts
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/reschedule.test.ts
+owned fixture b979e86210d46dcbdd2694752155d1217a533592274cc899283c10332b587017 keyloop.test.owner 2b4f84afc357 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ✓ test/integration/reschedule.test.ts (9 tests) 5976ms
+   ✓ MOVE-REPLAY scopes source and target before key lookup and replays normalized payload before checking version 315ms
+   ✓ MOVE-LOCK-TIMEOUT leaves the original interval and rolls back the reservation 2167ms
+stdout | test/integration/lifecycle-demo.test.ts
+owned fixture e224909615044e9896529557c531c54a0024844c46ebbd77444d8ee8ea385300 keyloop.test.owner 2b4f84afc357 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+stdout | test/integration/lifecycle-demo.test.ts > LIFECYCLE-DEMO records live cancel and verifies committed cardinality
+POST /appointments 201
+GET /appointments/80d1edf4-f3f1-453f-9859-7dec60d213cd 200
+confirmed v1 2026-12-01T09:00:00.000Z 2026-12-01T10:00:00.000Z
+POST /appointments/80d1edf4-f3f1-453f-9859-7dec60d213cd/cancel 200
+POST /appointments/80d1edf4-f3f1-453f-9859-7dec60d213cd/cancel 200
+GET /appointments/80d1edf4-f3f1-453f-9859-7dec60d213cd 200
+cancelled v2 2026-12-01T09:00:00.000Z 2026-12-01T10:00:00.000Z
+POST /appointments 201
+Rebooked e92a9dcf-d6a7-4a92-b006-967491ff99cc
+
+
+stdout | test/integration/lifecycle-demo.test.ts > LIFECYCLE-DEMO records live cancel and verifies committed cardinality
+Committed revision snapshots [
+  {
+    version: 1,
+    status: 'confirmed',
+    start_at: 2026-12-01T09:00:00.000Z,
+    end_at: 2026-12-01T10:00:00.000Z
+  },
+  {
+    version: 1,
+    status: 'confirmed',
+    start_at: 2026-12-01T09:00:00.000Z,
+    end_at: 2026-12-01T10:00:00.000Z
+  },
+  {
+    version: 2,
+    status: 'cancelled',
+    start_at: 2026-12-01T09:00:00.000Z,
+    end_at: 2026-12-01T10:00:00.000Z
+  }
+]
+
+stdout | test/integration/lifecycle-demo.test.ts > LIFECYCLE-DEMO records live reschedule and verifies committed cardinality
+POST /appointments 201
+GET /appointments/6ea31ee6-3560-492b-9e8b-b90282ec7b22 200
+confirmed v1 2026-12-01T09:00:00.000Z 2026-12-01T10:00:00.000Z
+POST /appointments/6ea31ee6-3560-492b-9e8b-b90282ec7b22/reschedule 200
+POST /appointments/6ea31ee6-3560-492b-9e8b-b90282ec7b22/reschedule 200
+GET /appointments/6ea31ee6-3560-492b-9e8b-b90282ec7b22 200
+confirmed v2 2026-12-01T11:00:00.000Z 2026-12-01T12:00:00.000Z
+Move replay returned the original receipt
+
+
+stdout | test/integration/lifecycle-demo.test.ts > LIFECYCLE-DEMO records live reschedule and verifies committed cardinality
+Committed revision snapshots [
+  {
+    version: 1,
+    status: 'confirmed',
+    start_at: 2026-12-01T09:00:00.000Z,
+    end_at: 2026-12-01T10:00:00.000Z
+  },
+  {
+    version: 2,
+    status: 'confirmed',
+    start_at: 2026-12-01T11:00:00.000Z,
+    end_at: 2026-12-01T12:00:00.000Z
+  }
+]
+
+ ✓ test/integration/lifecycle-demo.test.ts (2 tests) 2262ms
+   ✓ LIFECYCLE-DEMO records live cancel and verifies committed cardinality 377ms
+   ✓ LIFECYCLE-DEMO records live reschedule and verifies committed cardinality 352ms
+stdout | test/integration/appointment-lifecycle.test.ts
+owned fixture cce476df12e25668f15a7216088aa6f5728dfe83968bf446491ddbdedb1c846a keyloop.test.owner 2b4f84afc357 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ✓ test/integration/appointment-lifecycle.test.ts (4 tests) 2524ms
+stdout | test/integration/appointment-revisions.test.ts
+owned fixture bdeaa49760ddcb2d034816538e00bb3e9d1801699fa8441bf9a935628057a1bf keyloop.test.owner 2b4f84afc357 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+stdout | test/integration/appointment-revisions.test.ts > REVISION-BACKFILL migrates a real existing Confirmed v1 snapshot; rejects wrong and missing revision tuples by name
+SQL rejection 23503 outbox_revision_fk
+
+stdout | test/integration/appointment-revisions.test.ts > REVISION-BACKFILL migrates a real existing Confirmed v1 snapshot; rejects wrong and missing revision tuples by name
+SQL rejection 23503 outbox_revision_fk
+
+stdout | test/integration/appointment-revisions.test.ts > REVISION-BACKFILL migrates a real existing Confirmed v1 snapshot; rejects wrong and missing revision tuples by name
+SQL rejection 23503 outbox_revision_fk
+
+stdout | test/integration/appointment-revisions.test.ts > REVISION-BACKFILL migrates a real existing Confirmed v1 snapshot; rejects wrong and missing revision tuples by name
+SQL rejection 23503 outbox_revision_fk
+
+stdout | test/integration/appointment-revisions.test.ts > REVISION-BACKFILL refuses an unreconstructible historical confirmation
+SQL rejection 23503 outbox_revision_fk
+
+ ✓ test/integration/appointment-revisions.test.ts (2 tests) 1829ms
+
+ Test Files  4 passed (4)
+      Tests  17 passed (17)
+   Start at  14:40:29
+   Duration  13.93s (tests 94%, import 6%)
+
+---
+exit status: 0

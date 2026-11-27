@@ -1,0 +1,57 @@
+utc: 2026-11-27T03:42:25.683Z
+cwd: <repo>
+base: b1b30d79e9917f7869478e1ff9718f4dfacff740
+head: 2b71abf280b7d4687c2566c3a967c4bae8d9e611 (worktree dirty: 4 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node_modules/.bin/vitest run test/integration/reschedule.test.ts -t MOVE-CONFLICT-ALTERNATIVES
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/reschedule.test.ts
+owned fixture c6395cf12972898938f47a7dfd10009b9bc51718ef9bdab705ea2941140a59aa keyloop.test.owner pr6-sol-green-01a21b12 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+stdout | test/integration/reschedule.test.ts > MOVE-CONFLICT-ALTERNATIVES excludes only the source and keeps other reservations for its vehicle busy
+conflict alternatives 409 vehicle_conflict [
+  { startAt: '2026-12-01T10:00:00Z', endAt: '2026-12-01T11:00:00Z' },
+  { startAt: '2026-12-01T11:00:00Z', endAt: '2026-12-01T12:00:00Z' },
+  { startAt: '2026-12-01T12:00:00Z', endAt: '2026-12-01T13:00:00Z' }
+]
+unchanged committed reservations [
+  {
+    id: '913f0488-c8a1-4822-b912-99341887ca04',
+    vehicle_id: 'e1100000-0000-0000-0000-000000000011',
+    technician_id: 'a1200000-0000-0000-0000-000000000012',
+    bay_id: 'b1200000-0000-0000-0000-000000000012',
+    start_at: 2026-12-01T09:00:00.000Z,
+    end_at: 2026-12-01T10:00:00.000Z,
+    status: 'confirmed',
+    version: 1
+  },
+  {
+    id: 'a09af14a-bec2-4e10-a7e3-718b40e34da2',
+    vehicle_id: 'e1100000-0000-0000-0000-000000000011',
+    technician_id: 'a1100000-0000-0000-0000-000000000011',
+    bay_id: 'b1100000-0000-0000-0000-000000000011',
+    start_at: 2026-12-01T10:00:00.000Z,
+    end_at: 2026-12-01T11:00:00.000Z,
+    status: 'confirmed',
+    version: 1
+  }
+]
+
+ ✓ test/integration/reschedule.test.ts (11 tests | 10 skipped) 2131ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 10 skipped (11)
+   Start at  10:42:25
+   Duration  2.47s (tests 92%, import 7%, transform 1%)
+
+---
+exit status: 0

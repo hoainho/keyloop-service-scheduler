@@ -25,6 +25,7 @@ export async function readDay(
   calendar: DealershipCalendar,
   query: AvailabilityQuery,
   vehicleId?: string,
+  excludeAppointmentId?: string,
 ) {
   const tenant = [query.dealershipId];
   const {
@@ -80,9 +81,14 @@ export async function readDay(
            (extract(epoch FROM start_at)*1000000)::numeric(24,0)::text AS start_us,
            (extract(epoch FROM end_at)*1000000)::numeric(24,0)::text AS end_us
     FROM public.appointments
-    WHERE dealership_id=$1 AND status='confirmed'
+    WHERE dealership_id=$1 AND status='confirmed' AND ($4::uuid IS NULL OR id <> $4)
       AND during && tstzrange(to_timestamp($2),to_timestamp($3),'[)')`,
-    [query.dealershipId, Number(day.startNs / 1_000_000_000n), Number(day.endNs / 1_000_000_000n)],
+    [
+      query.dealershipId,
+      Number(day.startNs / 1_000_000_000n),
+      Number(day.endNs / 1_000_000_000n),
+      excludeAppointmentId ?? null,
+    ],
   );
   const vehicleBusy: UtcInterval[] = [];
   for (const row of busy.rows) {

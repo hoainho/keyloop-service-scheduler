@@ -30,6 +30,8 @@ export type BookingCode =
   | 'past_start'
   | 'slot_unavailable'
   | 'vehicle_conflict'
+  | 'version_conflict'
+  | 'invalid_lifecycle'
   | 'idempotency_conflict'
   | 'dependency_unavailable';
 export class BookingFailure extends Error {
@@ -90,48 +92,66 @@ export function createBooking(
   nowNs: () => bigint,
 ) {
   return async (request: PreparedBooking, requestId: string) => {
-    const deadline = performance.now() + 4000;
-    const release = await admission.acquire(request.namespace.dealershipId, deadline);
-    let conflict: 'vehicle_conflict' | 'slot_unavailable' | undefined;
-    try {
-      for (let attempt = 0; attempt < 3; attempt++) {
-        try {
-          return await store.write(request, requestId, deadline, async (tx) => {
-            await tx.verifyDealer();
-            const replay = await tx.reserve();
-            if (replay) return replay;
-            const zone = await tx.lockDealer();
-            const { snapshot, startNs } = await tx.readSchedule(zone);
-            const slot = chooseBooking(snapshot, startNs, nowNs());
-            const appointmentId = await tx.insert(slot, snapshot.durationMinutes);
-            await tx.enqueueConfirmed(appointmentId);
-            const receipt = {
-              response: { appointmentId },
-              location: '/appointments/' + appointmentId,
-            };
-            await tx.saveReceipt(receipt);
-            return receipt;
-          });
-        } catch (error) {
-          if (
-            error instanceof BookingFailure &&
-            (error.code === 'vehicle_conflict' || error.code === 'slot_unavailable')
-          ) {
-            conflict = error.code;
-            break;
-          }
-          if (!(error instanceof ConcurrentScheduleWrite)) throw error;
-        }
-      }
-    } finally {
-      release();
-    }
-    if (!conflict) throw new BookingFailure('dependency_unavailable');
-    const offers = await store.alternatives(
-      request,
-      nowNs(),
-      Math.min(performance.now() + 1000, deadline + 1000),
+    return runScheduledMutation(
+      admission,
+      request.namespace.dealershipId,
+      (deadline) =>
+        store.write(request, requestId, deadline, async (tx) => {
+          await tx.verifyDealer();
+          const replay = await tx.reserve();
+          if (replay) return replay;
+          const zone = await tx.lockDealer();
+          const { snapshot, startNs } = await tx.readSchedule(zone);
+          const slot = chooseBooking(snapshot, startNs, nowNs());
+          const appointmentId = await tx.insert(slot, snapshot.durationMinutes);
+          await tx.enqueueConfirmed(appointmentId);
+          const receipt = {
+            response: { appointmentId },
+            location: '/appointments/' + appointmentId,
+          };
+          await tx.saveReceipt(receipt);
+          return receipt;
+        }),
+      (deadline) => store.alternatives(request, nowNs(), deadline),
     );
-    throw new BookingFailure(conflict, offers);
   };
+}
+
+// Admission, the whole-transaction retry budget and post-rollback alternatives
+// are shared by every schedule writer.
+export async function runScheduledMutation<T>(
+  admission: BookingAdmission,
+  tenant: string,
+  work: (deadline: number) => Promise<T>,
+  alternatives?: (deadline: number) => Promise<Alternatives>,
+): Promise<T> {
+  const deadline = performance.now() + 4000;
+  const release = await admission.acquire(tenant, deadline);
+  let conflict: BookingCode | undefined;
+  try {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        return await work(deadline);
+      } catch (error) {
+        if (
+          error instanceof BookingFailure &&
+          alternatives &&
+          (error.code === 'vehicle_conflict' ||
+            error.code === 'slot_unavailable' ||
+            error.code === 'version_conflict')
+        ) {
+          conflict = error.code;
+          break;
+        }
+        if (!(error instanceof ConcurrentScheduleWrite)) throw error;
+      }
+    }
+  } finally {
+    release();
+  }
+  if (!conflict || !alternatives) throw new BookingFailure('dependency_unavailable');
+  throw new BookingFailure(
+    conflict,
+    await alternatives(Math.min(performance.now() + 1000, deadline + 1000)),
+  );
 }
