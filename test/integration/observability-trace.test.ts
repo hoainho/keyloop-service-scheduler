@@ -10,20 +10,28 @@ interface Span {
   traceId: string;
   spanId: string;
   parentSpanId?: string;
+  traceState?: string;
+  flags: number;
   status?: { code: number };
   kind: number;
 }
 const f = bookingFixture();
+const traceId = '1234567890abcdef1234567890abcdef';
+const remoteParentId = '1234567890abcdef';
+const traceStateCanary = 'fixture-private-tracestate';
 for (const mode of ['commit', 'rollback', 'outage'] as const) {
   it('T7-TRACE ' + mode + ' exercises built HTTP application and pg via OTLP', async () => {
     const spans: Span[] = [];
+    const envelopes: string[] = [];
     let attempts = 0;
     const collector = createServer(async (req, res) => {
       const chunks: Buffer[] = [];
       for await (const chunk of req) chunks.push(Buffer.from(chunk));
       if (req.url === '/v1/traces') {
         attempts++;
-        for (const r of JSON.parse(Buffer.concat(chunks).toString()).resourceSpans)
+        const envelope = Buffer.concat(chunks).toString();
+        envelopes.push(envelope);
+        for (const r of JSON.parse(envelope).resourceSpans)
           for (const scope of r.scopeSpans)
             for (const span of scope.spans) spans.push({ ...span, scope: scope.scope.name });
       }
@@ -45,18 +53,22 @@ for (const mode of ['commit', 'rollback', 'outage'] as const) {
           await f.db.c
             .query(`CREATE FUNCTION fail_enqueue() RETURNS trigger LANGUAGE plpgsql AS $$BEGIN RAISE EXCEPTION 'fixture rollback'; END$$;
         CREATE TRIGGER reject_event BEFORE INSERT ON outbox_events FOR EACH ROW EXECUTE FUNCTION fail_enqueue()`);
-        const reply = await f.post(
-          { ...requestBody, startAt: '2099-12-01T09:00:00Z' },
-          mode,
-          app.url,
-        );
+        const reply = await fetch(app.url + '/appointments', {
+          method: 'POST',
+          headers: {
+            authorization: f.authorization(app.url),
+            'content-type': 'application/json',
+            'idempotency-key': mode,
+            traceparent: `00-${traceId}-${remoteParentId}-01`,
+            tracestate: `fixture=${traceStateCanary}`,
+          },
+          body: JSON.stringify({ ...requestBody, startAt: '2099-12-01T09:00:00Z' }),
+        });
         expect(reply.status).toBe(mode === 'rollback' ? 500 : 201);
         expect((await f.counts()).events).toBe(mode === 'rollback' ? 0 : 1);
         expect((await fetch(app.url + '/healthz')).status).toBe(200);
-        if (mode === 'outage') {
+        if (mode === 'outage')
           await expect.poll(() => attempts, { timeout: 5000 }).toBeGreaterThan(0);
-          return;
-        }
         await expect
           .poll(() => spans.some((s) => s.name === 'booking.create'), { timeout: 5000 })
           .toBe(true);
@@ -66,6 +78,10 @@ for (const mode of ['commit', 'rollback', 'outage'] as const) {
           (s) => s.scope === '@opentelemetry/instrumentation-http' && s.kind === 2,
         );
         const enqueue = linked.find((s) => s.name === 'outbox.enqueue');
+        expect(book.traceId).toBe(traceId);
+        expect(http?.parentSpanId).toBe(remoteParentId);
+        expect(http?.flags).toBe(0x301); // Sampled, parent remote bit known and set.
+        expect(book.flags).toBe(0x101); // Sampled, parent remote bit known and unset.
         expect(book.parentSpanId).toBe(http?.spanId);
         expect(enqueue?.parentSpanId).toBe(book.spanId);
         expect(
@@ -85,6 +101,7 @@ for (const mode of ['commit', 'rollback', 'outage'] as const) {
         } else {
           const row = await f.db.c.query('select traceparent from outbox_events');
           expect(row.rows[0].traceparent).toContain(book.traceId);
+          expect(row.rows[0].traceparent).toBe(`00-${traceId}-${enqueue?.spanId}-01`);
         }
         console.log(
           mode,
@@ -93,6 +110,16 @@ for (const mode of ['commit', 'rollback', 'outage'] as const) {
           linked.map((s) => s.name).join(' -> '),
           'events',
           (await f.counts()).events,
+        );
+        expect(
+          envelopes.join('\n'),
+          'OTLP envelope must omit inbound tracestate values',
+        ).not.toContain(traceStateCanary);
+        for (const span of spans)
+          expect(span.traceState, span.name + ' traceState').toBeUndefined();
+        console.log(
+          mode,
+          'OTLP privacy: sentinel absent, traceState omitted; sampled remote parent and outbox linked',
         );
       } finally {
         await app.close();

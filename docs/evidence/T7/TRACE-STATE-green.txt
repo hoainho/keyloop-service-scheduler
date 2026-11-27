@@ -1,0 +1,47 @@
+utc: 2026-11-27T05:11:20.245Z
+cwd: <repo>
+base: 1eaf20d5d0309e86422bbfffef139d720b5da197
+head: 3592142e62ad8ad1572f44f1b4b1c4dc4704b81d (worktree dirty: 5 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm test -- test/integration/observability-trace.test.ts
+---
+
+> keyloop-service-scheduler@0.0.0 test
+> vitest run test/integration/observability-trace.test.ts
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/observability-trace.test.ts
+owned fixture c4ad680bf68da1f1be59bb483e2af9cbc92d52ce0c7b54a5b32951d1e984461b keyloop.test.owner pr8-tracestate-green-final-01a21b67 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+stdout | test/integration/observability-trace.test.ts > T7-TRACE commit exercises built HTTP application and pg via OTLP
+commit trace 1234567890abcdef1234567890abcdef pg.connect -> pg-pool.connect -> pg.query:BEGIN -> pg.query:SELECT -> pg.query:SELECT -> pg.query:INSERT -> pg.query:SELECT -> pg.query:SELECT -> pg.query:SELECT -> pg.query:SELECT -> pg.query:SELECT -> pg.query:SELECT -> pg.query:INSERT -> pg.query:INSERT -> pg.query:UPDATE -> pg.query:COMMIT -> outbox.enqueue -> booking.create -> POST events 1
+commit OTLP privacy: sentinel absent, traceState omitted; sampled remote parent and outbox linked
+
+stdout | test/integration/observability-trace.test.ts > T7-TRACE rollback exercises built HTTP application and pg via OTLP
+rollback trace 1234567890abcdef1234567890abcdef pg.connect -> pg-pool.connect -> pg.query:BEGIN -> pg.query:SELECT -> pg.query:SELECT -> pg.query:INSERT -> pg.query:SELECT -> pg.query:SELECT -> pg.query:SELECT -> pg.query:SELECT -> pg.query:SELECT -> pg.query:SELECT -> pg.query:INSERT -> pg.query:INSERT -> pg.query:ROLLBACK -> outbox.enqueue -> booking.create -> POST events 0
+rollback OTLP privacy: sentinel absent, traceState omitted; sampled remote parent and outbox linked
+
+stdout | test/integration/observability-trace.test.ts > T7-TRACE outage exercises built HTTP application and pg via OTLP
+outage trace 1234567890abcdef1234567890abcdef pg.connect -> pg-pool.connect -> pg.query:BEGIN -> pg.query:SELECT -> pg.query:SELECT -> pg.query:INSERT -> pg.query:SELECT -> pg.query:SELECT -> pg.query:SELECT -> pg.query:SELECT -> pg.query:SELECT -> pg.query:SELECT -> pg.query:INSERT -> pg.query:INSERT -> pg.query:UPDATE -> pg.query:COMMIT -> outbox.enqueue -> booking.create -> POST events 1
+outage OTLP privacy: sentinel absent, traceState omitted; sampled remote parent and outbox linked
+
+ ✓ test/integration/observability-trace.test.ts (3 tests) 7047ms
+   ✓ T7-TRACE commit exercises built HTTP application and pg via OTLP 1452ms
+   ✓ T7-TRACE rollback exercises built HTTP application and pg via OTLP 879ms
+   ✓ T7-TRACE outage exercises built HTTP application and pg via OTLP 1813ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  12:11:20
+   Duration  7.71s (tests 96%, import 3%, transform 1%)
+
+---
+exit status: 0
