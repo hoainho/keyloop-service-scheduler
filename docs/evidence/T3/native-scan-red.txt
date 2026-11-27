@@ -1,0 +1,18 @@
+utc: 2026-11-26T06:09:10.540Z
+cwd: <repo>
+base: 5966c12f7fc52ae6aff808e1d3097f55b0acbc47
+head: 655b03a1ea0afce69734a4e2cf04981ada3da7e3 (worktree dirty: 2 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: npm run security:semgrep
+---
+
+> keyloop-service-scheduler@0.0.0 security:semgrep
+> node tools/delivery/security/semgrep.mjs
+
+FINDING rule=python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args at tools/media/capture_terminal.py:84
+FINDINGS (semgrep): 1 finding(s); SARIF reports/security/semgrep.sarif (private artifact)
+---
+exit status: 1

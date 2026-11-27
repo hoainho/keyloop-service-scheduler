@@ -1,0 +1,25 @@
+utc: 2026-11-26T01:32:23.604Z
+cwd: <repo>
+base: 5f63c27bcbe50ddff11e2571a36fc0cbc7c9f0ec
+head: f6c8d0e26d103e80cd1c06fad1a2b1b28de968df (worktree dirty: 3 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: python3 tools/media/capture_terminal.py <tmp>/keyloop-t3-native-proof.saF71iyb34/synthetic.tape <tmp>/keyloop-t3-native-proof.saF71iyb34/synthetic.mp4
+---
+native macOS VHS v0.12.1
+ttyd version 1.7.7-unknown
+File: <tmp>/keyloop-t3-native-proof.saF71iyb34/synthetic.tape
+Set Shell bash
+Set Width 800
+Set Height 400
+Set FontSize 24
+Set TypingSpeed 50ms
+Type echo VHS-CAPTURE-OK
+Enter 1
+Sleep 2s
+Creating capture.mp4...
+Host your GIF on vhs.charm.sh: vhs publish <file>.gif
+full decode passed: h264 800x400, 2.800000 seconds, 13023 bytes, sha256 19eeaf86fc4bb55d64333bed3295bb5dfb08631e3293d24c03bf5bb355d46364
+---
+exit status: 0

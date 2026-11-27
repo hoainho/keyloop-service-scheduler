@@ -1,0 +1,75 @@
+utc: 2026-11-26T01:16:13.249Z
+cwd: <repo>
+base: 103d1913d986b405704fe20a5bde804b3777e985
+head: 123e2251f89838bcb11cecf91a6e2e567f13508b (worktree dirty: 4 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: sh -ec npm run test:unit && npm run typecheck && npm run build && npm run check:boundaries && npm run lint && npm run format:check
+---
+
+> keyloop-service-scheduler@0.0.0 test:unit
+> vitest run test/unit
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+ ✓ test/unit/capture.test.ts (5 tests) 932ms
+ ✓ test/unit/safe-path.test.ts (8 tests) 445ms
+   ✓ evidence and report writers stay inside their owned root (8)
+     ✓ T0-F3 the fixture generator only writes inside its own output directory 407ms
+ ✓ test/unit/nonempty.test.ts (1 test) 410ms
+   ✓ empty selections are failures (1)
+     ✓ T0-10 a -t filter that matches nothing exits nonzero 409ms
+ ✓ test/unit/eslint-scope.test.ts (5 tests) 443ms
+   ✓ filesystem rule scope (Nho #42 2026-11-25) (5)
+     ✓ T0-F3 lint (eslint.config.mjs): src/** negative control - the rule still fires, without exception 386ms
+ ✓ test/unit/health.test.ts (3 tests) 104ms
+ ✓ test/unit/setup-budget.test.ts (9 tests) 50ms
+ ✓ test/unit/boundaries.test.ts (6 tests) 44ms
+ ✓ test/unit/mutation-controls.test.ts (16 tests) 78ms
+ ✓ test/unit/availability.test.ts (7 tests) 13ms
+ ✓ test/unit/readiness.test.ts (9 tests) 11ms
+ ✓ test/unit/owned-resources.test.ts (5 tests) 3ms
+ ✓ test/unit/shutdown.test.ts (3 tests) 4ms
+ ✓ test/unit/allocation.test.ts (6 tests) 3ms
+ ✓ test/unit/scanner-classification.test.ts (5 tests) 5ms
+ ✓ test/unit/config.test.ts (2 tests) 2ms
+ ✓ test/unit/exceptions.test.ts (3 tests) 2ms
+ ✓ test/unit/gh-expr.test.ts (3 tests) 2ms
+ ✓ test/unit/images.test.ts (3 tests) 2ms
+
+ Test Files  18 passed (18)
+      Tests  99 passed (99)
+   Start at  08:16:13
+   Duration  4.44s (tests 83%, import 13%, transform 2%, worker 1%)
+
+    Isolate  18 workers spawned · ~57ms startup each (spawn + environment, per file)
+             at least ~977ms faster with isolate: false — reuses workers across files instead of one per file
+
+
+> keyloop-service-scheduler@0.0.0 typecheck
+> tsc --noEmit -p tsconfig.json
+
+
+> keyloop-service-scheduler@0.0.0 build
+> tsc -p tsconfig.build.json
+
+
+> keyloop-service-scheduler@0.0.0 check:boundaries
+> node tools/delivery/check-boundaries.mjs
+
+check-boundaries src: OK
+
+> keyloop-service-scheduler@0.0.0 lint
+> eslint . --max-warnings=0
+
+
+> keyloop-service-scheduler@0.0.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+---
+exit status: 0

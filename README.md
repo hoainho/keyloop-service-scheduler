@@ -4,7 +4,7 @@
 
 **What it is:** a backend REST service (Keyloop Scenario A) that will book a vehicle service appointment only when a bay _and_ a qualified technician are free for the whole service duration, and will persist the booking in PostgreSQL.
 
-**Available now.** The Fastify scaffold serves `GET /healthz` and the database-backed `GET /readyz`. The [schema and ERD](docs/design/T2.md) cover persisted appointments, resource exclusions and outbox events. Use the migration CLI below to initialize storage. Availability and booking HTTP routes are planned for T3 and T4.
+**Available now.** The Fastify scaffold serves health and database readiness. The availability endpoint returns feasible service slots. The [schema and ERD](docs/design/T2.md) cover persisted appointments, resource exclusions and outbox events. Use the migration CLI below to initialize storage. Booking is planned for T4.
 
 **Run it** (Node 22.22.3, Docker, `make`):
 
@@ -14,7 +14,7 @@ make run
 
 then `curl 127.0.0.1:3000/healthz` (always `{"status":"ok"}`) and `curl 127.0.0.1:3000/readyz` (`{"status":"ready"}` once PostgreSQL answers).
 
-**Where things live:** product code in [`src/`](src/app.ts) (`src/domain/` will hold pure scheduling logic), then tests in [`test/`](test/unit/health.test.ts) and [`test/integration/`](test/integration/readiness.pg.test.ts), then the [system design and rendered architecture](docs/system-design.md) and [ADRs 0001–0007](docs/adr/0002-layering-and-postgres-authority.md). Delivery-only verification tooling (static checks, diagram rendering, evidence capture, scanner wrappers) is in `tools/delivery/`; reviewers can skip it.
+**Where things live:** product code in [`src/`](src/app.ts) (`src/domain/` computes availability and allocates resources), then tests in [`test/`](test/unit/health.test.ts) and [`test/integration/`](test/integration/readiness.pg.test.ts), then the [system design and rendered architecture](docs/system-design.md) and [ADRs 0001–0007](docs/adr/0002-layering-and-postgres-authority.md). Delivery-only verification tooling (static checks, diagram rendering, evidence capture, scanner wrappers) is in `tools/delivery/`; reviewers can skip it.
 
 ## Commands
 
@@ -34,7 +34,17 @@ Configuration: `DATABASE_URL` (required, `postgres://`), `HOST` (default `127.0.
 
 ## Process and evidence
 
-Contributor and agent rules: [`AGENTS.md`](AGENTS.md). Per-criterion red/green evidence: [T0](docs/evidence/T0/README.md), [T1](docs/evidence/T1/README.md) and [T2](docs/evidence/T2/README.md). AI collaboration: [activity log](docs/ai-collaboration/log.md) and [T1 per-artifact provenance](docs/ai-collaboration/T1-provenance.md).
+Contributor and agent rules: [`AGENTS.md`](AGENTS.md). Per-criterion red/green evidence: [T0](docs/evidence/T0/README.md), [T1](docs/evidence/T1/README.md), [T2](docs/evidence/T2/README.md) and [T3](docs/evidence/T3/README.md). AI collaboration: [activity log](docs/ai-collaboration/log.md) and [T1 per-artifact provenance](docs/ai-collaboration/T1-provenance.md).
+
+## Service availability
+
+With the artificial demo catalog loaded, request oil-change availability for a dealership-local date. The server supplies the demo dealership context. Caller headers cannot select another dealership.
+
+```sh
+curl -sS 'http://127.0.0.1:3000/dealerships/d1000000-0000-0000-0000-000000000001/availability?serviceTypeId=51600000-0000-0000-0000-000000000060&date=2099-12-01'
+```
+
+The response contains `timeZone` and ordered `slots` with UTC `startAt` and `endAt`. Each slot has a free bay and a qualified technician for the full service. A closed day or fully occupied workshop returns 200 with an empty array. The GET is advisory and reserves nothing. [Watch the live fixture](docs/evidence/T3/availability.mp4) or [replay the tests](docs/evidence/T3/README.md).
 
 ## Health and readiness
 
@@ -51,6 +61,7 @@ The brief expects generative-AI collaboration under the applicant's direction an
 
 - **T0 (scaffold, health, CI):** implemented by a dispatched AI worker (configured as OMP `@implement`/Devin; every recorded assistant turn was served by `anthropic/claude-sonnet-5-5`, see the log) test-first from an approved plan; every criterion has a captured red and a green run in [`docs/evidence/T0/`](docs/evidence/T0/README.md).
 - **T1 (design, ADRs, diagrams and delivery checks):** one worker session served by **Anthropic `claude-sonnet-5-5` and OpenAI `gpt-6.1-sol`**; both made real changes. [GenAI in design](docs/evidence/T1/genai-in-design.md) records mistakes and the approved retrospective prose-check chronology; [artifact provenance](docs/ai-collaboration/T1-provenance.md) separates source authorship from generated evidence. T1 is design documentation, not a booking implementation; independent scoped reviews are pending.
+- **T3 (advisory availability).** OpenAI Codex added the calendar, allocator, snapshot, GET and terminal demonstration. The concurrency control exposed a torn read and the mutation pilot identified a missing technician order in the tests. [T3 receipts](docs/evidence/T3/README.md)
 - **Later tasks:** to be added as they are completed, with the agent/model, intent, corrections and evidence for each.
 
 ## Database schema and demo data

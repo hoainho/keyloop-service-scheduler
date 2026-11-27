@@ -1,0 +1,28 @@
+utc: 2026-11-26T06:08:08.342Z
+cwd: <repo>
+base: 5966c12f7fc52ae6aff808e1d3097f55b0acbc47
+head: 83ffb6f12346167dea892dd4af6833b8b229cad2 (worktree dirty: 3 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: npm run check:bootstrap -- agents
+---
+
+> keyloop-service-scheduler@0.0.0 check:bootstrap
+> node tools/delivery/check-bootstrap.mjs all agents
+
+check-bootstrap runtime: OK
+check-bootstrap agents: OK
+check-bootstrap compose: OK
+check-bootstrap tooling: OK
+check-bootstrap commits: OK
+check-bootstrap semgrep: OK
+check-bootstrap exceptions: OK
+check-bootstrap security-rules: OK
+check-bootstrap codeql: OK
+check-bootstrap security-adr: OK
+check-bootstrap preload-plan: OK
+check-bootstrap delivery: OK
+---
+exit status: 0

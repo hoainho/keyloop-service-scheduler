@@ -1,0 +1,344 @@
+utc: 2026-11-26T01:14:55.175Z
+cwd: <repo>
+base: 103d1913d986b405704fe20a5bde804b3777e985
+head: 30b0c7f0c1a8e6cc07a645fbfece6e011f0687ec (worktree dirty: 1 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node_modules/.bin/vitest run test/unit/availability.test.ts test/unit/allocation.test.ts --reporter=verbose --reporter=./test/helpers/require-executed-reporter.mjs
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+ × test/unit/availability.test.ts > sorts and deduplicates opening intervals and anchors the grid separately at each opening 4ms
+   → expected [] to deeply equal [ …(4) ]
+ × test/unit/availability.test.ts > rejects distinct overlapping, empty and reversed openings 0ms
+   → expected function to throw an error, but it didn't
+ × test/unit/availability.test.ts > rejects non-positive or non-whole service durations even on a closed day 0ms
+   → expected function to throw an error, but it didn't
+ × test/unit/availability.test.ts > uses elapsed minutes, includes now and exact closing, excludes a start one instant in the past 1ms
+   → expected [] to deeply equal [ { …(2) }, { …(2) } ]
+ × test/unit/availability.test.ts > cannot splice partially free resources or bridge a break to finish the service 0ms
+   → expected [] to deeply equal [ { startNs: 1800000000000n, …(1) } ]
+ × test/unit/availability.test.ts > applies known vehicle occupancy to alternatives while resource-only availability includes those slots 0ms
+   → expected [] to deeply equal [ { startNs: 0n, …(1) }, …(1) ]
+ × test/unit/availability.test.ts > matches an exhaustive minute-grid oracle and invariants (seed 0x7a310c) 1ms
+   → case 1: expected [] to deeply equal [ …(3) ]
+ × test/unit/allocation.test.ts > allocation within one dealership snapshot > SCARCE-SKILL-ORDER oil first = true 3ms
+   → expected null to deeply equal { …(2) }
+ × test/unit/allocation.test.ts > allocation within one dealership snapshot > SCARCE-SKILL-ORDER oil first = false 1ms
+   → expected null to deeply equal { …(2) }
+ × test/unit/allocation.test.ts > allocation within one dealership snapshot > EQUAL-SKILL-TIE counts distinct skills then compares UUIDs regardless of row order 0ms
+   → expected null to deeply equal { …(2) }
+ × test/unit/allocation.test.ts > allocation within one dealership snapshot > documents the equal-skill limit: the first oil booking can exhaust inspection capacity 0ms
+   → expected null to deeply equal { …(2) }
+ × test/unit/allocation.test.ts > allocation within one dealership snapshot > requires one qualified technician and one bay free for the entire half-open interval 0ms
+   → expected null to deeply equal { …(2) }
+ × test/unit/allocation.test.ts > allocation within one dealership snapshot > rejects an empty or reversed requested interval 0ms
+   → expected function to throw an error, but it didn't
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/unit/allocation.test.ts > allocation within one dealership snapshot > SCARCE-SKILL-ORDER oil first = true
+AssertionError: expected null to deeply equal { …(2) }
+
+- Expected:
+{
+  "bayId": "00000000-0000-4000-8000-000000000011",
+  "technicianId": "00000000-0000-4000-8000-000000000002",
+}
+
++ Received:
+null
+
+ ❯ test/unit/allocation.test.ts:49:23
+     47|     const firstSlot = oilFirst ? oil : inspection;
+     48|     const firstPair = allocatePair(resources, oilFirst ? 'oil' : 'insp…
+     49|     expect(firstPair).toEqual({ technicianId: oilFirst ? b : a, bayId:…
+       |                       ^
+     50|     const afterFirst = reserve(resources, firstPair!, firstSlot);
+     51|     expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  test/unit/allocation.test.ts > allocation within one dealership snapshot > SCARCE-SKILL-ORDER oil first = false
+AssertionError: expected null to deeply equal { …(2) }
+
+- Expected:
+{
+  "bayId": "00000000-0000-4000-8000-000000000011",
+  "technicianId": "00000000-0000-4000-8000-000000000001",
+}
+
++ Received:
+null
+
+ ❯ test/unit/allocation.test.ts:49:23
+     47|     const firstSlot = oilFirst ? oil : inspection;
+     48|     const firstPair = allocatePair(resources, oilFirst ? 'oil' : 'insp…
+     49|     expect(firstPair).toEqual({ technicianId: oilFirst ? b : a, bayId:…
+       |                       ^
+     50|     const afterFirst = reserve(resources, firstPair!, firstSlot);
+     51|     expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  test/unit/allocation.test.ts > allocation within one dealership snapshot > EQUAL-SKILL-TIE counts distinct skills then compares UUIDs regardless of row order
+AssertionError: expected null to deeply equal { …(2) }
+
+- Expected:
+{
+  "bayId": "00000000-0000-4000-8000-000000000011",
+  "technicianId": "00000000-0000-4000-8000-000000000001",
+}
+
++ Received:
+null
+
+ ❯ test/unit/allocation.test.ts:62:50
+     60|       { bays: [...resources.bays].reverse(), technicians: [...resource…
+     61|     ]) {
+     62|       expect(allocatePair(snapshot, 'oil', oil)).toEqual({ technicianI…
+       |                                                  ^
+     63|     }
+     64|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  test/unit/allocation.test.ts > allocation within one dealership snapshot > documents the equal-skill limit: the first oil booking can exhaust inspection capacity
+AssertionError: expected null to deeply equal { …(2) }
+
+- Expected:
+{
+  "bayId": "00000000-0000-4000-8000-000000000011",
+  "technicianId": "00000000-0000-4000-8000-000000000001",
+}
+
++ Received:
+null
+
+ ❯ test/unit/allocation.test.ts:69:19
+     67|     const resources = fleet(['oil', 'inspection'], ['oil', 'major']);
+     68|     const first = allocatePair(resources, 'oil', oil);
+     69|     expect(first).toEqual({ technicianId: a, bayId: bay1 });
+       |                   ^
+     70|     expect(allocatePair(reserve(resources, first!, oil), 'inspection',…
+     71|     const otherChoice = reserve(resources, { technicianId: b, bayId: b…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  test/unit/allocation.test.ts > allocation within one dealership snapshot > requires one qualified technician and one bay free for the entire half-open interval
+AssertionError: expected null to deeply equal { …(2) }
+
+- Expected:
+{
+  "bayId": "00000000-0000-4000-8000-000000000012",
+  "technicianId": "00000000-0000-4000-8000-000000000002",
+}
+
++ Received:
+null
+
+ ❯ test/unit/allocation.test.ts:94:49
+     92|       ],
+     93|     };
+     94|     expect(allocatePair(resources, 'oil', oil)).toEqual({ technicianId…
+       |                                                 ^
+     95|     expect(allocatePair(resources, 'major', oil)).toBeNull();
+     96|     expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  test/unit/allocation.test.ts > allocation within one dealership snapshot > rejects an empty or reversed requested interval
+AssertionError: expected function to throw an error, but it didn't
+ ❯ test/unit/allocation.test.ts:110:85
+    108|   it('rejects an empty or reversed requested interval', () => {
+    109|     for (const endNs of [oil.startNs, oil.startNs - 1n]) {
+    110|       expect(() => allocatePair(fleet(['oil'], ['oil']), 'oil', { ...o…
+       |                                                                                     ^
+    111|         RangeError,
+    112|       );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  test/unit/availability.test.ts > sorts and deduplicates opening intervals and anchors the grid separately at each opening
+AssertionError: expected [] to deeply equal [ …(4) ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "endNs": 720000000000n,
+-     "startNs": 120000000000n,
+-   },
+-   {
+-     "endNs": 1500000000000n,
+-     "startNs": 900000000000n,
+-   },
+-   {
+-     "endNs": 2760000000000n,
+-     "startNs": 2160000000000n,
+-   },
+-   {
+-     "endNs": 3360000000000n,
+-     "startNs": 2760000000000n,
+-   },
+- ]
++ []
+
+ ❯ test/unit/availability.test.ts:22:52
+     20| it('sorts and deduplicates opening intervals and anchors the grid sepa…
+     21|   const openings = Object.freeze([span(36, 61), span(2, 15), span(15, …
+     22|   expect(availableSlots({ ...request, openings })).toEqual([
+       |                                                    ^
+     23|     span(2, 12),
+     24|     span(15, 25),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  test/unit/availability.test.ts > rejects distinct overlapping, empty and reversed openings
+AssertionError: expected function to throw an error, but it didn't
+ ❯ test/unit/availability.test.ts:37:60
+     35|     [span(1, 5), span(1, 9)],
+     36|   ]) {
+     37|     expect(() => availableSlots({ ...request, openings })).toThrow(Ran…
+       |                                                            ^
+     38|   }
+     39| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  test/unit/availability.test.ts > rejects non-positive or non-whole service durations even on a closed day
+AssertionError: expected function to throw an error, but it didn't
+ ❯ test/unit/availability.test.ts:43:81
+     41| it('rejects non-positive or non-whole service durations even on a clos…
+     42|   for (const durationMinutes of [0, -1, 0.5, NaN, Infinity]) {
+     43|     expect(() => availableSlots({ ...request, openings: [], durationMi…
+       |                                                                                 ^
+     44|   }
+     45| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  test/unit/availability.test.ts > uses elapsed minutes, includes now and exact closing, excludes a start one instant in the past
+AssertionError: expected [] to deeply equal [ { …(2) }, { …(2) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "endNs": 1792501320000000000n,
+-     "startNs": 1792500720000000000n,
+-   },
+-   {
+-     "endNs": 1792501920000000000n,
+-     "startNs": 1792501320000000000n,
+-   },
+- ]
++ []
+
+ ❯ test/unit/availability.test.ts:58:33
+     56|     nowNs: origin + ns(12),
+     57|   };
+     58|   expect(availableSlots(input)).toEqual(slots.slice(1));
+       |                                 ^
+     59|   expect(availableSlots({ ...input, nowNs: input.nowNs + 1n })).toEqua…
+     60|   expect(availableSlots({ ...input, nowNs: origin + ns(32) })).toEqual…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  test/unit/availability.test.ts > cannot splice partially free resources or bridge a break to finish the service
+AssertionError: expected [] to deeply equal [ { startNs: 1800000000000n, …(1) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "endNs": 2400000000000n,
+-     "startNs": 1800000000000n,
+-   },
+- ]
++ []
+
+ ❯ test/unit/availability.test.ts:73:58
+     71|   const openings = [span(0, 15), span(16, 22), span(30, 40)];
+     72|   const expected = [span(30, 40)];
+     73|   expect(availableSlots({ ...request, openings, bays })).toEqual(expec…
+       |                                                          ^
+     74|   expect(
+     75|     availableSlots({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  test/unit/availability.test.ts > applies known vehicle occupancy to alternatives while resource-only availability includes those slots
+AssertionError: expected [] to deeply equal [ { startNs: 0n, …(1) }, …(1) ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "endNs": 600000000000n,
+-     "startNs": 0n,
+-   },
+-   {
+-     "endNs": 1800000000000n,
+-     "startNs": 1200000000000n,
+-   },
+- ]
++ []
+
+ ❯ test/unit/availability.test.ts:85:81
+     83| it('applies known vehicle occupancy to alternatives while resource-onl…
+     84|   const openings = [span(0, 30)];
+     85|   expect(availableSlots({ ...request, openings, vehicleBusy: [span(10,…
+       |                                                                                 ^
+     86|     span(0, 10),
+     87|     span(20, 30),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+ FAIL  test/unit/availability.test.ts > matches an exhaustive minute-grid oracle and invariants (seed 0x7a310c)
+AssertionError: case 1: expected [] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "endNs": 2460000000000n,
+-     "startNs": 2160000000000n,
+-   },
+-   {
+-     "endNs": 2760000000000n,
+-     "startNs": 2460000000000n,
+-   },
+-   {
+-     "endNs": 3060000000000n,
+-     "startNs": 2760000000000n,
+-   },
+- ]
++ []
+
+ ❯ test/unit/availability.test.ts:149:38
+    147|     }
+    148|     const actual = availableSlots(input);
+    149|     expect(actual, `case ${sample}`).toEqual(expected);
+       |                                      ^
+    150|     let previousEnd = nowNs;
+    151|     for (const slot of actual) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  13 failed (13)
+   Start at  08:14:55
+   Duration  462ms (transform 50%, tests 23%, import 20%, worker 7%)
+
+---
+exit status: 1

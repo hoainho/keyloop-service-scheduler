@@ -1,0 +1,84 @@
+utc: 2026-11-26T05:46:53.312Z
+cwd: <repo>
+base: 5966c12f7fc52ae6aff808e1d3097f55b0acbc47
+head: 2502df65cf8cbb0d7094251ec0f5970c0da66a58 (worktree dirty: 1 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: node_modules/.bin/vitest run test/integration/availability.test.ts --reporter=verbose --reporter=./test/helpers/require-executed-reporter.mjs -t AVAILABILITY-(DATE|POOL)
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+stdout | test/integration/availability.test.ts
+owned fixture 28c798ef71ad62be468f9d27fc17d25b55aeb40fa64481ead2ea9b11a191fe4f keyloop.test.owner 255b0d960eee {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ ↓ test/integration/availability.test.ts > AVAILABILITY-GET serves a complete grid with exact injected-now boundary and confirmed microsecond occupancy
+ ↓ test/integration/availability.test.ts > AVAILABILITY-CAPACITY requires both a qualified free technician and a free bay
+ ↓ test/integration/availability.test.ts > AVAILABILITY-ZONE returns elapsed slots across the Lord Howe half-hour gap
+ ↓ test/integration/availability.test.ts > AVAILABILITY-PORT rejects malformed canonical resource IDs and nonpositive occupancy from the storage boundary
+ ↓ test/integration/availability.test.ts > AVAILABILITY-SCOPE rejects malformed inputs, denies tenant overrides and hides foreign objects
+ ↓ test/integration/availability.test.ts > AVAILABILITY-SNAPSHOT returns one catalog and occupancy generation across a committed writer
+ ↓ test/integration/availability.test.ts > AVAILABILITY-READONLY runs catalog reads in an explicitly read-only transaction
+ ↓ test/integration/availability.test.ts > AVAILABILITY-ERROR handles invalid stored configuration and bounded database waits with a clean retry
+ × test/integration/availability.test.ts > AVAILABILITY-DATE rejects a dealership-local date skipped by its time zone 802ms
+   → expected 404 to be 400 // Object.is equality
+ × test/integration/availability.test.ts > AVAILABILITY-POOL bounds checkout and removes the waiter when all ten sessions are held 471ms
+   → expected 404 to be 503 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/availability.test.ts > AVAILABILITY-DATE rejects a dealership-local date skipped by its time zone
+AssertionError: expected 404 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 404
+
+ ❯ problem test/integration/availability.test.ts:114:27
+    112| async function problem(path: string, status: number) {
+    113|   const response = await get(path);
+    114|   expect(response.status).toBe(status);
+       |                           ^
+    115|   expect(response.headers.get('content-type')).toMatch(/^application\/…
+    116|   const doc = await response.json();
+ ❯ test/integration/availability.test.ts:218:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/integration/availability.test.ts > AVAILABILITY-POOL bounds checkout and removes the waiter when all ten sessions are held
+AssertionError: expected 404 to be 503 // Object.is equality
+
+- Expected
++ Received
+
+- 503
++ 404
+
+ ❯ problem test/integration/availability.test.ts:114:27
+    112| async function problem(path: string, status: number) {
+    113|   const response = await get(path);
+    114|   expect(response.status).toBe(status);
+       |                           ^
+    115|   expect(response.headers.get('content-type')).toMatch(/^application\/…
+    116|   const doc = await response.json();
+ ❯ test/integration/availability.test.ts:225:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 skipped (10)
+   Start at  12:46:53
+   Duration  7.21s (tests 91%, import 8%, transform 1%)
+
+owned cleanup (label keyloop.test.owner=255b0d960eee): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 1

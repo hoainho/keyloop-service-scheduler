@@ -1,0 +1,76 @@
+utc: 2026-11-26T05:50:04.755Z
+cwd: <repo>
+base: 5966c12f7fc52ae6aff808e1d3097f55b0acbc47
+head: 4cca609abd0428342bc6c7039a95119ab4cf0bd1 (worktree dirty: 15 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: node_modules/.bin/vitest run test/integration/availability.test.ts --reporter=verbose --reporter=./test/helpers/require-executed-reporter.mjs -t AVAILABILITY-DEMO
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+stdout | test/integration/availability.test.ts
+owned fixture be86840c8a8bd56fd0de572cf21a8ca371cc70dde9fd52ad72e1ceeceb33cf69 keyloop.test.owner 18df0ada88f2 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ ↓ test/integration/availability.test.ts > AVAILABILITY-GET serves a complete grid with exact injected-now boundary and confirmed microsecond occupancy
+ ↓ test/integration/availability.test.ts > AVAILABILITY-CAPACITY requires both a qualified free technician and a free bay
+ ↓ test/integration/availability.test.ts > AVAILABILITY-ZONE returns elapsed slots across the Lord Howe half-hour gap
+ ↓ test/integration/availability.test.ts > AVAILABILITY-PORT rejects malformed canonical resource IDs and nonpositive occupancy from the storage boundary
+ ↓ test/integration/availability.test.ts > AVAILABILITY-SCOPE rejects malformed inputs, denies tenant overrides and hides foreign objects
+ ↓ test/integration/availability.test.ts > AVAILABILITY-SNAPSHOT returns one catalog and occupancy generation across a committed writer
+ ↓ test/integration/availability.test.ts > AVAILABILITY-READONLY runs catalog reads in an explicitly read-only transaction
+ ↓ test/integration/availability.test.ts > AVAILABILITY-ERROR handles invalid stored configuration and bounded database waits with a clean retry
+ ↓ test/integration/availability.test.ts > AVAILABILITY-DATE rejects a dealership-local date skipped by its time zone
+ ↓ test/integration/availability.test.ts > AVAILABILITY-POOL bounds checkout and removes the waiter when all ten sessions are held
+ ↓ test/integration/availability.test.ts > AVAILABILITY-INTERNAL conceals unexpected SQL faults with a sanitized 500
+stdout | test/integration/availability.test.ts > AVAILABILITY-DEMO presents the actual open oil grid, occupied inspection technician and closed Saturday
+GET /dealerships/d1000000-0000-0000-0000-000000000001/availability
+serviceTypeId=51600000-0000-0000-0000-000000000060&date=2026-12-01
+HTTP 200
+Europe/London | 8 slots
+Earliest: 2026-12-01T09:00:00Z to 2026-12-01T10:00:00Z
+
+ × test/integration/availability.test.ts > AVAILABILITY-DEMO presents the actual open oil grid, occupied inspection technician and closed Saturday 1094ms
+   → expected 'GET /dealerships/d1000000-0000-0000-0…' to contain '14 slots'
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/availability.test.ts > AVAILABILITY-DEMO presents the actual open oil grid, occupied inspection technician and closed Saturday
+AssertionError: expected 'GET /dealerships/d1000000-0000-0000-0…' to contain '14 slots'
+
+- Expected
++ Received
+
+- 14 slots
++ GET /dealerships/d1000000-0000-0000-0000-000000000001/availability
++ serviceTypeId=51600000-0000-0000-0000-000000000060&date=2026-12-01
++ HTTP 200
++ Europe/London | 8 slots
++ Earliest: 2026-12-01T09:00:00Z to 2026-12-01T10:00:00Z
++
+
+ ❯ test/integration/availability.test.ts:258:20
+    256|     });
+    257|     expect(stdout).toContain('HTTP 200');
+    258|     expect(stdout).toContain(count + ' slots');
+       |                    ^
+    259|     expect(stdout).toContain(first);
+    260|     console.log(stdout.trim());
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 skipped (12)
+   Start at  12:50:05
+   Duration  8.75s (tests 88%, import 10%, transform 1%)
+
+owned cleanup (label keyloop.test.owner=18df0ada88f2): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 1

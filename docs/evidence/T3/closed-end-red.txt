@@ -1,0 +1,78 @@
+utc: 2026-11-26T01:15:43.350Z
+cwd: <repo>
+base: 103d1913d986b405704fe20a5bde804b3777e985
+head: 123e2251f89838bcb11cecf91a6e2e567f13508b (worktree dirty: 3 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm run test:unit -- test/unit/allocation.test.ts -t entire half-open interval
+---
+
+> keyloop-service-scheduler@0.0.0 test:unit
+> vitest run test/unit test/unit/allocation.test.ts -t entire half-open interval
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+ ↓ test/unit/capture.test.ts (5 tests | 5 skipped)
+ ↓ test/unit/safe-path.test.ts (8 tests | 8 skipped)
+ ↓ test/unit/nonempty.test.ts (1 test | 1 skipped)
+ ↓ test/unit/eslint-scope.test.ts (5 tests | 5 skipped)
+ ↓ test/unit/health.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/setup-budget.test.ts (9 tests | 9 skipped)
+ ↓ test/unit/boundaries.test.ts (6 tests | 6 skipped)
+ ↓ test/unit/mutation-controls.test.ts (16 tests | 16 skipped)
+ ↓ test/unit/availability.test.ts (7 tests | 7 skipped)
+ ↓ test/unit/readiness.test.ts (9 tests | 9 skipped)
+ ↓ test/unit/owned-resources.test.ts (5 tests | 5 skipped)
+ ↓ test/unit/shutdown.test.ts (3 tests | 3 skipped)
+ ❯ test/unit/allocation.test.ts (6 tests | 1 failed | 5 skipped) 4ms
+   ❯ allocation within one dealership snapshot (6)
+     ↓ SCARCE-SKILL-ORDER oil first = true
+     ↓ SCARCE-SKILL-ORDER oil first = false
+     ↓ EQUAL-SKILL-TIE counts distinct skills then compares UUIDs regardless of row order
+     ↓ documents the equal-skill limit: the first oil booking can exhaust inspection capacity
+     × requires one qualified technician and one bay free for the entire half-open interval 3ms
+     ↓ rejects an empty or reversed requested interval
+ ↓ test/unit/scanner-classification.test.ts (5 tests | 5 skipped)
+ ↓ test/unit/config.test.ts (2 tests | 2 skipped)
+ ↓ test/unit/exceptions.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/gh-expr.test.ts (3 tests | 3 skipped)
+ ↓ test/unit/images.test.ts (3 tests | 3 skipped)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/unit/allocation.test.ts > allocation within one dealership snapshot > requires one qualified technician and one bay free for the entire half-open interval
+AssertionError: expected null to deeply equal { …(2) }
+
+- Expected:
+{
+  "bayId": "00000000-0000-4000-8000-000000000012",
+  "technicianId": "00000000-0000-4000-8000-000000000002",
+}
+
++ Received:
+null
+
+ ❯ test/unit/allocation.test.ts:94:49
+     92|       ],
+     93|     };
+     94|     expect(allocatePair(resources, 'oil', oil)).toEqual({ technicianId…
+       |                                                 ^
+     95|     expect(allocatePair(resources, 'major', oil)).toBeNull();
+     96|     expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 17 skipped (18)
+      Tests  1 failed | 98 skipped (99)
+   Start at  08:15:43
+   Duration  1.72s (import 76%, transform 15%, worker 7%, tests 1%, environment 1%)
+
+    Isolate  18 workers spawned · ~59ms startup each (spawn + environment, per file)
+             at least ~1.01s faster with isolate: false — reuses workers across files instead of one per file
+
+---
+exit status: 1

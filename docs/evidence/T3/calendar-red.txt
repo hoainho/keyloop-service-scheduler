@@ -1,0 +1,1622 @@
+utc: 2026-11-26T05:13:14.427Z
+cwd: <repo>
+base: 973f6004439e5513a1653f0b5ea7bdf90623b58d
+head: 280518d4fef79ebd185a50256b4d2af4b4f3d9a0 (worktree dirty: 4 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node_modules/.bin/vitest run test/unit/calendar.test.ts --reporter=verbose --reporter=./test/helpers/require-executed-reporter.mjs
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+ × test/unit/calendar.test.ts > Europe/London 2024-03-31 independently resolves both day starts and the 1440 closing 11ms
+   → expected { startNs: 0n, endNs: 0n } to deeply equal { startNs: 1711843200000000000n, …(1) }
+ × test/unit/calendar.test.ts > Europe/London 2024-10-27 independently resolves both day starts and the 1440 closing 1ms
+   → expected { startNs: 0n, endNs: 0n } to deeply equal { startNs: 1729983600000000000n, …(1) }
+ × test/unit/calendar.test.ts > Australia/Lord_Howe 2024-10-06 independently resolves both day starts and the 1440 closing 1ms
+   → expected { startNs: 0n, endNs: 0n } to deeply equal { startNs: 1728135000000000000n, …(1) }
+ × test/unit/calendar.test.ts > Australia/Lord_Howe 2024-04-07 independently resolves both day starts and the 1440 closing 1ms
+   → expected { startNs: 0n, endNs: 0n } to deeply equal { startNs: 1712408400000000000n, …(1) }
+ × test/unit/calendar.test.ts > Europe/London 2024-03-31 rejects either boundary anywhere inside the gap or fold 3ms
+   → Property failed after 1 tests
+{ seed: 42047, path: "0", endOnFailure: true }
+Counterexample: [60]
+Shrunk 0 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ × test/unit/calendar.test.ts > Europe/London 2024-10-27 rejects either boundary anywhere inside the gap or fold 0ms
+   → Property failed after 1 tests
+{ seed: 42047, path: "0", endOnFailure: true }
+Counterexample: [60]
+Shrunk 0 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ × test/unit/calendar.test.ts > Australia/Lord_Howe 2024-10-06 rejects either boundary anywhere inside the gap or fold 0ms
+   → Property failed after 1 tests
+{ seed: 42047, path: "0", endOnFailure: true }
+Counterexample: [120]
+Shrunk 0 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ × test/unit/calendar.test.ts > Australia/Lord_Howe 2024-04-07 rejects either boundary anywhere inside the gap or fold 1ms
+   → Property failed after 1 tests
+{ seed: 42047, path: "0", endOnFailure: true }
+Counterexample: [90]
+Shrunk 0 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ × test/unit/calendar.test.ts > requires a real ISO local date and a named IANA zone even on closed days 1ms
+   → expected function to throw an error, but it didn't
+ × test/unit/calendar.test.ts > validates the entire catalog week, including days outside the request 0ms
+   → expected function to throw an error, but it didn't
+ × test/unit/calendar.test.ts > selects by the local weekday and retains adjacent intervals across a year boundary 3ms
+   → expected { startNs: 0n, endNs: 0n } to deeply equal { startNs: 1703934000000000000n, …(1) }
+ × test/unit/calendar.test.ts > separates the first instant of a civil day from a configured midnight boundary 1ms
+   → expected 0n to be 1541300400000000000n // Object.is equality
+ × test/unit/calendar.test.ts > serializes UTC without losing nanoseconds or collapsing repeated local times 1ms
+   → expected '' to be '2024-10-27T00:30:00.123456789Z' // Object.is equality
+ × test/unit/calendar.test.ts > checks valid local boundaries on both sides of each transition against explicit UTC offsets 2ms
+   → Property failed after 1 tests
+{ seed: 314159, path: "0:0", endOnFailure: true }
+Counterexample: [{"zone":"Europe/London","date":"2024-03-31","midnight":"2024-03-31T00:00:00Z","end":"2024-03-31T23:00:00Z","bad":60,"width":60,"elapsed":1380},0]
+Shrunk 1 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ × test/unit/calendar.test.ts > matches an independent feasible-grid oracle over transition days and resource calendars 19ms
+   → Property failed after 1 tests
+{ seed: 470042, path: "0:0:0:0:1:0:1:1:2:2", endOnFailure: true }
+Counterexample: [{"zone":"Europe/London","date":"2024-03-31","midnight":"2024-03-31T00:00:00Z","end":"2024-03-31T23:00:00Z","bad":60,"width":60,"elapsed":1380},5,0,[{"busy":[],"qualified":false}],[{"busy":[],"qualified":true}]]
+Shrunk 9 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ × test/unit/calendar.test.ts > keeps the opening anchor when busy bays and qualified technicians touch both ends of a slot 1ms
+   → Property failed after 1 tests
+{ seed: 20260407, path: "0:0:0", endOnFailure: true }
+Counterexample: [15,1]
+Shrunk 2 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ × test/unit/calendar.test.ts > reads each of the seven lower-case ISO weekday keys 0ms
+   → expected [] to deeply equal [ { …(2) } ]
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/unit/calendar.test.ts > Europe/London 2024-03-31 independently resolves both day starts and the 1440 closing
+AssertionError: expected { startNs: 0n, endNs: 0n } to deeply equal { startNs: 1711843200000000000n, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "endNs": 1711926000000000000n,
+-   "startNs": 1711843200000000000n,
++   "endNs": 0n,
++   "startNs": 0n,
+  }
+
+ ❯ test/unit/calendar.test.ts:57:24
+     55|     const actual = ianaCalendar.resolveDay(date, zone, allSunday);
+     56|     const bounds = { startNs: utc(midnight), endNs: utc(end) };
+     57|     expect(actual.day).toEqual(bounds);
+       |                        ^
+     58|     expect(actual.openings).toEqual([bounds]);
+     59|     expect(actual.day.endNs - actual.day.startNs).toBe(BigInt(elapsed)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/16]⎯
+
+ FAIL  test/unit/calendar.test.ts > Europe/London 2024-10-27 independently resolves both day starts and the 1440 closing
+AssertionError: expected { startNs: 0n, endNs: 0n } to deeply equal { startNs: 1729983600000000000n, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "endNs": 1730073600000000000n,
+-   "startNs": 1729983600000000000n,
++   "endNs": 0n,
++   "startNs": 0n,
+  }
+
+ ❯ test/unit/calendar.test.ts:57:24
+     55|     const actual = ianaCalendar.resolveDay(date, zone, allSunday);
+     56|     const bounds = { startNs: utc(midnight), endNs: utc(end) };
+     57|     expect(actual.day).toEqual(bounds);
+       |                        ^
+     58|     expect(actual.openings).toEqual([bounds]);
+     59|     expect(actual.day.endNs - actual.day.startNs).toBe(BigInt(elapsed)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/16]⎯
+
+ FAIL  test/unit/calendar.test.ts > Australia/Lord_Howe 2024-10-06 independently resolves both day starts and the 1440 closing
+AssertionError: expected { startNs: 0n, endNs: 0n } to deeply equal { startNs: 1728135000000000000n, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "endNs": 1728219600000000000n,
+-   "startNs": 1728135000000000000n,
++   "endNs": 0n,
++   "startNs": 0n,
+  }
+
+ ❯ test/unit/calendar.test.ts:57:24
+     55|     const actual = ianaCalendar.resolveDay(date, zone, allSunday);
+     56|     const bounds = { startNs: utc(midnight), endNs: utc(end) };
+     57|     expect(actual.day).toEqual(bounds);
+       |                        ^
+     58|     expect(actual.openings).toEqual([bounds]);
+     59|     expect(actual.day.endNs - actual.day.startNs).toBe(BigInt(elapsed)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/16]⎯
+
+ FAIL  test/unit/calendar.test.ts > Australia/Lord_Howe 2024-04-07 independently resolves both day starts and the 1440 closing
+AssertionError: expected { startNs: 0n, endNs: 0n } to deeply equal { startNs: 1712408400000000000n, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "endNs": 1712496600000000000n,
+-   "startNs": 1712408400000000000n,
++   "endNs": 0n,
++   "startNs": 0n,
+  }
+
+ ❯ test/unit/calendar.test.ts:57:24
+     55|     const actual = ianaCalendar.resolveDay(date, zone, allSunday);
+     56|     const bounds = { startNs: utc(midnight), endNs: utc(end) };
+     57|     expect(actual.day).toEqual(bounds);
+       |                        ^
+     58|     expect(actual.openings).toEqual([bounds]);
+     59|     expect(actual.day.endNs - actual.day.startNs).toBe(BigInt(elapsed)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/16]⎯
+
+ FAIL  test/unit/calendar.test.ts > Europe/London 2024-03-31 rejects either boundary anywhere inside the gap or fold
+ FAIL  test/unit/calendar.test.ts > Europe/London 2024-10-27 rejects either boundary anywhere inside the gap or fold
+Error: Property failed after 1 tests
+{ seed: 42047, path: "0", endOnFailure: true }
+Counterexample: [60]
+Shrunk 0 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError node_modules/fast-check/lib/fast-check.js:2493:16
+ ❯ throwIfFailed node_modules/fast-check/lib/fast-check.js:2500:8
+ ❯ reportRunDetails node_modules/fast-check/lib/fast-check.js:2516:14
+ ❯ Module.assert node_modules/fast-check/lib/fast-check.js:2686:7
+ ❯ test/unit/calendar.test.ts:66:8
+     64|   '$zone $date rejects either boundary anywhere inside the gap or fold…
+     65|   ({ zone, date, bad, width }) => {
+     66|     fc.assert(
+       |        ^
+     67|       fc.property(fc.integer({ min: bad, max: bad + width - 1 }), (m) …
+     68|         for (const interval of [
+
+Caused by: AssertionError: expected function to throw an error, but it didn't
+ ❯ test/unit/calendar.test.ts:72:93
+ ❯ Property.predicate node_modules/fast-check/lib/fast-check.js:1379:99
+ ❯ Property.run node_modules/fast-check/lib/fast-check.js:1348:24
+ ❯ propertyExecution node_modules/fast-check/lib/fast-check.js:2573:23
+ ❯ run node_modules/fast-check/lib/fast-check.js:2663:91
+ ❯ runIt node_modules/fast-check/lib/fast-check.js:2566:15
+ ❯ check node_modules/fast-check/lib/fast-check.js:2679:14
+ ❯ Module.assert node_modules/fast-check/lib/fast-check.js:2684:14
+ ❯ test/unit/calendar.test.ts:66:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/16]⎯
+
+ FAIL  test/unit/calendar.test.ts > Australia/Lord_Howe 2024-10-06 rejects either boundary anywhere inside the gap or fold
+Error: Property failed after 1 tests
+{ seed: 42047, path: "0", endOnFailure: true }
+Counterexample: [120]
+Shrunk 0 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError node_modules/fast-check/lib/fast-check.js:2493:16
+ ❯ throwIfFailed node_modules/fast-check/lib/fast-check.js:2500:8
+ ❯ reportRunDetails node_modules/fast-check/lib/fast-check.js:2516:14
+ ❯ Module.assert node_modules/fast-check/lib/fast-check.js:2686:7
+ ❯ test/unit/calendar.test.ts:66:8
+     64|   '$zone $date rejects either boundary anywhere inside the gap or fold…
+     65|   ({ zone, date, bad, width }) => {
+     66|     fc.assert(
+       |        ^
+     67|       fc.property(fc.integer({ min: bad, max: bad + width - 1 }), (m) …
+     68|         for (const interval of [
+
+Caused by: AssertionError: expected function to throw an error, but it didn't
+ ❯ test/unit/calendar.test.ts:72:93
+ ❯ Property.predicate node_modules/fast-check/lib/fast-check.js:1379:99
+ ❯ Property.run node_modules/fast-check/lib/fast-check.js:1348:24
+ ❯ propertyExecution node_modules/fast-check/lib/fast-check.js:2573:23
+ ❯ run node_modules/fast-check/lib/fast-check.js:2663:91
+ ❯ runIt node_modules/fast-check/lib/fast-check.js:2566:15
+ ❯ check node_modules/fast-check/lib/fast-check.js:2679:14
+ ❯ Module.assert node_modules/fast-check/lib/fast-check.js:2684:14
+ ❯ test/unit/calendar.test.ts:66:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/16]⎯
+
+ FAIL  test/unit/calendar.test.ts > Australia/Lord_Howe 2024-04-07 rejects either boundary anywhere inside the gap or fold
+Error: Property failed after 1 tests
+{ seed: 42047, path: "0", endOnFailure: true }
+Counterexample: [90]
+Shrunk 0 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError node_modules/fast-check/lib/fast-check.js:2493:16
+ ❯ throwIfFailed node_modules/fast-check/lib/fast-check.js:2500:8
+ ❯ reportRunDetails node_modules/fast-check/lib/fast-check.js:2516:14
+ ❯ Module.assert node_modules/fast-check/lib/fast-check.js:2686:7
+ ❯ test/unit/calendar.test.ts:66:8
+     64|   '$zone $date rejects either boundary anywhere inside the gap or fold…
+     65|   ({ zone, date, bad, width }) => {
+     66|     fc.assert(
+       |        ^
+     67|       fc.property(fc.integer({ min: bad, max: bad + width - 1 }), (m) …
+     68|         for (const interval of [
+
+Caused by: AssertionError: expected function to throw an error, but it didn't
+ ❯ test/unit/calendar.test.ts:72:93
+ ❯ Property.predicate node_modules/fast-check/lib/fast-check.js:1379:99
+ ❯ Property.run node_modules/fast-check/lib/fast-check.js:1348:24
+ ❯ propertyExecution node_modules/fast-check/lib/fast-check.js:2573:23
+ ❯ run node_modules/fast-check/lib/fast-check.js:2663:91
+ ❯ runIt node_modules/fast-check/lib/fast-check.js:2566:15
+ ❯ check node_modules/fast-check/lib/fast-check.js:2679:14
+ ❯ Module.assert node_modules/fast-check/lib/fast-check.js:2684:14
+ ❯ test/unit/calendar.test.ts:66:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/16]⎯
+
+ FAIL  test/unit/calendar.test.ts > requires a real ISO local date and a named IANA zone even on closed days
+AssertionError: expected function to throw an error, but it didn't
+ ❯ test/unit/calendar.test.ts:92:65
+     90|     '2024-01-01\n',
+     91|   ]) {
+     92|     expect(() => ianaCalendar.resolveDay(value, 'UTC', closed)).toThro…
+       |                                                                 ^
+     93|   }
+     94|   for (const value of [
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/16]⎯
+
+ FAIL  test/unit/calendar.test.ts > validates the entire catalog week, including days outside the request
+AssertionError: expected function to throw an error, but it didn't
+ ❯ test/unit/calendar.test.ts:135:71
+    133|   ];
+    134|   for (const hours of invalid)
+    135|     expect(() => ianaCalendar.resolveDay('2024-04-07', 'UTC', hours)).…
+       |                                                                       ^
+    136| });
+    137|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/16]⎯
+
+ FAIL  test/unit/calendar.test.ts > selects by the local weekday and retains adjacent intervals across a year boundary
+AssertionError: expected { startNs: 0n, endNs: 0n } to deeply equal { startNs: 1703934000000000000n, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "endNs": 1704020400000000000n,
+-   "startNs": 1703934000000000000n,
++   "endNs": 0n,
++   "startNs": 0n,
+  }
+
+ ❯ test/unit/calendar.test.ts:148:15
+    146|     mon: [[120, 240]],
+    147|   });
+    148|   expect(day).toEqual({ startNs: utc('2023-12-30T11:00Z'), endNs: utc(…
+       |               ^
+    149|   const minutes: [number, number][] = [
+    150|     [0, 7],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/16]⎯
+
+ FAIL  test/unit/calendar.test.ts > separates the first instant of a civil day from a configured midnight boundary
+AssertionError: expected 0n to be 1541300400000000000n // Object.is equality
+
+- Expected
++ Received
+
+- 1541300400000000000n
++ 0n
+
+ ❯ test/unit/calendar.test.ts:166:67
+    164|   const date = '2018-11-04';
+    165|   const zone = 'America/Sao_Paulo';
+    166|   expect(ianaCalendar.resolveDay(date, zone, closed).day.startNs).toBe…
+       |                                                                   ^
+    167|   expect(() => ianaCalendar.resolveDay(date, zone, allSunday)).toThrow…
+    168|   expect(() =>
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/16]⎯
+
+ FAIL  test/unit/calendar.test.ts > serializes UTC without losing nanoseconds or collapsing repeated local times
+AssertionError: expected '' to be '2024-10-27T00:30:00.123456789Z' // Object.is equality
+
+- Expected
++ Received
+
+- 2024-10-27T00:30:00.123456789Z
+
+ ❯ test/unit/calendar.test.ts:183:21
+    181|     const instant = utc(iso) + 123456789n;
+    182|     const encoded = ianaCalendar.formatUtc(instant);
+    183|     expect(encoded).toBe(iso.replace('Z', '.123456789Z'));
+       |                     ^
+    184|     expect(Temporal.Instant.from(encoded).epochNanoseconds).toBe(insta…
+    185|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/16]⎯
+
+ FAIL  test/unit/calendar.test.ts > checks valid local boundaries on both sides of each transition against explicit UTC offsets
+Error: Property failed after 1 tests
+{ seed: 314159, path: "0:0", endOnFailure: true }
+Counterexample: [{"zone":"Europe/London","date":"2024-03-31","midnight":"2024-03-31T00:00:00Z","end":"2024-03-31T23:00:00Z","bad":60,"width":60,"elapsed":1380},0]
+Shrunk 1 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError node_modules/fast-check/lib/fast-check.js:2493:16
+ ❯ throwIfFailed node_modules/fast-check/lib/fast-check.js:2500:8
+ ❯ reportRunDetails node_modules/fast-check/lib/fast-check.js:2516:14
+ ❯ Module.assert node_modules/fast-check/lib/fast-check.js:2686:7
+ ❯ test/unit/calendar.test.ts:189:6
+    187|
+    188| it('checks valid local boundaries on both sides of each transition aga…
+    189|   fc.assert(
+       |      ^
+    190|     fc.property(
+    191|       fc.constantFrom(...transitions),
+
+Caused by: AssertionError: expected [] to deeply equal [ { …(2) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "endNs": 1711843260000000000n,
+-     "startNs": 1711843200000000000n,
+-   },
+- ]
++ []
+
+ ❯ test/unit/calendar.test.ts:201:26
+ ❯ Property.predicate node_modules/fast-check/lib/fast-check.js:1379:99
+ ❯ Property.run node_modules/fast-check/lib/fast-check.js:1348:24
+ ❯ propertyExecution node_modules/fast-check/lib/fast-check.js:2573:23
+ ❯ run node_modules/fast-check/lib/fast-check.js:2663:91
+ ❯ runIt node_modules/fast-check/lib/fast-check.js:2566:15
+ ❯ check node_modules/fast-check/lib/fast-check.js:2679:14
+ ❯ Module.assert node_modules/fast-check/lib/fast-check.js:2684:14
+ ❯ test/unit/calendar.test.ts:189:6
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/16]⎯
+
+ FAIL  test/unit/calendar.test.ts > matches an independent feasible-grid oracle over transition days and resource calendars
+Error: Property failed after 1 tests
+{ seed: 470042, path: "0:0:0:0:1:0:1:1:2:2", endOnFailure: true }
+Counterexample: [{"zone":"Europe/London","date":"2024-03-31","midnight":"2024-03-31T00:00:00Z","end":"2024-03-31T23:00:00Z","bad":60,"width":60,"elapsed":1380},5,0,[{"busy":[],"qualified":false}],[{"busy":[],"qualified":true}]]
+Shrunk 9 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError node_modules/fast-check/lib/fast-check.js:2493:16
+ ❯ throwIfFailed node_modules/fast-check/lib/fast-check.js:2500:8
+ ❯ reportRunDetails node_modules/fast-check/lib/fast-check.js:2516:14
+ ❯ Module.assert node_modules/fast-check/lib/fast-check.js:2686:7
+ ❯ test/unit/calendar.test.ts:215:6
+    213|   const resource = fc.record({ busy: fc.array(range, { maxLength: 3 })…
+    214|   const fleet = fc.array(resource, { maxLength: 4 });
+    215|   fc.assert(
+       |      ^
+    216|     fc.property(
+    217|       fc.constantFrom(...transitions),
+
+Caused by: AssertionError: expected [] to deeply equal [ Array(276) ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "endNs": 1711843500000000000n,
+-     "startNs": 1711843200000000000n,
+-   },
+-   {
+-     "endNs": 1711843800000000000n,
+-     "startNs": 1711843500000000000n,
+-   },
+-   {
+-     "endNs": 1711844100000000000n,
+-     "startNs": 1711843800000000000n,
+-   },
+-   {
+-     "endNs": 1711844400000000000n,
+-     "startNs": 1711844100000000000n,
+-   },
+-   {
+-     "endNs": 1711844700000000000n,
+-     "startNs": 1711844400000000000n,
+-   },
+-   {
+-     "endNs": 1711845000000000000n,
+-     "startNs": 1711844700000000000n,
+-   },
+-   {
+-     "endNs": 1711845300000000000n,
+-     "startNs": 1711845000000000000n,
+-   },
+-   {
+-     "endNs": 1711845600000000000n,
+-     "startNs": 1711845300000000000n,
+-   },
+-   {
+-     "endNs": 1711845900000000000n,
+-     "startNs": 1711845600000000000n,
+-   },
+-   {
+-     "endNs": 1711846200000000000n,
+-     "startNs": 1711845900000000000n,
+-   },
+-   {
+-     "endNs": 1711846500000000000n,
+-     "startNs": 1711846200000000000n,
+-   },
+-   {
+-     "endNs": 1711846800000000000n,
+-     "startNs": 1711846500000000000n,
+-   },
+-   {
+-     "endNs": 1711847100000000000n,
+-     "startNs": 1711846800000000000n,
+-   },
+-   {
+-     "endNs": 1711847400000000000n,
+-     "startNs": 1711847100000000000n,
+-   },
+-   {
+-     "endNs": 1711847700000000000n,
+-     "startNs": 1711847400000000000n,
+-   },
+-   {
+-     "endNs": 1711848000000000000n,
+-     "startNs": 1711847700000000000n,
+-   },
+-   {
+-     "endNs": 1711848300000000000n,
+-     "startNs": 1711848000000000000n,
+-   },
+-   {
+-     "endNs": 1711848600000000000n,
+-     "startNs": 1711848300000000000n,
+-   },
+-   {
+-     "endNs": 1711848900000000000n,
+-     "startNs": 1711848600000000000n,
+-   },
+-   {
+-     "endNs": 1711849200000000000n,
+-     "startNs": 1711848900000000000n,
+-   },
+-   {
+-     "endNs": 1711849500000000000n,
+-     "startNs": 1711849200000000000n,
+-   },
+-   {
+-     "endNs": 1711849800000000000n,
+-     "startNs": 1711849500000000000n,
+-   },
+-   {
+-     "endNs": 1711850100000000000n,
+-     "startNs": 1711849800000000000n,
+-   },
+-   {
+-     "endNs": 1711850400000000000n,
+-     "startNs": 1711850100000000000n,
+-   },
+-   {
+-     "endNs": 1711850700000000000n,
+-     "startNs": 1711850400000000000n,
+-   },
+-   {
+-     "endNs": 1711851000000000000n,
+-     "startNs": 1711850700000000000n,
+-   },
+-   {
+-     "endNs": 1711851300000000000n,
+-     "startNs": 1711851000000000000n,
+-   },
+-   {
+-     "endNs": 1711851600000000000n,
+-     "startNs": 1711851300000000000n,
+-   },
+-   {
+-     "endNs": 1711851900000000000n,
+-     "startNs": 1711851600000000000n,
+-   },
+-   {
+-     "endNs": 1711852200000000000n,
+-     "startNs": 1711851900000000000n,
+-   },
+-   {
+-     "endNs": 1711852500000000000n,
+-     "startNs": 1711852200000000000n,
+-   },
+-   {
+-     "endNs": 1711852800000000000n,
+-     "startNs": 1711852500000000000n,
+-   },
+-   {
+-     "endNs": 1711853100000000000n,
+-     "startNs": 1711852800000000000n,
+-   },
+-   {
+-     "endNs": 1711853400000000000n,
+-     "startNs": 1711853100000000000n,
+-   },
+-   {
+-     "endNs": 1711853700000000000n,
+-     "startNs": 1711853400000000000n,
+-   },
+-   {
+-     "endNs": 1711854000000000000n,
+-     "startNs": 1711853700000000000n,
+-   },
+-   {
+-     "endNs": 1711854300000000000n,
+-     "startNs": 1711854000000000000n,
+-   },
+-   {
+-     "endNs": 1711854600000000000n,
+-     "startNs": 1711854300000000000n,
+-   },
+-   {
+-     "endNs": 1711854900000000000n,
+-     "startNs": 1711854600000000000n,
+-   },
+-   {
+-     "endNs": 1711855200000000000n,
+-     "startNs": 1711854900000000000n,
+-   },
+-   {
+-     "endNs": 1711855500000000000n,
+-     "startNs": 1711855200000000000n,
+-   },
+-   {
+-     "endNs": 1711855800000000000n,
+-     "startNs": 1711855500000000000n,
+-   },
+-   {
+-     "endNs": 1711856100000000000n,
+-     "startNs": 1711855800000000000n,
+-   },
+-   {
+-     "endNs": 1711856400000000000n,
+-     "startNs": 1711856100000000000n,
+-   },
+-   {
+-     "endNs": 1711856700000000000n,
+-     "startNs": 1711856400000000000n,
+-   },
+-   {
+-     "endNs": 1711857000000000000n,
+-     "startNs": 1711856700000000000n,
+-   },
+-   {
+-     "endNs": 1711857300000000000n,
+-     "startNs": 1711857000000000000n,
+-   },
+-   {
+-     "endNs": 1711857600000000000n,
+-     "startNs": 1711857300000000000n,
+-   },
+-   {
+-     "endNs": 1711857900000000000n,
+-     "startNs": 1711857600000000000n,
+-   },
+-   {
+-     "endNs": 1711858200000000000n,
+-     "startNs": 1711857900000000000n,
+-   },
+-   {
+-     "endNs": 1711858500000000000n,
+-     "startNs": 1711858200000000000n,
+-   },
+-   {
+-     "endNs": 1711858800000000000n,
+-     "startNs": 1711858500000000000n,
+-   },
+-   {
+-     "endNs": 1711859100000000000n,
+-     "startNs": 1711858800000000000n,
+-   },
+-   {
+-     "endNs": 1711859400000000000n,
+-     "startNs": 1711859100000000000n,
+-   },
+-   {
+-     "endNs": 1711859700000000000n,
+-     "startNs": 1711859400000000000n,
+-   },
+-   {
+-     "endNs": 1711860000000000000n,
+-     "startNs": 1711859700000000000n,
+-   },
+-   {
+-     "endNs": 1711860300000000000n,
+-     "startNs": 1711860000000000000n,
+-   },
+-   {
+-     "endNs": 1711860600000000000n,
+-     "startNs": 1711860300000000000n,
+-   },
+-   {
+-     "endNs": 1711860900000000000n,
+-     "startNs": 1711860600000000000n,
+-   },
+-   {
+-     "endNs": 1711861200000000000n,
+-     "startNs": 1711860900000000000n,
+-   },
+-   {
+-     "endNs": 1711861500000000000n,
+-     "startNs": 1711861200000000000n,
+-   },
+-   {
+-     "endNs": 1711861800000000000n,
+-     "startNs": 1711861500000000000n,
+-   },
+-   {
+-     "endNs": 1711862100000000000n,
+-     "startNs": 1711861800000000000n,
+-   },
+-   {
+-     "endNs": 1711862400000000000n,
+-     "startNs": 1711862100000000000n,
+-   },
+-   {
+-     "endNs": 1711862700000000000n,
+-     "startNs": 1711862400000000000n,
+-   },
+-   {
+-     "endNs": 1711863000000000000n,
+-     "startNs": 1711862700000000000n,
+-   },
+-   {
+-     "endNs": 1711863300000000000n,
+-     "startNs": 1711863000000000000n,
+-   },
+-   {
+-     "endNs": 1711863600000000000n,
+-     "startNs": 1711863300000000000n,
+-   },
+-   {
+-     "endNs": 1711863900000000000n,
+-     "startNs": 1711863600000000000n,
+-   },
+-   {
+-     "endNs": 1711864200000000000n,
+-     "startNs": 1711863900000000000n,
+-   },
+-   {
+-     "endNs": 1711864500000000000n,
+-     "startNs": 1711864200000000000n,
+-   },
+-   {
+-     "endNs": 1711864800000000000n,
+-     "startNs": 1711864500000000000n,
+-   },
+-   {
+-     "endNs": 1711865100000000000n,
+-     "startNs": 1711864800000000000n,
+-   },
+-   {
+-     "endNs": 1711865400000000000n,
+-     "startNs": 1711865100000000000n,
+-   },
+-   {
+-     "endNs": 1711865700000000000n,
+-     "startNs": 1711865400000000000n,
+-   },
+-   {
+-     "endNs": 1711866000000000000n,
+-     "startNs": 1711865700000000000n,
+-   },
+-   {
+-     "endNs": 1711866300000000000n,
+-     "startNs": 1711866000000000000n,
+-   },
+-   {
+-     "endNs": 1711866600000000000n,
+-     "startNs": 1711866300000000000n,
+-   },
+-   {
+-     "endNs": 1711866900000000000n,
+-     "startNs": 1711866600000000000n,
+-   },
+-   {
+-     "endNs": 1711867200000000000n,
+-     "startNs": 1711866900000000000n,
+-   },
+-   {
+-     "endNs": 1711867500000000000n,
+-     "startNs": 1711867200000000000n,
+-   },
+-   {
+-     "endNs": 1711867800000000000n,
+-     "startNs": 1711867500000000000n,
+-   },
+-   {
+-     "endNs": 1711868100000000000n,
+-     "startNs": 1711867800000000000n,
+-   },
+-   {
+-     "endNs": 1711868400000000000n,
+-     "startNs": 1711868100000000000n,
+-   },
+-   {
+-     "endNs": 1711868700000000000n,
+-     "startNs": 1711868400000000000n,
+-   },
+-   {
+-     "endNs": 1711869000000000000n,
+-     "startNs": 1711868700000000000n,
+-   },
+-   {
+-     "endNs": 1711869300000000000n,
+-     "startNs": 1711869000000000000n,
+-   },
+-   {
+-     "endNs": 1711869600000000000n,
+-     "startNs": 1711869300000000000n,
+-   },
+-   {
+-     "endNs": 1711869900000000000n,
+-     "startNs": 1711869600000000000n,
+-   },
+-   {
+-     "endNs": 1711870200000000000n,
+-     "startNs": 1711869900000000000n,
+-   },
+-   {
+-     "endNs": 1711870500000000000n,
+-     "startNs": 1711870200000000000n,
+-   },
+-   {
+-     "endNs": 1711870800000000000n,
+-     "startNs": 1711870500000000000n,
+-   },
+-   {
+-     "endNs": 1711871100000000000n,
+-     "startNs": 1711870800000000000n,
+-   },
+-   {
+-     "endNs": 1711871400000000000n,
+-     "startNs": 1711871100000000000n,
+-   },
+-   {
+-     "endNs": 1711871700000000000n,
+-     "startNs": 1711871400000000000n,
+-   },
+-   {
+-     "endNs": 1711872000000000000n,
+-     "startNs": 1711871700000000000n,
+-   },
+-   {
+-     "endNs": 1711872300000000000n,
+-     "startNs": 1711872000000000000n,
+-   },
+-   {
+-     "endNs": 1711872600000000000n,
+-     "startNs": 1711872300000000000n,
+-   },
+-   {
+-     "endNs": 1711872900000000000n,
+-     "startNs": 1711872600000000000n,
+-   },
+-   {
+-     "endNs": 1711873200000000000n,
+-     "startNs": 1711872900000000000n,
+-   },
+-   {
+-     "endNs": 1711873500000000000n,
+-     "startNs": 1711873200000000000n,
+-   },
+-   {
+-     "endNs": 1711873800000000000n,
+-     "startNs": 1711873500000000000n,
+-   },
+-   {
+-     "endNs": 1711874100000000000n,
+-     "startNs": 1711873800000000000n,
+-   },
+-   {
+-     "endNs": 1711874400000000000n,
+-     "startNs": 1711874100000000000n,
+-   },
+-   {
+-     "endNs": 1711874700000000000n,
+-     "startNs": 1711874400000000000n,
+-   },
+-   {
+-     "endNs": 1711875000000000000n,
+-     "startNs": 1711874700000000000n,
+-   },
+-   {
+-     "endNs": 1711875300000000000n,
+-     "startNs": 1711875000000000000n,
+-   },
+-   {
+-     "endNs": 1711875600000000000n,
+-     "startNs": 1711875300000000000n,
+-   },
+-   {
+-     "endNs": 1711875900000000000n,
+-     "startNs": 1711875600000000000n,
+-   },
+-   {
+-     "endNs": 1711876200000000000n,
+-     "startNs": 1711875900000000000n,
+-   },
+-   {
+-     "endNs": 1711876500000000000n,
+-     "startNs": 1711876200000000000n,
+-   },
+-   {
+-     "endNs": 1711876800000000000n,
+-     "startNs": 1711876500000000000n,
+-   },
+-   {
+-     "endNs": 1711877100000000000n,
+-     "startNs": 1711876800000000000n,
+-   },
+-   {
+-     "endNs": 1711877400000000000n,
+-     "startNs": 1711877100000000000n,
+-   },
+-   {
+-     "endNs": 1711877700000000000n,
+-     "startNs": 1711877400000000000n,
+-   },
+-   {
+-     "endNs": 1711878000000000000n,
+-     "startNs": 1711877700000000000n,
+-   },
+-   {
+-     "endNs": 1711878300000000000n,
+-     "startNs": 1711878000000000000n,
+-   },
+-   {
+-     "endNs": 1711878600000000000n,
+-     "startNs": 1711878300000000000n,
+-   },
+-   {
+-     "endNs": 1711878900000000000n,
+-     "startNs": 1711878600000000000n,
+-   },
+-   {
+-     "endNs": 1711879200000000000n,
+-     "startNs": 1711878900000000000n,
+-   },
+-   {
+-     "endNs": 1711879500000000000n,
+-     "startNs": 1711879200000000000n,
+-   },
+-   {
+-     "endNs": 1711879800000000000n,
+-     "startNs": 1711879500000000000n,
+-   },
+-   {
+-     "endNs": 1711880100000000000n,
+-     "startNs": 1711879800000000000n,
+-   },
+-   {
+-     "endNs": 1711880400000000000n,
+-     "startNs": 1711880100000000000n,
+-   },
+-   {
+-     "endNs": 1711880700000000000n,
+-     "startNs": 1711880400000000000n,
+-   },
+-   {
+-     "endNs": 1711881000000000000n,
+-     "startNs": 1711880700000000000n,
+-   },
+-   {
+-     "endNs": 1711881300000000000n,
+-     "startNs": 1711881000000000000n,
+-   },
+-   {
+-     "endNs": 1711881600000000000n,
+-     "startNs": 1711881300000000000n,
+-   },
+-   {
+-     "endNs": 1711881900000000000n,
+-     "startNs": 1711881600000000000n,
+-   },
+-   {
+-     "endNs": 1711882200000000000n,
+-     "startNs": 1711881900000000000n,
+-   },
+-   {
+-     "endNs": 1711882500000000000n,
+-     "startNs": 1711882200000000000n,
+-   },
+-   {
+-     "endNs": 1711882800000000000n,
+-     "startNs": 1711882500000000000n,
+-   },
+-   {
+-     "endNs": 1711883100000000000n,
+-     "startNs": 1711882800000000000n,
+-   },
+-   {
+-     "endNs": 1711883400000000000n,
+-     "startNs": 1711883100000000000n,
+-   },
+-   {
+-     "endNs": 1711883700000000000n,
+-     "startNs": 1711883400000000000n,
+-   },
+-   {
+-     "endNs": 1711884000000000000n,
+-     "startNs": 1711883700000000000n,
+-   },
+-   {
+-     "endNs": 1711884300000000000n,
+-     "startNs": 1711884000000000000n,
+-   },
+-   {
+-     "endNs": 1711884600000000000n,
+-     "startNs": 1711884300000000000n,
+-   },
+-   {
+-     "endNs": 1711884900000000000n,
+-     "startNs": 1711884600000000000n,
+-   },
+-   {
+-     "endNs": 1711885200000000000n,
+-     "startNs": 1711884900000000000n,
+-   },
+-   {
+-     "endNs": 1711885500000000000n,
+-     "startNs": 1711885200000000000n,
+-   },
+-   {
+-     "endNs": 1711885800000000000n,
+-     "startNs": 1711885500000000000n,
+-   },
+-   {
+-     "endNs": 1711886100000000000n,
+-     "startNs": 1711885800000000000n,
+-   },
+-   {
+-     "endNs": 1711886400000000000n,
+-     "startNs": 1711886100000000000n,
+-   },
+-   {
+-     "endNs": 1711886700000000000n,
+-     "startNs": 1711886400000000000n,
+-   },
+-   {
+-     "endNs": 1711887000000000000n,
+-     "startNs": 1711886700000000000n,
+-   },
+-   {
+-     "endNs": 1711887300000000000n,
+-     "startNs": 1711887000000000000n,
+-   },
+-   {
+-     "endNs": 1711887600000000000n,
+-     "startNs": 1711887300000000000n,
+-   },
+-   {
+-     "endNs": 1711887900000000000n,
+-     "startNs": 1711887600000000000n,
+-   },
+-   {
+-     "endNs": 1711888200000000000n,
+-     "startNs": 1711887900000000000n,
+-   },
+-   {
+-     "endNs": 1711888500000000000n,
+-     "startNs": 1711888200000000000n,
+-   },
+-   {
+-     "endNs": 1711888800000000000n,
+-     "startNs": 1711888500000000000n,
+-   },
+-   {
+-     "endNs": 1711889100000000000n,
+-     "startNs": 1711888800000000000n,
+-   },
+-   {
+-     "endNs": 1711889400000000000n,
+-     "startNs": 1711889100000000000n,
+-   },
+-   {
+-     "endNs": 1711889700000000000n,
+-     "startNs": 1711889400000000000n,
+-   },
+-   {
+-     "endNs": 1711890000000000000n,
+-     "startNs": 1711889700000000000n,
+-   },
+-   {
+-     "endNs": 1711890300000000000n,
+-     "startNs": 1711890000000000000n,
+-   },
+-   {
+-     "endNs": 1711890600000000000n,
+-     "startNs": 1711890300000000000n,
+-   },
+-   {
+-     "endNs": 1711890900000000000n,
+-     "startNs": 1711890600000000000n,
+-   },
+-   {
+-     "endNs": 1711891200000000000n,
+-     "startNs": 1711890900000000000n,
+-   },
+-   {
+-     "endNs": 1711891500000000000n,
+-     "startNs": 1711891200000000000n,
+-   },
+-   {
+-     "endNs": 1711891800000000000n,
+-     "startNs": 1711891500000000000n,
+-   },
+-   {
+-     "endNs": 1711892100000000000n,
+-     "startNs": 1711891800000000000n,
+-   },
+-   {
+-     "endNs": 1711892400000000000n,
+-     "startNs": 1711892100000000000n,
+-   },
+-   {
+-     "endNs": 1711892700000000000n,
+-     "startNs": 1711892400000000000n,
+-   },
+-   {
+-     "endNs": 1711893000000000000n,
+-     "startNs": 1711892700000000000n,
+-   },
+-   {
+-     "endNs": 1711893300000000000n,
+-     "startNs": 1711893000000000000n,
+-   },
+-   {
+-     "endNs": 1711893600000000000n,
+-     "startNs": 1711893300000000000n,
+-   },
+-   {
+-     "endNs": 1711893900000000000n,
+-     "startNs": 1711893600000000000n,
+-   },
+-   {
+-     "endNs": 1711894200000000000n,
+-     "startNs": 1711893900000000000n,
+-   },
+-   {
+-     "endNs": 1711894500000000000n,
+-     "startNs": 1711894200000000000n,
+-   },
+-   {
+-     "endNs": 1711894800000000000n,
+-     "startNs": 1711894500000000000n,
+-   },
+-   {
+-     "endNs": 1711895100000000000n,
+-     "startNs": 1711894800000000000n,
+-   },
+-   {
+-     "endNs": 1711895400000000000n,
+-     "startNs": 1711895100000000000n,
+-   },
+-   {
+-     "endNs": 1711895700000000000n,
+-     "startNs": 1711895400000000000n,
+-   },
+-   {
+-     "endNs": 1711896000000000000n,
+-     "startNs": 1711895700000000000n,
+-   },
+-   {
+-     "endNs": 1711896300000000000n,
+-     "startNs": 1711896000000000000n,
+-   },
+-   {
+-     "endNs": 1711896600000000000n,
+-     "startNs": 1711896300000000000n,
+-   },
+-   {
+-     "endNs": 1711896900000000000n,
+-     "startNs": 1711896600000000000n,
+-   },
+-   {
+-     "endNs": 1711897200000000000n,
+-     "startNs": 1711896900000000000n,
+-   },
+-   {
+-     "endNs": 1711897500000000000n,
+-     "startNs": 1711897200000000000n,
+-   },
+-   {
+-     "endNs": 1711897800000000000n,
+-     "startNs": 1711897500000000000n,
+-   },
+-   {
+-     "endNs": 1711898100000000000n,
+-     "startNs": 1711897800000000000n,
+-   },
+-   {
+-     "endNs": 1711898400000000000n,
+-     "startNs": 1711898100000000000n,
+-   },
+-   {
+-     "endNs": 1711898700000000000n,
+-     "startNs": 1711898400000000000n,
+-   },
+-   {
+-     "endNs": 1711899000000000000n,
+-     "startNs": 1711898700000000000n,
+-   },
+-   {
+-     "endNs": 1711899300000000000n,
+-     "startNs": 1711899000000000000n,
+-   },
+-   {
+-     "endNs": 1711899600000000000n,
+-     "startNs": 1711899300000000000n,
+-   },
+-   {
+-     "endNs": 1711899900000000000n,
+-     "startNs": 1711899600000000000n,
+-   },
+-   {
+-     "endNs": 1711900200000000000n,
+-     "startNs": 1711899900000000000n,
+-   },
+-   {
+-     "endNs": 1711900500000000000n,
+-     "startNs": 1711900200000000000n,
+-   },
+-   {
+-     "endNs": 1711900800000000000n,
+-     "startNs": 1711900500000000000n,
+-   },
+-   {
+-     "endNs": 1711901100000000000n,
+-     "startNs": 1711900800000000000n,
+-   },
+-   {
+-     "endNs": 1711901400000000000n,
+-     "startNs": 1711901100000000000n,
+-   },
+-   {
+-     "endNs": 1711901700000000000n,
+-     "startNs": 1711901400000000000n,
+-   },
+-   {
+-     "endNs": 1711902000000000000n,
+-     "startNs": 1711901700000000000n,
+-   },
+-   {
+-     "endNs": 1711902300000000000n,
+-     "startNs": 1711902000000000000n,
+-   },
+-   {
+-     "endNs": 1711902600000000000n,
+-     "startNs": 1711902300000000000n,
+-   },
+-   {
+-     "endNs": 1711902900000000000n,
+-     "startNs": 1711902600000000000n,
+-   },
+-   {
+-     "endNs": 1711903200000000000n,
+-     "startNs": 1711902900000000000n,
+-   },
+-   {
+-     "endNs": 1711903500000000000n,
+-     "startNs": 1711903200000000000n,
+-   },
+-   {
+-     "endNs": 1711903800000000000n,
+-     "startNs": 1711903500000000000n,
+-   },
+-   {
+-     "endNs": 1711904100000000000n,
+-     "startNs": 1711903800000000000n,
+-   },
+-   {
+-     "endNs": 1711904400000000000n,
+-     "startNs": 1711904100000000000n,
+-   },
+-   {
+-     "endNs": 1711904700000000000n,
+-     "startNs": 1711904400000000000n,
+-   },
+-   {
+-     "endNs": 1711905000000000000n,
+-     "startNs": 1711904700000000000n,
+-   },
+-   {
+-     "endNs": 1711905300000000000n,
+-     "startNs": 1711905000000000000n,
+-   },
+-   {
+-     "endNs": 1711905600000000000n,
+-     "startNs": 1711905300000000000n,
+-   },
+-   {
+-     "endNs": 1711905900000000000n,
+-     "startNs": 1711905600000000000n,
+-   },
+-   {
+-     "endNs": 1711906200000000000n,
+-     "startNs": 1711905900000000000n,
+-   },
+-   {
+-     "endNs": 1711906500000000000n,
+-     "startNs": 1711906200000000000n,
+-   },
+-   {
+-     "endNs": 1711906800000000000n,
+-     "startNs": 1711906500000000000n,
+-   },
+-   {
+-     "endNs": 1711907100000000000n,
+-     "startNs": 1711906800000000000n,
+-   },
+-   {
+-     "endNs": 1711907400000000000n,
+-     "startNs": 1711907100000000000n,
+-   },
+-   {
+-     "endNs": 1711907700000000000n,
+-     "startNs": 1711907400000000000n,
+-   },
+-   {
+-     "endNs": 1711908000000000000n,
+-     "startNs": 1711907700000000000n,
+-   },
+-   {
+-     "endNs": 1711908300000000000n,
+-     "startNs": 1711908000000000000n,
+-   },
+-   {
+-     "endNs": 1711908600000000000n,
+-     "startNs": 1711908300000000000n,
+-   },
+-   {
+-     "endNs": 1711908900000000000n,
+-     "startNs": 1711908600000000000n,
+-   },
+-   {
+-     "endNs": 1711909200000000000n,
+-     "startNs": 1711908900000000000n,
+-   },
+-   {
+-     "endNs": 1711909500000000000n,
+-     "startNs": 1711909200000000000n,
+-   },
+-   {
+-     "endNs": 1711909800000000000n,
+-     "startNs": 1711909500000000000n,
+-   },
+-   {
+-     "endNs": 1711910100000000000n,
+-     "startNs": 1711909800000000000n,
+-   },
+-   {
+-     "endNs": 1711910400000000000n,
+-     "startNs": 1711910100000000000n,
+-   },
+-   {
+-     "endNs": 1711910700000000000n,
+-     "startNs": 1711910400000000000n,
+-   },
+-   {
+-     "endNs": 1711911000000000000n,
+-     "startNs": 1711910700000000000n,
+-   },
+-   {
+-     "endNs": 1711911300000000000n,
+-     "startNs": 1711911000000000000n,
+-   },
+-   {
+-     "endNs": 1711911600000000000n,
+-     "startNs": 1711911300000000000n,
+-   },
+-   {
+-     "endNs": 1711911900000000000n,
+-     "startNs": 1711911600000000000n,
+-   },
+-   {
+-     "endNs": 1711912200000000000n,
+-     "startNs": 1711911900000000000n,
+-   },
+-   {
+-     "endNs": 1711912500000000000n,
+-     "startNs": 1711912200000000000n,
+-   },
+-   {
+-     "endNs": 1711912800000000000n,
+-     "startNs": 1711912500000000000n,
+-   },
+-   {
+-     "endNs": 1711913100000000000n,
+-     "startNs": 1711912800000000000n,
+-   },
+-   {
+-     "endNs": 1711913400000000000n,
+-     "startNs": 1711913100000000000n,
+-   },
+-   {
+-     "endNs": 1711913700000000000n,
+-     "startNs": 1711913400000000000n,
+-   },
+-   {
+-     "endNs": 1711914000000000000n,
+-     "startNs": 1711913700000000000n,
+-   },
+-   {
+-     "endNs": 1711914300000000000n,
+-     "startNs": 1711914000000000000n,
+-   },
+-   {
+-     "endNs": 1711914600000000000n,
+-     "startNs": 1711914300000000000n,
+-   },
+-   {
+-     "endNs": 1711914900000000000n,
+-     "startNs": 1711914600000000000n,
+-   },
+-   {
+-     "endNs": 1711915200000000000n,
+-     "startNs": 1711914900000000000n,
+-   },
+-   {
+-     "endNs": 1711915500000000000n,
+-     "startNs": 1711915200000000000n,
+-   },
+-   {
+-     "endNs": 1711915800000000000n,
+-     "startNs": 1711915500000000000n,
+-   },
+-   {
+-     "endNs": 1711916100000000000n,
+-     "startNs": 1711915800000000000n,
+-   },
+-   {
+-     "endNs": 1711916400000000000n,
+-     "startNs": 1711916100000000000n,
+-   },
+-   {
+-     "endNs": 1711916700000000000n,
+-     "startNs": 1711916400000000000n,
+-   },
+-   {
+-     "endNs": 1711917000000000000n,
+-     "startNs": 1711916700000000000n,
+-   },
+-   {
+-     "endNs": 1711917300000000000n,
+-     "startNs": 1711917000000000000n,
+-   },
+-   {
+-     "endNs": 1711917600000000000n,
+-     "startNs": 1711917300000000000n,
+-   },
+-   {
+-     "endNs": 1711917900000000000n,
+-     "startNs": 1711917600000000000n,
+-   },
+-   {
+-     "endNs": 1711918200000000000n,
+-     "startNs": 1711917900000000000n,
+-   },
+-   {
+-     "endNs": 1711918500000000000n,
+-     "startNs": 1711918200000000000n,
+-   },
+-   {
+-     "endNs": 1711918800000000000n,
+-     "startNs": 1711918500000000000n,
+-   },
+-   {
+-     "endNs": 1711919100000000000n,
+-     "startNs": 1711918800000000000n,
+-   },
+-   {
+-     "endNs": 1711919400000000000n,
+-     "startNs": 1711919100000000000n,
+-   },
+-   {
+-     "endNs": 1711919700000000000n,
+-     "startNs": 1711919400000000000n,
+-   },
+-   {
+-     "endNs": 1711920000000000000n,
+-     "startNs": 1711919700000000000n,
+-   },
+-   {
+-     "endNs": 1711920300000000000n,
+-     "startNs": 1711920000000000000n,
+-   },
+-   {
+-     "endNs": 1711920600000000000n,
+-     "startNs": 1711920300000000000n,
+-   },
+-   {
+-     "endNs": 1711920900000000000n,
+-     "startNs": 1711920600000000000n,
+-   },
+-   {
+-     "endNs": 1711921200000000000n,
+-     "startNs": 1711920900000000000n,
+-   },
+-   {
+-     "endNs": 1711921500000000000n,
+-     "startNs": 1711921200000000000n,
+-   },
+-   {
+-     "endNs": 1711921800000000000n,
+-     "startNs": 1711921500000000000n,
+-   },
+-   {
+-     "endNs": 1711922100000000000n,
+-     "startNs": 1711921800000000000n,
+-   },
+-   {
+-     "endNs": 1711922400000000000n,
+-     "startNs": 1711922100000000000n,
+-   },
+-   {
+-     "endNs": 1711922700000000000n,
+-     "startNs": 1711922400000000000n,
+-   },
+-   {
+-     "endNs": 1711923000000000000n,
+-     "startNs": 1711922700000000000n,
+-   },
+-   {
+-     "endNs": 1711923300000000000n,
+-     "startNs": 1711923000000000000n,
+-   },
+-   {
+-     "endNs": 1711923600000000000n,
+-     "startNs": 1711923300000000000n,
+-   },
+-   {
+-     "endNs": 1711923900000000000n,
+-     "startNs": 1711923600000000000n,
+-   },
+-   {
+-     "endNs": 1711924200000000000n,
+-     "startNs": 1711923900000000000n,
+-   },
+-   {
+-     "endNs": 1711924500000000000n,
+-     "startNs": 1711924200000000000n,
+-   },
+-   {
+-     "endNs": 1711924800000000000n,
+-     "startNs": 1711924500000000000n,
+-   },
+-   {
+-     "endNs": 1711925100000000000n,
+-     "startNs": 1711924800000000000n,
+-   },
+-   {
+-     "endNs": 1711925400000000000n,
+-     "startNs": 1711925100000000000n,
+-   },
+-   {
+-     "endNs": 1711925700000000000n,
+-     "startNs": 1711925400000000000n,
+-   },
+-   {
+-     "endNs": 1711926000000000000n,
+-     "startNs": 1711925700000000000n,
+-   },
+- ]
++ []
+
+ ❯ test/unit/calendar.test.ts:257:24
+ ❯ Property.predicate node_modules/fast-check/lib/fast-check.js:1379:99
+ ❯ Property.run node_modules/fast-check/lib/fast-check.js:1348:24
+ ❯ propertyExecution node_modules/fast-check/lib/fast-check.js:2573:23
+ ❯ run node_modules/fast-check/lib/fast-check.js:2663:91
+ ❯ runIt node_modules/fast-check/lib/fast-check.js:2566:15
+ ❯ check node_modules/fast-check/lib/fast-check.js:2679:14
+ ❯ Module.assert node_modules/fast-check/lib/fast-check.js:2684:14
+ ❯ test/unit/calendar.test.ts:215:6
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/16]⎯
+
+ FAIL  test/unit/calendar.test.ts > keeps the opening anchor when busy bays and qualified technicians touch both ends of a slot
+Error: Property failed after 1 tests
+{ seed: 20260407, path: "0:0:0", endOnFailure: true }
+Counterexample: [15,1]
+Shrunk 2 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError node_modules/fast-check/lib/fast-check.js:2493:16
+ ❯ throwIfFailed node_modules/fast-check/lib/fast-check.js:2500:8
+ ❯ reportRunDetails node_modules/fast-check/lib/fast-check.js:2516:14
+ ❯ Module.assert node_modules/fast-check/lib/fast-check.js:2686:7
+ ❯ test/unit/calendar.test.ts:271:6
+    269|
+    270| it('keeps the opening anchor when busy bays and qualified technicians …
+    271|   fc.assert(
+       |      ^
+    272|     fc.property(
+    273|       fc.integer({ min: 15, max: 90 }),
+
+Caused by: AssertionError: expected [] to deeply equal [ { …(2) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "endNs": 1712444460000000000n,
+-     "startNs": 1712443560000000000n,
+-   },
+- ]
++ []
+
+ ❯ test/unit/calendar.test.ts:299:38
+ ❯ Property.predicate node_modules/fast-check/lib/fast-check.js:1379:99
+ ❯ Property.run node_modules/fast-check/lib/fast-check.js:1348:24
+ ❯ propertyExecution node_modules/fast-check/lib/fast-check.js:2573:23
+ ❯ run node_modules/fast-check/lib/fast-check.js:2663:91
+ ❯ runIt node_modules/fast-check/lib/fast-check.js:2566:15
+ ❯ check node_modules/fast-check/lib/fast-check.js:2679:14
+ ❯ Module.assert node_modules/fast-check/lib/fast-check.js:2684:14
+ ❯ test/unit/calendar.test.ts:271:6
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/16]⎯
+
+ FAIL  test/unit/calendar.test.ts > reads each of the seven lower-case ISO weekday keys
+AssertionError: expected [] to deeply equal [ { …(2) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "endNs": 1704067260000000000n,
+-     "startNs": 1704067200000000000n,
+-   },
+- ]
++ []
+
+ ❯ test/unit/calendar.test.ts:313:66
+    311|     const date = `2024-01-${day}`;
+    312|     const startNs = utc(`${date}T00:00Z`) + BigInt(index) * minuteNs;
+    313|     expect(ianaCalendar.resolveDay(date, 'UTC', hours).openings).toEqu…
+       |                                                                  ^
+    314|       { startNs, endNs: startNs + minuteNs },
+    315|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/16]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  17 failed (17)
+   Start at  12:13:15
+   Duration  863ms (import 35%, transform 33%, tests 30%, worker 2%)
+
+---
+exit status: 1

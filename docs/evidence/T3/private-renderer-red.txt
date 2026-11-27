@@ -1,0 +1,64 @@
+utc: 2026-11-26T06:09:07.911Z
+cwd: <repo>
+base: 5966c12f7fc52ae6aff808e1d3097f55b0acbc47
+head: 655b03a1ea0afce69734a4e2cf04981ada3da7e3 (worktree dirty: 1 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: python3 -B tools/media/test_capture_terminal.py
+---
+test_duration_limit (__main__.NativeCaptureTests.test_duration_limit) ... ok
+test_full_decode_rejects_corrupt_video_with_readable_metadata (__main__.NativeCaptureTests.test_full_decode_rejects_corrupt_video_with_readable_metadata) ... [h264 @ 0x7799078380] Invalid NAL unit size (-1 > 705).
+[h264 @ 0x7799078380] missing picture in access unit with size 709
+[h264 @ 0x7799078380] Invalid NAL unit size (-1 > 705).
+[h264 @ 0x7799078380] Error splitting the input into NAL units.
+[h264 @ 0x7a1906c380] Invalid NAL unit size (-1 > 705).
+[h264 @ 0x7a1906c380] missing picture in access unit with size 709
+[h264 @ 0x7a1906c380] Invalid NAL unit size (-1 > 705).
+[h264 @ 0x7a1906c380] Error splitting the input into NAL units.
+[h264 @ 0x7a1906d500] Invalid NAL unit size (-1 > 705).
+[h264 @ 0x7a1906d500] Error splitting the input into NAL units.
+[vist#0:0/h264 @ 0x7a18c30180] [dec:h264 @ 0x7a18c3c640] Decoding error: Invalid data found when processing input
+[vist#0:0/h264 @ 0x7a18c30180] [dec:h264 @ 0x7a18c3c640] Error processing packet in decoder: Invalid data found when processing input
+[vist#0:0/h264 @ 0x7a18c30180] [dec:h264 @ 0x7a18c3c640] Task finished with error code: -1094995529 (Invalid data found when processing input)
+[vist#0:0/h264 @ 0x7a18c30180] [dec:h264 @ 0x7a18c3c640] Terminating thread with return code -1094995529 (Invalid data found when processing input)
+[vost#0:0/wrapped_avframe @ 0x7a190a0000] Could not open encoder before EOF
+[vost#0:0/wrapped_avframe @ 0x7a190a0000] Task finished with error code: -22 (Invalid argument)
+[vost#0:0/wrapped_avframe @ 0x7a190a0000] Terminating thread with return code -22 (Invalid argument)
+[out#0/null @ 0x7a19044240] Nothing was written into output file, because at least one of its streams received no packets.
+ok
+test_inclusive_byte_and_duration_limits (__main__.NativeCaptureTests.test_inclusive_byte_and_duration_limits) ... ok
+test_invalid_tape_preserves_real_vhs_failure (__main__.NativeCaptureTests.test_invalid_tape_preserves_real_vhs_failure) ... ok
+test_missing_kit_names_the_required_input (__main__.NativeCaptureTests.test_missing_kit_names_the_required_input) ... ok
+native macOS VHS v0.12.1
+ttyd version 1.7.7-unknown
+test_renderer_executes_the_verified_private_copy (__main__.NativeCaptureTests.test_renderer_executes_the_verified_private_copy) ... FAIL
+
+======================================================================
+FAIL: test_renderer_executes_the_verified_private_copy (__main__.NativeCaptureTests.test_renderer_executes_the_verified_private_copy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tools/media/test_capture_terminal.py", line 43, in test_renderer_executes_the_verified_private_copy
+    capture_terminal.capture(tape, self.clip)
+  File "<repo>/tools/media/capture_terminal.py", line 84, in capture
+    subprocess.run([kit / "bin/vhs", "-o", "capture.mp4", tape], env=env, cwd=work, check=True)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/mock.py", line 1199, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/tools/media/test_capture_terminal.py", line 36, in check_renderer
+    self.assertTrue(binary.is_relative_to(options["cwd"]))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.041s
+
+FAILED (failures=1)
+---
+exit status: 1

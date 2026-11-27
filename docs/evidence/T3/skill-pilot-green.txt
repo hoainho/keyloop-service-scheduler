@@ -1,0 +1,28 @@
+utc: 2026-11-26T05:51:57.915Z
+cwd: <repo>
+base: 5966c12f7fc52ae6aff808e1d3097f55b0acbc47
+head: 4cca609abd0428342bc6c7039a95119ab4cf0bd1 (worktree dirty: 22 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: sh -ec cd "$1" && node_modules/.bin/vitest run test/unit/allocation.test.ts --reporter=verbose --reporter=./test/helpers/require-executed-reporter.mjs -t SCARCE-SKILL-CATALOG sh <tmp>/keyloop-t3-integration.0hOL8ctsQr/pilot
+---
+
+ RUN  v5.1.2 <tmp>/keyloop-t3-integration.0hOL8ctsQr/pilot
+
+ ↓ test/unit/allocation.test.ts > allocation within one dealership snapshot > SCARCE-SKILL-ORDER oil first = true
+ ↓ test/unit/allocation.test.ts > allocation within one dealership snapshot > SCARCE-SKILL-ORDER oil first = false
+ ↓ test/unit/allocation.test.ts > allocation within one dealership snapshot > EQUAL-SKILL-TIE counts distinct skills then compares UUIDs regardless of row order
+ ↓ test/unit/allocation.test.ts > allocation within one dealership snapshot > documents the equal-skill limit: the first oil booking can exhaust inspection capacity
+ ↓ test/unit/allocation.test.ts > allocation within one dealership snapshot > requires one qualified technician and one bay free for the entire half-open interval
+ ↓ test/unit/allocation.test.ts > allocation within one dealership snapshot > rejects an empty or reversed requested interval
+ ✓ test/unit/allocation.test.ts > SCARCE-SKILL-CATALOG replaces a free generalist seen before a free specialist 14ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 6 skipped (7)
+   Start at  12:52:02
+   Duration  837ms (transform 62%, import 30%, tests 6%, worker 2%)
+
+---
+exit status: 0

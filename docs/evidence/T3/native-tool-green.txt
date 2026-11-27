@@ -1,0 +1,39 @@
+utc: 2026-11-26T01:32:21.916Z
+cwd: <repo>
+base: 5f63c27bcbe50ddff11e2571a36fc0cbc7c9f0ec
+head: f6c8d0e26d103e80cd1c06fad1a2b1b28de968df (worktree dirty: 3 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: python3 -B tools/media/test_capture_terminal.py
+---
+test_duration_limit (__main__.NativeCaptureTests.test_duration_limit) ... ok
+test_full_decode_rejects_corrupt_video_with_readable_metadata (__main__.NativeCaptureTests.test_full_decode_rejects_corrupt_video_with_readable_metadata) ... [h264 @ 0x76a6ca0380] Invalid NAL unit size (-1 > 705).
+[h264 @ 0x76a6ca0380] missing picture in access unit with size 709
+[h264 @ 0x76a6ca0380] Invalid NAL unit size (-1 > 705).
+[h264 @ 0x76a6ca0380] Error splitting the input into NAL units.
+[h264 @ 0x78f1030380] Invalid NAL unit size (-1 > 705).
+[h264 @ 0x78f1030380] missing picture in access unit with size 709
+[h264 @ 0x78f1030380] Invalid NAL unit size (-1 > 705).
+[h264 @ 0x78f1030380] Error splitting the input into NAL units.
+[h264 @ 0x78f1031500] Invalid NAL unit size (-1 > 705).
+[h264 @ 0x78f1031500] Error splitting the input into NAL units.
+[vist#0:0/h264 @ 0x78f1020180] [dec:h264 @ 0x78f0c7c640] Decoding error: Invalid data found when processing input
+[vist#0:0/h264 @ 0x78f1020180] [dec:h264 @ 0x78f0c7c640] Error processing packet in decoder: Invalid data found when processing input
+[vist#0:0/h264 @ 0x78f1020180] [dec:h264 @ 0x78f0c7c640] Task finished with error code: -1094995529 (Invalid data found when processing input)
+[vist#0:0/h264 @ 0x78f1020180] [dec:h264 @ 0x78f0c7c640] Terminating thread with return code -1094995529 (Invalid data found when processing input)
+[vost#0:0/wrapped_avframe @ 0x78f0cc8000] Could not open encoder before EOF
+[vost#0:0/wrapped_avframe @ 0x78f0cc8000] Task finished with error code: -22 (Invalid argument)
+[vost#0:0/wrapped_avframe @ 0x78f0cc8000] Terminating thread with return code -22 (Invalid argument)
+[out#0/null @ 0x78f0c54240] Nothing was written into output file, because at least one of its streams received no packets.
+ok
+test_inclusive_byte_and_duration_limits (__main__.NativeCaptureTests.test_inclusive_byte_and_duration_limits) ... ok
+test_invalid_tape_preserves_real_vhs_failure (__main__.NativeCaptureTests.test_invalid_tape_preserves_real_vhs_failure) ... ok
+test_missing_kit_names_the_required_input (__main__.NativeCaptureTests.test_missing_kit_names_the_required_input) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.299s
+
+OK
+---
+exit status: 0

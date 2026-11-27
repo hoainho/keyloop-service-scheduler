@@ -1,0 +1,38 @@
+utc: 2026-11-26T05:13:16.014Z
+cwd: <repo>
+base: 973f6004439e5513a1653f0b5ea7bdf90623b58d
+head: 280518d4fef79ebd185a50256b4d2af4b4f3d9a0 (worktree dirty: 4 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node_modules/.bin/vitest run test/unit/calendar.test.ts --reporter=verbose --reporter=./test/helpers/require-executed-reporter.mjs
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+ ✓ test/unit/calendar.test.ts > Europe/London 2024-03-31 independently resolves both day starts and the 1440 closing 8ms
+ ✓ test/unit/calendar.test.ts > Europe/London 2024-10-27 independently resolves both day starts and the 1440 closing 2ms
+ ✓ test/unit/calendar.test.ts > Australia/Lord_Howe 2024-10-06 independently resolves both day starts and the 1440 closing 5ms
+ ✓ test/unit/calendar.test.ts > Australia/Lord_Howe 2024-04-07 independently resolves both day starts and the 1440 closing 2ms
+ ✓ test/unit/calendar.test.ts > Europe/London 2024-03-31 rejects either boundary anywhere inside the gap or fold 24ms
+ ✓ test/unit/calendar.test.ts > Europe/London 2024-10-27 rejects either boundary anywhere inside the gap or fold 14ms
+ ✓ test/unit/calendar.test.ts > Australia/Lord_Howe 2024-10-06 rejects either boundary anywhere inside the gap or fold 14ms
+ ✓ test/unit/calendar.test.ts > Australia/Lord_Howe 2024-04-07 rejects either boundary anywhere inside the gap or fold 13ms
+ ✓ test/unit/calendar.test.ts > requires a real ISO local date and a named IANA zone even on closed days 1ms
+ ✓ test/unit/calendar.test.ts > validates the entire catalog week, including days outside the request 1ms
+ ✓ test/unit/calendar.test.ts > selects by the local weekday and retains adjacent intervals across a year boundary 1ms
+ ✓ test/unit/calendar.test.ts > separates the first instant of a civil day from a configured midnight boundary 1ms
+ ✓ test/unit/calendar.test.ts > serializes UTC without losing nanoseconds or collapsing repeated local times 2ms
+ ✓ test/unit/calendar.test.ts > checks valid local boundaries on both sides of each transition against explicit UTC offsets 39ms
+ ✓ test/unit/calendar.test.ts > matches an independent feasible-grid oracle over transition days and resource calendars 111ms
+ ✓ test/unit/calendar.test.ts > keeps the opening anchor when busy bays and qualified technicians touch both ends of a slot 23ms
+ ✓ test/unit/calendar.test.ts > reads each of the seven lower-case ISO weekday keys 1ms
+
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  12:13:16
+   Duration  665ms (tests 82%, import 14%, transform 3%, worker 1%)
+
+---
+exit status: 0
