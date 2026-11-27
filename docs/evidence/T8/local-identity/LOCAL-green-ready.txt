@@ -1,0 +1,28 @@
+utc: 2026-11-27T06:01:23.783Z
+cwd: <repo>
+base: 3592142e62ad8ad1572f44f1b4b1c4dc4704b81d
+head: cee734cbe71802687b9d734ffdcc492a35c463ff (worktree dirty: 4 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npx vitest run test/unit/load-fixture.test.ts
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/unit/load-fixture.test.ts > LOCAL freezes the inspected local endpoint for Compose and owned cleanup despite context drift
+Summary directory <repo>/reports/T8/healthy/76549748-69d1-4d49-a387-e81c1e5a9246
+
+stdout | test/unit/load-fixture.test.ts > LOCAL freezes the inspected local endpoint for Compose and owned cleanup despite context drift
+Owned cleanup { containers: 0, volumes: 0, networks: 0, skipped: 0, leftovers: 0 }
+
+ ✓ test/unit/load-fixture.test.ts (15 tests) 64ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  13:01:24
+   Duration  277ms (tests 80%, transform 10%, import 9%, worker 2%)
+
+---
+exit status: 0

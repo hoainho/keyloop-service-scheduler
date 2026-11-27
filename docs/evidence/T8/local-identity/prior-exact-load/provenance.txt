@@ -1,0 +1,10 @@
+
+--- ordinary fixture ---
+{"head":"0f810d3a0861308fcbf6027ef2961de8dbaffd39","owner":"t8-8ea4b2be-44c3-4d95-a9de-35b6ab0bd103","database":{"origin":"http://127.0.0.1:55253","image":"postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d","imageId":"sha256:31b7df755869f3d5b0a8a87e0f29ea85cac62a522f008681d304e311160d181f"},"app":{"origin":"http://127.0.0.1:55255","image":"node:22.22.3-bookworm-slim@sha256:e21fc383b50d5347dc7a9f1cae45b8f4e2f0d39f7ade28e4eef7d2934522b752","imageId":"sha256:771b277fb8737778f0b1b8e70c6cff9458bb05bad5c787f87efd549a29aa2a4d"},"node":"v22.22.3","postgres":"PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit","k6":"k6 v2.4.0 (commit/dd9395906d, go1.26.11, darwin/arm64)","docker":"20.10.16 4 CPUs 5959892992 bytes","cpu":"Apple M4 Pro","firstDate":"2026-11-28"}
+{"bookings":1651,"events":1651,"receipts":1651,"rounds":960,"missing_events":0,"overlapping_pairs":0}
+exact owner inventory empty: t8-8ea4b2be-44c3-4d95-a9de-35b6ab0bd103
+
+--- race fixture ---
+{"head":"0f810d3a0861308fcbf6027ef2961de8dbaffd39","owner":"t8-25cbfef4-bf1d-4000-848e-e4beb64bef2d","database":{"origin":"http://127.0.0.1:55256","image":"postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d","imageId":"sha256:31b7df755869f3d5b0a8a87e0f29ea85cac62a522f008681d304e311160d181f"},"app":{"origin":"http://127.0.0.1:55258","image":"node:22.22.3-bookworm-slim@sha256:e21fc383b50d5347dc7a9f1cae45b8f4e2f0d39f7ade28e4eef7d2934522b752","imageId":"sha256:771b277fb8737778f0b1b8e70c6cff9458bb05bad5c787f87efd549a29aa2a4d"},"node":"v22.22.3","postgres":"PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit","k6":"k6 v2.4.0 (commit/dd9395906d, go1.26.11, darwin/arm64)","docker":"20.10.16 4 CPUs 5959892992 bytes","cpu":"Apple M4 Pro","firstDate":"2026-11-28"}
+{"bookings":100,"events":100,"receipts":100,"rounds":100,"missing_events":0,"overlapping_pairs":0}
+exact owner inventory empty: t8-25cbfef4-bf1d-4000-848e-e4beb64bef2d

@@ -1,0 +1,106 @@
+utc: 2026-11-27T06:02:15.021Z
+cwd: <repo>
+base: 3592142e62ad8ad1572f44f1b4b1c4dc4704b81d
+head: cee734cbe71802687b9d734ffdcc492a35c463ff (worktree dirty: 4 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm run load:local -- --local-fixture --warmup-only
+---
+
+> keyloop-service-scheduler@0.0.0 load:local
+> node scripts/load/run.mjs --local-fixture --warmup-only
+
+Summary directory <repo>/reports/T8/healthy/a9ac9229-bab7-405d-9f37-9141f9c3fe93
+k6 v2.4.0 (commit/dd9395906d, go1.26.11, darwin/arm64)
+Network t8-cdf29d12-09e5-4cbb-b20f-6748ec7085cd_default  Creating
+Network t8-cdf29d12-09e5-4cbb-b20f-6748ec7085cd_default  Created
+Volume "t8-cdf29d12-09e5-4cbb-b20f-6748ec7085cd_db-data"  Creating
+Volume "t8-cdf29d12-09e5-4cbb-b20f-6748ec7085cd_db-data"  Created
+Container t8-cdf29d12-09e5-4cbb-b20f-6748ec7085cd-db-1  Creating
+Container t8-cdf29d12-09e5-4cbb-b20f-6748ec7085cd-db-1  Created
+Container t8-cdf29d12-09e5-4cbb-b20f-6748ec7085cd-db-1  Starting
+Container t8-cdf29d12-09e5-4cbb-b20f-6748ec7085cd-db-1  Started
+Container t8-cdf29d12-09e5-4cbb-b20f-6748ec7085cd-scheduler-1  Creating
+Container t8-cdf29d12-09e5-4cbb-b20f-6748ec7085cd-scheduler-1  Created
+Container t8-cdf29d12-09e5-4cbb-b20f-6748ec7085cd-scheduler-1  Starting
+Container t8-cdf29d12-09e5-4cbb-b20f-6748ec7085cd-scheduler-1  Started
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+    dropped_iterations
+    ✓ 'count==0' count=0
+
+    get_ok
+    ✓ 'count>=600' count=601
+
+    http_req_duration
+    ✓ 'p(95)<300' p(95)=27.3ms
+    ✓ 'p(99)<750' p(99)=33.94ms
+
+    new_bookings
+    ✓ 'count>=150' count=151
+
+    server_errors
+    ✓ 'rate<0.01' rate=0.00%
+
+    slot_conflicts
+    ✓ 'count==0' count=0
+
+    throttles
+    ✓ 'count==0' count=0
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 752     25.046258/s
+    checks_succeeded...: 100.00% 752 out of 752
+    checks_failed......: 0.00%   0 out of 752
+
+    ✓ availability returns slots
+    ✓ new appointment created
+
+    CUSTOM
+    get_ok.........................: 601    20.017023/s
+    new_bookings...................: 151    5.029235/s
+    server_errors..................: 0.00%  0 out of 752
+    slot_conflicts.................: 0      0/s
+    status_200.....................: 601    20.017023/s
+    status_201.....................: 151    5.029235/s
+    throttles......................: 0      0/s
+
+    HTTP
+    http_req_duration..............: avg=14.12ms max=69.52ms p(95)=27.3ms  p(99)=33.94ms
+      { expected_response:true }...: avg=14.12ms max=69.52ms p(95)=27.3ms  p(99)=33.94ms
+    http_req_failed................: 0.00%  0 out of 752
+    http_reqs......................: 752    25.046258/s
+
+    EXECUTION
+    dropped_iterations.............: 0      0/s
+    iteration_duration.............: avg=14.67ms max=70.57ms p(95)=27.95ms p(99)=34.46ms
+    iterations.....................: 752    25.046258/s
+    vus............................: 0      min=0        max=0 
+    vus_max........................: 50     min=50       max=50
+
+    NETWORK
+    data_received..................: 854 kB 28 kB/s
+    data_sent......................: 638 kB 21 kB/s
+
+
+
+k6 warm exit 0 signal null
+Durable rows {
+  bookings: 151,
+  events: 151,
+  receipts: 151,
+  rounds: 151,
+  missing_events: 0,
+  overlapping_pairs: 0
+}
+Owned cleanup { containers: 2, volumes: 1, networks: 1, skipped: 0, leftovers: 0 }
+---
+exit status: 0

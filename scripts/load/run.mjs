@@ -21,16 +21,20 @@ const warmOnly = process.argv.includes('--warmup-only');
 const { negative } = fixtureFlags(process.argv.slice(2), process.env);
 const tool = (bin, args, opts = {}) =>
   execFileSync(bin, args, { encoding: 'utf8', timeout: 30000, ...opts }).trim();
-assert.match(
-  tool('docker', ['context', 'inspect', '--format', '{{.Endpoints.docker.Host}}']),
-  /^unix:\/\//,
+const envBase = { PATH: process.env.PATH, HOME: process.env.HOME };
+const dockerHost = tool(
+  'docker',
+  ['context', 'inspect', '--format', '{{.Endpoints.docker.Host}}'],
+  {
+    env: envBase,
+  },
 );
+assert.match(dockerHost, /^unix:\/\/\/[^\r\n\0]+$/, 'Local Docker context required');
 const dir = mkdtempSync(join(tmpdir(), 'keyloop-load-'));
 const report = resolve('reports/T8', negative ? 'negative' : 'healthy', randomUUID());
 
 console.log('Summary directory', report);
 const save = (file, value) => write(join(report, file), JSON.stringify(value, null, 2) + '\n');
-const envBase = { PATH: process.env.PATH, HOME: process.env.HOME };
 const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
 
 async function runFixture(bin, race) {
@@ -44,7 +48,8 @@ async function runFixture(bin, race) {
     KEYLOOP_METRICS_PORT: '0',
     JWT_PUBLIC_KEY: publicKey.export({ type: 'spki', format: 'pem' }),
   };
-  const docker = (args, timeout = 30000) => tool('docker', args, { env, timeout });
+  const docker = (args, timeout = 30000) =>
+    tool('docker', ['--host', dockerHost, ...args], { env, timeout });
   const compose = (args, timeout) =>
     docker(
       [
@@ -61,12 +66,19 @@ async function runFixture(bin, race) {
       ],
       timeout,
     );
+  const services = JSON.parse(
+    compose(['--profile', 'observability', 'config', '--format', 'json']),
+  ).services;
+  for (const image of [services?.db?.image, services?.scheduler?.image])
+    assert.match(image ?? '', /@sha256:[0-9a-f]{64}$/, 'Pinned fixture image required');
   function service(name) {
     const cid = compose(['ps', '-q', name]);
     assert.match(cid, /^[0-9a-f]{12,64}$/);
     const [info] = JSON.parse(docker(['inspect', cid]));
+    const ref = name === 'db' ? services.db.image : services.scheduler.image;
+    const id = docker(['image', 'inspect', ref, '--format', '{{.Id}}']);
     return {
-      origin: fixtureOrigin(owner, info, name),
+      origin: fixtureOrigin(owner, info, name, { ref, id }),
       image: info.Config.Image,
       imageId: info.Image,
     };
