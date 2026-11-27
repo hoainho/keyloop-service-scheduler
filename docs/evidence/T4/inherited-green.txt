@@ -1,0 +1,177 @@
+utc: 2026-11-26T05:08:39.297Z
+cwd: <repo>
+base: 93ffefcfcc2117e0461c9815cec45f069ad77e5b
+head: 93ffefcfcc2117e0461c9815cec45f069ad77e5b (worktree clean)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: sh -c npm ci && npm run verify
+---
+
+added 389 packages in 17s
+
+> keyloop-service-scheduler@0.0.0 verify
+> npm run lint && npm run format:check && npm run typecheck && npm test && npm run build && npm run check:bootstrap && npm run check:boundaries && npm run security && npm run smoke:t0
+
+
+> keyloop-service-scheduler@0.0.0 lint
+> eslint . --max-warnings=0
+
+
+> keyloop-service-scheduler@0.0.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> keyloop-service-scheduler@0.0.0 typecheck
+> tsc --noEmit -p tsconfig.json
+
+
+> keyloop-service-scheduler@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+ ✓ test/unit/compose-lifecycle.test.ts (4 tests) 13539ms
+   ✓ Compose stop/start act on the verified service container by exact ID (4)
+     ✓ T0-OWN the successful path stops and starts the resolved service container ID, verified immediately before each 5807ms
+     ✓ T0-OWN a mismatch service container fails closed: no stop or start is issued 2795ms
+     ✓ T0-OWN a ambiguous service container fails closed: no stop or start is issued 1944ms
+     ✓ T0-OWN a absent service container fails closed: no stop or start is issued 2990ms
+setup: SQL ready through stable endpoint after 1 attempt(s), 70 ms: {"value":1,"version":"PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit"} image=pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a mode=alternate-pg16
+ ✓ test/integration/readiness.pg.test.ts (5 tests) 29679ms
+   ✓ readiness against real PostgreSQL (5)
+     ✓ T0-04 reports ready after an actual SELECT 1 on a database without migrations 2203ms
+     ✓ T0-05 outage gives 503 not_ready with health 200; the same endpoint recovers within 10 s 2132ms
+     ✓ T0-05 forced upstream-port rotation: the raw old port cannot recover, the stable proxy does 4573ms
+     ✓ T0-06 stalled DB fails readiness within 1,500 ms without leaking waiters, sockets or sessions 4593ms
+     ✓ T0-06 holding all 10 application clients cannot fail readiness of a healthy database 1406ms
+ ✓ test/unit/mutation-controls.test.ts (16 tests) 303ms
+ ✓ test/unit/readiness.test.ts (9 tests) 63ms
+ ✓ test/unit/owned-resources.test.ts (6 tests) 7ms
+ ✓ test/unit/setup-budget.test.ts (9 tests) 114ms
+ ✓ test/unit/safe-path.test.ts (11 tests) 3118ms
+   ✓ evidence and report writers stay inside their owned root (11)
+     ✓ T0-F3 the fixture generator only writes inside its own output directory 2849ms
+ ✓ test/integration/lifecycle.test.ts (3 tests) 15182ms
+   ✓ real executable lifecycle (3)
+     ✓ T0-07 serves health/readiness on a PORT=0 address and drains both pools within 5 s 666ms
+     ✓ T0-07 an unfinished in-flight request never makes the process outlive the 5 s drain bound 5630ms
+ ✓ test/unit/boundaries.test.ts (10 tests) 1751ms
+   ✓ domain must stay independent of process and environment (10)
+     ✓ T0-11 rejects direct process.env (positive control) 479ms
+     ✓ T0-F2 accepts a lexically bound name process: parameter, local, catch, destructured 458ms
+ ✓ test/unit/scanner-classification.test.ts (5 tests) 51ms
+ ✓ test/unit/compose-teardown.test.ts (1 test) 8015ms
+   ✓ Compose teardown is guarded per resource and never a blanket down (1)
+     ✓ T0-OWN failure cleanup removes only exact-ID resources whose inspected label matches, never runs compose down 8011ms
+ownership: observed labels on df3c9e62c635: keyloop.test.owner=4a88e6ed30ff keyloop.test.setup=1cdff2ffaf
+Error: No such object: 8c78a9f5c7883306b94188717dddd1c06c4b274234b0f8fa92d7c2d9f68efac3
+ownership: sweep after dispose {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+compose project keyloop-smoke-3094b001 (owner label keyloop.owner=3094b001)
+owned resources: containers=1 volumes=1 networks=1
+owned cleanup (guarded, per resource): {"containers":1,"volumes":1,"networks":1,"skipped":0,"leftovers":0}
+ ✓ test/integration/ownership.test.ts (3 tests) 55071ms
+   ✓ Keyloop-created resources carry an owner label and are cleaned by exact ID plus label (3)
+     ✓ T0-OWN the database container carries the per-run owner and setup labels 9493ms
+     ✓ T0-OWN cleanup removes the owned container and leaves labelled-differently and unlabelled decoys alone 25826ms
+     ✓ T0-OWN the Compose smoke labels container, volume and network and leaves none behind 19747ms
+ ✓ test/integration/last-attempt.test.ts (4 tests) 1133ms
+   ✓ the final SQL attempt respects the shared absolute deadline (4)
+     ✓ T0-F1 setup fails at the deadline, then diagnostics and cleanup run in their own time 556ms
+ ✓ test/integration/startup-budget.test.ts (3 tests) 21447ms
+   ✓ bounded real PostgreSQL setup (3)
+     ✓ T0-SETUP a healthy setup finishes inside one budget through the final endpoint 8306ms
+     ✓ T0-SETUP a stalled setup fails inside the budget, logs safely and removes its own container 8813ms
+     ✓ T0-SETUP Compose smoke applies the same budget at command level and removes its project 4325ms
+ ✓ test/unit/capture.test.ts (5 tests) 1869ms
+   ✓ capture wrapper (5)
+     ✓ T0-10 preserves the real child exit status and stderr 413ms
+     ✓ T0-10 header has timestamp, cwd, SHAs, versions, full command and no secrets 473ms
+     ✓ T0-10 redacts temp-directory host paths 551ms
+     ✓ T0-10 prints the alternate-image evidence header when that mode is selected 384ms
+ ✓ test/unit/health.test.ts (3 tests) 218ms
+ ✓ test/unit/eslint-scope.test.ts (5 tests) 852ms
+   ✓ filesystem rule scope (Nho #42 2026-11-25) (5)
+     ✓ T0-F3 lint (eslint.config.mjs): src/** negative control - the rule still fires, without exception 750ms
+ ✓ test/unit/exceptions.test.ts (3 tests) 6ms
+ ✓ test/unit/shutdown.test.ts (3 tests) 7ms
+ ✓ test/unit/gh-expr.test.ts (3 tests) 6ms
+ ✓ test/unit/images.test.ts (3 tests) 6ms
+ ✓ test/unit/config.test.ts (2 tests) 3ms
+ ✓ test/unit/nonempty.test.ts (1 test) 1368ms
+   ✓ empty selections are failures (1)
+     ✓ T0-10 a -t filter that matches nothing exits nonzero 1366ms
+
+ Test Files  23 passed (23)
+      Tests  117 passed (117)
+   Start at  12:09:14
+   Duration  169.61s (tests 95%, import 4%, transform 1%)
+
+owned cleanup (label keyloop.test.owner=4a88e6ed30ff): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+
+> keyloop-service-scheduler@0.0.0 build
+> tsc -p tsconfig.build.json
+
+
+> keyloop-service-scheduler@0.0.0 check:bootstrap
+> node tools/delivery/check-bootstrap.mjs all
+
+check-bootstrap runtime: OK
+check-bootstrap agents: OK
+check-bootstrap compose: OK
+check-bootstrap tooling: OK
+check-bootstrap commits: OK
+check-bootstrap semgrep: OK
+check-bootstrap exceptions: OK
+check-bootstrap security-rules: OK
+check-bootstrap codeql: OK
+check-bootstrap security-adr: OK
+check-bootstrap preload-plan: OK
+check-bootstrap delivery: OK
+
+> keyloop-service-scheduler@0.0.0 check:boundaries
+> node tools/delivery/check-boundaries.mjs
+
+check-boundaries src: OK
+
+> keyloop-service-scheduler@0.0.0 security
+> npm run security:semgrep && npm run security:audit && npm run security:osv && npm run security:eslint
+
+
+> keyloop-service-scheduler@0.0.0 security:semgrep
+> node tools/delivery/security/semgrep.mjs
+
+semgrep: clean with semgrep 1.187.0, packs p/typescript, p/nodejs, p/owasp-top-ten
+
+> keyloop-service-scheduler@0.0.0 security:audit
+> node tools/delivery/security/audit.mjs
+
+npm-audit: clean at --audit-level=high --include=dev (0 excepted); raw status 0
+
+> keyloop-service-scheduler@0.0.0 security:osv
+> node tools/delivery/security/osv.mjs
+
+osv: clean (0 excepted); raw status 0
+
+> keyloop-service-scheduler@0.0.0 security:eslint
+> node tools/delivery/security/eslint.mjs
+
+eslint-security: clean (all reviewed rules at error, --max-warnings=0)
+
+> keyloop-service-scheduler@0.0.0 smoke:t0
+> node scripts/smoke-t0.mjs
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+database: SQL ready after 1 attempt(s), 25 ms: {"value":1,"version":"PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit"}
+server listening on 127.0.0.1:51211 (PORT=0, learned from the ready message)
+GET /healthz -> 200 {"status":"ok"}
+GET /readyz  -> 200 {"status":"ready"}
+server exited code=0 signal=null after 14 ms
+smoke:t0 OK
+---
+exit status: 0

@@ -1,0 +1,60 @@
+utc: 2026-11-26T07:09:48.341Z
+cwd: <repo>
+base: a99bba84f318e399648a0d27dbccabd8ebda6c48
+head: b341776902c21a965b198aebebda2eecc225d848 (worktree clean)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: node_modules/.bin/vitest run test/integration/booking-race.test.ts -t RACE-DEMO
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+stdout | test/integration/booking-race.test.ts
+owned fixture 7a8f117f0e1afd76b9b429bc588d86a437dd0d4caa47cdd66764a52c6f3b25a5 keyloop.test.owner 2d6419eb5ec6 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+stdout | test/integration/booking-race.test.ts > RACE-DEMO records ten live POST results on a fresh one-pair fixture
+native macOS VHS v0.12.1
+ttyd version 1.7.7-unknown
+Set Shell bash
+Set Width 1280
+Set Height 740
+Set FontSize 21
+Set TypingSpeed 35ms
+Set WaitTimeout 15s
+Hide 
+Type cd "$KEYLOOP_PROJECT_ROOT" && export PS1="$ " && clear
+Enter 1
+Sleep 500ms
+Show 
+Type # Ten vehicles request one service appointment at the same time.
+Enter 1
+Type node scripts/demo-booking-race.mjs
+Enter 1
+Wait Screen 409 slot_unavailable: 9
+Sleep 4s
+full decode passed: h264 1280x740, 7.520000 seconds, 48407 bytes, sha256 737b0956b6567f0c229eace1e940ca2891d3629a686995494302468113c85f3b
+ File: <repo>/docs/evidence/T4/race.tape
+Creating capture.mp4...
+Host your GIF on vhs.charm.sh: vhs publish <file>.gif
+
+
+stdout | test/integration/booking-race.test.ts > RACE-DEMO records ten live POST results on a fresh one-pair fixture
+Independent SQL counts { appointments: 1, events: 1, keys: 1 }
+
+ ✓ test/integration/booking-race.test.ts (2 tests | 1 skipped) 14761ms
+   ✓ RACE-DEMO records ten live POST results on a fresh one-pair fixture 12964ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 1 skipped (2)
+   Start at  14:09:48
+   Duration  15.32s (tests 98%, import 1%)
+
+owned cleanup (label keyloop.test.owner=2d6419eb5ec6): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 0

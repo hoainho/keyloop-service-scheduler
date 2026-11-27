@@ -1,0 +1,98 @@
+utc: 2026-11-26T06:50:43.597Z
+cwd: <repo>
+base: a99bba84f318e399648a0d27dbccabd8ebda6c48
+head: 929483a5798bede6fea28879b1285a52ab99dbfd (worktree dirty: 11 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: node_modules/.bin/vitest run test/integration/booking.test.ts test/integration/idempotency.test.ts test/integration/outbox.test.ts test/integration/booking-vehicle.test.ts test/integration/booking-allocation.test.ts test/integration/booking-ordering.test.ts test/integration/contention.test.ts test/integration/idempotency-retention.test.ts test/integration/conflict-alternatives.test.ts test/integration/booking-race.test.ts --reporter=verbose --reporter=./test/helpers/require-executed-reporter.mjs
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+stdout | test/integration/booking-ordering.test.ts
+owned fixture 604170ef0e5db4b69bb56cd99c13a3724bbfd438cfc5c71baf61f44589706f32 keyloop.test.owner 5acd7f0c5211 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ ✓ test/integration/booking-ordering.test.ts > RC-AFTER-LOCK LOCK-BEFORE-OCCUPANCY NO-INTERNAL-EXCLUSION-RETRY FK-KEY-SHARE-PROGRESS 488ms
+ ✓ test/integration/booking-ordering.test.ts > EXTERNAL-WRITER-RETRY rolls back a genuine exclusion then classifies fresh vehicle occupancy 323ms
+stdout | test/integration/conflict-alternatives.test.ts
+owned fixture 501b26e62778e3c05a6fa6296ba05ade6204413c2bda079b0bf92cf1d49a80d1 keyloop.test.owner 5acd7f0c5211 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ ✓ test/integration/conflict-alternatives.test.ts > fresh read-only RR alternatives after rollback see a later commit and stop after seven dates 294ms
+stdout | test/integration/booking.test.ts
+owned fixture 0740b94cd4a47fce25d5228a86c3a47fcd911c8fbc9a24857a73fcbbfba719f5 keyloop.test.owner 5acd7f0c5211 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ ✓ test/integration/booking.test.ts > strict body, trusted dealership and key errors precede checkout 326ms
+ ✓ test/integration/booking.test.ts > scoped catalog, ownership, past and local hours failures leave no rows 407ms
+ ✓ test/integration/booking.test.ts > 201 persists links and accepts an off-grid whole minute 229ms
+stdout | test/integration/contention.test.ts
+owned fixture fa029f3df507d14ada62878768aeeeaf015672166be28f4088bbb7a1db4f3251 keyloop.test.owner 5acd7f0c5211 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ ✓ test/integration/contention.test.ts > bounded tenant admission, reader and other tenant progress, timeout with no checkout held by queued requests 2498ms
+stdout | test/integration/booking-allocation.test.ts
+owned fixture 07cbfeae6f536bf60789e25d5b5a313242b2cf73295783799ed17745c70f5c1c keyloop.test.owner 5acd7f0c5211 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ ✓ test/integration/booking-allocation.test.ts > SCARCE-SKILL-ORDER oil first true 366ms
+ ✓ test/integration/booking-allocation.test.ts > SCARCE-SKILL-ORDER oil first false 177ms
+stdout | test/integration/idempotency.test.ts
+owned fixture 1ccf7029a09b64a07fedfaf11dc8cd47da715fe62312104d497723c6980aa549 keyloop.test.owner 5acd7f0c5211 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ ✓ test/integration/idempotency.test.ts > concurrent same-key creates once and replays the committed response after clock and server change 413ms
+ ✓ test/integration/idempotency.test.ts > racing unequal payloads bind a single hash 301ms
+stdout | test/integration/outbox.test.ts
+owned fixture 474c332fbb6a16ea1457d859c52923312224e6a68c1e53e1743f815fb1afccf7 keyloop.test.owner 5acd7f0c5211 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ ✓ test/integration/outbox.test.ts > EVENT-IFF-COMMIT and OUTBOX-UUID-CANONICAL survive replay and roll back an outbox write error 250ms
+stdout | test/integration/idempotency-retention.test.ts
+owned fixture e4e430b490f453ca31704dfced41160a9ad4467cd6423e45ae71a43345d6d15d keyloop.test.owner 5acd7f0c5211 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ ✓ test/integration/idempotency-retention.test.ts > IDEMPOTENCY-RETENTION 24h from creation, preserved across replay, expired key gets a new booking 269ms
+stdout | test/integration/booking-vehicle.test.ts
+owned fixture e99a4e877e4f1e3f66ec65b2303c587d422352a2ad3a5c61fc356b96aed62f2c keyloop.test.owner 5acd7f0c5211 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ ✓ test/integration/booking-vehicle.test.ts > VEHICLE-CONFLICT excludes occupied vehicle times even with a free pair 300ms
+stdout | test/integration/booking-race.test.ts
+owned fixture d0d66c53e780910695a363dbf9f24a1163f64104a3259a938dc8e7676e547fc4 keyloop.test.owner 5acd7f0c5211 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ ✓ test/integration/booking-race.test.ts > N10 distinct vehicles and keys contest one pair, one committed appointment and event 506ms
+
+ Test Files  10 passed (10)
+      Tests  15 passed (15)
+   Start at  13:50:44
+   Duration  29.54s (tests 91%, import 8%)
+
+owned cleanup (label keyloop.test.owner=5acd7f0c5211): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 0

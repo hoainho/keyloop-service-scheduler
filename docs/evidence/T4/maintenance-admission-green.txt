@@ -1,0 +1,39 @@
+utc: 2026-11-26T06:53:22.328Z
+cwd: <repo>
+base: a99bba84f318e399648a0d27dbccabd8ebda6c48
+head: 42a66ffd52c57d7c6f2aea49089e24c5054270d9 (worktree dirty: 10 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: node_modules/.bin/vitest run test/integration/booking-maintenance.test.ts test/integration/contention.test.ts test/unit/booking-maintenance.test.ts --reporter=verbose --reporter=./test/helpers/require-executed-reporter.mjs
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+stdout | test/integration/contention.test.ts
+owned fixture 5367cf9ab01d7aa31fa5746754b9175bb1e62a6d0f3b2bd62af54184d48242aa keyloop.test.owner 6633342f3429 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ ✓ test/integration/contention.test.ts > bounded tenant admission, reader and other tenant progress, timeout with no checkout held by queued requests 2798ms
+ ✓ test/integration/contention.test.ts > six process-wide writers across trusted tenants, twenty queued without clients 437ms
+stdout | test/integration/booking-maintenance.test.ts
+owned fixture cfb777ee19bf6495e54f9da115d2cddcd137c4a77b433b4649d414924aab40eb keyloop.test.owner 6633342f3429 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ ✓ test/integration/booking-maintenance.test.ts > IDEMPOTENCY-RETENTION prunes <=500 in expiry order, skips a locked expired key, preserves active replay 294ms
+ ✓ test/unit/booking-maintenance.test.ts > runs on startup and hourly, skips overlapping jobs and drains on close 3ms
+
+ Test Files  3 passed (3)
+      Tests  4 passed (4)
+   Start at  13:53:22
+   Duration  8.65s (tests 94%, import 6%)
+
+owned cleanup (label keyloop.test.owner=6633342f3429): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 0

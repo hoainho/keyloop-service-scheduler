@@ -8,6 +8,8 @@ export const domain = [...catalogNames, 'appointments', 'outbox_events'].sort();
 async function shippedFiles() {
   const root = resolve(import.meta.dirname, '../../migrations');
   const readers = new Map([
+    ['0002-idempotency.up.sql', () => readFile(resolve(root, '0002-idempotency.up.sql'))],
+    ['0002-idempotency.down.sql', () => readFile(resolve(root, '0002-idempotency.down.sql'))],
     ['0001-scheduler.up.sql', () => readFile(resolve(root, '0001-scheduler.up.sql'))],
     ['0001-scheduler.down.sql', () => readFile(resolve(root, '0001-scheduler.down.sql'))],
   ]);

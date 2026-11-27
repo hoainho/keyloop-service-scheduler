@@ -1,0 +1,117 @@
+utc: 2026-11-26T07:04:31.043Z
+cwd: <repo>
+base: a99bba84f318e399648a0d27dbccabd8ebda6c48
+head: 6af5148f461a142b42db769b8e110d384a96f9cd (worktree dirty: 9 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: node_modules/.bin/vitest run test/integration/booking-restart.test.ts test/integration/booking.test.ts -t new process|half-hour DST --reporter=verbose --reporter=./test/helpers/require-executed-reporter.mjs
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+stdout | test/integration/booking-restart.test.ts
+owned fixture 35ac72c3acea8a49161197a423316391457a31056c6970bfbc0794c63caecdd2 keyloop.test.owner a73b20b1a2f7 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ × test/integration/booking-restart.test.ts > replays the stored response in a new process after the first client disconnected before commit 1115ms
+   → expected { status: 409, location: null, …(2) } to match object { status: 201, …(2) }
+(11 matching properties omitted from actual)
+stdout | test/integration/booking.test.ts
+owned fixture a51f76a2ca3c318320bee347668f697d5bce2225ad50ca83395b8de293a54f2a keyloop.test.owner a73b20b1a2f7 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ ↓ test/integration/booking.test.ts > strict body, trusted dealership and key errors precede checkout
+ ↓ test/integration/booking.test.ts > scoped catalog, ownership, past and local hours failures leave no rows
+ ↓ test/integration/booking.test.ts > 201 persists links and accepts an off-grid whole minute
+ × test/integration/booking.test.ts > uses the dealership local date and elapsed UTC duration across a half-hour DST change 193ms
+   → expected 422 to be 201 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/booking-restart.test.ts > replays the stored response in a new process after the first client disconnected before commit
+AssertionError: expected { status: 409, location: null, …(2) } to match object { status: 201, …(2) }
+(11 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "body": {
+-     "appointmentId": "b78fa83e-e85e-46f4-9586-bfd5d1691999",
++     "alternatives": [
++       {
++         "endAt": "2099-12-01T12:00:00Z",
++         "startAt": "2099-12-01T11:00:00Z",
+        },
+-   "location": "/appointments/b78fa83e-e85e-46f4-9586-bfd5d1691999",
+-   "status": 201,
++       {
++         "endAt": "2099-12-01T13:00:00Z",
++         "startAt": "2099-12-01T12:00:00Z",
++       },
++       {
++         "endAt": "2099-12-01T14:00:00Z",
++         "startAt": "2099-12-01T13:00:00Z",
++       },
++     ],
++     "asOf": "2026-11-26T07:04:34.572Z",
++     "code": "vehicle_conflict",
++     "detail": "Vehicle already booked",
++     "instance": "urn:keyloop:request:f9298911-0a5a-4a72-93e5-1c436ccf8161",
++     "requestId": "f9298911-0a5a-4a72-93e5-1c436ccf8161",
++     "searchThrough": "2099-12-01",
++     "status": 409,
++     "title": "Vehicle already booked",
++     "type": "urn:keyloop:problem:vehicle_conflict",
++   },
++   "location": null,
++   "status": 409,
+  }
+
+ ❯ test/integration/booking-restart.test.ts:88:20
+     86|       url,
+     87|     );
+     88|     expect(replay).toMatchObject({
+       |                    ^
+     89|       status: 201,
+     90|       location: receipt.location,
+ ❯ withServer test/integration/booking-restart.test.ts:29:9
+ ❯ test/integration/booking-restart.test.ts:81:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/integration/booking.test.ts > uses the dealership local date and elapsed UTC duration across a half-hour DST change
+AssertionError: expected 422 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 422
+
+ ❯ test/integration/booking.test.ts:63:20
+     61|   );
+     62|   const r = await f.post({ ...requestBody, startAt: '2024-10-05T14:45:…
+     63|   expect(r.status).toBe(201);
+       |                    ^
+     64|   expect((await f.db.c.query('SELECT start_at,end_at FROM appointments…
+     65|     {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 3 skipped (5)
+   Start at  14:04:31
+   Duration  5.47s (tests 91%, import 8%, transform 1%)
+
+owned cleanup (label keyloop.test.owner=a73b20b1a2f7): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 1

@@ -39,4 +39,4 @@ T2 validates the stable appointment ID and event envelope. T4 serializes the can
 
 ## Where to verify
 
-Named tests, not yet written (T4): `booking-ordering.test.ts` `RC-AFTER-LOCK`, `LOCK-BEFORE-OCCUPANCY`, `NO-INTERNAL-EXCLUSION-RETRY`, `EXTERNAL-WRITER-RETRY`, `FK-KEY-SHARE-PROGRESS`; `idempotency.test.ts`; `idempotency-retention.test.ts` `IDEMPOTENCY-RETENTION`; `outbox.test.ts` `EVENT-IFF-COMMIT`; `contention.test.ts`. Mutations `SQL-MUT-06` to `SQL-MUT-09`. Today only the T0 readiness isolation (`test/integration/readiness.pg.test.ts`) exists.
+The [booking evidence](../evidence/T4/README.md) indexes the real PostgreSQL and HTTP tests for explicit RC, dealership mutex and FK progress, post-lock occupancy, external exclusion retry, idempotency and expiry, atomic outbox, and bounded admission. The [readiness test](../../test/integration/readiness.pg.test.ts) exercises the independent readiness pool.

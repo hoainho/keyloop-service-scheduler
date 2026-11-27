@@ -1,0 +1,46 @@
+utc: 2026-11-26T06:59:42.180Z
+cwd: <repo>
+base: a99bba84f318e399648a0d27dbccabd8ebda6c48
+head: 3b0328a3f0e9afba4d2e1bc10958d62dddeba3a6 (worktree dirty: 8 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: node_modules/.bin/vitest run test/integration/booking-ordering.test.ts test/integration/booking-failures.test.ts --reporter=verbose --reporter=./test/helpers/require-executed-reporter.mjs
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+stdout | test/integration/booking-failures.test.ts
+owned fixture 78d515ee464e24bb1a664c6397622a51be387045ab499b831b7200f5f9e114a9 keyloop.test.owner 2fc66c65ba0b {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ ✓ test/integration/booking-failures.test.ts > single raw key and safe parser errors precede checkout 194ms
+ ✓ test/integration/booking-failures.test.ts > failed allocation releases key and replay ignores later occupancy and status 155ms
+ ✓ test/integration/booking-failures.test.ts > same-key waiter becomes creator after the first outbox write rolls back 269ms
+ ✓ test/integration/booking-failures.test.ts > SQLSTATE 40P01 handling is bounded and sanitized 162ms
+ ✓ test/integration/booking-failures.test.ts > SQLSTATE 40001 handling is bounded and sanitized 109ms
+ ✓ test/integration/booking-failures.test.ts > exhausted alternative snapshot returns bounded 503, then the next request recovers 1179ms
+ ✓ test/integration/booking-failures.test.ts > key mismatch and exact replay bypass alternatives and scheduling reads 134ms
+ ✓ test/integration/booking-failures.test.ts > a saturated pool returns 503 with no key or event 1228ms
+ ✓ test/integration/booking-failures.test.ts > the 4s mutation deadline spans multiple statements and discards outstanding work 5362ms
+stdout | test/integration/booking-ordering.test.ts
+owned fixture ef237b3d50303010db6ede45ffae1b9010835ecf949d71611a501e80f3ed9158 keyloop.test.owner 2fc66c65ba0b {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ ✓ test/integration/booking-ordering.test.ts > RC-AFTER-LOCK LOCK-BEFORE-OCCUPANCY NO-INTERNAL-EXCLUSION-RETRY FK-KEY-SHARE-PROGRESS 339ms
+ ✓ test/integration/booking-ordering.test.ts > EXTERNAL-WRITER-RETRY rolls back a genuine exclusion then classifies fresh vehicle occupancy 160ms
+
+ Test Files  2 passed (2)
+      Tests  11 passed (11)
+   Start at  13:59:42
+   Duration  13.60s (tests 97%, import 3%)
+
+owned cleanup (label keyloop.test.owner=2fc66c65ba0b): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 0

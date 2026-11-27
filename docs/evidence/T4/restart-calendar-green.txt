@@ -1,0 +1,40 @@
+utc: 2026-11-26T07:04:51.860Z
+cwd: <repo>
+base: a99bba84f318e399648a0d27dbccabd8ebda6c48
+head: 6af5148f461a142b42db769b8e110d384a96f9cd (worktree dirty: 13 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: node_modules/.bin/vitest run test/integration/booking-restart.test.ts test/integration/booking.test.ts -t new process|half-hour DST --reporter=verbose --reporter=./test/helpers/require-executed-reporter.mjs
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+stdout | test/integration/booking-restart.test.ts
+owned fixture 16e1623cfea7c77a0d01302c189675bb81d717a875f1eccd1209ad4cb6a33b05 keyloop.test.owner 1802efa444e3 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ ✓ test/integration/booking-restart.test.ts > replays the stored response in a new process after the first client disconnected before commit 892ms
+stdout | test/integration/booking.test.ts
+owned fixture 292cbc98094b0494c842c3dfe3a0579877471dcd195b9000e6715ddc45a5890d keyloop.test.owner 1802efa444e3 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ ↓ test/integration/booking.test.ts > strict body, trusted dealership and key errors precede checkout
+ ↓ test/integration/booking.test.ts > scoped catalog, ownership, past and local hours failures leave no rows
+ ↓ test/integration/booking.test.ts > 201 persists links and accepts an off-grid whole minute
+ ✓ test/integration/booking.test.ts > uses the dealership local date and elapsed UTC duration across a half-hour DST change 185ms
+
+ Test Files  2 passed (2)
+      Tests  2 passed | 3 skipped (5)
+   Start at  14:04:52
+   Duration  5.07s (tests 90%, import 9%, transform 1%)
+
+owned cleanup (label keyloop.test.owner=1802efa444e3): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 0

@@ -1,0 +1,137 @@
+utc: 2026-11-26T06:59:16.123Z
+cwd: <repo>
+base: a99bba84f318e399648a0d27dbccabd8ebda6c48
+head: 3b0328a3f0e9afba4d2e1bc10958d62dddeba3a6 (worktree dirty: 10 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: node_modules/.bin/vitest run test/integration/booking-failures.test.ts --reporter=verbose --reporter=./test/helpers/require-executed-reporter.mjs
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+stdout | test/integration/booking-failures.test.ts
+owned fixture 95284331cd2d3f7840208987eea8fb3da8609d634f415bbcd231f6d9051f2b02 keyloop.test.owner 2b3e7a0041c1 {
+  value: 1,
+  version: 'PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit'
+}
+
+ × test/integration/booking-failures.test.ts > single raw key and safe parser errors precede checkout 270ms
+   → expected 201 to be 400 // Object.is equality
+ ✓ test/integration/booking-failures.test.ts > failed allocation releases key and replay ignores later occupancy and status 184ms
+ ✓ test/integration/booking-failures.test.ts > same-key waiter becomes creator after the first outbox write rolls back 185ms
+ × test/integration/booking-failures.test.ts > SQLSTATE 40P01 handling is bounded and sanitized 138ms
+   → expected '1' to be '3' // Object.is equality
+ × test/integration/booking-failures.test.ts > SQLSTATE 40001 handling is bounded and sanitized 143ms
+   → expected 500 to be 503 // Object.is equality
+ × test/integration/booking-failures.test.ts > exhausted alternative snapshot returns bounded 503, then the next request recovers 2144ms
+   → expected 2031.5206249999997 to be less than 1500
+ ✓ test/integration/booking-failures.test.ts > key mismatch and exact replay bypass alternatives and scheduling reads 137ms
+ ✓ test/integration/booking-failures.test.ts > a saturated pool returns 503 with no key or event 1221ms
+ × test/integration/booking-failures.test.ts > the 4s mutation deadline spans multiple statements and discards outstanding work 5339ms
+   → expected { status: 201, …(3) } to match object { status: 503, retry: '1' }
+(3 matching properties omitted from actual)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/booking-failures.test.ts > single raw key and safe parser errors precede checkout
+AssertionError: expected 201 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 201
+
+ ❯ test/integration/booking-failures.test.ts:30:22
+     28|   ] as const) {
+     29|     const r = await send(args[0], typeof args[1] === 'string' ? args[1…
+     30|     expect(r.status).toBe(400);
+       |                      ^
+     31|     expect(JSON.parse(r.data)).toMatchObject({
+     32|       type: 'urn:keyloop:problem:invalid_request',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  test/integration/booking-failures.test.ts > SQLSTATE 40P01 handling is bounded and sanitized
+AssertionError: expected '1' to be '3' // Object.is equality
+
+Expected: "3"
+Received: "1"
+
+ ❯ test/integration/booking-failures.test.ts:101:91
+     99|   expect(r.retry).toBe('1');
+    100|   expect(JSON.stringify(r.body)).not.toMatch(/private-fault|40P01|4000…
+    101|   expect((await f.db.c.query('SELECT last_value FROM attempt_count')).…
+       |                                                                                           ^
+    102|     String(count),
+    103|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  test/integration/booking-failures.test.ts > SQLSTATE 40001 handling is bounded and sanitized
+AssertionError: expected 500 to be 503 // Object.is equality
+
+- Expected
++ Received
+
+- 503
++ 500
+
+ ❯ test/integration/booking-failures.test.ts:98:20
+     96|  CREATE TRIGGER fault BEFORE INSERT ON appointments FOR EACH ROW EXECU…
+     97|   const r = await f.post();
+     98|   expect(r.status).toBe(503);
+       |                    ^
+     99|   expect(r.retry).toBe('1');
+    100|   expect(JSON.stringify(r.body)).not.toMatch(/private-fault|40P01|4000…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  test/integration/booking-failures.test.ts > exhausted alternative snapshot returns bounded 503, then the next request recovers
+AssertionError: expected 2031.5206249999997 to be less than 1500
+ ❯ test/integration/booking-failures.test.ts:122:39
+    120|       body: { code: 'dependency_unavailable', alternatives: [] },
+    121|     });
+    122|     expect(performance.now() - begun).toBeLessThan(1500);
+       |                                       ^
+    123|   } finally {
+    124|     await f.db.c.query('SELECT pg_advisory_unlock(1373)');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  test/integration/booking-failures.test.ts > the 4s mutation deadline spans multiple statements and discards outstanding work
+AssertionError: expected { status: 201, …(3) } to match object { status: 503, retry: '1' }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "retry": "1",
+-   "status": 503,
++   "retry": null,
++   "status": 201,
+  }
+
+ ❯ test/integration/booking-failures.test.ts:154:26
+    152|  CREATE TRIGGER slow_event BEFORE INSERT ON outbox_events FOR EACH ROW…
+    153|   const begin = performance.now();
+    154|   expect(await f.post()).toMatchObject({ status: 503, retry: '1' });
+       |                          ^
+    155|   expect(performance.now() - begin).toBeLessThan(4550);
+    156|   await f.db.c.query(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 4 passed (9)
+   Start at  13:59:16
+   Duration  12.76s (tests 97%, import 2%, transform 1%)
+
+owned cleanup (label keyloop.test.owner=2b3e7a0041c1): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 1

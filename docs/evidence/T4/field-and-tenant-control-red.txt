@@ -1,0 +1,84 @@
+utc: 2026-11-26T05:14:04.583Z
+cwd: <repo>
+base: 93ffefcfcc2117e0461c9815cec45f069ad77e5b
+head: d6e58d2562f35e35a76de3c4f684a499fdca72c8 (worktree dirty: 3 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+command: node_modules/.bin/vitest run test/unit/booking-request.test.ts --reporter=verbose --reporter=./test/helpers/require-executed-reporter.mjs
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: local alternate image, Ryuk off (pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a, PostgreSQL 16.15 host-only diagnostic)
+ ✓ test/unit/booking-request.test.ts > typed booking preparation > UUID canonicalizes every ID 3ms
+ ✓ test/unit/booking-request.test.ts > typed booking preparation > UUID rejects malformed UUID text in each position 1ms
+ ✓ test/unit/booking-request.test.ts > typed booking preparation > INSTANT normalizes equivalent instants across UTC day boundaries 0ms
+ ✓ test/unit/booking-request.test.ts > typed booking preparation > INSTANT rejects invalid dates, implicit zones and sub-minute instants 1ms
+ ✓ test/unit/booking-request.test.ts > typed booking preparation > KEY accepts and preserves 1–128 printable ASCII characters only 1ms
+ × test/unit/booking-request.test.ts > typed booking preparation > HASH has a stable operation-specific SHA-256 vector after reordering and normalization 6ms
+   → expected '2de0eaa01feafc039338e8fc053545ce14812…' to be '1fb21d0f0df61bdf4e08f823fe589a97b8510…' // Object.is equality
+ × test/unit/booking-request.test.ts > typed booking preparation > HASH changes when any validated field changes, including swapped UUID roles 1ms
+   → expected 6 to be 7 // Object.is equality
+ × test/unit/booking-request.test.ts > typed booking preparation > SCOPE separates subject, tenant, operation and key from payload identity 1ms
+   → expected function to throw an error, but it didn't
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/unit/booking-request.test.ts > typed booking preparation > HASH has a stable operation-specific SHA-256 vector after reordering and normalization
+AssertionError: expected '2de0eaa01feafc039338e8fc053545ce14812…' to be '1fb21d0f0df61bdf4e08f823fe589a97b8510…' // Object.is equality
+
+Expected: "1fb21d0f0df61bdf4e08f823fe589a97b8510fe231e2072003590c6fba096fbd"
+Received: "2de0eaa01feafc039338e8fc053545ce14812469377bda8a9b49d6a4fad87f72"
+
+ ❯ test/unit/booking-request.test.ts:100:39
+     98|     });
+     99|     const digest = '1fb21d0f0df61bdf4e08f823fe589a97b8510fe231e2072003…
+    100|     expect(prepare(body).fingerprint).toBe(digest);
+       |                                       ^
+    101|     expect(prepare(reversed)).toEqual(prepare(body));
+    102|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  test/unit/booking-request.test.ts > typed booking preparation > HASH changes when any validated field changes, including swapped UUID roles
+AssertionError: expected 6 to be 7 // Object.is equality
+
+- Expected
++ Received
+
+- 7
++ 6
+
+ ❯ test/unit/booking-request.test.ts:120:35
+    118|           .fingerprint,
+    119|     );
+    120|     expect(new Set(digests).size).toBe(variants.length);
+       |                                   ^
+    121|   });
+    122|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  test/unit/booking-request.test.ts > typed booking preparation > SCOPE separates subject, tenant, operation and key from payload identity
+AssertionError: expected function to throw an error, but it didn't
+ ❯ test/unit/booking-request.test.ts:142:7
+    140|     expect(() =>
+    141|       prepareBooking(body, { ...trusted, dealershipId: body.customerId…
+    142|     ).toThrowError(expect.objectContaining({ code: 'tenant_mismatch', …
+       |       ^
+    143|   });
+    144| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 5 passed (8)
+   Start at  12:14:05
+   Duration  586ms (transform 40%, tests 32%, import 21%, worker 6%)
+
+owned cleanup (label keyloop.test.owner=4ba987c67a5a): {"containers":0,"volumes":0,"networks":0,"skipped":0,"leftovers":0}
+---
+exit status: 1

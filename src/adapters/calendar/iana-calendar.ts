@@ -38,6 +38,13 @@ function hoursForWeekday(weeklyHours: unknown, weekday: number): Minutes[] {
 }
 
 export const ianaCalendar: DealershipCalendar = {
+  localDateAt(epochNanoseconds, timeZone, daysAfter = 0) {
+    return Temporal.Instant.fromEpochNanoseconds(epochNanoseconds)
+      .toZonedDateTimeISO(timeZone)
+      .toPlainDate()
+      .add({ days: daysAfter })
+      .toString();
+  },
   resolveDay(date, timeZone, weeklyHours) {
     if (typeof date !== 'string' || date.length !== 10 || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
       throw new RangeError('Expected a local date in YYYY-MM-DD format');
