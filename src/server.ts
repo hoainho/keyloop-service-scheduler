@@ -1,3 +1,7 @@
+import { SchedulerMetrics } from './adapters/observability/metrics.js';
+import { management } from './adapters/observability/management.js';
+import { observeWritePool } from './adapters/observability/observers.js';
+import { closeTracing } from './adapters/observability/spans.js';
 import { authenticationFromEnv } from './adapters/http/authentication.js';
 import { pruneKeys, startKeyMaintenance } from './adapters/idempotency-maintenance.js';
 import { buildApp } from './app.js';
@@ -30,9 +34,14 @@ async function main(): Promise<void> {
   };
   const applicationPool = createApplicationPool(config.databaseUrl, { onError });
   const readinessPool = createReadinessPool(config.databaseUrl, { onError });
+  const readiness = createReadinessProbe(readinessPool);
+  const metrics = process.env.METRICS_PORT === undefined ? undefined : new SchedulerMetrics();
+  if (metrics) observeWritePool(applicationPool, metrics);
+  const manager = metrics && management(metrics, applicationPool, readiness);
   const app = buildApp({
+    ...(metrics ? { metrics } : {}),
     authentication: authenticationFromEnv(process.env),
-    readiness: createReadinessProbe(readinessPool),
+    readiness,
     logLevel: config.logLevel,
     booking: {
       pool: applicationPool,
@@ -47,6 +56,7 @@ async function main(): Promise<void> {
   const maintainKeys = async () => {
     try {
       const { removed, stale } = await pruneKeys(applicationPool);
+      metrics?.pruned.inc(removed);
       if (stale || removed) emit({ event: 'idempotency_prune', removed, stale });
     } catch {
       emit({ event: 'idempotency_prune_unavailable' });
@@ -58,8 +68,10 @@ async function main(): Promise<void> {
     timeoutMs: DRAIN_DEADLINE_MS,
     steps: [
       { name: 'http', run: () => app.close() },
+      ...(manager ? [{ name: 'management', run: () => manager.close() }] : []),
       { name: 'idempotency_maintenance', run: stopMaintenance },
       { name: 'pools', run: () => Promise.all([applicationPool.end(), readinessPool.end()]) },
+      { name: 'traces', run: closeTracing },
     ],
   });
   const onSignal = (signal: NodeJS.Signals): void => {
@@ -82,7 +94,27 @@ async function main(): Promise<void> {
   await initialMaintenance;
   const address = app.server.address();
   if (address === null || typeof address === 'string') throw new Error('unexpected listen address');
-  emit({ event: 'ready', host: address.address, port: address.port });
+  let metricsAddress;
+  if (manager) {
+    const host =
+      process.env.KEYLOOP_COMPOSE_OBSERVABILITY === '1' && process.env.METRICS_HOST === '0.0.0.0'
+        ? '0.0.0.0'
+        : '127.0.0.1';
+    try {
+      await manager.listen({ host, port: Number(process.env.METRICS_PORT) });
+      metricsAddress = manager.server.address();
+    } catch {
+      emit({ event: 'management_unavailable' });
+    }
+  }
+  emit({
+    event: 'ready',
+    host: address.address,
+    port: address.port,
+    ...(metricsAddress && typeof metricsAddress !== 'string'
+      ? { metricsHost: metricsAddress.address, metricsPort: metricsAddress.port }
+      : {}),
+  });
 }
 
 main().catch((error: unknown) => {

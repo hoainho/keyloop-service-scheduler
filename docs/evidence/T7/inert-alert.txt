@@ -1,0 +1,52 @@
+utc: 2026-11-26T08:46:40.729Z
+cwd: <repo>
+base: 48abd9f6293bf0dc3beccb2a963b1d8fa2697ba2
+head: b7805c50c8c5c57ae14b762beb18dcd4b5fb53b6 (worktree dirty: 25 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm run observability:check -- --fixture inert-alert
+---
+
+> keyloop-service-scheduler@0.0.0 observability:check
+> node tools/delivery/check-observability.mjs --fixture inert-alert
+
+Checking alerts.yml
+  SUCCESS: 5 rules found
+
+Processing test file: alert-tests.yml
+
+
+  FAILED:
+    name: fire on sustained errors, slow requests and backlog,
+    alertname: KeyloopHighErrorRate, time: 20m, 
+        exp:[
+            0:
+              Labels:{alertname="KeyloopHighErrorRate"}
+              Annotations:{}
+            ], 
+        got:[]
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: promtool rejected test rules alert-tests.yml
+
+1 !== 0
+
+    at promtool (file://<repo>/tools/delivery/check-observability.mjs:44:12)
+    at file://<repo>/tools/delivery/check-observability.mjs:105:3
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.22.3
+---
+exit status: 1

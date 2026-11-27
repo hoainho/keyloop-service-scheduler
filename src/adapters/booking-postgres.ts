@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import pg from 'pg';
+import { traced, currentTraceparent } from './observability/spans.js';
 import {
   ConcurrentScheduleWrite,
   type BookingStore,
@@ -45,7 +46,7 @@ export async function reserve(
   if (!stored || !stored.response || !stored.location)
     throw new Error('Incomplete booking receipt');
   if (stored.fingerprint !== fingerprint) throw new BookingFailure('idempotency_conflict');
-  return { response: stored.response, location: stored.location };
+  return { replayed: true, response: stored.response, location: stored.location };
 }
 
 export type ScheduleInput = Pick<
@@ -93,10 +94,21 @@ export async function enqueue(
   eventType: 'AppointmentConfirmed' | 'AppointmentCancelled' | 'AppointmentRescheduled',
   requestId: string,
 ) {
-  await c.query(
-    `INSERT INTO public.outbox_events(id,dealership_id,appointment_id,appointment_version,event_type,payload,request_id)
- VALUES($1,$2,$3,$4,$5,$6,$7)`,
-    [randomUUID(), tenant, appointmentId, version, eventType, { appointmentId }, requestId],
+  await traced('outbox.enqueue', () =>
+    c.query(
+      `INSERT INTO public.outbox_events(id,dealership_id,appointment_id,appointment_version,event_type,payload,request_id,traceparent)
+ VALUES($1,$2,$3,$4,$5,$6,$7,$8)`,
+      [
+        randomUUID(),
+        tenant,
+        appointmentId,
+        version,
+        eventType,
+        { appointmentId },
+        requestId,
+        currentTraceparent(),
+      ],
+    ),
   );
 }
 export async function saveReceipt(

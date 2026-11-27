@@ -1,0 +1,29 @@
+utc: 2026-11-26T08:55:37.051Z
+cwd: <repo>
+base: 20b91cbed4173eafb1b12b05ce6ee11d81861553
+head: aed22aa52d3c0295e4ee8f82ba50d0598f7d4d32 (worktree dirty: 7 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node_modules/.bin/vitest run test/integration/observability.test.ts -t T7-CONFLICT-RATE
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/observability.test.ts
+owned fixture a9746f96636917b7432263847b3ed59f4666aed0cb93b81af34412fa53f74341 keyloop.test.owner 19c989865e2b {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ✓ test/integration/observability.test.ts (3 tests | 2 skipped) 3110ms
+   ✓ T7-CONFLICT-RATE counts completed booking posts and excludes reads of the same route 607ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 2 skipped (3)
+   Start at  15:55:37
+   Duration  3.50s (tests 93%, import 6%, transform 1%)
+
+---
+exit status: 0

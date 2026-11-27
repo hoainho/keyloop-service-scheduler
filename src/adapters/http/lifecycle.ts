@@ -1,3 +1,4 @@
+import { traced } from '../observability/spans.js';
 import { contract } from './contract.js';
 import { requestScope } from './authentication.js';
 import type { FastifyInstance } from 'fastify';
@@ -49,10 +50,12 @@ export function registerLifecycle(
     { schema: contract.cancel },
     async (req) => {
       if (req.body !== undefined) throw new BookingInputError('invalid_request');
-      return lifecycle.cancel(
-        trustedScope(requestScope(req)).dealershipId,
-        canonicalId(req.params.id),
-        req.id,
+      return traced('booking.cancel', () =>
+        lifecycle.cancel(
+          trustedScope(requestScope(req)).dealershipId,
+          canonicalId(req.params.id),
+          req.id,
+        ),
       );
     },
   );
@@ -73,9 +76,11 @@ export function registerLifecycle(
         startAt,
         expectedVersion,
       ]);
-      const receipt = await lifecycle.reschedule(
-        { scope, appointmentId, startAt, expectedVersion, key, fingerprint: digest },
-        req.id,
+      const receipt = await traced('booking.reschedule', () =>
+        lifecycle.reschedule(
+          { scope, appointmentId, startAt, expectedVersion, key, fingerprint: digest },
+          req.id,
+        ),
       );
       return reply.header('Location', receipt.location).send(receipt.response);
     },

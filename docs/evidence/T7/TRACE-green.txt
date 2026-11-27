@@ -1,0 +1,37 @@
+utc: 2026-11-26T08:49:22.277Z
+cwd: <repo>
+base: 48abd9f6293bf0dc3beccb2a963b1d8fa2697ba2
+head: 644ca9d703718bbd308130262f26ecb1d47f44cf (worktree dirty: 5 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node_modules/.bin/vitest run test/integration/observability-trace.test.ts -t T7-TRACE
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/observability-trace.test.ts
+owned fixture a4e1fa241be490a7ea6b3261e4ad9a1944eae9582c1eb535978fabe5f0d39872 keyloop.test.owner 89e1ac311c07 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+stdout | test/integration/observability-trace.test.ts > T7-TRACE commit exercises built HTTP application and pg via OTLP
+commit trace edc175f04b41131f28f0431cff0c5f39 pg.connect -> pg-pool.connect -> pg.query:BEGIN -> pg.query:SELECT -> pg.query:SELECT -> pg.query:INSERT -> pg.query:SELECT -> pg.query:SELECT -> pg.query:SELECT -> pg.query:SELECT -> pg.query:SELECT -> pg.query:SELECT -> pg.query:INSERT -> pg.query:INSERT -> pg.query:UPDATE -> pg.query:COMMIT -> outbox.enqueue -> booking.create -> POST events 1
+
+stdout | test/integration/observability-trace.test.ts > T7-TRACE rollback exercises built HTTP application and pg via OTLP
+rollback trace 2c4cbdd0c9e1ac854c636b5303e6270c pg.connect -> pg-pool.connect -> pg.query:BEGIN -> pg.query:SELECT -> pg.query:SELECT -> pg.query:INSERT -> pg.query:SELECT -> pg.query:SELECT -> pg.query:SELECT -> pg.query:SELECT -> pg.query:SELECT -> pg.query:SELECT -> pg.query:INSERT -> pg.query:INSERT -> pg.query:ROLLBACK -> outbox.enqueue -> booking.create -> POST events 0
+
+ ✓ test/integration/observability-trace.test.ts (3 tests) 5089ms
+   ✓ T7-TRACE commit exercises built HTTP application and pg via OTLP 947ms
+   ✓ T7-TRACE rollback exercises built HTTP application and pg via OTLP 950ms
+   ✓ T7-TRACE outage exercises built HTTP application and pg via OTLP 854ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  15:49:22
+   Duration  5.48s (tests 96%, import 4%)
+
+---
+exit status: 0

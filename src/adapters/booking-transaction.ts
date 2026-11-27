@@ -1,4 +1,5 @@
 import pg from 'pg';
+import { poolAcquired } from './observability/observers.js';
 import { BookingFailure } from '../application/booking.js';
 export const unavailable = () => new BookingFailure('dependency_unavailable');
 
@@ -20,6 +21,7 @@ export async function transaction<T>(
     timer = setTimeout(disconnected, remaining());
   });
   const run = async () => {
+    const started = performance.now();
     const c = await pool.connect().catch(() => {
       throw unavailable();
     });
@@ -28,6 +30,7 @@ export async function transaction<T>(
       throw unavailable();
     }
     client = c;
+    if (mode === 'write') poolAcquired(pool, started);
     c.on('error', disconnected);
     await c.query(
       mode !== 'read'
