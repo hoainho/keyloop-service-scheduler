@@ -51,7 +51,13 @@ it('RC-AFTER-LOCK LOCK-BEFORE-OCCUPANCY NO-INTERNAL-EXCLUSION-RETRY FK-KEY-SHARE
     b = f.post(vehicle2, 'vehicle2');
     await waiter(pid, 'SELECT timezone%FOR NO KEY UPDATE%');
   } finally {
-    await f.db.c.query('SELECT pg_advisory_unlock(4381)');
+    try {
+      await f.db.c.query('SELECT pg_advisory_unlock(4381)');
+    } finally {
+      // Even a failed lock assertion must drain both HTTP requests before app.close().
+      // The normal path below still checks each original response or rejection.
+      await Promise.allSettled([a, b]);
+    }
   }
   expect((await a).status).toBe(201);
   expect(await b).toMatchObject({ status: 409, body: { code: 'slot_unavailable' } });

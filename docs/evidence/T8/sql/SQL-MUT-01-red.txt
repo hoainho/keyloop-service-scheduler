@@ -1,0 +1,85 @@
+utc: 2026-11-26T09:38:49.710Z
+cwd: <repo>
+base: 3592142e62ad8ad1572f44f1b4b1c4dc4704b81d
+head: d5a6bb454e1a073bbdc30f3524e5c6f92a01b27e (worktree dirty: 13 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: sh -ec cd "$1" && shift && exec "$@" sh <tmp>/keyloop-sql-cpe1xr ~/.nvm/versions/node/v22.22.3/bin/node node_modules/vitest/vitest.mjs run test/integration/constraints.test.ts -t BAY-OVERLAP equal --reporter=default --reporter=json --outputFile.json=<tmp>/keyloop-sql-cpe1xr/result.json
+---
+
+ RUN  v5.1.2 <tmp>/keyloop-sql-cpe1xr
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/constraints.test.ts
+owned fixture c33558f51e7d812c899bdd6650f71b54eb04743f5607ad9af1459b6b3dc6dbfe keyloop.test.owner e9d8c5baaa37 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+stdout | test/integration/constraints.test.ts > BAY-OVERLAP equal
+isolated negative control bay ALTER TABLE public.appointments DROP CONSTRAINT appt_bay_no_overlap
+
+ ❯ test/integration/constraints.test.ts (30 tests | 1 failed | 29 skipped) 1833ms
+   × BAY-OVERLAP equal 236ms
+   ↓ BAY-OVERLAP partial
+   ↓ BAY-OVERLAP contained
+   ↓ BAY-OVERLAP containing
+   ↓ BAY-OVERLAP adjacent
+   ↓ BAY-OVERLAP cancel candidate
+   ↓ BAY-OVERLAP cancel first
+   ↓ BAY-OVERLAP move
+   ↓ BAY-OVERLAP restore cancelled
+   ↓ BAY-OVERLAP immediate
+   ↓ TECH-OVERLAP equal
+   ↓ TECH-OVERLAP partial
+   ↓ TECH-OVERLAP contained
+   ↓ TECH-OVERLAP containing
+   ↓ TECH-OVERLAP adjacent
+   ↓ TECH-OVERLAP cancel candidate
+   ↓ TECH-OVERLAP cancel first
+   ↓ TECH-OVERLAP move
+   ↓ TECH-OVERLAP restore cancelled
+   ↓ TECH-OVERLAP immediate
+   ↓ EXACT-DUPLICATE-ALLOCATION
+   ↓ DISTINCT-RESOURCES
+   ↓ EXCLUSION-WAIT-COMMIT bay
+   ↓ EXCLUSION-WAIT-ROLLBACK bay
+   ↓ EXCLUSION-WAIT-COMMIT technician
+   ↓ EXCLUSION-WAIT-ROLLBACK technician
+   ↓ EXCLUSION-WAIT-COMMIT vehicle
+   ↓ EXCLUSION-WAIT-ROLLBACK vehicle
+   ↓ SQL-ENTRY-POINTS INSERT SELECT
+   ↓ SQL-ENTRY-POINTS COPY
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/constraints.test.ts > BAY-OVERLAP equal
+AssertionError: SQL unexpectedly accepted the write: expected null to be truthy
+
+- Expected:
+true
+
++ Received:
+null
+
+ ❯ rejected test/helpers/schema-fixture.ts:120:57
+    118|     (e: pg.DatabaseError) => e,
+    119|   );
+    120|   expect(result, 'SQL unexpectedly accepted the write').toBeTruthy();
+       |                                                         ^
+    121|   expect(result?.code).toBe(code);
+    122|   if (names.length) expect(names).toContain(result?.constraint);
+ ❯ overlap test/helpers/schema-fixture.ts:300:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 29 skipped (30)
+   Start at  16:38:49
+   Duration  2.17s (tests 93%, import 6%, transform 1%)
+
+JSON report written to <tmp>/keyloop-sql-cpe1xr/result.json
+---
+exit status: 1

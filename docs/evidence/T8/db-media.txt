@@ -1,0 +1,57 @@
+utc: 2026-11-26T09:42:54.871Z
+cwd: <repo>
+base: 3592142e62ad8ad1572f44f1b4b1c4dc4704b81d
+head: d5a6bb454e1a073bbdc30f3524e5c6f92a01b27e (worktree dirty: 19 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: python3 tools/media/capture_terminal.py docs/evidence/T8/db-down.tape docs/evidence/T8/db-down.mp4
+---
+native macOS VHS v0.12.1
+ttyd version 1.7.7-unknown
+File: <repo>/docs/evidence/T8/db-down.tape
+Set Shell bash
+Set Width 1260
+Set Height 760
+Set FontSize 19
+Set TypingSpeed 25ms
+Set WaitTimeout 60s
+Hide 
+Type cd "$KEYLOOP_PROJECT_ROOT" && export PS1="$ " && clear
+Enter 1
+Sleep 500ms
+Show 
+Type # Stop the owned PostgreSQL server, check HTTP outcomes, restart and reconcile
+Enter 1
+Type CI=1 node_modules/.bin/vitest run test/integration/resilience.test.ts -t OUTAGE
+Enter 1
+Wait Screen 1 passed
+failed to execute command: timeout waiting for "Screen 1 passed" to match 1 passed; last value was: $ # Stop the owned PostgreSQL server, check HTTP outcomes, restart and reconcile
+$ CI=1 node_modules/.bin/vitest run test/integration/resilience.test.ts -t OUTAGE                                                                                                   
+                                                                                                                                                                                    
+ RUN  v5.1.2 <repo>                                                                                          
+                                                                                                                                                                                    
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6                                                                                        
+e9d36e705f5bfffb3dd53ff556325114b08afb6d)                                                                                                                                           
+stdout | test/integration/resilience.test.ts > OUTAGE rejects authenticated operations atomi                                                                                        
+cally and recovers after a real DB restart                                                                                                                                          
+/healthz 200 2 ms                                                                                                                                                                   
+                                                                                                                                                                                    
+stdout | test/integration/resilience.test.ts > OUTAGE rejects authenticated operations atomi                                                                                        
+cally and recovers after a real DB restart                                                                                                                                          
+/readyz 503 4 ms                                                                                                                                                                    
+                                                                                                                                                                                    
+stdout | test/integration/resilience.test.ts > OUTAGE rejects authenticated operations atomi                                                                                        
+cally and recovers after a real DB restart                                                                                                                                          
+/dealerships/d1000000-0000-0000-0000-000000000001/availability 503 3 ms                                                                                                             
+                                                                                                                                                                                    
+stdout | test/integration/resilience.test.ts > OUTAGE rejects authenticated operations atomi                                                                                        
+cally and recovers after a real DB restart                                                                                                                                          
+/appointments 503 3 ms                                                                                                                                                              
+                                                                                                                                                                                    
+stdout | test/integration/resilience.test.ts > OUTAGE rejects authenticated operations atomi                                                                                        
+cally and recovers after a real DB restart                                                                                                                                          
+recording failed
+vhs exited 1
+---
+exit status: 1

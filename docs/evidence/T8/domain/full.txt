@@ -1,0 +1,116 @@
+utc: 2026-11-26T09:49:32.417Z
+cwd: <repo>
+base: 3592142e62ad8ad1572f44f1b4b1c4dc4704b81d
+head: 8fbec796e01537db06bc7dcc036ce5f8038f7ea6 (worktree dirty: 18 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm run test:mutation
+---
+
+> keyloop-service-scheduler@0.0.0 test:mutation
+> node tools/delivery/domain-mutation.mjs run
+
+[32m16:49:33 (88200) INFO ProjectReader[39m Found 2 of 6 file(s) to be mutated.
+[32m16:49:33 (88200) INFO Instrumenter[39m Instrumented 2 source file(s) with 117 mutant(s)
+[32m16:49:33 (88200) INFO ConcurrencyTokenProvider[39m Creating 2 test runner process(es).
+[32m16:49:33 (88200) INFO DryRunExecutor[39m Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+[32m16:49:34 (88200) INFO DryRunExecutor[39m Initial test run succeeded. Ran 15 tests in 0 seconds (net 20.3532900000001 ms, overhead 139.6467099999999 ms).
+
+All tests
+  allocation.test.ts
+    ✓ allocation within one dealership snapshot > SCARCE-SKILL-ORDER oil first = true [line 45] (killed 19)
+    ~ allocation within one dealership snapshot > SCARCE-SKILL-ORDER oil first = false [line 45] (covered 45)
+    ✓ allocation within one dealership snapshot > EQUAL-SKILL-TIE counts distinct skills then compares UUIDs regardless of row order [line 56] (killed 5)
+    ~ allocation within one dealership snapshot > documents the equal-skill limit: the first oil booking can exhaust inspection capacity [line 66] (covered 55)
+    ✓ allocation within one dealership snapshot > requires one qualified technician and one bay free for the entire half-open interval [line 78] (killed 1)
+    ✓ allocation within one dealership snapshot > rejects an empty or reversed requested interval [line 108] (killed 2)
+    ✓ SCARCE-SKILL-CATALOG replaces a free generalist seen before a free specialist [line 117] (killed 2)
+  availability.test.ts
+    ✓ terminates after exhausting a finite opening [line 20] (killed 43)
+    ✓ sorts and deduplicates opening intervals and anchors the grid separately at each opening [line 34] (killed 12)
+    ✓ rejects distinct overlapping, empty and reversed openings [line 44] (killed 5)
+    ✓ rejects non-positive or non-whole service durations even on a closed day [line 55] (killed 5)
+    ✓ uses elapsed minutes, includes now and exact closing, excludes a start one instant in the past [line 61] (killed 1)
+    ✓ cannot splice partially free resources or bridge a break to finish the service [line 77] (killed 10)
+    ✓ applies known vehicle occupancy to alternatives while resource-only availability includes those slots [line 97] (killed 5)
+    ~ matches an exhaustive minute-grid oracle and invariants (seed 0x7a310c) [line 112] (covered 104)
+
+[Survived] StringLiteral
+src/domain/allocation.ts:38:56
+-     if (slot.startNs >= slot.endNs) throw new RangeError('Expected a positive allocation interval');
++     if (slot.startNs >= slot.endNs) throw new RangeError("");
+Tests ran:
+    allocation within one dealership snapshot > rejects an empty or reversed requested interval
+
+
+[Survived] EqualityOperator
+src/domain/allocation.ts:42:18
+-       if ((!bay || candidate.id < bay.id) && isFree(candidate.busy, slot)) bay = candidate;
++       if ((!bay || candidate.id <= bay.id) && isFree(candidate.busy, slot)) bay = candidate;
+Tests ran:
+    cannot splice partially free resources or bridge a break to finish the service
+    matches an exhaustive minute-grid oracle and invariants (seed 0x7a310c)
+    allocation within one dealership snapshot > SCARCE-SKILL-ORDER oil first = true
+  and 4 more tests!
+
+
+[Survived] EqualityOperator
+src/domain/allocation.ts:55:35
+-         (skills === fewestSkills && candidate.id < technician.id)
++         (skills === fewestSkills && candidate.id <= technician.id)
+Tests ran:
+    cannot splice partially free resources or bridge a break to finish the service
+    matches an exhaustive minute-grid oracle and invariants (seed 0x7a310c)
+    allocation within one dealership snapshot > EQUAL-SKILL-TIE counts distinct skills then compares UUIDs regardless of row order
+  and 1 more test!
+
+
+[Survived] StringLiteral
+src/domain/availability.ts:16:28
+-         throw new RangeError('Expected a positive opening interval');
++         throw new RangeError("");
+Tests ran:
+    rejects distinct overlapping, empty and reversed openings
+
+
+[Survived] ConditionalExpression
+src/domain/availability.ts:19:11
+-         if (previous.startNs === current.startNs && previous.endNs === current.endNs) continue;
++         if (true && previous.endNs === current.endNs) continue;
+Tests ran:
+    sorts and deduplicates opening intervals and anchors the grid separately at each opening
+    rejects distinct overlapping, empty and reversed openings
+
+
+[Survived] StringLiteral
+src/domain/availability.ts:20:28
+-         throw new RangeError('Distinct opening intervals overlap');
++         throw new RangeError("");
+Tests ran:
+    rejects distinct overlapping, empty and reversed openings
+
+
+[Survived] StringLiteral
+src/domain/availability.ts:29:26
+-       throw new RangeError('Expected a positive duration in whole minutes');
++       throw new RangeError("");
+Tests ran:
+    rejects non-positive or non-whole service durations even on a closed day
+
+
+Ran 1.91 tests per mutant on average.
+-----------------|------------------|----------|-----------|------------|----------|----------|
+                 | % Mutation score |          |           |            |          |          |
+File             |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+-----------------|--------|---------|----------|-----------|------------|----------|----------|
+All files        |  94.02 |   94.02 |      110 |         0 |          7 |        0 |        0 |
+ allocation.ts   |  94.64 |   94.64 |       53 |         0 |          3 |        0 |        0 |
+ availability.ts |  93.44 |   93.44 |       57 |         0 |          4 |        0 |        0 |
+-----------------|--------|---------|----------|-----------|------------|----------|----------|
+[32m16:49:37 (88200) INFO MutationTestReportHelper[39m Final mutation score of 94.02 is greater than or equal to break threshold 85
+[32m16:49:37 (88200) INFO JsonReporter[39m Your report can be found at: file://<tmp>/keyloop-domain-yFTTeS/result/mutation.json
+[32m16:49:37 (88200) INFO HtmlReporter[39m Your report can be found at: file://<tmp>/keyloop-domain-yFTTeS/result/mutation.html
+[32m16:49:37 (88200) INFO MutationTestExecutor[39m Done in 4 seconds.
+---
+exit status: 0

@@ -1,0 +1,6 @@
+import {expect,it} from 'vitest';
+import {isFree} from '../../src/domain/allocation.js';
+it('an unoccupied interval is free',()=>{
+  expect(isFree([], {startNs:1n, endNs:2n})).toBe(true);
+});
+

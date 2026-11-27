@@ -1,0 +1,5 @@
+services:
+  scheduler:
+    environment:
+      LOG_LEVEL: warn
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: ''

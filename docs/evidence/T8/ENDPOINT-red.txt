@@ -1,0 +1,24 @@
+utc: 2026-11-26T09:41:01.583Z
+cwd: <repo>
+base: 3592142e62ad8ad1572f44f1b4b1c4dc4704b81d
+head: d5a6bb454e1a073bbdc30f3524e5c6f92a01b27e (worktree dirty: 14 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node tools/delivery/domain-mutation.mjs endpoint
+---
+file://<repo>/tools/delivery/safe-path.mjs:46
+  throw new Error(
+        ^
+
+Error: refusing to write outside the allowed root: ../../../../../..<tmp>/keyloop-domain-ZJy8TC/node_modules/.bin/vitest
+    at insideRoots (file://<repo>/tools/delivery/safe-path.mjs:46:9)
+    at local (file://<repo>/tools/delivery/domain-mutation.mjs:34:20)
+    at file://<repo>/tools/delivery/domain-mutation.mjs:69:30
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.22.3
+---
+exit status: 1

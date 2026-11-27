@@ -1,0 +1,65 @@
+utc: 2026-11-26T09:40:46.671Z
+cwd: <repo>
+base: 3592142e62ad8ad1572f44f1b4b1c4dc4704b81d
+head: d5a6bb454e1a073bbdc30f3524e5c6f92a01b27e (worktree dirty: 13 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: sh -ec cd "$1" && shift && exec "$@" sh <tmp>/keyloop-sql-cpe1xr ~/.nvm/versions/node/v22.22.3/bin/node node_modules/vitest/vitest.mjs run test/integration/vehicle-constraints.test.ts -t VEHICLE-OVERLAP equal --reporter=default --reporter=json --outputFile.json=<tmp>/keyloop-sql-cpe1xr/result.json
+---
+
+ RUN  v5.1.2 <tmp>/keyloop-sql-cpe1xr
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/vehicle-constraints.test.ts
+owned fixture 02f677184ba6bd1e6e0590c8a79d285f1e508439623248ae9f807dc30674b05c keyloop.test.owner 9c3a4266ab62 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+stdout | test/integration/vehicle-constraints.test.ts > VEHICLE-OVERLAP equal
+isolated negative control vehicle ALTER TABLE public.appointments DROP CONSTRAINT appt_vehicle_no_overlap
+
+ ❯ test/integration/vehicle-constraints.test.ts (10 tests | 1 failed | 9 skipped) 1708ms
+   × VEHICLE-OVERLAP equal 131ms
+   ↓ VEHICLE-OVERLAP partial
+   ↓ VEHICLE-OVERLAP contained
+   ↓ VEHICLE-OVERLAP containing
+   ↓ VEHICLE-OVERLAP adjacent
+   ↓ VEHICLE-OVERLAP cancel candidate
+   ↓ VEHICLE-OVERLAP cancel first
+   ↓ VEHICLE-OVERLAP move
+   ↓ VEHICLE-OVERLAP restore cancelled
+   ↓ VEHICLE-OVERLAP immediate
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/vehicle-constraints.test.ts > VEHICLE-OVERLAP equal
+AssertionError: SQL unexpectedly accepted the write: expected null to be truthy
+
+- Expected:
+true
+
++ Received:
+null
+
+ ❯ rejected test/helpers/schema-fixture.ts:120:57
+    118|     (e: pg.DatabaseError) => e,
+    119|   );
+    120|   expect(result, 'SQL unexpectedly accepted the write').toBeTruthy();
+       |                                                         ^
+    121|   expect(result?.code).toBe(code);
+    122|   if (names.length) expect(names).toContain(result?.constraint);
+ ❯ overlap test/helpers/schema-fixture.ts:300:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (10)
+   Start at  16:40:46
+   Duration  2.02s (tests 93%, import 7%, transform 1%)
+
+JSON report written to <tmp>/keyloop-sql-cpe1xr/result.json
+---
+exit status: 1

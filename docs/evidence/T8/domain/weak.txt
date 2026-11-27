@@ -1,0 +1,2564 @@
+utc: 2026-11-26T09:47:57.931Z
+cwd: <repo>
+base: 3592142e62ad8ad1572f44f1b4b1c4dc4704b81d
+head: 8fbec796e01537db06bc7dcc036ce5f8038f7ea6 (worktree dirty: 15 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm run mutation:check -- --fixture weak-tests
+---
+
+> keyloop-service-scheduler@0.0.0 mutation:check
+> node tools/delivery/domain-mutation.mjs check --fixture weak-tests
+
+[32m16:47:58 (86071) INFO ProjectReader[39m Found 2 of 5 file(s) to be mutated.
+[32m16:47:59 (86071) INFO Instrumenter[39m Instrumented 2 source file(s) with 117 mutant(s)
+[32m16:47:59 (86071) INFO ConcurrencyTokenProvider[39m Creating 2 test runner process(es).
+[32m16:47:59 (86071) INFO DryRunExecutor[39m Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+[32m16:47:59 (86071) INFO DryRunExecutor[39m Initial test run succeeded. Ran 1 tests in 0 seconds (net 0.8433750000000089 ms, overhead 77.15662499999999 ms).
+
+All tests/weak.test.ts
+  ✓ an unoccupied interval is free [line 3] (killed 3)
+
+[NoCoverage] ConditionalExpression
+src/domain/allocation.ts:29:32
+-     return !busy.some((block) => block.startNs < slot.endNs && slot.startNs < block.endNs);
++     return !busy.some((block) => true);
+
+[NoCoverage] ConditionalExpression
+src/domain/allocation.ts:29:32
+-     return !busy.some((block) => block.startNs < slot.endNs && slot.startNs < block.endNs);
++     return !busy.some((block) => false);
+
+[NoCoverage] LogicalOperator
+src/domain/allocation.ts:29:32
+-     return !busy.some((block) => block.startNs < slot.endNs && slot.startNs < block.endNs);
++     return !busy.some((block) => block.startNs < slot.endNs || slot.startNs < block.endNs);
+
+[NoCoverage] ConditionalExpression
+src/domain/allocation.ts:29:32
+-     return !busy.some((block) => block.startNs < slot.endNs && slot.startNs < block.endNs);
++     return !busy.some((block) => true && slot.startNs < block.endNs);
+
+[NoCoverage] EqualityOperator
+src/domain/allocation.ts:29:32
+-     return !busy.some((block) => block.startNs < slot.endNs && slot.startNs < block.endNs);
++     return !busy.some((block) => block.startNs <= slot.endNs && slot.startNs < block.endNs);
+
+[NoCoverage] EqualityOperator
+src/domain/allocation.ts:29:32
+-     return !busy.some((block) => block.startNs < slot.endNs && slot.startNs < block.endNs);
++     return !busy.some((block) => block.startNs >= slot.endNs && slot.startNs < block.endNs);
+
+[NoCoverage] ConditionalExpression
+src/domain/allocation.ts:29:62
+-     return !busy.some((block) => block.startNs < slot.endNs && slot.startNs < block.endNs);
++     return !busy.some((block) => block.startNs < slot.endNs && true);
+
+[NoCoverage] EqualityOperator
+src/domain/allocation.ts:29:62
+-     return !busy.some((block) => block.startNs < slot.endNs && slot.startNs < block.endNs);
++     return !busy.some((block) => block.startNs < slot.endNs && slot.startNs <= block.endNs);
+
+[NoCoverage] EqualityOperator
+src/domain/allocation.ts:29:62
+-     return !busy.some((block) => block.startNs < slot.endNs && slot.startNs < block.endNs);
++     return !busy.some((block) => block.startNs < slot.endNs && slot.startNs >= block.endNs);
+
+[NoCoverage] BlockStatement
+src/domain/allocation.ts:37:24
+-   ): ResourcePair | null {
+-     if (slot.startNs >= slot.endNs) throw new RangeError('Expected a positive allocation interval');
+-     let bay: Resource | undefined;
+-     for (const candidate of resources.bays) {
+-       if ((!bay || candidate.id < bay.id) && isFree(candidate.busy, slot)) bay = candidate;
+-     }
+-     if (!bay) return null;
+-     let technician: Technician | undefined;
+-     let fewestSkills = Infinity;
+-     for (const candidate of resources.technicians) {
+-       if (!candidate.serviceTypeIds.includes(serviceTypeId) || !isFree(candidate.busy, slot))
+-         continue;
+-       const skills = new Set(candidate.serviceTypeIds).size;
+-       if (
+-         !technician ||
+-         skills < fewestSkills ||
+-         (skills === fewestSkills && candidate.id < technician.id)
+-       ) {
+-         technician = candidate;
+-         fewestSkills = skills;
+-       }
+-     }
+-     return technician ? { bayId: bay.id, technicianId: technician.id } : null;
+-   }
++   ): ResourcePair | null {}
+
+[NoCoverage] ConditionalExpression
+src/domain/allocation.ts:38:7
+-     if (slot.startNs >= slot.endNs) throw new RangeError('Expected a positive allocation interval');
++     if (true) throw new RangeError('Expected a positive allocation interval');
+
+[NoCoverage] ConditionalExpression
+src/domain/allocation.ts:38:7
+-     if (slot.startNs >= slot.endNs) throw new RangeError('Expected a positive allocation interval');
++     if (false) throw new RangeError('Expected a positive allocation interval');
+
+[NoCoverage] EqualityOperator
+src/domain/allocation.ts:38:7
+-     if (slot.startNs >= slot.endNs) throw new RangeError('Expected a positive allocation interval');
++     if (slot.startNs > slot.endNs) throw new RangeError('Expected a positive allocation interval');
+
+[NoCoverage] EqualityOperator
+src/domain/allocation.ts:38:7
+-     if (slot.startNs >= slot.endNs) throw new RangeError('Expected a positive allocation interval');
++     if (slot.startNs < slot.endNs) throw new RangeError('Expected a positive allocation interval');
+
+[NoCoverage] StringLiteral
+src/domain/allocation.ts:38:56
+-     if (slot.startNs >= slot.endNs) throw new RangeError('Expected a positive allocation interval');
++     if (slot.startNs >= slot.endNs) throw new RangeError("");
+
+[NoCoverage] BlockStatement
+src/domain/allocation.ts:41:43
+-     for (const candidate of resources.bays) {
+-       if ((!bay || candidate.id < bay.id) && isFree(candidate.busy, slot)) bay = candidate;
+-     }
++     for (const candidate of resources.bays) {}
+
+[NoCoverage] ConditionalExpression
+src/domain/allocation.ts:42:9
+-       if ((!bay || candidate.id < bay.id) && isFree(candidate.busy, slot)) bay = candidate;
++       if (true) bay = candidate;
+
+[NoCoverage] ConditionalExpression
+src/domain/allocation.ts:42:9
+-       if ((!bay || candidate.id < bay.id) && isFree(candidate.busy, slot)) bay = candidate;
++       if (false) bay = candidate;
+
+[NoCoverage] LogicalOperator
+src/domain/allocation.ts:42:9
+-       if ((!bay || candidate.id < bay.id) && isFree(candidate.busy, slot)) bay = candidate;
++       if (!bay || candidate.id < bay.id || isFree(candidate.busy, slot)) bay = candidate;
+
+[NoCoverage] ConditionalExpression
+src/domain/allocation.ts:42:10
+-       if ((!bay || candidate.id < bay.id) && isFree(candidate.busy, slot)) bay = candidate;
++       if ((true) && isFree(candidate.busy, slot)) bay = candidate;
+
+[NoCoverage] LogicalOperator
+src/domain/allocation.ts:42:10
+-       if ((!bay || candidate.id < bay.id) && isFree(candidate.busy, slot)) bay = candidate;
++       if ((!bay && candidate.id < bay.id) && isFree(candidate.busy, slot)) bay = candidate;
+
+[NoCoverage] BooleanLiteral
+src/domain/allocation.ts:42:10
+-       if ((!bay || candidate.id < bay.id) && isFree(candidate.busy, slot)) bay = candidate;
++       if ((bay || candidate.id < bay.id) && isFree(candidate.busy, slot)) bay = candidate;
+
+[NoCoverage] ConditionalExpression
+src/domain/allocation.ts:42:18
+-       if ((!bay || candidate.id < bay.id) && isFree(candidate.busy, slot)) bay = candidate;
++       if ((!bay || false) && isFree(candidate.busy, slot)) bay = candidate;
+
+[NoCoverage] EqualityOperator
+src/domain/allocation.ts:42:18
+-       if ((!bay || candidate.id < bay.id) && isFree(candidate.busy, slot)) bay = candidate;
++       if ((!bay || candidate.id <= bay.id) && isFree(candidate.busy, slot)) bay = candidate;
+
+[NoCoverage] EqualityOperator
+src/domain/allocation.ts:42:18
+-       if ((!bay || candidate.id < bay.id) && isFree(candidate.busy, slot)) bay = candidate;
++       if ((!bay || candidate.id >= bay.id) && isFree(candidate.busy, slot)) bay = candidate;
+
+[NoCoverage] BooleanLiteral
+src/domain/allocation.ts:44:7
+-     if (!bay) return null;
++     if (bay) return null;
+
+[NoCoverage] ConditionalExpression
+src/domain/allocation.ts:44:7
+-     if (!bay) return null;
++     if (true) return null;
+
+[NoCoverage] ConditionalExpression
+src/domain/allocation.ts:44:7
+-     if (!bay) return null;
++     if (false) return null;
+
+[NoCoverage] BlockStatement
+src/domain/allocation.ts:48:50
+-     for (const candidate of resources.technicians) {
+-       if (!candidate.serviceTypeIds.includes(serviceTypeId) || !isFree(candidate.busy, slot))
+-         continue;
+-       const skills = new Set(candidate.serviceTypeIds).size;
+-       if (
+-         !technician ||
+-         skills < fewestSkills ||
+-         (skills === fewestSkills && candidate.id < technician.id)
+-       ) {
+-         technician = candidate;
+-         fewestSkills = skills;
+-       }
+-     }
++     for (const candidate of resources.technicians) {}
+
+[NoCoverage] ConditionalExpression
+src/domain/allocation.ts:49:9
+-       if (!candidate.serviceTypeIds.includes(serviceTypeId) || !isFree(candidate.busy, slot))
++       if (true)
+
+[NoCoverage] ConditionalExpression
+src/domain/allocation.ts:49:9
+-       if (!candidate.serviceTypeIds.includes(serviceTypeId) || !isFree(candidate.busy, slot))
++       if (false)
+
+[NoCoverage] LogicalOperator
+src/domain/allocation.ts:49:9
+-       if (!candidate.serviceTypeIds.includes(serviceTypeId) || !isFree(candidate.busy, slot))
++       if (!candidate.serviceTypeIds.includes(serviceTypeId) && !isFree(candidate.busy, slot))
+
+[NoCoverage] BooleanLiteral
+src/domain/allocation.ts:49:9
+-       if (!candidate.serviceTypeIds.includes(serviceTypeId) || !isFree(candidate.busy, slot))
++       if (candidate.serviceTypeIds.includes(serviceTypeId) || !isFree(candidate.busy, slot))
+
+[NoCoverage] BooleanLiteral
+src/domain/allocation.ts:49:62
+-       if (!candidate.serviceTypeIds.includes(serviceTypeId) || !isFree(candidate.busy, slot))
++       if (!candidate.serviceTypeIds.includes(serviceTypeId) || isFree(candidate.busy, slot))
+
+[NoCoverage] ConditionalExpression
+src/domain/allocation.ts:53:7
+-         !technician ||
+-         skills < fewestSkills ||
+-         (skills === fewestSkills && candidate.id < technician.id)
++         true
+
+[NoCoverage] ConditionalExpression
+src/domain/allocation.ts:53:7
+-         !technician ||
+-         skills < fewestSkills ||
+-         (skills === fewestSkills && candidate.id < technician.id)
++         false
+
+[NoCoverage] LogicalOperator
+src/domain/allocation.ts:53:7
+-         !technician ||
+-         skills < fewestSkills ||
+-         (skills === fewestSkills && candidate.id < technician.id)
++         (!technician || skills < fewestSkills) && skills === fewestSkills && candidate.id < technician.id
+
+[NoCoverage] ConditionalExpression
+src/domain/allocation.ts:53:7
+-         !technician ||
+-         skills < fewestSkills ||
++         false ||
+
+[NoCoverage] LogicalOperator
+src/domain/allocation.ts:53:7
+-         !technician ||
+-         skills < fewestSkills ||
++         !technician && skills < fewestSkills ||
+
+[NoCoverage] BooleanLiteral
+src/domain/allocation.ts:53:7
+-         !technician ||
++         technician ||
+
+[NoCoverage] ConditionalExpression
+src/domain/allocation.ts:54:7
+-         skills < fewestSkills ||
++         false ||
+
+[NoCoverage] EqualityOperator
+src/domain/allocation.ts:54:7
+-         skills < fewestSkills ||
++         skills <= fewestSkills ||
+
+[NoCoverage] EqualityOperator
+src/domain/allocation.ts:54:7
+-         skills < fewestSkills ||
++         skills >= fewestSkills ||
+
+[NoCoverage] ConditionalExpression
+src/domain/allocation.ts:55:8
+-         (skills === fewestSkills && candidate.id < technician.id)
++         (false)
+
+[NoCoverage] LogicalOperator
+src/domain/allocation.ts:55:8
+-         (skills === fewestSkills && candidate.id < technician.id)
++         (skills === fewestSkills || candidate.id < technician.id)
+
+[NoCoverage] ConditionalExpression
+src/domain/allocation.ts:55:8
+-         (skills === fewestSkills && candidate.id < technician.id)
++         (true && candidate.id < technician.id)
+
+[NoCoverage] EqualityOperator
+src/domain/allocation.ts:55:8
+-         (skills === fewestSkills && candidate.id < technician.id)
++         (skills !== fewestSkills && candidate.id < technician.id)
+
+[NoCoverage] ConditionalExpression
+src/domain/allocation.ts:55:35
+-         (skills === fewestSkills && candidate.id < technician.id)
++         (skills === fewestSkills && true)
+
+[NoCoverage] EqualityOperator
+src/domain/allocation.ts:55:35
+-         (skills === fewestSkills && candidate.id < technician.id)
++         (skills === fewestSkills && candidate.id <= technician.id)
+
+[NoCoverage] EqualityOperator
+src/domain/allocation.ts:55:35
+-         (skills === fewestSkills && candidate.id < technician.id)
++         (skills === fewestSkills && candidate.id >= technician.id)
+
+[NoCoverage] BlockStatement
+src/domain/allocation.ts:56:7
+-       ) {
+-         technician = candidate;
+-         fewestSkills = skills;
+-       }
++       ) {}
+
+[NoCoverage] ObjectLiteral
+src/domain/allocation.ts:61:23
+-     return technician ? { bayId: bay.id, technicianId: technician.id } : null;
++     return technician ? {} : null;
+
+[Survived] ArrowFunction
+src/domain/allocation.ts:29:21
+-     return !busy.some((block) => block.startNs < slot.endNs && slot.startNs < block.endNs);
++     return !busy.some(() => undefined);
+Tests ran:
+    an unoccupied interval is free
+
+
+[NoCoverage] BlockStatement
+src/domain/availability.ts:11:78
+-   function normalizedOpenings(openings: readonly UtcInterval[]): UtcInterval[] {
+-     const ordered = [...openings].sort((a, b) => Number(a.startNs - b.startNs));
+-     const unique: UtcInterval[] = [];
+-     for (const current of ordered) {
+-       if (current.startNs >= current.endNs)
+-         throw new RangeError('Expected a positive opening interval');
+-       const previous = unique.at(-1);
+-       if (previous && previous.endNs > current.startNs) {
+-         if (previous.startNs === current.startNs && previous.endNs === current.endNs) continue;
+-         throw new RangeError('Distinct opening intervals overlap');
+-       }
+-       unique.push(current);
+-     }
+-     return unique;
+-   }
++   function normalizedOpenings(openings: readonly UtcInterval[]): UtcInterval[] {}
+
+[NoCoverage] MethodExpression
+src/domain/availability.ts:12:19
+-     const ordered = [...openings].sort((a, b) => Number(a.startNs - b.startNs));
++     const ordered = [...openings];
+
+[NoCoverage] ArrayDeclaration
+src/domain/availability.ts:12:19
+-     const ordered = [...openings].sort((a, b) => Number(a.startNs - b.startNs));
++     const ordered = [].sort((a, b) => Number(a.startNs - b.startNs));
+
+[NoCoverage] ArrowFunction
+src/domain/availability.ts:12:38
+-     const ordered = [...openings].sort((a, b) => Number(a.startNs - b.startNs));
++     const ordered = [...openings].sort(() => undefined);
+
+[NoCoverage] ArithmeticOperator
+src/domain/availability.ts:12:55
+-     const ordered = [...openings].sort((a, b) => Number(a.startNs - b.startNs));
++     const ordered = [...openings].sort((a, b) => Number(a.startNs + b.startNs));
+
+[NoCoverage] ArrayDeclaration
+src/domain/availability.ts:13:33
+-     const unique: UtcInterval[] = [];
++     const unique: UtcInterval[] = ["Stryker was here"];
+
+[NoCoverage] BlockStatement
+src/domain/availability.ts:14:34
+-     for (const current of ordered) {
+-       if (current.startNs >= current.endNs)
+-         throw new RangeError('Expected a positive opening interval');
+-       const previous = unique.at(-1);
+-       if (previous && previous.endNs > current.startNs) {
+-         if (previous.startNs === current.startNs && previous.endNs === current.endNs) continue;
+-         throw new RangeError('Distinct opening intervals overlap');
+-       }
+-       unique.push(current);
+-     }
++     for (const current of ordered) {}
+
+[NoCoverage] ConditionalExpression
+src/domain/availability.ts:15:9
+-       if (current.startNs >= current.endNs)
++       if (true)
+
+[NoCoverage] ConditionalExpression
+src/domain/availability.ts:15:9
+-       if (current.startNs >= current.endNs)
++       if (false)
+
+[NoCoverage] EqualityOperator
+src/domain/availability.ts:15:9
+-       if (current.startNs >= current.endNs)
++       if (current.startNs > current.endNs)
+
+[NoCoverage] EqualityOperator
+src/domain/availability.ts:15:9
+-       if (current.startNs >= current.endNs)
++       if (current.startNs < current.endNs)
+
+[NoCoverage] StringLiteral
+src/domain/availability.ts:16:28
+-         throw new RangeError('Expected a positive opening interval');
++         throw new RangeError("");
+
+[NoCoverage] UnaryOperator
+src/domain/availability.ts:17:32
+-       const previous = unique.at(-1);
++       const previous = unique.at(+1);
+
+[NoCoverage] ConditionalExpression
+src/domain/availability.ts:18:9
+-       if (previous && previous.endNs > current.startNs) {
++       if (true) {
+
+[NoCoverage] ConditionalExpression
+src/domain/availability.ts:18:9
+-       if (previous && previous.endNs > current.startNs) {
++       if (false) {
+
+[NoCoverage] LogicalOperator
+src/domain/availability.ts:18:9
+-       if (previous && previous.endNs > current.startNs) {
++       if (previous || previous.endNs > current.startNs) {
+
+[NoCoverage] ConditionalExpression
+src/domain/availability.ts:18:21
+-       if (previous && previous.endNs > current.startNs) {
++       if (previous && true) {
+
+[NoCoverage] EqualityOperator
+src/domain/availability.ts:18:21
+-       if (previous && previous.endNs > current.startNs) {
++       if (previous && previous.endNs >= current.startNs) {
+
+[NoCoverage] EqualityOperator
+src/domain/availability.ts:18:21
+-       if (previous && previous.endNs > current.startNs) {
++       if (previous && previous.endNs <= current.startNs) {
+
+[NoCoverage] BlockStatement
+src/domain/availability.ts:18:55
+-       if (previous && previous.endNs > current.startNs) {
+-         if (previous.startNs === current.startNs && previous.endNs === current.endNs) continue;
+-         throw new RangeError('Distinct opening intervals overlap');
+-       }
++       if (previous && previous.endNs > current.startNs) {}
+
+[NoCoverage] ConditionalExpression
+src/domain/availability.ts:19:11
+-         if (previous.startNs === current.startNs && previous.endNs === current.endNs) continue;
++         if (true) continue;
+
+[NoCoverage] ConditionalExpression
+src/domain/availability.ts:19:11
+-         if (previous.startNs === current.startNs && previous.endNs === current.endNs) continue;
++         if (false) continue;
+
+[NoCoverage] LogicalOperator
+src/domain/availability.ts:19:11
+-         if (previous.startNs === current.startNs && previous.endNs === current.endNs) continue;
++         if (previous.startNs === current.startNs || previous.endNs === current.endNs) continue;
+
+[NoCoverage] ConditionalExpression
+src/domain/availability.ts:19:11
+-         if (previous.startNs === current.startNs && previous.endNs === current.endNs) continue;
++         if (true && previous.endNs === current.endNs) continue;
+
+[NoCoverage] EqualityOperator
+src/domain/availability.ts:19:11
+-         if (previous.startNs === current.startNs && previous.endNs === current.endNs) continue;
++         if (previous.startNs !== current.startNs && previous.endNs === current.endNs) continue;
+
+[NoCoverage] ConditionalExpression
+src/domain/availability.ts:19:51
+-         if (previous.startNs === current.startNs && previous.endNs === current.endNs) continue;
++         if (previous.startNs === current.startNs && true) continue;
+
+[NoCoverage] EqualityOperator
+src/domain/availability.ts:19:51
+-         if (previous.startNs === current.startNs && previous.endNs === current.endNs) continue;
++         if (previous.startNs === current.startNs && previous.endNs !== current.endNs) continue;
+
+[NoCoverage] StringLiteral
+src/domain/availability.ts:20:28
+-         throw new RangeError('Distinct opening intervals overlap');
++         throw new RangeError("");
+
+[NoCoverage] CallExpression
+src/domain/availability.ts:22:5
+-       unique.push(current);
++       ;
+
+[NoCoverage] BlockStatement
+src/domain/availability.ts:27:77
+-   export function availableSlots(request: AvailabilityRequest): UtcInterval[] {
+-     if (!Number.isSafeInteger(request.durationMinutes) || request.durationMinutes <= 0) {
+-       throw new RangeError('Expected a positive duration in whole minutes');
+-     }
+-     const durationNs = BigInt(request.durationMinutes) * 60_000_000_000n;
+-     const slots: UtcInterval[] = [];
+-     for (const open of normalizedOpenings(request.openings)) {
+-       for (let startNs = open.startNs; startNs + durationNs <= open.endNs; startNs += durationNs) {
+-         if (startNs < request.nowNs) continue;
+-         const slot = { startNs, endNs: startNs + durationNs };
+-         if (request.vehicleBusy && !isFree(request.vehicleBusy, slot)) continue;
+-         if (allocatePair(request, request.serviceTypeId, slot)) slots.push(slot);
+-       }
+-     }
+-     return slots;
+-   }
++   export function availableSlots(request: AvailabilityRequest): UtcInterval[] {}
+
+[NoCoverage] ConditionalExpression
+src/domain/availability.ts:28:7
+-     if (!Number.isSafeInteger(request.durationMinutes) || request.durationMinutes <= 0) {
++     if (true) {
+
+[NoCoverage] ConditionalExpression
+src/domain/availability.ts:28:7
+-     if (!Number.isSafeInteger(request.durationMinutes) || request.durationMinutes <= 0) {
++     if (false) {
+
+[NoCoverage] LogicalOperator
+src/domain/availability.ts:28:7
+-     if (!Number.isSafeInteger(request.durationMinutes) || request.durationMinutes <= 0) {
++     if (!Number.isSafeInteger(request.durationMinutes) && request.durationMinutes <= 0) {
+
+[NoCoverage] BooleanLiteral
+src/domain/availability.ts:28:7
+-     if (!Number.isSafeInteger(request.durationMinutes) || request.durationMinutes <= 0) {
++     if (Number.isSafeInteger(request.durationMinutes) || request.durationMinutes <= 0) {
+
+[NoCoverage] ConditionalExpression
+src/domain/availability.ts:28:57
+-     if (!Number.isSafeInteger(request.durationMinutes) || request.durationMinutes <= 0) {
++     if (!Number.isSafeInteger(request.durationMinutes) || false) {
+
+[NoCoverage] EqualityOperator
+src/domain/availability.ts:28:57
+-     if (!Number.isSafeInteger(request.durationMinutes) || request.durationMinutes <= 0) {
++     if (!Number.isSafeInteger(request.durationMinutes) || request.durationMinutes < 0) {
+
+[NoCoverage] EqualityOperator
+src/domain/availability.ts:28:57
+-     if (!Number.isSafeInteger(request.durationMinutes) || request.durationMinutes <= 0) {
++     if (!Number.isSafeInteger(request.durationMinutes) || request.durationMinutes > 0) {
+
+[NoCoverage] BlockStatement
+src/domain/availability.ts:28:87
+-     if (!Number.isSafeInteger(request.durationMinutes) || request.durationMinutes <= 0) {
+-       throw new RangeError('Expected a positive duration in whole minutes');
+-     }
++     if (!Number.isSafeInteger(request.durationMinutes) || request.durationMinutes <= 0) {}
+
+[NoCoverage] StringLiteral
+src/domain/availability.ts:29:26
+-       throw new RangeError('Expected a positive duration in whole minutes');
++       throw new RangeError("");
+
+[NoCoverage] ArithmeticOperator
+src/domain/availability.ts:31:22
+-     const durationNs = BigInt(request.durationMinutes) * 60_000_000_000n;
++     const durationNs = BigInt(request.durationMinutes) / 60_000_000_000n;
+
+[NoCoverage] ArrayDeclaration
+src/domain/availability.ts:32:32
+-     const slots: UtcInterval[] = [];
++     const slots: UtcInterval[] = ["Stryker was here"];
+
+[NoCoverage] BlockStatement
+src/domain/availability.ts:33:60
+-     for (const open of normalizedOpenings(request.openings)) {
+-       for (let startNs = open.startNs; startNs + durationNs <= open.endNs; startNs += durationNs) {
+-         if (startNs < request.nowNs) continue;
+-         const slot = { startNs, endNs: startNs + durationNs };
+-         if (request.vehicleBusy && !isFree(request.vehicleBusy, slot)) continue;
+-         if (allocatePair(request, request.serviceTypeId, slot)) slots.push(slot);
+-       }
+-     }
++     for (const open of normalizedOpenings(request.openings)) {}
+
+[NoCoverage] ConditionalExpression
+src/domain/availability.ts:34:38
+-       for (let startNs = open.startNs; startNs + durationNs <= open.endNs; startNs += durationNs) {
++       for (let startNs = open.startNs; false; startNs += durationNs) {
+
+[NoCoverage] EqualityOperator
+src/domain/availability.ts:34:38
+-       for (let startNs = open.startNs; startNs + durationNs <= open.endNs; startNs += durationNs) {
++       for (let startNs = open.startNs; startNs + durationNs < open.endNs; startNs += durationNs) {
+
+[NoCoverage] EqualityOperator
+src/domain/availability.ts:34:38
+-       for (let startNs = open.startNs; startNs + durationNs <= open.endNs; startNs += durationNs) {
++       for (let startNs = open.startNs; startNs + durationNs > open.endNs; startNs += durationNs) {
+
+[NoCoverage] ArithmeticOperator
+src/domain/availability.ts:34:38
+-       for (let startNs = open.startNs; startNs + durationNs <= open.endNs; startNs += durationNs) {
++       for (let startNs = open.startNs; startNs - durationNs <= open.endNs; startNs += durationNs) {
+
+[NoCoverage] AssignmentOperator
+src/domain/availability.ts:34:74
+-       for (let startNs = open.startNs; startNs + durationNs <= open.endNs; startNs += durationNs) {
++       for (let startNs = open.startNs; startNs + durationNs <= open.endNs; startNs -= durationNs) {
+
+[NoCoverage] BlockStatement
+src/domain/availability.ts:34:97
+-       for (let startNs = open.startNs; startNs + durationNs <= open.endNs; startNs += durationNs) {
+-         if (startNs < request.nowNs) continue;
+-         const slot = { startNs, endNs: startNs + durationNs };
+-         if (request.vehicleBusy && !isFree(request.vehicleBusy, slot)) continue;
+-         if (allocatePair(request, request.serviceTypeId, slot)) slots.push(slot);
+-       }
++       for (let startNs = open.startNs; startNs + durationNs <= open.endNs; startNs += durationNs) {}
+
+[NoCoverage] ConditionalExpression
+src/domain/availability.ts:35:11
+-         if (startNs < request.nowNs) continue;
++         if (true) continue;
+
+[NoCoverage] ConditionalExpression
+src/domain/availability.ts:35:11
+-         if (startNs < request.nowNs) continue;
++         if (false) continue;
+
+[NoCoverage] EqualityOperator
+src/domain/availability.ts:35:11
+-         if (startNs < request.nowNs) continue;
++         if (startNs <= request.nowNs) continue;
+
+[NoCoverage] EqualityOperator
+src/domain/availability.ts:35:11
+-         if (startNs < request.nowNs) continue;
++         if (startNs >= request.nowNs) continue;
+
+[NoCoverage] ObjectLiteral
+src/domain/availability.ts:36:20
+-         const slot = { startNs, endNs: startNs + durationNs };
++         const slot = {};
+
+[NoCoverage] ArithmeticOperator
+src/domain/availability.ts:36:38
+-         const slot = { startNs, endNs: startNs + durationNs };
++         const slot = { startNs, endNs: startNs - durationNs };
+
+[NoCoverage] ConditionalExpression
+src/domain/availability.ts:37:11
+-         if (request.vehicleBusy && !isFree(request.vehicleBusy, slot)) continue;
++         if (true) continue;
+
+[NoCoverage] ConditionalExpression
+src/domain/availability.ts:37:11
+-         if (request.vehicleBusy && !isFree(request.vehicleBusy, slot)) continue;
++         if (false) continue;
+
+[NoCoverage] LogicalOperator
+src/domain/availability.ts:37:11
+-         if (request.vehicleBusy && !isFree(request.vehicleBusy, slot)) continue;
++         if (request.vehicleBusy || !isFree(request.vehicleBusy, slot)) continue;
+
+[NoCoverage] BooleanLiteral
+src/domain/availability.ts:37:34
+-         if (request.vehicleBusy && !isFree(request.vehicleBusy, slot)) continue;
++         if (request.vehicleBusy && isFree(request.vehicleBusy, slot)) continue;
+
+[NoCoverage] ConditionalExpression
+src/domain/availability.ts:38:11
+-         if (allocatePair(request, request.serviceTypeId, slot)) slots.push(slot);
++         if (true) slots.push(slot);
+
+[NoCoverage] ConditionalExpression
+src/domain/availability.ts:38:11
+-         if (allocatePair(request, request.serviceTypeId, slot)) slots.push(slot);
++         if (false) slots.push(slot);
+
+[NoCoverage] CallExpression
+src/domain/availability.ts:38:63
+-         if (allocatePair(request, request.serviceTypeId, slot)) slots.push(slot);
++         if (allocatePair(request, request.serviceTypeId, slot)) ;
+
+Ran 0.03 tests per mutant on average.
+-----------------|------------------|----------|-----------|------------|----------|----------|
+                 | % Mutation score |          |           |            |          |          |
+File             |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+-----------------|--------|---------|----------|-----------|------------|----------|----------|
+All files        |   2.56 |   75.00 |        3 |         0 |          1 |      113 |        0 |
+ allocation.ts   |   5.36 |   75.00 |        3 |         0 |          1 |       52 |        0 |
+ availability.ts |   0.00 |    0.00 |        0 |         0 |          0 |       61 |        0 |
+-----------------|--------|---------|----------|-----------|------------|----------|----------|
+[91m16:47:59 (86071) ERROR MutationTestReportHelper[39m Final mutation score 2.56 under breaking threshold 85, setting exit code to 1 (failure).
+[32m16:47:59 (86071) INFO MutationTestReportHelper[39m (improve mutation score or set `thresholds.break = null` to prevent this error in the future)
+[32m16:47:59 (86071) INFO JsonReporter[39m Your report can be found at: file://<tmp>/keyloop-domain-UXAxyd/result/mutation.json
+[32m16:47:59 (86071) INFO HtmlReporter[39m Your report can be found at: file://<tmp>/keyloop-domain-UXAxyd/result/mutation.html
+[32m16:47:59 (86071) INFO MutationTestExecutor[39m Done in 1 second.
+{
+  "killed": 3,
+  "total": 117,
+  "score": 2.5641025641025643,
+  "survivors": [
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "4",
+      "location": {
+        "end": {
+          "column": 88,
+          "line": 29
+        },
+        "start": {
+          "column": 32,
+          "line": 29
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "true"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "5",
+      "location": {
+        "end": {
+          "column": 88,
+          "line": 29
+        },
+        "start": {
+          "column": 32,
+          "line": 29
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "false"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "6",
+      "location": {
+        "end": {
+          "column": 88,
+          "line": 29
+        },
+        "start": {
+          "column": 32,
+          "line": 29
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "block.startNs < slot.endNs || slot.startNs < block.endNs"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "7",
+      "location": {
+        "end": {
+          "column": 58,
+          "line": 29
+        },
+        "start": {
+          "column": 32,
+          "line": 29
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "true"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "8",
+      "location": {
+        "end": {
+          "column": 58,
+          "line": 29
+        },
+        "start": {
+          "column": 32,
+          "line": 29
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "block.startNs <= slot.endNs"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "9",
+      "location": {
+        "end": {
+          "column": 58,
+          "line": 29
+        },
+        "start": {
+          "column": 32,
+          "line": 29
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "block.startNs >= slot.endNs"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "10",
+      "location": {
+        "end": {
+          "column": 88,
+          "line": 29
+        },
+        "start": {
+          "column": 62,
+          "line": 29
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "true"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "11",
+      "location": {
+        "end": {
+          "column": 88,
+          "line": 29
+        },
+        "start": {
+          "column": 62,
+          "line": 29
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "slot.startNs <= block.endNs"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "12",
+      "location": {
+        "end": {
+          "column": 88,
+          "line": 29
+        },
+        "start": {
+          "column": 62,
+          "line": 29
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "slot.startNs >= block.endNs"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "13",
+      "location": {
+        "end": {
+          "column": 2,
+          "line": 62
+        },
+        "start": {
+          "column": 24,
+          "line": 37
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "{}"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "14",
+      "location": {
+        "end": {
+          "column": 33,
+          "line": 38
+        },
+        "start": {
+          "column": 7,
+          "line": 38
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "true"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "15",
+      "location": {
+        "end": {
+          "column": 33,
+          "line": 38
+        },
+        "start": {
+          "column": 7,
+          "line": 38
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "false"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "16",
+      "location": {
+        "end": {
+          "column": 33,
+          "line": 38
+        },
+        "start": {
+          "column": 7,
+          "line": 38
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "slot.startNs > slot.endNs"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "17",
+      "location": {
+        "end": {
+          "column": 33,
+          "line": 38
+        },
+        "start": {
+          "column": 7,
+          "line": 38
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "slot.startNs < slot.endNs"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "19",
+      "location": {
+        "end": {
+          "column": 97,
+          "line": 38
+        },
+        "start": {
+          "column": 56,
+          "line": 38
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "\"\""
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "20",
+      "location": {
+        "end": {
+          "column": 4,
+          "line": 43
+        },
+        "start": {
+          "column": 43,
+          "line": 41
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "{}"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "21",
+      "location": {
+        "end": {
+          "column": 72,
+          "line": 42
+        },
+        "start": {
+          "column": 9,
+          "line": 42
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "true"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "22",
+      "location": {
+        "end": {
+          "column": 72,
+          "line": 42
+        },
+        "start": {
+          "column": 9,
+          "line": 42
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "false"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "23",
+      "location": {
+        "end": {
+          "column": 72,
+          "line": 42
+        },
+        "start": {
+          "column": 9,
+          "line": 42
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "!bay || candidate.id < bay.id || isFree(candidate.busy, slot)"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "24",
+      "location": {
+        "end": {
+          "column": 39,
+          "line": 42
+        },
+        "start": {
+          "column": 10,
+          "line": 42
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "true"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "25",
+      "location": {
+        "end": {
+          "column": 39,
+          "line": 42
+        },
+        "start": {
+          "column": 10,
+          "line": 42
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "!bay && candidate.id < bay.id"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "26",
+      "location": {
+        "end": {
+          "column": 14,
+          "line": 42
+        },
+        "start": {
+          "column": 10,
+          "line": 42
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "bay"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "27",
+      "location": {
+        "end": {
+          "column": 39,
+          "line": 42
+        },
+        "start": {
+          "column": 18,
+          "line": 42
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "false"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "28",
+      "location": {
+        "end": {
+          "column": 39,
+          "line": 42
+        },
+        "start": {
+          "column": 18,
+          "line": 42
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "candidate.id <= bay.id"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "29",
+      "location": {
+        "end": {
+          "column": 39,
+          "line": 42
+        },
+        "start": {
+          "column": 18,
+          "line": 42
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "candidate.id >= bay.id"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "30",
+      "location": {
+        "end": {
+          "column": 11,
+          "line": 44
+        },
+        "start": {
+          "column": 7,
+          "line": 44
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "bay"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "31",
+      "location": {
+        "end": {
+          "column": 11,
+          "line": 44
+        },
+        "start": {
+          "column": 7,
+          "line": 44
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "true"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "32",
+      "location": {
+        "end": {
+          "column": 11,
+          "line": 44
+        },
+        "start": {
+          "column": 7,
+          "line": 44
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "false"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "33",
+      "location": {
+        "end": {
+          "column": 4,
+          "line": 60
+        },
+        "start": {
+          "column": 50,
+          "line": 48
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "{}"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "34",
+      "location": {
+        "end": {
+          "column": 91,
+          "line": 49
+        },
+        "start": {
+          "column": 9,
+          "line": 49
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "true"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "35",
+      "location": {
+        "end": {
+          "column": 91,
+          "line": 49
+        },
+        "start": {
+          "column": 9,
+          "line": 49
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "false"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "36",
+      "location": {
+        "end": {
+          "column": 91,
+          "line": 49
+        },
+        "start": {
+          "column": 9,
+          "line": 49
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "!candidate.serviceTypeIds.includes(serviceTypeId) && !isFree(candidate.busy, slot)"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "37",
+      "location": {
+        "end": {
+          "column": 58,
+          "line": 49
+        },
+        "start": {
+          "column": 9,
+          "line": 49
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "candidate.serviceTypeIds.includes(serviceTypeId)"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "38",
+      "location": {
+        "end": {
+          "column": 91,
+          "line": 49
+        },
+        "start": {
+          "column": 62,
+          "line": 49
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "isFree(candidate.busy, slot)"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "39",
+      "location": {
+        "end": {
+          "column": 64,
+          "line": 55
+        },
+        "start": {
+          "column": 7,
+          "line": 53
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "true"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "40",
+      "location": {
+        "end": {
+          "column": 64,
+          "line": 55
+        },
+        "start": {
+          "column": 7,
+          "line": 53
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "false"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "41",
+      "location": {
+        "end": {
+          "column": 64,
+          "line": 55
+        },
+        "start": {
+          "column": 7,
+          "line": 53
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "(!technician || skills < fewestSkills) && skills === fewestSkills && candidate.id < technician.id"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "42",
+      "location": {
+        "end": {
+          "column": 28,
+          "line": 54
+        },
+        "start": {
+          "column": 7,
+          "line": 53
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "false"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "43",
+      "location": {
+        "end": {
+          "column": 28,
+          "line": 54
+        },
+        "start": {
+          "column": 7,
+          "line": 53
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "!technician && skills < fewestSkills"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "44",
+      "location": {
+        "end": {
+          "column": 18,
+          "line": 53
+        },
+        "start": {
+          "column": 7,
+          "line": 53
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "technician"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "45",
+      "location": {
+        "end": {
+          "column": 28,
+          "line": 54
+        },
+        "start": {
+          "column": 7,
+          "line": 54
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "false"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "46",
+      "location": {
+        "end": {
+          "column": 28,
+          "line": 54
+        },
+        "start": {
+          "column": 7,
+          "line": 54
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "skills <= fewestSkills"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "47",
+      "location": {
+        "end": {
+          "column": 28,
+          "line": 54
+        },
+        "start": {
+          "column": 7,
+          "line": 54
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "skills >= fewestSkills"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "48",
+      "location": {
+        "end": {
+          "column": 63,
+          "line": 55
+        },
+        "start": {
+          "column": 8,
+          "line": 55
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "false"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "49",
+      "location": {
+        "end": {
+          "column": 63,
+          "line": 55
+        },
+        "start": {
+          "column": 8,
+          "line": 55
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "skills === fewestSkills || candidate.id < technician.id"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "50",
+      "location": {
+        "end": {
+          "column": 31,
+          "line": 55
+        },
+        "start": {
+          "column": 8,
+          "line": 55
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "true"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "51",
+      "location": {
+        "end": {
+          "column": 31,
+          "line": 55
+        },
+        "start": {
+          "column": 8,
+          "line": 55
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "skills !== fewestSkills"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "52",
+      "location": {
+        "end": {
+          "column": 63,
+          "line": 55
+        },
+        "start": {
+          "column": 35,
+          "line": 55
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "true"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "53",
+      "location": {
+        "end": {
+          "column": 63,
+          "line": 55
+        },
+        "start": {
+          "column": 35,
+          "line": 55
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "candidate.id <= technician.id"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "54",
+      "location": {
+        "end": {
+          "column": 63,
+          "line": 55
+        },
+        "start": {
+          "column": 35,
+          "line": 55
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "candidate.id >= technician.id"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "55",
+      "location": {
+        "end": {
+          "column": 6,
+          "line": 59
+        },
+        "start": {
+          "column": 7,
+          "line": 56
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "{}"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "56",
+      "location": {
+        "end": {
+          "column": 69,
+          "line": 61
+        },
+        "start": {
+          "column": 23,
+          "line": 61
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "{}"
+    },
+    {
+      "file": "src/domain/allocation.ts",
+      "id": "3",
+      "location": {
+        "end": {
+          "column": 88,
+          "line": 29
+        },
+        "start": {
+          "column": 21,
+          "line": 29
+        }
+      },
+      "status": "Survived",
+      "replacement": "() => undefined"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "57",
+      "location": {
+        "end": {
+          "column": 2,
+          "line": 25
+        },
+        "start": {
+          "column": 78,
+          "line": 11
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "{}"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "58",
+      "location": {
+        "end": {
+          "column": 78,
+          "line": 12
+        },
+        "start": {
+          "column": 19,
+          "line": 12
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "[...openings]"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "59",
+      "location": {
+        "end": {
+          "column": 32,
+          "line": 12
+        },
+        "start": {
+          "column": 19,
+          "line": 12
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "[]"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "60",
+      "location": {
+        "end": {
+          "column": 77,
+          "line": 12
+        },
+        "start": {
+          "column": 38,
+          "line": 12
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "() => undefined"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "61",
+      "location": {
+        "end": {
+          "column": 76,
+          "line": 12
+        },
+        "start": {
+          "column": 55,
+          "line": 12
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "a.startNs + b.startNs"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "62",
+      "location": {
+        "end": {
+          "column": 35,
+          "line": 13
+        },
+        "start": {
+          "column": 33,
+          "line": 13
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "[\"Stryker was here\"]"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "63",
+      "location": {
+        "end": {
+          "column": 4,
+          "line": 23
+        },
+        "start": {
+          "column": 34,
+          "line": 14
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "{}"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "64",
+      "location": {
+        "end": {
+          "column": 41,
+          "line": 15
+        },
+        "start": {
+          "column": 9,
+          "line": 15
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "true"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "65",
+      "location": {
+        "end": {
+          "column": 41,
+          "line": 15
+        },
+        "start": {
+          "column": 9,
+          "line": 15
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "false"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "66",
+      "location": {
+        "end": {
+          "column": 41,
+          "line": 15
+        },
+        "start": {
+          "column": 9,
+          "line": 15
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "current.startNs > current.endNs"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "67",
+      "location": {
+        "end": {
+          "column": 41,
+          "line": 15
+        },
+        "start": {
+          "column": 9,
+          "line": 15
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "current.startNs < current.endNs"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "69",
+      "location": {
+        "end": {
+          "column": 66,
+          "line": 16
+        },
+        "start": {
+          "column": 28,
+          "line": 16
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "\"\""
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "70",
+      "location": {
+        "end": {
+          "column": 34,
+          "line": 17
+        },
+        "start": {
+          "column": 32,
+          "line": 17
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "+1"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "71",
+      "location": {
+        "end": {
+          "column": 53,
+          "line": 18
+        },
+        "start": {
+          "column": 9,
+          "line": 18
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "true"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "72",
+      "location": {
+        "end": {
+          "column": 53,
+          "line": 18
+        },
+        "start": {
+          "column": 9,
+          "line": 18
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "false"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "73",
+      "location": {
+        "end": {
+          "column": 53,
+          "line": 18
+        },
+        "start": {
+          "column": 9,
+          "line": 18
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "previous || previous.endNs > current.startNs"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "74",
+      "location": {
+        "end": {
+          "column": 53,
+          "line": 18
+        },
+        "start": {
+          "column": 21,
+          "line": 18
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "true"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "75",
+      "location": {
+        "end": {
+          "column": 53,
+          "line": 18
+        },
+        "start": {
+          "column": 21,
+          "line": 18
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "previous.endNs >= current.startNs"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "76",
+      "location": {
+        "end": {
+          "column": 53,
+          "line": 18
+        },
+        "start": {
+          "column": 21,
+          "line": 18
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "previous.endNs <= current.startNs"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "77",
+      "location": {
+        "end": {
+          "column": 6,
+          "line": 21
+        },
+        "start": {
+          "column": 55,
+          "line": 18
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "{}"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "78",
+      "location": {
+        "end": {
+          "column": 83,
+          "line": 19
+        },
+        "start": {
+          "column": 11,
+          "line": 19
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "true"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "79",
+      "location": {
+        "end": {
+          "column": 83,
+          "line": 19
+        },
+        "start": {
+          "column": 11,
+          "line": 19
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "false"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "80",
+      "location": {
+        "end": {
+          "column": 83,
+          "line": 19
+        },
+        "start": {
+          "column": 11,
+          "line": 19
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "previous.startNs === current.startNs || previous.endNs === current.endNs"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "81",
+      "location": {
+        "end": {
+          "column": 47,
+          "line": 19
+        },
+        "start": {
+          "column": 11,
+          "line": 19
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "true"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "82",
+      "location": {
+        "end": {
+          "column": 47,
+          "line": 19
+        },
+        "start": {
+          "column": 11,
+          "line": 19
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "previous.startNs !== current.startNs"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "83",
+      "location": {
+        "end": {
+          "column": 83,
+          "line": 19
+        },
+        "start": {
+          "column": 51,
+          "line": 19
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "true"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "84",
+      "location": {
+        "end": {
+          "column": 83,
+          "line": 19
+        },
+        "start": {
+          "column": 51,
+          "line": 19
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "previous.endNs !== current.endNs"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "86",
+      "location": {
+        "end": {
+          "column": 64,
+          "line": 20
+        },
+        "start": {
+          "column": 28,
+          "line": 20
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "\"\""
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "87",
+      "location": {
+        "end": {
+          "column": 26,
+          "line": 22
+        },
+        "start": {
+          "column": 5,
+          "line": 22
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": ";"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "88",
+      "location": {
+        "end": {
+          "column": 2,
+          "line": 42
+        },
+        "start": {
+          "column": 77,
+          "line": 27
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "{}"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "89",
+      "location": {
+        "end": {
+          "column": 85,
+          "line": 28
+        },
+        "start": {
+          "column": 7,
+          "line": 28
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "true"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "90",
+      "location": {
+        "end": {
+          "column": 85,
+          "line": 28
+        },
+        "start": {
+          "column": 7,
+          "line": 28
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "false"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "91",
+      "location": {
+        "end": {
+          "column": 85,
+          "line": 28
+        },
+        "start": {
+          "column": 7,
+          "line": 28
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "!Number.isSafeInteger(request.durationMinutes) && request.durationMinutes <= 0"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "92",
+      "location": {
+        "end": {
+          "column": 53,
+          "line": 28
+        },
+        "start": {
+          "column": 7,
+          "line": 28
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "Number.isSafeInteger(request.durationMinutes)"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "93",
+      "location": {
+        "end": {
+          "column": 85,
+          "line": 28
+        },
+        "start": {
+          "column": 57,
+          "line": 28
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "false"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "94",
+      "location": {
+        "end": {
+          "column": 85,
+          "line": 28
+        },
+        "start": {
+          "column": 57,
+          "line": 28
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "request.durationMinutes < 0"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "95",
+      "location": {
+        "end": {
+          "column": 85,
+          "line": 28
+        },
+        "start": {
+          "column": 57,
+          "line": 28
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "request.durationMinutes > 0"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "96",
+      "location": {
+        "end": {
+          "column": 4,
+          "line": 30
+        },
+        "start": {
+          "column": 87,
+          "line": 28
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "{}"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "98",
+      "location": {
+        "end": {
+          "column": 73,
+          "line": 29
+        },
+        "start": {
+          "column": 26,
+          "line": 29
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "\"\""
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "99",
+      "location": {
+        "end": {
+          "column": 71,
+          "line": 31
+        },
+        "start": {
+          "column": 22,
+          "line": 31
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "BigInt(request.durationMinutes) / 60_000_000_000n"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "100",
+      "location": {
+        "end": {
+          "column": 34,
+          "line": 32
+        },
+        "start": {
+          "column": 32,
+          "line": 32
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "[\"Stryker was here\"]"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "101",
+      "location": {
+        "end": {
+          "column": 4,
+          "line": 40
+        },
+        "start": {
+          "column": 60,
+          "line": 33
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "{}"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "102",
+      "location": {
+        "end": {
+          "column": 72,
+          "line": 34
+        },
+        "start": {
+          "column": 38,
+          "line": 34
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "false"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "103",
+      "location": {
+        "end": {
+          "column": 72,
+          "line": 34
+        },
+        "start": {
+          "column": 38,
+          "line": 34
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "startNs + durationNs < open.endNs"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "104",
+      "location": {
+        "end": {
+          "column": 72,
+          "line": 34
+        },
+        "start": {
+          "column": 38,
+          "line": 34
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "startNs + durationNs > open.endNs"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "105",
+      "location": {
+        "end": {
+          "column": 58,
+          "line": 34
+        },
+        "start": {
+          "column": 38,
+          "line": 34
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "startNs - durationNs"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "106",
+      "location": {
+        "end": {
+          "column": 95,
+          "line": 34
+        },
+        "start": {
+          "column": 74,
+          "line": 34
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "startNs -= durationNs"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "107",
+      "location": {
+        "end": {
+          "column": 6,
+          "line": 39
+        },
+        "start": {
+          "column": 97,
+          "line": 34
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "{}"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "108",
+      "location": {
+        "end": {
+          "column": 34,
+          "line": 35
+        },
+        "start": {
+          "column": 11,
+          "line": 35
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "true"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "109",
+      "location": {
+        "end": {
+          "column": 34,
+          "line": 35
+        },
+        "start": {
+          "column": 11,
+          "line": 35
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "false"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "110",
+      "location": {
+        "end": {
+          "column": 34,
+          "line": 35
+        },
+        "start": {
+          "column": 11,
+          "line": 35
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "startNs <= request.nowNs"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "111",
+      "location": {
+        "end": {
+          "column": 34,
+          "line": 35
+        },
+        "start": {
+          "column": 11,
+          "line": 35
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "startNs >= request.nowNs"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "112",
+      "location": {
+        "end": {
+          "column": 60,
+          "line": 36
+        },
+        "start": {
+          "column": 20,
+          "line": 36
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "{}"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "113",
+      "location": {
+        "end": {
+          "column": 58,
+          "line": 36
+        },
+        "start": {
+          "column": 38,
+          "line": 36
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "startNs - durationNs"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "114",
+      "location": {
+        "end": {
+          "column": 68,
+          "line": 37
+        },
+        "start": {
+          "column": 11,
+          "line": 37
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "true"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "115",
+      "location": {
+        "end": {
+          "column": 68,
+          "line": 37
+        },
+        "start": {
+          "column": 11,
+          "line": 37
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "false"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "116",
+      "location": {
+        "end": {
+          "column": 68,
+          "line": 37
+        },
+        "start": {
+          "column": 11,
+          "line": 37
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "request.vehicleBusy || !isFree(request.vehicleBusy, slot)"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "117",
+      "location": {
+        "end": {
+          "column": 68,
+          "line": 37
+        },
+        "start": {
+          "column": 34,
+          "line": 37
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "isFree(request.vehicleBusy, slot)"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "118",
+      "location": {
+        "end": {
+          "column": 61,
+          "line": 38
+        },
+        "start": {
+          "column": 11,
+          "line": 38
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "true"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "119",
+      "location": {
+        "end": {
+          "column": 61,
+          "line": 38
+        },
+        "start": {
+          "column": 11,
+          "line": 38
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": "false"
+    },
+    {
+      "file": "src/domain/availability.ts",
+      "id": "120",
+      "location": {
+        "end": {
+          "column": 80,
+          "line": 38
+        },
+        "start": {
+          "column": 63,
+          "line": 38
+        }
+      },
+      "status": "NoCoverage",
+      "replacement": ";"
+    }
+  ]
+}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: mutation score below 85
+    at checkReport (file://<repo>/tools/delivery/domain-report.mjs:51:10)
+    at file://<repo>/tools/delivery/domain-mutation.mjs:92:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.22.3
+---
+exit status: 1

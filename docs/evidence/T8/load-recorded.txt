@@ -1,0 +1,32 @@
+utc: 2026-11-26T09:49:59.484Z
+cwd: <repo>
+base: 3592142e62ad8ad1572f44f1b4b1c4dc4704b81d
+head: 8fbec796e01537db06bc7dcc036ce5f8038f7ea6 (worktree dirty: 18 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: python3 tools/media/capture_terminal.py docs/evidence/T8/load.tape docs/evidence/T8/load.mp4
+---
+native macOS VHS v0.12.1
+ttyd version 1.7.7-unknown
+File: <repo>/docs/evidence/T8/load.tape
+Set Shell bash
+Set Width 1260
+Set Height 760
+Set FontSize 19
+Set TypingSpeed 25ms
+Set WaitTimeout 100s
+Hide 
+Type cd "$KEYLOOP_PROJECT_ROOT" && export PS1="$ " && clear
+Enter 1
+Sleep 500ms
+Show 
+Type bash scripts/replay-quality.sh load
+Enter 1
+Wait Screen Load replay completed
+Sleep 4s
+Creating capture.mp4...
+Host your GIF on vhs.charm.sh: vhs publish <file>.gif
+full decode passed: h264 1260x760, 59.160000 seconds, 230712 bytes, sha256 49054cb254a1cd1a2902f017d71b12ca16a41bb4b1cb9acb8882c16def0b8fc0
+---
+exit status: 0
