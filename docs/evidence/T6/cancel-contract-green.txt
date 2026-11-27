@@ -1,0 +1,33 @@
+utc: 2026-11-27T04:23:24.515Z
+cwd: <repo>
+base: 927be9eb9b480951b57dc10114d53b33355724c4
+head: 48abd9f6293bf0dc3beccb2a963b1d8fa2697ba2 (worktree dirty: 9 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm test -- test/integration/api-contract.test.ts -t SERIALIZED-CONTRACT
+---
+
+> keyloop-service-scheduler@0.0.0 test
+> vitest run test/integration/api-contract.test.ts -t SERIALIZED-CONTRACT
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/api-contract.test.ts
+owned fixture dc86da95abad7f77275c9776646581adc488963ba07b32a5c33b2d277c2935c4 keyloop.test.owner pr7-p2-cancel-green-ctx1e4e4e7806dd {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ✓ test/integration/api-contract.test.ts (2 tests | 1 skipped) 2199ms
+   ✓ SERIALIZED-CONTRACT validates observed status, media type and body against the served operation 467ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 1 skipped (2)
+   Start at  11:23:24
+   Duration  2.65s (tests 90%, import 9%, transform 1%)
+
+---
+exit status: 0

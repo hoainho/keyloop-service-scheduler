@@ -14,14 +14,18 @@ import Fastify, { type FastifyInstance } from 'fastify';
 import { registerHealthRoutes } from './adapters/http/health.js';
 import type { ReadinessProbe } from './application/ports/readiness.js';
 
+import swagger from '@fastify/swagger';
+import swaggerUi from '@fastify/swagger-ui';
+import { createAuthentication, type Authentication } from './adapters/http/authentication.js';
+
 const writerAdmission = new BookingAdmission();
 
 export interface BuildAppOptions {
+  readonly authentication?: Authentication | undefined;
   readonly booking?: BookingOptions;
   readonly readiness: ReadinessProbe;
   readonly availability?: {
     readonly pool: pg.Pool;
-    readonly dealershipId: string;
     readonly nowNs: () => bigint;
   };
   readonly logLevel?: string;
@@ -33,7 +37,10 @@ export interface BuildAppOptions {
  */
 export function buildApp(options: BuildAppOptions): FastifyInstance {
   const level = options.logLevel;
+  const auth = createAuthentication(options.authentication);
   const app = Fastify({
+    frameworkErrors: auth.frameworkErrors,
+    ajv: { customOptions: { removeAdditional: false, coerceTypes: false } },
     requestIdHeader: false,
     genReqId: () => randomUUID(),
     logger:
@@ -41,29 +48,45 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
         ? false
         : { level, serializers: { req: (req) => ({ method: req.method }) } },
   });
-  if (options.booking)
-    registerBooking(
-      app,
-      options.booking.scope,
-      createBooking(
-        createBookingStore(options.booking, ianaCalendar),
-        writerAdmission,
-        options.booking.nowNs,
-      ),
-      createLifecycle(
-        createLifecycleStore(options.booking.pool, ianaCalendar),
-        writerAdmission,
-        options.booking.nowNs,
-      ),
-    );
-  registerHealthRoutes(app, options.readiness);
-  if (options.availability) {
-    const { pool, dealershipId, nowNs } = options.availability;
-    registerAvailabilityRoute(
-      app,
-      dealershipId,
-      createAvailability(createAvailabilityReader(pool, ianaCalendar), ianaCalendar, nowNs),
-    );
-  }
+  auth.register(app);
+  app.register(swagger, {
+    openapi: {
+      openapi: '3.0.3',
+      info: { title: 'Keyloop Service Scheduler', version: '1.0.0' },
+      components: {
+        securitySchemes: { bearerAuth: { type: 'http', scheme: 'bearer', bearerFormat: 'JWT' } },
+      },
+      security: [{ bearerAuth: [] }],
+    },
+  });
+  app.register(swaggerUi, {
+    routePrefix: '/docs',
+    staticCSP: true,
+    uiConfig: { validatorUrl: null },
+  });
+  app.register(async (routes) => {
+    if (options.booking)
+      registerBooking(
+        routes,
+        createBooking(
+          createBookingStore(options.booking, ianaCalendar),
+          writerAdmission,
+          options.booking.nowNs,
+        ),
+        createLifecycle(
+          createLifecycleStore(options.booking.pool, ianaCalendar),
+          writerAdmission,
+          options.booking.nowNs,
+        ),
+      );
+    registerHealthRoutes(routes, options.readiness);
+    if (options.availability) {
+      const { pool, nowNs } = options.availability;
+      registerAvailabilityRoute(
+        routes,
+        createAvailability(createAvailabilityReader(pool, ianaCalendar), ianaCalendar, nowNs),
+      );
+    }
+  });
   return app;
 }

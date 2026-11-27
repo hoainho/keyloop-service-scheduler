@@ -12,6 +12,7 @@ const D = 'docs/system-design.md';
 const ADR = 'docs/adr/';
 const PARTS = ['Status', 'Context', 'Options', 'Decision', 'Consequences', 'Where to verify'];
 // section <rule> | <heading keyword> | <terms>;  adr <file> | <terms>;  diagram <name> <first token>
+const clients = ['docs/api/curl-examples.md', 'requests.http', 'scripts/demo.sh'];
 const T2_DESIGN = 'docs/design/T2.md';
 const SPEC = `
 section T1-PROBLEM | business problem | protected core
@@ -72,6 +73,10 @@ function load() {
     files.set(meta, readFileSync(join(ROOT, meta)));
   if (task === 'T2' && existsSync(join(ROOT, T2_DESIGN)))
     files.set(T2_DESIGN, readFileSync(join(ROOT, T2_DESIGN)));
+  if (task === 'T6') {
+    for (const file of clients)
+      if (existsSync(join(ROOT, file))) files.set(file, readFileSync(join(ROOT, file)));
+  }
   return files;
 }
 
@@ -101,6 +106,10 @@ function embeddedDiagrams(design) {
 }
 
 function validate(files) {
+  if (task === 'T6')
+    return clients
+      .filter((file) => !files.get(file)?.toString('utf8').trim())
+      .map((file) => 'T6-CLIENT: missing or empty ' + file);
   const errors = [];
   const text = (rel) => files.get(rel)?.toString('utf8') ?? null;
   const design = text(D) ?? '';
@@ -177,7 +186,15 @@ function validate(files) {
 const args = process.argv.slice(2);
 const [first, second, third] = args;
 const task = first === '--self-test' ? second : first;
-const FIXTURES = new Map(rows(task === 'T2' ? T2_FIXTURES : FIXTURE_SPEC).map((r) => [r[0], r]));
+const FIXTURES = new Map(
+  rows(
+    task === 'T6'
+      ? 'missing-client | T6-CLIENT | requests.http'
+      : task === 'T2'
+        ? T2_FIXTURES
+        : FIXTURE_SPEC,
+  ).map((r) => [r[0], r]),
+);
 function check(id) {
   const files = load();
   const [, , file, from, to] = FIXTURES.get(id) ?? [];
@@ -190,11 +207,11 @@ function check(id) {
 const out = (s) => process.stdout.write(`${s}\n`);
 const validArgs =
   (first === '--self-test' && args.length === 2) ||
-  (['T1', 'T2'].includes(first) &&
+  (['T1', 'T2', 'T6'].includes(first) &&
     (args.length === 1 || (args.length === 3 && second === '--fixture' && FIXTURES.has(third))));
-if (!['T1', 'T2'].includes(task) || !validArgs) {
+if (!['T1', 'T2', 'T6'].includes(task) || !validArgs) {
   process.stderr.write(
-    `usage: check-docs.mjs T1|T2 [--fixture <${[...FIXTURES.keys()].join('|')}>] | --self-test T1\n`,
+    `usage: check-docs.mjs T1|T2|T6 [--fixture <${[...FIXTURES.keys()].join('|')}>] | --self-test T1\n`,
   );
   process.exit(2);
 } else if (first === '--self-test') {

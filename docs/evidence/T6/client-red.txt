@@ -1,0 +1,19 @@
+utc: 2026-11-26T08:08:41.914Z
+cwd: <repo>
+base: 3a4030cfe29ea5e2bbc27810aedd03600ff83a7e
+head: 2b71abf280b7d4687c2566c3a967c4bae8d9e611 (worktree dirty: 8 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm run docs:check -- T6
+---
+
+> keyloop-service-scheduler@0.0.0 docs:check
+> node tools/delivery/check-docs.mjs T6
+
+docs:check T6: FAILED
+  - T6-CLIENT: missing or empty docs/api/curl-examples.md
+  - T6-CLIENT: missing or empty requests.http
+  - T6-CLIENT: missing or empty scripts/demo.sh
+---
+exit status: 1

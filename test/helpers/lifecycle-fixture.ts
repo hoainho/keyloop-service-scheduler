@@ -8,6 +8,7 @@ export function lifecycleFixture() {
     const response = await fetch(base + '/appointments' + path, {
       method,
       headers: {
+        authorization: f.authorization(base),
         ...(body === undefined ? {} : { 'content-type': 'application/json' }),
         ...(key === undefined ? {} : { 'idempotency-key': key }),
       },

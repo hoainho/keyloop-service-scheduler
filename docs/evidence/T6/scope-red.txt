@@ -1,0 +1,55 @@
+utc: 2026-11-26T08:13:42.658Z
+cwd: <repo>
+base: 2b71abf280b7d4687c2566c3a967c4bae8d9e611
+head: 07aac5c332d51c3662222202ad06c8337d5e322c (worktree dirty: 44 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node_modules/.bin/vitest run test/integration/tenant-auth.test.ts -t SCOPE-FIRST
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/tenant-auth.test.ts
+owned fixture 0d28937871441fb1ad253a5d76e4c663d56593af979e4e780031bb248975a117 keyloop.test.owner 60fa290e3918 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ❯ test/integration/tenant-auth.test.ts (5 tests | 1 failed | 4 skipped) 2195ms
+   ↓ JWT-VERIFY rejects unverified credentials before checkout and enforces 30 second claim boundaries
+   ↓ TENANT-DENIAL refuses route, list and write mismatches before opening a SQL connection
+   ↓ SUBJECT-SCOPE isolates booking receipts within a dealership and checks foreign targets before replay
+   ↓ JWT-TEMPORAL requires both NumericDate claims and accepts the bearer scheme case-insensitively
+   × SCOPE-FIRST returns 403 for an explicit foreign dealership before idempotency or SQL 338ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/tenant-auth.test.ts > SCOPE-FIRST returns 403 for an explicit foreign dealership before idempotency or SQL
+AssertionError: expected 400 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 400
+
+ ❯ test/integration/tenant-auth.test.ts:132:88
+    130|     ],
+    131|   ] as const) {
+    132|     expect((await f.app.inject({ url, method: 'POST', headers, payload…
+       |                                                                                        ^
+    133|   }
+    134|   expect(f.pool.totalCount).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 skipped (5)
+   Start at  15:13:42
+   Duration  2.66s (tests 90%, import 8%, transform 1%)
+
+---
+exit status: 1

@@ -19,7 +19,11 @@ const [serviceTypeId, date] = scenario;
 const endpoint = new URL('/dealerships/d1000000-0000-0000-0000-000000000001/availability', source);
 endpoint.searchParams.set('serviceTypeId', serviceTypeId);
 endpoint.searchParams.set('date', date);
-const response = await fetch(endpoint, { redirect: 'error', signal: AbortSignal.timeout(5500) });
+const response = await fetch(endpoint, {
+  headers: { authorization: process.env.DEMO_AUTHORIZATION },
+  redirect: 'error',
+  signal: AbortSignal.timeout(5500),
+});
 console.log('GET', endpoint.pathname);
 console.log(endpoint.searchParams.toString());
 console.log('HTTP', response.status);

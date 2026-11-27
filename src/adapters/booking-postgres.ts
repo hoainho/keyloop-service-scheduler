@@ -7,7 +7,6 @@ import {
   type Receipt,
   BookingFailure,
   type PreparedBooking,
-  type BookingScope,
   type BookingInput,
 } from '../application/booking.js';
 import { availableSlots } from '../domain/availability.js';
@@ -17,7 +16,6 @@ import { transaction, unavailable } from './booking-transaction.js';
 
 export interface BookingOptions {
   readonly pool: pg.Pool;
-  readonly scope: BookingScope;
   readonly nowNs: () => bigint;
   readonly appointmentId?: () => string;
 }

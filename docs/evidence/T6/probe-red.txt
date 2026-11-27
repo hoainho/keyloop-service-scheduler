@@ -1,0 +1,63 @@
+utc: 2026-11-26T08:12:42.203Z
+cwd: <repo>
+base: 2b71abf280b7d4687c2566c3a967c4bae8d9e611
+head: 07aac5c332d51c3662222202ad06c8337d5e322c (worktree dirty: 39 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node_modules/.bin/vitest run test/integration/api-contract.test.ts -t PROBE-CONTRACT
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/api-contract.test.ts
+owned fixture 30bf35d008a12bbc6ce37317e3c99e64547b91e39b974c3cc6bcdbd907f94d89 keyloop.test.owner ae6ea03f2af7 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ❯ test/integration/api-contract.test.ts (2 tests | 1 failed | 1 skipped) 2062ms
+   ↓ SERIALIZED-CONTRACT validates observed status, media type and body against the served operation
+   × PROBE-CONTRACT publishes the exact public liveness and both readiness representations 221ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/api-contract.test.ts > PROBE-CONTRACT publishes the exact public liveness and both readiness representations
+AssertionError: expected undefined to match object { required: [ 'status' ], …(1) }
+
+- Expected:
+{
+  "properties": {
+    "status": {
+      "enum": [
+        "ok",
+      ],
+    },
+  },
+  "required": [
+    "status",
+  ],
+}
+
++ Received:
+undefined
+
+ ❯ test/integration/api-contract.test.ts:100:67
+     98|       content?: Record<string, { schema: object }>;
+     99|     };
+    100|     expect(representation?.content?.['application/json']?.schema).toMa…
+       |                                                                   ^
+    101|       required: ['status'],
+    102|       properties: { status: { enum: [label] } },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+   Start at  15:12:42
+   Duration  2.68s (tests 87%, import 12%, transform 1%)
+
+---
+exit status: 1

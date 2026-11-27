@@ -1,24 +1,20 @@
+import { contract } from './contract.js';
+import { requestScope } from './authentication.js';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
-import { z } from 'zod';
+import type { BookingInput } from '../../application/booking.js';
+import { BookingFailure, type BookingCode, type Alternatives } from '../../application/booking.js';
 import {
-  BookingFailure,
-  type BookingCode,
-  type BookingScope,
-  type Alternatives,
-} from '../../application/booking.js';
-import { prepareBooking, BookingInputError, requestKey } from './booking-request.js';
+  prepareBooking,
+  BookingInputError,
+  canonicalId,
+  trustedScope,
+  requestKey,
+} from './booking-request.js';
 import type { createBooking } from '../../application/booking.js';
 
 import { registerLifecycle } from './lifecycle.js';
 import type { createLifecycle } from '../../application/lifecycle.js';
 
-const schema = z.strictObject({
-  dealershipId: z.string(),
-  customerId: z.string(),
-  vehicleId: z.string(),
-  serviceTypeId: z.string(),
-  startAt: z.string(),
-});
 const problems: Record<
   BookingCode | 'invalid_request' | 'tenant_mismatch' | 'internal_error',
   readonly [number, string]
@@ -63,11 +59,22 @@ function problem(
 }
 export function registerBooking(
   app: FastifyInstance,
-  scope: BookingScope,
   book: ReturnType<typeof createBooking>,
   lifecycle: ReturnType<typeof createLifecycle>,
 ) {
   app.register(async (routes) => {
+    routes.addHook('preValidation', async (req) => {
+      // Authorize the explicit target before validating a key or opening a transaction.
+      const body = req.body;
+      if (
+        body &&
+        typeof body === 'object' &&
+        'dealershipId' in body &&
+        typeof body.dealershipId === 'string'
+      ) {
+        trustedScope(requestScope(req), canonicalId(body.dealershipId));
+      }
+    });
     routes.setErrorHandler((error, req, reply) => {
       if (error instanceof BookingInputError) return problem(req, reply, error.code);
       if (error instanceof BookingFailure) return problem(req, reply, error.code, error.offers);
@@ -82,12 +89,17 @@ export function registerBooking(
           : 'internal_error',
       );
     });
-    registerLifecycle(routes, scope, lifecycle);
-    routes.post('/appointments', async (req, reply) => {
-      const parsed = schema.safeParse(req.body);
-      if (!parsed.success) throw new BookingInputError('invalid_request');
-      const result = await book(prepareBooking(parsed.data, scope, requestKey(req)), req.id);
-      return reply.code(201).header('Location', result.location).send(result.response);
-    });
+    registerLifecycle(routes, lifecycle);
+    routes.post<{ Body: BookingInput }>(
+      '/appointments',
+      { schema: contract.book },
+      async (req, reply) => {
+        const result = await book(
+          prepareBooking(req.body, requestScope(req), requestKey(req)),
+          req.id,
+        );
+        return reply.code(201).header('Location', result.location).send(result.response);
+      },
+    );
   });
 }

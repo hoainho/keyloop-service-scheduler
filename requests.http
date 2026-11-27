@@ -1,0 +1,60 @@
+@base = http://127.0.0.1:3000
+@bearer = {{$processEnv KEYLOOP_DEMO_TOKEN}}
+@dealer = d1000000-0000-0000-0000-000000000001
+@service = 51600000-0000-0000-0000-000000000060
+
+### Served OpenAPI document
+GET {{base}}/docs/json
+Authorization: Bearer {{bearer}}
+
+### Availability for a synthetic Tuesday
+GET {{base}}/dealerships/{{dealer}}/availability?serviceTypeId={{service}}&date=2099-12-01
+Authorization: Bearer {{bearer}}
+
+### Book, then repeat this request to replay the original 201 and Location
+# @name booking
+POST {{base}}/appointments
+Authorization: Bearer {{bearer}}
+Idempotency-Key: rest-client-book
+Content-Type: application/json
+
+{"dealershipId":"{{dealer}}","customerId":"c1100000-0000-0000-0000-000000000011","vehicleId":"e1100000-0000-0000-0000-000000000011","serviceTypeId":"{{service}}","startAt":"2099-12-01T09:00:00Z"}
+
+### A second key for the occupied vehicle returns 409 with alternatives
+POST {{base}}/appointments
+Authorization: Bearer {{bearer}}
+Idempotency-Key: rest-client-conflict
+Content-Type: application/json
+
+{"dealershipId":"{{dealer}}","customerId":"c1100000-0000-0000-0000-000000000011","vehicleId":"e1100000-0000-0000-0000-000000000011","serviceTypeId":"{{service}}","startAt":"2099-12-01T09:00:00Z"}
+
+### Read and list
+GET {{base}}/appointments/{{booking.response.body.appointmentId}}
+Authorization: Bearer {{bearer}}
+
+###
+GET {{base}}/appointments
+Authorization: Bearer {{bearer}}
+
+### Move version 1
+POST {{base}}/appointments/{{booking.response.body.appointmentId}}/reschedule
+Authorization: Bearer {{bearer}}
+Idempotency-Key: rest-client-move
+Content-Type: application/json
+
+{"dealershipId":"{{dealer}}","expectedVersion":1,"startAt":"2099-12-01T12:00:00Z"}
+
+### Cancel the same ID
+POST {{base}}/appointments/{{booking.response.body.appointmentId}}/cancel
+Authorization: Bearer {{bearer}}
+
+### 401. Request 31 from the same socket IP in one minute returns 429 with Retry-After.
+GET {{base}}/appointments
+
+### 403. The explicit dealer disagrees with the verified token
+GET {{base}}/appointments?dealershipId=d2000000-0000-0000-0000-000000000002
+Authorization: Bearer {{bearer}}
+
+### 404. No scoped appointment matches this object ID
+GET {{base}}/appointments/{{service}}
+Authorization: Bearer {{bearer}}
