@@ -4,6 +4,8 @@ import { jwtVerify } from 'jose';
 import type { BookingScope } from '../../application/booking.js';
 import { trustedScope } from './booking-request.js';
 
+const KEYS_PER_CLASS = 4096;
+
 export interface Authentication {
   publicKey: string;
   issuer: string;
@@ -44,7 +46,9 @@ function problem(
     });
 }
 
-export function createAuthentication(config?: Authentication) {
+export function createAuthentication(config?: Authentication, keysPerClass = KEYS_PER_CLASS) {
+  if (!Number.isInteger(keysPerClass) || keysPerClass < 1 || keysPerClass > KEYS_PER_CLASS)
+    throw new Error('Invalid counter key capacity');
   const key = config && createPublicKey(config.publicKey);
   if (
     config &&
@@ -55,7 +59,8 @@ export function createAuthentication(config?: Authentication) {
   )
     throw new Error('Invalid JWT verifier configuration');
   const now = config?.now ?? Date.now;
-  const counts = new Map<string, number>();
+  const authenticatedCounts = new Map<string, number>();
+  const sourceCounts = new Map<string, number>();
   let minute = -1;
   async function authorize(req: FastifyRequest, reply: FastifyReply, unregistered = false) {
     const timestamp = now();
@@ -77,22 +82,27 @@ export function createAuthentication(config?: Authentication) {
         /* A failure at any verification step consumes the unauthenticated IP quota. */
       }
     }
-    // All counters expire together. Idle identities survive for at most one active window.
+    // Fixed partitions never evict admitted identities or borrow the other's capacity.
     const countedAt = now();
     const window = Math.floor(countedAt / 60000);
     if (window !== minute) {
-      counts.clear();
+      authenticatedCounts.clear();
+      sourceCounts.clear();
       minute = window;
     }
     const principal = req.tenant
       ? JSON.stringify([req.tenant.dealershipId, req.tenant.subjectId])
       : req.ip;
-    const count = counts.get(principal) ?? 0;
-    if (count >= (req.tenant ? 60 : 30)) {
+    const counts = req.tenant ? authenticatedCounts : sourceCounts;
+    const count = counts.get(principal);
+    if (
+      (count === undefined && counts.size >= keysPerClass) ||
+      (count ?? 0) >= (req.tenant ? 60 : 30)
+    ) {
       reply.header('Retry-After', String(Math.ceil(((window + 1) * 60000 - countedAt) / 1000)));
       return problem(req, reply, 429, 'rate_limited', 'Too many requests');
     }
-    counts.set(principal, count + 1);
+    counts.set(principal, (count ?? 0) + 1);
     if (!req.tenant && !unregistered) {
       reply.header('WWW-Authenticate', 'Bearer');
       return problem(req, reply, 401, 'unauthorized', 'A valid bearer token is required');

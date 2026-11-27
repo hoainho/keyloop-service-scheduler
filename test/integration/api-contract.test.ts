@@ -1,4 +1,4 @@
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import Ajv from 'ajv';
 import { tenantFixture } from '../helpers/tenant-fixture.js';
 import { bearer } from '../helpers/jwt-fixture.js';
@@ -37,6 +37,7 @@ it('SERIALIZED-CONTRACT validates observed status, media type and body against t
       { responses: Record<string, { content: Record<string, { schema: object }> }> }
     >;
     const op = new Map(Object.entries(operation)).get(method.toLowerCase())!;
+    expect(op.responses).toHaveProperty(String(status));
     const type = status < 300 ? 'application/json' : 'application/problem+json';
     expect(response.headers['content-type']).toContain(type);
     const schema = new Map(
@@ -51,6 +52,24 @@ it('SERIALIZED-CONTRACT validates observed status, media type and body against t
     expect(validate({}), 'schema requires response fields').toBe(false);
     return response.json();
   }
+  const connect = vi.spyOn(f.pool, 'connect');
+  const cancel = '/appointments/' + ids.C11 + '/cancel';
+  const mismatch = await call('POST', '/appointments/{id}/cancel', cancel, 403, {
+    dealershipId: ids.D2,
+  });
+  expect(mismatch).toMatchObject({
+    type: 'urn:keyloop:problem:tenant_mismatch',
+    status: 403,
+    code: 'tenant_mismatch',
+    alternatives: [],
+  });
+  const unexpected = await call('POST', '/appointments/{id}/cancel', cancel, 400, {
+    dealershipId: ids.D1,
+  });
+  expect(unexpected).toMatchObject({ status: 400, code: 'invalid_request' });
+  expect(connect).not.toHaveBeenCalled();
+  expect(f.pool.totalCount).toBe(0);
+  connect.mockRestore();
   const a = await call('POST', '/appointments', '/appointments', 201, requestBody);
   const target = '/appointments/' + a.appointmentId;
   await call('GET', '/appointments/{id}', target, 200);

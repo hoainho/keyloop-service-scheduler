@@ -1,0 +1,78 @@
+utc: 2026-11-27T04:22:21.410Z
+cwd: <repo>
+base: 927be9eb9b480951b57dc10114d53b33355724c4
+head: 48abd9f6293bf0dc3beccb2a963b1d8fa2697ba2 (worktree dirty: 2 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm test -- test/integration/rate-limit.test.ts -t COUNTER-CAPACITY
+---
+
+> keyloop-service-scheduler@0.0.0 test
+> vitest run test/integration/rate-limit.test.ts -t COUNTER-CAPACITY
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/rate-limit.test.ts
+owned fixture 64326a1d33c4e9926e8e3a52be160ee9c9fbc2c4bc1678c2fe27a5b51f83599a keyloop.test.owner pr7-p2-limiter-red-ctx1e4e4e7806dd {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ❯ test/integration/rate-limit.test.ts (5 tests | 2 failed | 3 skipped) 2502ms
+   ↓ AUTHENTICATED-LIMIT allows 60 across routes per tenant and subject, then resets on the next minute
+   ↓ SOURCE-LIMIT shares 30 invalid and missing requests by socket IP despite forwarded headers
+   ↓ ROUTER-ERROR applies the IP quota and safe problem type before a route can match
+   × COUNTER-CAPACITY bounds authenticated keys without eviction or borrowing the other partition 359ms
+   × COUNTER-CAPACITY bounds source keys without eviction or borrowing the other partition 236ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/rate-limit.test.ts > COUNTER-CAPACITY bounds authenticated keys without eviction or borrowing the other partition
+AssertionError: reject a new key at capacity: expected 200 to be 429 // Object.is equality
+
+- Expected
++ Received
+
+- 429
++ 200
+
+ ❯ test/integration/rate-limit.test.ts:95:68
+     93|           expect((await app.inject(request)).statusCode).toBe(status);
+     94|         const blocked = await app.inject(requests.at(2)!);
+     95|         expect(blocked.statusCode, 'reject a new key at capacity').toB…
+       |                                                                    ^
+     96|         expect(blocked.headers['retry-after']).toBe('60');
+     97|         expect(blocked.headers['content-type']).toContain('application…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/integration/rate-limit.test.ts > COUNTER-CAPACITY bounds source keys without eviction or borrowing the other partition
+AssertionError: reject a new key at capacity: expected 401 to be 429 // Object.is equality
+
+- Expected
++ Received
+
+- 429
++ 401
+
+ ❯ test/integration/rate-limit.test.ts:95:68
+     93|           expect((await app.inject(request)).statusCode).toBe(status);
+     94|         const blocked = await app.inject(requests.at(2)!);
+     95|         expect(blocked.statusCode, 'reject a new key at capacity').toB…
+       |                                                                    ^
+     96|         expect(blocked.headers['retry-after']).toBe('60');
+     97|         expect(blocked.headers['content-type']).toContain('application…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 skipped (5)
+   Start at  11:22:21
+   Duration  3.13s (tests 90%, import 8%, transform 1%)
+
+---
+exit status: 1

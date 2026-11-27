@@ -52,7 +52,7 @@ const descriptions = new Map([
   [404, 'Object not found'],
   [409, 'Scheduling or replay conflict'],
   [422, 'Unprocessable request'],
-  [429, 'Rate limit exceeded'],
+  [429, 'Per-minute quota or counter-key capacity exceeded'],
   [500, 'Internal error'],
   [503, 'Service temporarily unavailable'],
 ]);
@@ -118,7 +118,7 @@ export const contract = {
     { querystring: object({ dealershipId: uuid }, []) },
   ),
   read: operation('Read an appointment', 200, appointment, [400, 404], { params }),
-  cancel: operation('Cancel an appointment', 200, appointment, [400, 404], { params }),
+  cancel: operation('Cancel an appointment', 200, appointment, [400, 403, 404], { params }),
   move: operation(
     'Reschedule an appointment',
     200,

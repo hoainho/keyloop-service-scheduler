@@ -1,0 +1,50 @@
+utc: 2026-11-27T04:22:25.025Z
+cwd: <repo>
+base: 927be9eb9b480951b57dc10114d53b33355724c4
+head: 48abd9f6293bf0dc3beccb2a963b1d8fa2697ba2 (worktree dirty: 3 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: npm test -- test/integration/api-contract.test.ts -t SERIALIZED-CONTRACT
+---
+
+> keyloop-service-scheduler@0.0.0 test
+> vitest run test/integration/api-contract.test.ts -t SERIALIZED-CONTRACT
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/api-contract.test.ts
+owned fixture 5142140bc371bbc742667e913f7dd826614c01b24337cd34a1a305371cb2be07 keyloop.test.owner pr7-p2-cancel-red-ctx1e4e4e7806dd {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ❯ test/integration/api-contract.test.ts (2 tests | 1 failed | 1 skipped) 1809ms
+   × SERIALIZED-CONTRACT validates observed status, media type and body against the served operation 225ms
+   ↓ PROBE-CONTRACT publishes the exact public liveness and both readiness representations
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/api-contract.test.ts > SERIALIZED-CONTRACT validates observed status, media type and body against the served operation
+AssertionError: expected { '200': { …(2) }, …(6) } to have property "403"
+ ❯ call test/integration/api-contract.test.ts:40:26
+     38|     >;
+     39|     const op = new Map(Object.entries(operation)).get(method.toLowerCa…
+     40|     expect(op.responses).toHaveProperty(String(status));
+       |                          ^
+     41|     const type = status < 300 ? 'application/json' : 'application/prob…
+     42|     expect(response.headers['content-type']).toContain(type);
+ ❯ test/integration/api-contract.test.ts:57:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+   Start at  11:22:25
+   Duration  2.22s (tests 88%, import 10%, transform 1%)
+
+---
+exit status: 1

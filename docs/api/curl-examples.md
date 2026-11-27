@@ -43,6 +43,10 @@ api -i "$base/appointments/$service"                      # 404
 
 Use the executable curl calls in [demo.sh](../../scripts/demo.sh) for the full lifecycle, or launch an HTTP client that inherits the token environment and open [requests.http](../../requests.http). Swagger UI lives at `/docs/`. Supply the same Authorization header for the loopback origin, including the page and its assets. The API limits each verified dealership and subject to 60 requests per minute per service process. Missing and invalid credentials share 30 requests per minute per socket IP. A 429 carries the remaining window in seconds in `Retry-After`.
 
+Each process admits at most 4,096 authenticated dealership/subject keys and independently 4,096 unauthenticated socket IPs per fixed minute (8,192 counters total). A full partition rejects new identities with the same 429 problem and `Retry-After` until the next minute; it never evicts established counters or borrows the other partition. Existing identities retain their 60/30 quotas, and public probes use neither partition. The fixed authenticated capacity leaves over 40× headroom for the approved T8 workload's 100 token identities; no deployment setting changes this bound.
+
+Cancel accepts no body. An unexpected body with the matching dealership returns 400 `invalid_request`; an explicit conflicting dealership is rejected first with the documented 403 `tenant_mismatch`, without an application pool checkout.
+
 ## Replay the Swagger recording locally
 
 Install the approved media kit inside the ignored project cache. The test opens a fresh fixture, drives Swagger UI's **Try it out**, checks the real HTTP response and writes the overview, response image and recording under `docs/evidence/T6/`.

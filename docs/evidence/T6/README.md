@@ -25,3 +25,15 @@ The local client created an appointment, replayed it, received conflict alternat
 Scoped NanoBrain session search returned historical design-review excerpts. The project-name query, buildApp symbol lookup and src/app.ts impact request each returned workspace not found. Implementation used the plan at 746e1e3, ADRs 0003/0004/0006 and the actual T5 adapters.
 
 Fastify can reject a malformed URL before running the route hook. The production entry point now applies the same verifier, IP/subject counters and generic problem serializer to those routing errors. Unregistered paths still receive the inherited 404 within quota. The actual Pino capture includes a malformed body, URL canary and PostgreSQL 23503, 23514 and 23P01 failures. The first full run also encountered a database fixture startup timeout and was discarded. [Router and factory red](router-red.txt) · [Green](router-green.txt)
+
+## Exact-main review follow-up
+
+The inherited exact integrated tree `0f3f6ac74528a87fd4d4a7b3739f23008a267844` already passed 412/412 on official PostgreSQL 16.16/default Ryuk; its receipt is `/tmp/keyloop-pr7-integrated.o7T2YU/RECEIPT.md`. That baseline was reused, not rerun before these two scoped P2 fixes.
+
+- **Counter cardinality:** separate fixed 4,096-key authenticated and source partitions (8,192 total) retain admitted identities for the minute without eviction or cross-class borrowing. New keys receive the normal 429 problem and remaining-window `Retry-After`; next-minute rollover clears both partitions. The approved T8 workload at `cee734cbe71802687b9d734ffdcc492a35c463ff` uses 100 token identities, leaving over 40× authenticated capacity headroom. The factory's optional smaller capacity is a deterministic test seam only, bounded by the production maximum; there is no new environment/deployment knob.
+- **Cancel contract:** preserve runtime precedence and publish 403 alongside the existing statuses. The served-schema fixture now validates a conflicting dealership's actual 403 problem and matching unexpected body's 400, with zero pool `connect` calls before either rejection.
+
+The two deterministic `COUNTER-CAPACITY` cases first observed 200/401 instead of 429 for the third identity at capacity two. Their unchanged assertions also verify both saturation orders, established 60/30 quotas, independent partitions, public probes, `Retry-After` 60/1 and next-minute admission. The unchanged `SERIALIZED-CONTRACT` first observed an actual 403 whose served cancel operation omitted that status. These are real assertion failures, not startup failures or an injected authentication bypass.
+
+- [Capacity red](capacity-red.txt) · [Capacity green](capacity-green.txt)
+- [Served cancel contract red](cancel-contract-red.txt) · [Served cancel contract green](cancel-contract-green.txt)
