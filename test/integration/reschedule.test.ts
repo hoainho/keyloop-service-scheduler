@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { expect, it } from 'vitest';
 import { lifecycleFixture } from '../helpers/lifecycle-fixture.js';
+import { requestBody } from '../helpers/booking-fixture.js';
 import { ids, stamp, book } from '../helpers/schema-fixture.js';
 const { f, call, booked, move, cancel, history } = lifecycleFixture();
 it('MOVE-REPLAY scopes source and target before key lookup and replays normalized payload before checking version', async () => {
@@ -42,6 +43,39 @@ it('DISTINCT-KEY-RACE same expectedVersion admits precisely one move and one res
     [2, 'AppointmentRescheduled'],
   ]);
   expect(await f.counts()).toEqual({ appointments: 1, events: 2, keys: 2 });
+});
+it('MOVE-CONFLICT-ALTERNATIVES excludes only the source and keeps other reservations for its vehicle busy', async () => {
+  const source = await f.post({ ...requestBody, startAt: stamp('10:00') });
+  expect(source.status).toBe(201);
+  const id = source.body.appointmentId;
+  expect((await call('/' + id)).body).toMatchObject({
+    technicianId: ids.T11,
+    bayId: ids.B11,
+  });
+  await book(f.db.c, { technician_id: ids.T12, bay_id: ids.B12 });
+  const persisted =
+    'SELECT id,vehicle_id,technician_id,bay_id,start_at,end_at,status,version FROM appointments ORDER BY start_at';
+  const before = (await f.db.c.query(persisted)).rows;
+  const counts = await f.counts();
+  const result = await move(id, '09:00');
+  expect(result).toMatchObject({ status: 409, body: { code: 'vehicle_conflict' } });
+  expect.soft(result.body.alternatives, 'M05: the source interval is eligible').toContainEqual({
+    startAt: stamp('10:00'),
+    endAt: stamp('11:00'),
+  });
+  expect
+    .soft(result.body.alternatives, 'M06: the other vehicle reservation is busy')
+    .not.toContainEqual({
+      startAt: stamp('09:00'),
+      endAt: stamp('10:00'),
+    });
+  expect((await f.db.c.query(persisted)).rows).toEqual(before);
+  expect(await f.counts()).toEqual(counts);
+  expect((await history(id)).map((r) => [r.version, r.event_type])).toEqual([
+    [1, 'AppointmentConfirmed'],
+  ]);
+  console.log('conflict alternatives', result.status, result.body.code, result.body.alternatives);
+  console.log('unchanged committed reservations', before);
 });
 it('ORIGINAL-DURATION-AND-LINEAGE keeps 60 after a later 90-minute catalog version', async () => {
   const id = await booked();

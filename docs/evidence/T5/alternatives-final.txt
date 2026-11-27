@@ -1,0 +1,210 @@
+utc: 2026-11-27T03:43:11.431Z
+cwd: <repo>
+base: b1b30d79e9917f7869478e1ff9718f4dfacff740
+head: 2b71abf280b7d4687c2566c3a967c4bae8d9e611 (worktree dirty: 6 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: bash -c npm run lint && npm run format:check && npm run typecheck && node_modules/.bin/vitest run test/integration/appointment-lifecycle.test.ts test/integration/reschedule.test.ts test/integration/appointment-revisions.test.ts test/integration/lifecycle-demo.test.ts && npm run check:boundaries && npm run docs:check -- T1 && npm run docs:check -- T2 && npm run security
+---
+
+> keyloop-service-scheduler@0.0.0 lint
+> eslint . --max-warnings=0
+
+
+> keyloop-service-scheduler@0.0.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> keyloop-service-scheduler@0.0.0 typecheck
+> tsc --noEmit -p tsconfig.json
+
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/reschedule.test.ts
+owned fixture e51305e1c1224e4c89db7a7934fab6daf7ecd6f15064dc7bd34849594987028e keyloop.test.owner pr6-sol-final-01a21b12 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+stdout | test/integration/reschedule.test.ts > MOVE-CONFLICT-ALTERNATIVES excludes only the source and keeps other reservations for its vehicle busy
+conflict alternatives 409 vehicle_conflict [
+  { startAt: '2026-12-01T10:00:00Z', endAt: '2026-12-01T11:00:00Z' },
+  { startAt: '2026-12-01T11:00:00Z', endAt: '2026-12-01T12:00:00Z' },
+  { startAt: '2026-12-01T12:00:00Z', endAt: '2026-12-01T13:00:00Z' }
+]
+unchanged committed reservations [
+  {
+    id: '624b445d-46cc-4e23-bb2c-ef8a9bac2598',
+    vehicle_id: 'e1100000-0000-0000-0000-000000000011',
+    technician_id: 'a1200000-0000-0000-0000-000000000012',
+    bay_id: 'b1200000-0000-0000-0000-000000000012',
+    start_at: 2026-12-01T09:00:00.000Z,
+    end_at: 2026-12-01T10:00:00.000Z,
+    status: 'confirmed',
+    version: 1
+  },
+  {
+    id: '7207c297-a56c-4c69-8744-5cc7935fc26f',
+    vehicle_id: 'e1100000-0000-0000-0000-000000000011',
+    technician_id: 'a1100000-0000-0000-0000-000000000011',
+    bay_id: 'b1100000-0000-0000-0000-000000000011',
+    start_at: 2026-12-01T10:00:00.000Z,
+    end_at: 2026-12-01T11:00:00.000Z,
+    status: 'confirmed',
+    version: 1
+  }
+]
+
+ ✓ test/integration/reschedule.test.ts (11 tests) 6350ms
+   ✓ MOVE-LOCK-TIMEOUT leaves the original interval and rolls back the reservation 2223ms
+stdout | test/integration/appointment-lifecycle.test.ts
+owned fixture ecd37e7342d2d2f7d54ff413a3e07c2281cfeea5a85fcedfbc6c55ee2bbaeffd keyloop.test.owner pr6-sol-final-01a21b12 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+ ✓ test/integration/appointment-lifecycle.test.ts (4 tests) 2349ms
+stdout | test/integration/lifecycle-demo.test.ts
+owned fixture a785e83ca838bebd7992b2191a5c510d8ae293aab2f9888242298d361f54580c keyloop.test.owner pr6-sol-final-01a21b12 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+stdout | test/integration/lifecycle-demo.test.ts > LIFECYCLE-DEMO records live cancel and verifies committed cardinality
+POST /appointments 201
+GET /appointments/d90f58fa-4017-4dd8-8f31-0135b43677a0 200
+confirmed v1 2026-12-01T09:00:00.000Z 2026-12-01T10:00:00.000Z
+POST /appointments/d90f58fa-4017-4dd8-8f31-0135b43677a0/cancel 200
+POST /appointments/d90f58fa-4017-4dd8-8f31-0135b43677a0/cancel 200
+GET /appointments/d90f58fa-4017-4dd8-8f31-0135b43677a0 200
+cancelled v2 2026-12-01T09:00:00.000Z 2026-12-01T10:00:00.000Z
+POST /appointments 201
+Rebooked 443ebdf2-d2eb-468a-a4e5-af810e155e12
+
+
+stdout | test/integration/lifecycle-demo.test.ts > LIFECYCLE-DEMO records live cancel and verifies committed cardinality
+Committed revision snapshots [
+  {
+    version: 1,
+    status: 'confirmed',
+    start_at: 2026-12-01T09:00:00.000Z,
+    end_at: 2026-12-01T10:00:00.000Z
+  },
+  {
+    version: 1,
+    status: 'confirmed',
+    start_at: 2026-12-01T09:00:00.000Z,
+    end_at: 2026-12-01T10:00:00.000Z
+  },
+  {
+    version: 2,
+    status: 'cancelled',
+    start_at: 2026-12-01T09:00:00.000Z,
+    end_at: 2026-12-01T10:00:00.000Z
+  }
+]
+
+stdout | test/integration/lifecycle-demo.test.ts > LIFECYCLE-DEMO records live reschedule and verifies committed cardinality
+POST /appointments 201
+GET /appointments/f6e91973-e8d2-46e1-b49a-df2681434ae9 200
+confirmed v1 2026-12-01T09:00:00.000Z 2026-12-01T10:00:00.000Z
+POST /appointments/f6e91973-e8d2-46e1-b49a-df2681434ae9/reschedule 200
+POST /appointments/f6e91973-e8d2-46e1-b49a-df2681434ae9/reschedule 200
+GET /appointments/f6e91973-e8d2-46e1-b49a-df2681434ae9 200
+confirmed v2 2026-12-01T11:00:00.000Z 2026-12-01T12:00:00.000Z
+Move replay returned the original receipt
+
+
+stdout | test/integration/lifecycle-demo.test.ts > LIFECYCLE-DEMO records live reschedule and verifies committed cardinality
+Committed revision snapshots [
+  {
+    version: 1,
+    status: 'confirmed',
+    start_at: 2026-12-01T09:00:00.000Z,
+    end_at: 2026-12-01T10:00:00.000Z
+  },
+  {
+    version: 2,
+    status: 'confirmed',
+    start_at: 2026-12-01T11:00:00.000Z,
+    end_at: 2026-12-01T12:00:00.000Z
+  }
+]
+
+ ✓ test/integration/lifecycle-demo.test.ts (2 tests) 2309ms
+   ✓ LIFECYCLE-DEMO records live cancel and verifies committed cardinality 367ms
+   ✓ LIFECYCLE-DEMO records live reschedule and verifies committed cardinality 350ms
+stdout | test/integration/appointment-revisions.test.ts
+owned fixture ce4dc68bf30ecc91e2e9da6d76b029fb48d94650e5345cf59dcfbe1edc00beb3 keyloop.test.owner pr6-sol-final-01a21b12 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+stdout | test/integration/appointment-revisions.test.ts > REVISION-BACKFILL migrates a real existing Confirmed v1 snapshot; rejects wrong and missing revision tuples by name
+SQL rejection 23503 outbox_revision_fk
+
+stdout | test/integration/appointment-revisions.test.ts > REVISION-BACKFILL migrates a real existing Confirmed v1 snapshot; rejects wrong and missing revision tuples by name
+SQL rejection 23503 outbox_revision_fk
+
+stdout | test/integration/appointment-revisions.test.ts > REVISION-BACKFILL migrates a real existing Confirmed v1 snapshot; rejects wrong and missing revision tuples by name
+SQL rejection 23503 outbox_revision_fk
+
+stdout | test/integration/appointment-revisions.test.ts > REVISION-BACKFILL migrates a real existing Confirmed v1 snapshot; rejects wrong and missing revision tuples by name
+SQL rejection 23503 outbox_revision_fk
+
+stdout | test/integration/appointment-revisions.test.ts > REVISION-BACKFILL refuses an unreconstructible historical confirmation
+SQL rejection 23503 outbox_revision_fk
+
+ ✓ test/integration/appointment-revisions.test.ts (2 tests) 1854ms
+
+ Test Files  4 passed (4)
+      Tests  19 passed (19)
+   Start at  10:43:14
+   Duration  13.84s (tests 95%, import 5%)
+
+
+> keyloop-service-scheduler@0.0.0 check:boundaries
+> node tools/delivery/check-boundaries.mjs
+
+check-boundaries src: OK
+
+> keyloop-service-scheduler@0.0.0 docs:check
+> node tools/delivery/check-docs.mjs T1
+
+docs:check T1: OK
+
+> keyloop-service-scheduler@0.0.0 docs:check
+> node tools/delivery/check-docs.mjs T2
+
+docs:check T2: OK
+
+> keyloop-service-scheduler@0.0.0 security
+> npm run security:semgrep && npm run security:audit && npm run security:osv && npm run security:eslint
+
+
+> keyloop-service-scheduler@0.0.0 security:semgrep
+> node tools/delivery/security/semgrep.mjs
+
+semgrep: clean with semgrep 1.187.0, packs p/typescript, p/nodejs, p/owasp-top-ten
+
+> keyloop-service-scheduler@0.0.0 security:audit
+> node tools/delivery/security/audit.mjs
+
+npm-audit: clean at --audit-level=high --include=dev (0 excepted); raw status 0
+
+> keyloop-service-scheduler@0.0.0 security:osv
+> node tools/delivery/security/osv.mjs
+
+osv: clean (0 excepted); raw status 0
+
+> keyloop-service-scheduler@0.0.0 security:eslint
+> node tools/delivery/security/eslint.mjs
+
+eslint-security: clean (all reviewed rules at error, --max-warnings=0)
+---
+exit status: 0

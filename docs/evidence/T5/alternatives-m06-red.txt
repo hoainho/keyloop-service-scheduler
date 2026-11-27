@@ -1,0 +1,106 @@
+utc: 2026-11-27T03:42:12.782Z
+cwd: <repo>
+base: b1b30d79e9917f7869478e1ff9718f4dfacff740
+head: 2b71abf280b7d4687c2566c3a967c4bae8d9e611 (worktree dirty: 4 changed paths)
+node: v22.22.3
+npm: 10.9.8
+docker: Docker version 20.10.16, build aa7e414
+command: node_modules/.bin/vitest run test/integration/reschedule.test.ts -t MOVE-CONFLICT-ALTERNATIVES
+---
+
+ RUN  v5.1.2 <repo>
+
+image mode: official image, default Ryuk (postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d)
+stdout | test/integration/reschedule.test.ts
+owned fixture 42de6dbe12f3ed922db8f650eda8c21e4f72b22ff1ff11d05ce418fad86bd8ee keyloop.test.owner pr6-sol-m06-01a21b12 {
+  value: 1,
+  version: 'PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit'
+}
+
+stdout | test/integration/reschedule.test.ts > MOVE-CONFLICT-ALTERNATIVES excludes only the source and keeps other reservations for its vehicle busy
+conflict alternatives 409 vehicle_conflict [
+  { startAt: '2026-12-01T09:00:00Z', endAt: '2026-12-01T10:00:00Z' },
+  { startAt: '2026-12-01T10:00:00Z', endAt: '2026-12-01T11:00:00Z' },
+  { startAt: '2026-12-01T11:00:00Z', endAt: '2026-12-01T12:00:00Z' }
+]
+unchanged committed reservations [
+  {
+    id: '9b6c9ac4-2b03-4b27-81bc-cb42e5617cc4',
+    vehicle_id: 'e1100000-0000-0000-0000-000000000011',
+    technician_id: 'a1200000-0000-0000-0000-000000000012',
+    bay_id: 'b1200000-0000-0000-0000-000000000012',
+    start_at: 2026-12-01T09:00:00.000Z,
+    end_at: 2026-12-01T10:00:00.000Z,
+    status: 'confirmed',
+    version: 1
+  },
+  {
+    id: 'ade21032-e507-4a91-9299-5ae572d4107f',
+    vehicle_id: 'e1100000-0000-0000-0000-000000000011',
+    technician_id: 'a1100000-0000-0000-0000-000000000011',
+    bay_id: 'b1100000-0000-0000-0000-000000000011',
+    start_at: 2026-12-01T10:00:00.000Z,
+    end_at: 2026-12-01T11:00:00.000Z,
+    status: 'confirmed',
+    version: 1
+  }
+]
+
+ ❯ test/integration/reschedule.test.ts (11 tests | 1 failed | 10 skipped) 2213ms
+   ↓ MOVE-REPLAY scopes source and target before key lookup and replays normalized payload before checking version
+   ↓ DISTINCT-KEY-RACE same expectedVersion admits precisely one move and one resulting snapshot
+   × MOVE-CONFLICT-ALTERNATIVES excludes only the source and keeps other reservations for its vehicle busy 337ms
+   ↓ ORIGINAL-DURATION-AND-LINEAGE keeps 60 after a later 90-minute catalog version
+   ↓ COMMITTED-SINGLE-INTERVAL commit samples an independent session at a real writer barrier
+   ↓ COMMITTED-SINGLE-INTERVAL external conflict samples an independent session at a real writer barrier
+   ↓ COMMITTED-SINGLE-INTERVAL crash samples an independent session at a real writer barrier
+   ↓ MOVE-LOCK-TIMEOUT leaves the original interval and rolls back the reservation
+   ↓ MOVE-FAILED-RECEIPT rolls back the updated interval, revision, event and key
+   ↓ MOVE-RC-AND-LOCK-ORDER reserves the key then locks dealership before the scoped appointment
+   ↓ MOVE-FUTURE-START rejects the clock boundary and leaves the old interval reserved
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/reschedule.test.ts > MOVE-CONFLICT-ALTERNATIVES excludes only the source and keeps other reservations for its vehicle busy
+AssertionError: M06: the other vehicle reservation is busy: expected [ { …(2) }, { …(2) }, { …(2) } ] to not deep equally contain { …(2) }
+
+- Expected:
+{
+  "endAt": "2026-12-01T10:00:00Z",
+  "startAt": "2026-12-01T09:00:00Z",
+}
+
++ Received:
+[
+  {
+    "endAt": "2026-12-01T10:00:00Z",
+    "startAt": "2026-12-01T09:00:00Z",
+  },
+  {
+    "endAt": "2026-12-01T11:00:00Z",
+    "startAt": "2026-12-01T10:00:00Z",
+  },
+  {
+    "endAt": "2026-12-01T12:00:00Z",
+    "startAt": "2026-12-01T11:00:00Z",
+  },
+]
+
+ ❯ test/integration/reschedule.test.ts:68:10
+     66|   expect
+     67|     .soft(result.body.alternatives, 'M06: the other vehicle reservatio…
+     68|     .not.toContainEqual({
+       |          ^
+     69|       startAt: stamp('09:00'),
+     70|       endAt: stamp('10:00'),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 skipped (11)
+   Start at  10:42:13
+   Duration  2.56s (tests 92%, import 7%, transform 1%)
+
+---
+exit status: 1

@@ -41,3 +41,35 @@ The first clean implementation run passed 399 tests, then stopped at the README 
 Clean commit `c9cf423188c8577de65f518bdd686081a7e0ed22` completed `npm ci && npm run verify` with 399 passing tests in 52 files, all four security checks and server smoke. The receipt records exit 0. [Full verification](full-verify.txt)
 
 At 07:50:37 UTC the session counters showed 147,109 uncached input tokens, 10,921,984 cached input tokens, zero cache-write tokens and 34,119 output tokens. The largest request was 174,271 input tokens. Using standard short-context rates, the first 18 minutes 43 seconds were approximately USD 6.91 equivalent on the subscription. [OpenAI model rates](https://developers.openai.com/api/docs/models/gpt-6.2-astra)
+
+## M05/M06 regression follow-up
+
+Nick item #49 checkpoint e1691 was partial. The completed independent mutation log at `/tmp/keyloop-r6rev-1795749200/mutations.out` ends `DONE`: 12 of 14 mutants were killed; M05 and M06 survived the original 18 lifecycle cases. Those historical captures were not changed or rerun.
+
+The shipped production code at `2b71abf280b7d4687c2566c3a967c4bae8d9e611` is correct for both cases; this follow-up adds regression coverage only. `lifecycle-postgres.ts` passes the source vehicle and excludes its appointment ID to `findAlternatives` after the writer rolls back. `readDay` excludes that ID, retains all other confirmed reservations, and derives vehicle occupancy independently of bay/technician occupancy. The previous external-conflict fixture requested 11:00 while the source occupied 09:00, outside the alternatives search; it also occupied both qualified technicians at 11:00, masking the vehicle-criterion mutation.
+
+The new `MOVE-CONFLICT-ALTERNATIVES` case reuses `lifecycleFixture`, `requestBody` and `book`: source V11 occupies 10:00–11:00 on T11/B11; another confirmed V11 reservation occupies 09:00–10:00 on T12/B12. Moving the source to 09:00 returns 409 `vehicle_conflict`. Its alternatives must include 10:00–11:00 but must not include 09:00–10:00, even though T11/B11 are free then. SQL snapshots, source revision/event history and appointment/event/key counts remain unchanged after the failed move.
+
+| Capture | Exit | Observation |
+| --- | --- | --- |
+| [Inherited-green preflight](mutation-inherited.txt) | 0 | Exact `npm ci && npm run verify` on the clean initial head: 399/399 tests, security and server smoke passed. |
+| [M05 red](alternatives-m05-red.txt) | 1 | Exactly the source-eligibility assertion fails; offers begin at 11:00 instead of 10:00. |
+| [M06 red](alternatives-m06-red.txt) | 1 | Exactly the other-vehicle-reservation assertion fails; 09:00 is incorrectly offered. |
+| [Unchanged production green](alternatives-green.txt) | 0 | Identical test and assertions pass; offers begin at 10:00, 11:00 and 12:00. |
+| [Final focused gates](alternatives-final.txt) | 0 | Static checks, all four lifecycle files, documentation contracts and blocking security checks. |
+
+For the two red captures, only the `findAlternatives` call inside `createLifecycleStore().alternatives` was temporarily mutated, one mutation at a time: M05 replaced the final `source.appointmentId` argument with `undefined`; M06 restored that argument and replaced `{ ...source, startAt: move.startAt }` with `{ ...source, vehicleId: undefined as unknown as string, startAt: move.startAt }`. Both edits were removed before green; no production change is retained. The test file was unchanged throughout all three captures. Each mutant causes one distinct assertion failure in the single executed test.
+
+Replay green from the repository root:
+
+```sh
+export PATH="$HOME/.nvm/versions/node/v22.22.3/bin:$PATH"
+export PYTHON="$HOME/.local/bin/python3.12"
+export KEYLOOP_TEST_RUN_ID=pr6-sol-replay-unique
+unset KEYLOOP_LOCAL_IMAGE_MODE TESTCONTAINERS_RYUK_DISABLED
+node tools/delivery/capture.mjs docs/evidence/T5/alternatives-replay.txt -- node_modules/.bin/vitest run test/integration/reschedule.test.ts -t MOVE-CONFLICT-ALTERNATIVES
+```
+
+All captures used official PostgreSQL 16.16/default Ryuk. The inherited scanner venv uses Python 3.12.0; subsequent commands pin Python 3.12.15 process-locally without modifying that existing installation. Fixture setup retains the shared 60-second budget. Teardown closes Fastify/pool sessions, drops only the per-test database, closes the proxy, and removes only the recorded Docker ID after verifying `keyloop.test.owner` equals that invocation's unique run ID; no broad cleanup or foreign resource changes.
+
+Implementation selector: `openai-codex/gpt-6.1-sol:high`, subscription OAuth, fallback disabled, no helper or model switch. Native OMP journal: `/tmp/nick-keyloop-sol-handoff/pr6-sessions/2026-11-27T03-35-54-612Z_01a21b12-ebf4-76ec-baf4-94d81d409c0e.jsonl`. This is author evidence, not independent review or approval.
